@@ -1,0 +1,9 @@
+# Working on Tumbler
+
+- Read `README.md` and the relevant design document before changing the project.
+- Preserve Ruby semantics, including identity, aliasing, exceptions, method lookup, bindings, and visible mutation. Document any proposed compatibility restriction explicitly.
+- Profile observations are optimization hints, not proofs. Specialization needs guards and fallback behavior where assumptions can change.
+- Distinguish research proposals, implemented behavior, and measured results. Do not claim Rails compatibility or performance improvements without evidence.
+- Keep benchmark runtime versions, flags, input sizes, and execution environment in results. Compare at matched concurrency and latency constraints.
+- Use targeted verification. Avoid installing a host toolchain or choosing the compiler implementation language just to run the baseline harness.
+- Keep generated results in `benchmarks/results/` and temporary experiments in `work/`.

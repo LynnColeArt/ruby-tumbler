@@ -1,0 +1,88 @@
+# Architecture proposal
+
+This is a design hypothesis, not an implemented compiler. The initial target is an explicitly versioned Ruby/Rails combination on Linux; compatibility claims must name the versions, gems, and features tested.
+
+## Compilation pipeline
+
+```text
+Ruby source + locked gems + application resources
+                  |
+       parse and discover reachable code
+                  |
+     Ruby-aware IR, with source provenance
+                  |
+  type/effect/escape analysis + specialization
+                  |
+           LLVM IR -> native code
+                  |
+    link with compatibility runtime + server
+                  |
+           application executable
+```
+
+Prism is a candidate parser. CRuby instruction sequences are another useful input for a first experiment, particularly for code Ruby has generated. They describe VM operations; serializing an instruction sequence does not produce native machine code. Ruby version details must be pinned.
+
+Keep method lookup, object identity, exceptional control flow, allocation, and potential class mutation explicit in the Ruby-aware IR. Lowering everything immediately to opaque C runtime calls would hide the facts needed to eliminate work. LLVM is the proposed native backend; it does not supply Ruby semantics.
+
+The first native functions should use a pinned CRuby runtime for unknown operations, object allocation, exceptions, and GC integration. Native code must participate in root tracking and safepoints. This is a compatibility bridge, with real memory and concurrency limits: retaining CRuby also retains its object model and, initially, its global VM lock. An embedded server alone does not make Ruby execution parallel.
+
+## Generated code and dynamic behavior
+
+Different forms of dynamism need different treatment:
+
+| Operation | Proposed treatment |
+| --- | --- |
+| Literal or provably known `eval` source | Compile the known source; preserve binding, exceptions, visibility, and execution timing. |
+| Framework method generation with known inputs | Lower or capture the generator and its products, retaining the original installation point. |
+| Method replacement, class reopening, or runtime lookup | Track dependencies; invalidate or guard specialized calls and enter a generic fallback when needed. |
+| Source supplied after deployment | A compatible runtime must still parse and execute it, or an explicitly selected sealed build must reject that capability. |
+
+Executing a Rails boot and recording the resulting methods is a discovery aid. It does not prove that every runtime path has been seen. Build-time execution must not accidentally freeze secrets, database connections, time-dependent values, tenant configuration, or arbitrary initializer effects into an artifact. Rails eager loading provides information, not proof that future method tables cannot change.
+
+Two potential deployment modes have different contracts:
+
+- **Compatible:** retain a dynamic execution fallback for behavior the compiler cannot resolve.
+- **Sealed:** accept only applications whose allowed code-loading and code-generation operations can be resolved or constrained, with clear diagnostics for unresolved operations.
+
+Sealed mode could reduce runtime code-generation attack surface. Compilation does not prevent SQL injection, command injection, unsafe deserialization, or other misuse of input. No security claim follows simply from producing a binary.
+
+## Memory strategy
+
+Optimize the work before replacing the collector:
+
+1. Inline and specialize where dependencies can be proven or guarded.
+2. Eliminate unused objects and intermediate arrays and strings.
+3. Replace nonescaping objects with scalar fields or stack storage where observable behavior permits it.
+4. Use compact, unboxed representations inside proven native regions; box at Ruby boundaries when necessary.
+5. Stream serialization into output buffers and bound buffer growth.
+6. Keep unknown or escaping objects on a tracing heap initially.
+
+Object identity, reflection, finalizers, mutable aliases, and native extensions can make an otherwise attractive representation change invalid. Ruby integers also require overflow paths to preserve arbitrary-precision behavior. Strings carry encoding and mutation semantics.
+
+Zig's allocator discipline is useful inside the implementation: make allocation purpose and lifetime explicit, and use arenas for compiler scratch data and runtime buffers with established lifetimes. Request completion is not a sufficient lifetime proof for all Ruby objects. Caches, jobs, closures, streaming responses, and upgraded connections can retain objects beyond a request.
+
+Rust's ownership and alias reasoning is useful as an inferred compiler fact. Tumbler should not require the Ruby developer to express borrow rules. Uncertain lifetimes remain managed; a profile that happens to show no escape is insufficient.
+
+A later runtime could use precise stack maps and a different tracing collector. Collector replacement requires a policy for native gems, raw object references, pinning, barriers, and finalizers. Measure allocation removal and retained memory first. Reference counting alone would not handle Ruby object cycles.
+
+## ORM intermediary
+
+Keep query structure, identifiers, and parameter values separate in an IR before SQL serialization. Preserve source information about where values enter queries. Arel and ActiveRecord already provide useful structured paths and parameter binding; investigate their actual lowering before adding a competing layer.
+
+Compiler transformations must preserve adapter semantics, transaction boundaries, callbacks, prepared statements, and connection ownership. Parameters bind values; identifiers and operators need separate structural handling. An arbitrary interpolated SQL string has already lost the distinction between intended syntax and input, so a later parser cannot reliably reconstruct it. SQL strings that cannot be analyzed must remain explicit compatibility boundaries.
+
+## Binary and server
+
+Bundling is a separate engineering milestone from native optimization. Include application resources and supported dependencies, with target-specific linking and native-gem decisions. A single deployable artifact does not imply one artifact works on every OS, or that databases, secrets, writable state, and certificates cease to be external concerns.
+
+An embedded server should implement Rack semantics and bounded resource use, including slow clients, streaming, cancellation, keep-alive, and shutdown. Begin with a small compatible application. Select the networking implementation after profiling and interoperability tests.
+
+## Reference points
+
+- [Prism](https://ruby.github.io/prism/)
+- [CRuby instruction sequences](https://docs.ruby-lang.org/en/4.0/RubyVM/InstructionSequence.html)
+- [Ruby C extension GC integration](https://docs.ruby-lang.org/en/4.0/extension_rdoc.html)
+- [Ruby eval and bindings](https://docs.ruby-lang.org/en/4.0/Kernel.html#method-i-eval)
+- [Rails constant loading and reloading](https://guides.rubyonrails.org/autoloading_and_reloading_constants.html)
+- [ActiveRecord conditions and parameterization](https://guides.rubyonrails.org/active_record_querying.html#conditions)
+- [Sorbet's experimental AOT compiler](https://sorbet.org/blog/2021/07/30/open-sourcing-sorbet-compiler)

@@ -1,0 +1,35 @@
+# Experiments and decision gates
+
+Each stage must produce a concrete result before the next architectural commitment. No dates or performance promises have been assigned.
+
+| Stage | Deliverable | Evidence needed to continue |
+| --- | --- | --- |
+| 0: baseline | Repeatable CRuby measurements and representative semantic fixtures. | Stable outputs; recorded runtime and environment; CPU, allocations, RSS, and peak RSS distinguished. |
+| 1: native execution | A small Ruby method compiled through Ruby-aware IR and LLVM against a pinned CRuby runtime. | Differential behavior tests, including exceptions and integer overflow; measured runtime-call overhead and GC root correctness. |
+| 2: allocation removal | One real serialization or collection path optimized without changing Ruby source. | Same observable outputs and effects; fewer allocations; CPU and memory comparisons against the same CRuby/JIT settings. |
+| 3: metaprogramming | Known generated methods compiled with correct installation timing and lookup invalidation. | Binding, redefinition, reflection, and unobserved-path fixtures pass; unsupported cases fall back or produce explicit sealed-mode diagnostics. |
+| 4: Rails slice | One locked Rails app packaged and run through Rack and an embedded server. | Route behavior, errors, database access, callbacks, streaming, jobs, and selected native gems work; matched-load measurements. |
+| 5: deeper optimization | ORM IR and selective runtime/collector changes driven by bottlenecks. | Useful end-to-end gains, adapter correctness, extension strategy, and bounded memory under overload. |
+
+## First compiler experiment
+
+Start with a bounded method containing local integer arithmetic, conditionals, and a loop. Establish an explicit supported input domain; emit guards and overflow handling rather than assuming all Ruby integers fit in a machine word. Execute the compiled method from CRuby so native code and fallback paths can be compared directly.
+
+Then add a heap-using case. That is where GC roots, exceptions crossing native frames, aliases, and mutation become unavoidable. A fast arithmetic demo is insufficient evidence for the memory goal.
+
+## Baseline coverage to grow
+
+The current micro-workloads exercise serialization, an intermediate array pipeline, and accessors generated from known source. They measure CRuby only. Extend coverage with identity and aliasing, mutable strings and encodings, closures, exceptions, finalizers, `eval` bindings, method replacement, class reopening, and native-extension calls before relying on those transformations.
+
+The Rails baseline should include application startup, idle and steady-state memory, request allocation rate, maximum sustainable throughput at a specified p95/p99 latency, peak memory at matched concurrency, and memory retained after a controlled load burst. Record database costs separately where possible. Compare CRuby without JIT, supported JIT configurations, and Tumbler on the same workloads and host.
+
+## Decisions deliberately deferred
+
+- Compiler implementation language and exact frontend.
+- LLVM version and the supported CRuby ABI boundary.
+- Collector replacement and native-gem interoperability.
+- HTTP server implementation and thread/process strategy.
+- Compatible versus sealed deployment guarantees.
+- Supported platform matrix and fully static versus dependency-bundled linking.
+
+Select these using the experiments. Do not build a new runtime, server, and ORM simultaneously before showing that native Ruby-aware transformations remove meaningful work.
