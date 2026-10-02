@@ -3,6 +3,8 @@
 
 import argparse
 import os
+import json
+import statistics
 from pathlib import Path
 import subprocess
 import sys
@@ -13,13 +15,13 @@ IMAGE = "tumbler-native-dev:local"
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("action", choices=("image", "compile", "verify", "benchmark"))
+    parser.add_argument("action", choices=("image", "compile", "verify", "benchmark", "strings"))
     parser.add_argument("--source", default="examples/arithmetic.rb", help="source within project")
     parser.add_argument("--output", default="build/native", help="output directory within project")
     parser.add_argument("--jit", choices=("off", "yjit", "zjit"), default="off", help="benchmark runtime JIT")
     args = parser.parse_args()
-    if args.jit != "off" and args.action != "benchmark":
-        parser.error("--jit applies only to benchmark")
+    if args.jit != "off" and args.action not in ("benchmark", "strings"):
+        parser.error("--jit applies only to benchmarks")
     if args.action == "image":
         subprocess.run(["docker", "build", "-f", "Dockerfile.native", "-t", IMAGE, "."],
                        cwd=ROOT, check=True)
@@ -41,14 +43,49 @@ def main():
         command = ["ruby", *flags, "benchmarks/native.rb", output, report]
     image_id = subprocess.check_output(
         ["docker", "image", "inspect", "--format", "{{.Id}}", IMAGE], text=True).strip()
-    subprocess.run([
+    container = [
         "docker", "run", "--rm", "--network", "none", "--read-only",
         "--tmpfs", "/tmp:rw,nosuid,size=128m", "--memory", "1g", "--pids-limit", "128",
         "--user", f"{os.getuid()}:{os.getgid()}",
         "--env", f"TUMBLER_BUILD_IMAGE={image_id}",
         "--mount", f"type=bind,source={ROOT},target=/tumbler",
-        IMAGE, *command,
-    ], check=True)
+        IMAGE,
+    ]
+    if args.action != "strings":
+        subprocess.run([*container, *command], check=True)
+        return
+    flags = [] if args.jit == "off" else [f"--{args.jit}"]
+    samples = []
+    for scenario in ("small", "medium"):
+        for repeat in range(3):
+            for implementation in (("ruby", "native") if repeat % 2 == 0 else ("native", "ruby")):
+                result = subprocess.run([*container, "ruby", *flags, "benchmarks/strings.rb",
+                                         output, implementation, scenario],
+                                        capture_output=True, text=True, check=True, timeout=120)
+                sample = json.loads(result.stdout)
+                sample["repeat"] = repeat + 1
+                samples.append(sample)
+                print(f"{scenario}/{implementation} {repeat + 1}/3: "
+                      f"{sample['metrics']['wall_ns'] / 1e6:.2f} ms", file=sys.stderr)
+    medians = {}
+    for scenario in ("small", "medium"):
+        for implementation in ("ruby", "native"):
+            group = [sample for sample in samples if sample["scenario"] == scenario
+                     and sample["implementation"] == implementation]
+            medians[f"{scenario}/{implementation}"] = {
+                key: statistics.median(sample["metrics"][key] for sample in group)
+                for key in group[0]["metrics"]}
+    report_path = ROOT / f"benchmarks/results/strings-{args.jit}.json"
+    report_path.parent.mkdir(parents=True, exist_ok=True)
+    report_path.write_text(json.dumps({
+        "schema_version": 1,
+        "configuration": {"fresh_process_per_sample": True, "order": "alternating",
+                          "jit": args.jit, "container_memory_limit_bytes": 1024**3,
+                          "pids_limit": 128, "network": "none", "image": image_id},
+        "samples": samples, "medians": medians,
+    }, indent=2) + "\n")
+    print(json.dumps(medians, indent=2))
+    print(f"Saved {report_path}")
 
 
 if __name__ == "__main__":
@@ -58,4 +95,9 @@ if __name__ == "__main__":
         print("native: Docker is required", file=sys.stderr)
         sys.exit(2)
     except subprocess.CalledProcessError as error:
+        if error.stderr:
+            print(error.stderr, file=sys.stderr, end="")
         sys.exit(error.returncode)
+    except subprocess.TimeoutExpired as error:
+        print(f"native: benchmark exceeded {error.timeout} seconds", file=sys.stderr)
+        sys.exit(2)

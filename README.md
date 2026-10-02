@@ -4,7 +4,7 @@ An experimental ahead-of-time Ruby application compiler, aimed at running existi
 
 The proposed output is a native executable containing application code, its required runtime and resources, and an embedded HTTP server. Ruby remains Ruby: no new type annotations, ownership syntax, or silent changes to language behavior.
 
-**Current status:** a bounded compiler experiment can parse plain Ruby methods, produce Ruby-aware IR and LLVM IR, and build a native CRuby extension. A proven integer variant avoids root registration and repeated operator checks inside eligible regions. Differential tests cover arithmetic, overflow, branches, loops, operator changes, exceptions, and GC roots. The arithmetic-loop experiment now runs faster than plain CRuby; single-addition entry overhead remains slightly higher. There is no Rails compiler or application executable yet, and no application memory-savings claim.
+**Current status:** a bounded compiler experiment can parse plain Ruby methods, produce Ruby-aware IR and LLVM IR, and build a native CRuby extension. Proven integer regions execute unboxed; guarded string chains allocate one output instead of intermediate strings. The string experiment reduces allocated objects and storage and runs faster on its tested cases, including with YJIT enabled. Differential tests cover arithmetic, overflow, encodings, aliases, operator changes, exceptions, and GC. There is no Rails compiler or application executable yet, and no application RAM-savings claim.
 
 ## Start here
 
@@ -13,6 +13,7 @@ The proposed output is a native executable containing application code, its requ
 - [Roadmap](docs/roadmap.md): the experiments that decide whether to build further.
 - [Benchmarks](benchmarks/README.md): reproducible CPU, allocation, and process-memory measurements.
 - [Native experiment](docs/native-experiment.md): implementation, supported subset, verification, and measured limits.
+- [String allocation experiment](docs/string-allocation.md): guarded concatenation, root liveness, and memory/CPU results.
 
 Build and verify the native experiment with Docker:
 
@@ -21,6 +22,14 @@ python3 tools/native.py image
 python3 tools/native.py compile
 python3 tools/native.py verify
 python3 tools/native.py benchmark
+```
+
+Run the allocation experiment:
+
+```sh
+python3 tools/native.py compile --source examples/strings.rb --output build/strings
+python3 tools/native.py strings --output build/strings
+python3 tools/native.py strings --output build/strings --jit yjit
 ```
 
 Run the baseline with a local Ruby installation:

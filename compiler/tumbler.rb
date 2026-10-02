@@ -7,6 +7,7 @@ require "rbconfig"
 require "open3"
 require "digest"
 require_relative "integer_fast_path"
+require_relative "string_concat"
 
 module Tumbler
   class Unsupported < StandardError; end
@@ -103,6 +104,7 @@ module Tumbler
       @method, @index = method, index
       @slots = method[:locals].each_with_index.to_h
       @slot_count = @slots.length
+      @free_slots = []
       @serial = 0
       @lines = []
     end
@@ -126,9 +128,19 @@ module Tumbler
     end
 
     def allocate
+      return @free_slots.pop unless @free_slots.empty?
       slot = @slot_count
       @slot_count += 1
       slot
+    end
+
+    def release(slot)
+      raise Unsupported, "attempt to release a local root" if slot < @slots.length
+      raise Unsupported, "root released twice" if @free_slots.include?(slot)
+      nil_value = temp
+      emit "#{nil_value} = call i64 @tumbler_nil()"
+      store(slot, nil_value)
+      @free_slots << slot
     end
 
     def load(slot)
@@ -157,6 +169,7 @@ module Tumbler
       emit "#{truth} = call i32 @tumbler_truthy(i64 #{value})"
       bit = temp
       emit "#{bit} = icmp ne i32 #{truth}, 0"
+      release(slot)
       bit
     end
 
@@ -176,22 +189,35 @@ module Tumbler
         store(@slots.fetch(node[:name]), load(value))
         value
       when "sequence"
-        node[:body].empty? ? expression({ op: "nil" }) : node[:body].map { |child| expression(child) }.last
+        return expression({ op: "nil" }) if node[:body].empty?
+        result = nil
+        node[:body].each do |child|
+          release(result) if result
+          result = expression(child)
+        end
+        result
       when "send"
         receiver = expression(node[:receiver])
         argument = expression(node[:argument])
         operator = Frontend::OPERATORS.index(node[:operator].to_sym)
-        helper("tumbler_send", "i64 #{load(receiver)}, i64 #{load(argument)}, i32 #{operator}")
+        result = helper("tumbler_send", "i64 #{load(receiver)}, i64 #{load(argument)}, i32 #{operator}")
+        release(receiver)
+        release(argument)
+        result
       when "if"
         result = allocate
         truth = condition(node[:condition])
         yes, no, done = label, label, label
         emit "br i1 #{truth}, label %#{yes}, label %#{no}"
         block(yes)
-        store(result, load(expression(node[:then])))
+        branch_result = expression(node[:then])
+        store(result, load(branch_result))
+        release(branch_result)
         emit "br label %#{done}"
         block(no)
-        store(result, load(expression(node[:else])))
+        branch_result = expression(node[:else])
+        store(result, load(branch_result))
+        release(branch_result)
         emit "br label %#{done}"
         block(done)
         result
@@ -204,7 +230,7 @@ module Tumbler
         truth = condition(node[:condition])
         emit "br i1 #{truth}, label %#{body}, label %#{done}"
         block(body)
-        expression(node[:body])
+        release(expression(node[:body]))
         emit "br label %#{check}"
         block(done)
         expression({ op: "nil" })
@@ -250,6 +276,7 @@ module Tumbler
       FileUtils.mkdir_p(out)
       generators = methods.each_with_index.map { |method, index| LLVM.new(method, index) }
       fast_paths = methods.each_with_index.map { |method, index| IntegerFastPath.new(method, index) }
+      string_paths = methods.map { |method| StringConcat.new(method) }
       llvm = DECLARATIONS + generators.map(&:compile).join("\n") + fast_paths.map(&:compile).join("\n")
       File.write(File.join(out, "methods.ll"), llvm)
       File.write(File.join(out, "ruby-ir.json"), JSON.pretty_generate({ schema_version: 1, methods: methods }) + "\n")
@@ -272,6 +299,7 @@ module Tumbler
           #{fast_paths[index].eligible? ? "extern int tumbler_fast_body_#{index}(long *arguments, VALUE *result);" : ''}
           static VALUE entry_#{index}(int argc, VALUE *argv, VALUE self) {
             rb_check_arity(argc, #{method[:parameters].length}, #{method[:parameters].length});
+            #{string_paths[index].entry}
             #{fast_entry}
             VALUE slots[#{[generators[index].slot_count, 1].max}];
             static const size_t param_slots[] = {#{param_slots.empty? ? '0' : param_slots.join(', ')}};
@@ -307,6 +335,10 @@ module Tumbler
         build_image: ENV["TUMBLER_BUILD_IMAGE"],
         methods: methods.map { |method| method[:name] },
         integer_fast_paths: methods.each_with_index.filter_map { |method, index| method[:name] if fast_paths[index].eligible? },
+        string_concat_paths: methods.each_with_index.filter_map do |method, index|
+          { name: method[:name], parts: string_paths[index].parameters.length } if string_paths[index].eligible?
+        end,
+        conservative_root_slots: methods.each_with_index.to_h { |method, index| [method[:name], generators[index].slot_count] },
         fast_path_loop_budget: IntegerFastPath::LOOP_BUDGET,
         limitation: "Separate native entry points; no transparent method replacement or tracing/refinement support"
       }) + "\n")

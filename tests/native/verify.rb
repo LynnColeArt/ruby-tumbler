@@ -8,6 +8,7 @@ output = File.join(ROOT, "build/native-tests")
 FileUtils.mkdir_p(output)
 source = File.join(output, "input.rb")
 File.write(source, File.read(File.join(ROOT, "examples/arithmetic.rb")) +
+                   "\n" + File.read(File.join(ROOT, "examples/strings.rb")) +
                    "\n" + File.read(File.join(__dir__, "fixtures.rb")))
 Tumbler::Build.new.compile(source, output)
 require File.join(output, "tumbler_native.so")
@@ -211,4 +212,6 @@ manifest = JSON.parse(File.read(File.join(output, "manifest.json")))
 assert(manifest["integer_fast_paths"].include?("sum_to"), "integer loop has a native variant")
 assert(!manifest["integer_fast_paths"].include?("maybe_assigned"), "possibly uninitialized local excludes native variant")
 assert(!manifest["integer_fast_paths"].include?("change_type"), "changing local type excludes native variant")
+require_relative "strings"
+verify_strings(original)
 puts "PASS: #{$checks.length} differential and boundary checks"

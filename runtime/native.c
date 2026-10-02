@@ -1,6 +1,8 @@
 #include <ruby.h>
+#include <ruby/encoding.h>
 #include <limits.h>
 #include <stdint.h>
+#include <string.h>
 
 /* This bridge is intentionally pinned to CRuby 4.0.7 and a 64-bit VALUE ABI. */
 _Static_assert(sizeof(VALUE) == 8 && sizeof(long) == 8, "64-bit Ruby ABI required");
@@ -32,6 +34,47 @@ VALUE tumbler_immediate(int64_t number, int kind) {
     if (kind == 1) return Qnil;
     if (kind == 2) return number ? Qtrue : Qfalse;
     return LONG2FIX((long)number);
+}
+
+VALUE tumbler_concat_parts(int count, const VALUE *parts) {
+    if (count < 3 || count > 16) return Qundef;
+    /* Explicit stack stores pin input aliases during compacting collection. */
+    volatile VALUE pinned[16];
+    for (int i = 0; i < count; ++i) pinned[i] = parts[i];
+    if (!rb_method_basic_definition_p(rb_cString, operators[0]) ||
+        !rb_method_boundp(rb_cString, operators[0], 3)) return Qundef;
+    rb_encoding *encoding = NULL;
+    long total = 0;
+    enum ruby_coderange_type coderange = RUBY_ENC_CODERANGE_7BIT;
+    for (int i = 0; i < count; ++i) {
+        VALUE part = pinned[i];
+        /* CLASS_OF rejects subclasses and singleton-class overrides. */
+        if (!RB_TYPE_P(part, T_STRING) || CLASS_OF(part) != rb_cString) return Qundef;
+        rb_encoding *current = rb_enc_get(part);
+        if (rb_enc_dummy_p(current) || (encoding && encoding != current)) return Qundef;
+        encoding = current;
+        int range = rb_enc_str_coderange(part);
+        if (range != RUBY_ENC_CODERANGE_7BIT && range != RUBY_ENC_CODERANGE_VALID) return Qundef;
+        coderange = RB_ENC_CODERANGE_AND(coderange, range);
+        long length = RSTRING_LEN(part);
+        if (length > LONG_MAX - total) return Qundef;
+        total += length;
+    }
+    /* No raw input pointers survive allocation: compaction may move embedded data. */
+    VALUE output = rb_enc_str_new(NULL, total, encoding);
+    char *destination = RSTRING_PTR(output);
+    for (int i = 0; i < count; ++i) {
+        long length = RSTRING_LEN(pinned[i]);
+        memcpy(destination, RSTRING_PTR(pinned[i]), (size_t)length);
+        destination += length;
+    }
+    RB_ENC_CODERANGE_SET(output, coderange);
+    /* Keep every input visible to conservative stack scanning across allocation. */
+    for (int i = 0; i < count; ++i) {
+        RB_GC_GUARD(pinned[i]);
+    }
+    RB_GC_GUARD(output);
+    return output;
 }
 
 VALUE tumbler_send(VALUE receiver, VALUE argument, int operator) {

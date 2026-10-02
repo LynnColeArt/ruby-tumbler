@@ -6,6 +6,8 @@ Initial stage 1 experiment implemented: a Ruby/Prism frontend, structured Ruby-a
 
 Runtime performance and memory reduction take priority over compilation throughput. Spend build time on proof, specialization, liveness, and optimization when they improve the resulting executable.
 
+Initial stage 2 experiment implemented: left-associated chains of read-only String parameters can produce one output allocation under exact-class, built-in-operator, and encoding guards. Temporary roots are released and reused in the conservative path. The [string experiment](string-allocation.md) records about 49–50% less allocated String storage and CPU improvements on the tested micro-workloads; sustained application RAM remains unproven.
+
 | Stage | Deliverable | Evidence needed to continue |
 | --- | --- | --- |
 | 0: baseline | Repeatable CRuby measurements and representative semantic fixtures. | Stable outputs; recorded runtime and environment; CPU, allocations, RSS, and peak RSS distinguished. |
@@ -43,3 +45,7 @@ Select these using the experiments. Do not build a new runtime, server, and ORM 
 Search GitHub for Rails applications after the compiler can cover a meaningful Rails slice. Select small applications first, then expand toward representative metaprogramming, native gems, assets, background jobs, and database adapters. Record repository URL, license, pinned commit, Ruby/Rails versions, lockfile, external dependencies, and reproducible behavior tests.
 
 Run the same application behavior tests under CRuby and Tumbler. Report unsupported constructs separately from build failures, runtime mismatches, and performance results. Dependency preparation and execution belong in disposable environments without host credentials. A successful compilation alone does not establish application compatibility.
+
+## Next implementation focus
+
+Keep the allocation proof narrow while expanding toward actual rendering and serialization. Add supported string literals/interpolation and effects tracking, then optimize a representative output-building path without changing its Ruby source. Extend liveness to local variables with explicit control-flow analysis. General native loops will need safepoints and continuation state rather than restarting after a bounded pure region. A Rack slice follows once these execution and memory boundaries are reliable.

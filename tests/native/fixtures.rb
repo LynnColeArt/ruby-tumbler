@@ -99,3 +99,11 @@ def nested_loop(rows, columns)
   end
   total
 end
+
+def right_join(first, second, third)
+  first + (second + third)
+end
+
+def reassigned_join(first, second, third)
+  first + (first = second) + third
+end

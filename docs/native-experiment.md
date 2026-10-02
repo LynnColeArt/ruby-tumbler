@@ -39,7 +39,7 @@ The pipeline emits `ruby-ir.json`, `methods.ll`, `runtime.c`, linked bitcode, `o
 
 Operator sends stay explicit in the Ruby IR. The conservative bridge uses native arithmetic only when both operands are immediate integers and CRuby reports that the relevant Integer method still has its basic definition and public visibility. In that bridge, each operation rechecks those assumptions. Other operands, redefined operators, and multiplication overflow use public Ruby dispatch. Results beyond Ruby's immediate-integer range are boxed by CRuby rather than wrapped or truncated.
 
-In the conservative body, every local and intermediate Ruby value occupies an explicitly registered GC root slot. A read copies the value into a temporary slot so a later assignment in the same expression cannot change its receiver retroactively. Root registration, execution, and cleanup are protected by `rb_ensure`, including exceptional exits. Loop checks invoke Ruby's interrupt handling, allowing cancellation and thread scheduling. Subsequent operations recheck method definitions after callbacks or interrupts.
+In the conservative body, every live local and intermediate Ruby value occupies an explicitly registered GC root slot. Temporary slots are cleared and reused after their values are consumed; locals remain rooted for the frame lifetime. A read copies the value into a temporary slot so a later assignment in the same expression cannot change its receiver retroactively. Root registration, execution, and cleanup are protected by `rb_ensure`, including exceptional exits. Loop checks invoke Ruby's interrupt handling, allowing cancellation and thread scheduling. Subsequent operations recheck method definitions after callbacks or interrupts.
 
 The faster variant applies only to proven pure regions: exact immediate Integer arguments, consistent and definitely initialized local types, supported built-in operators, and no Ruby calls, allocations, safepoints, or externally visible writes. It checks operator definitions and visibility once on entry, executes unboxed arithmetic with overflow and immediate-range checks, and returns an immediate result. No GC roots need registering along this path.
 
@@ -53,7 +53,7 @@ The source unit accepts only plain top-level method definitions with required po
 
 Unsupported syntax produces a diagnostic with the source path and line. Heap Integer literals currently require a future constant pool: constructing a fresh Bignum on every call would change literal identity. Arbitrary-size integers passed as arguments or produced by operations already use the CRuby fallback.
 
-The prototype targets 64-bit CRuby 4.0.7. It does not support refinements from an enclosing lexical context, debugger/TracePoint equivalence, Ractor use, or reflective equivalence of the separate native methods. Method owners, source locations, native frames, and backtraces differ. Conservative roots can extend temporary-object lifetimes, so finalizer timing and ObjectSpace observations are not equivalent. Source is compiled as an isolated unit; there is no automatic method installation into an existing application and no invalidation scheme for replacing compiled method bodies. These boundaries prevent claiming general Ruby compatibility.
+The prototype targets 64-bit CRuby 4.0.7. It does not support refinements from an enclosing lexical context, debugger/TracePoint equivalence, Ractor use, or reflective equivalence of the separate native methods. Method owners, source locations, native frames, and backtraces differ. Conservative local roots can extend object lifetimes, so finalizer timing and ObjectSpace observations are not equivalent. Source is compiled as an isolated unit; there is no automatic method installation into an existing application and no invalidation scheme for replacing compiled method bodies. These boundaries prevent claiming general Ruby compatibility.
 
 ## Verification
 
@@ -90,6 +90,8 @@ The deliberately simple loop is about 171 times faster than plain CRuby in this 
 A separate [YJIT-enabled run](results/native-integer-fast-path-yjit.json) compares both implementations within the same YJIT process. The arithmetic-loop medians were 2.241 ms for the Ruby method and 0.105 ms for the native method, about a 21.4x difference. Single-addition medians were 0.059 ms and 0.088 ms respectively, so native entry was about 49% slower there. Warmup is unchanged; this remains a narrow microbenchmark, not evidence of Rails speedups. The launcher also accepts `--jit zjit`; no ZJIT result has been recorded for this experiment.
 
 Compilation throughput is secondary to executable CPU and memory costs. The next optimization targets are native entry overhead, precise root liveness for heap paths, and safely retaining native state across safepoints. Heap allocation removal remains the next relevant experiment for the memory objective.
+
+The later [string allocation experiment](string-allocation.md) implements a guarded String chain variant and temporary-root liveness. The arithmetic measurements above remain the recorded results of the earlier revisions.
 
 ## Implementation references
 
