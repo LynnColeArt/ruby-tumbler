@@ -4,7 +4,7 @@ An experimental ahead-of-time Ruby application compiler, aimed at running existi
 
 The proposed output is a native executable containing application code, its required runtime and resources, and an embedded HTTP server. Ruby remains Ruby: no new type annotations, ownership syntax, or silent changes to language behavior.
 
-**Current status:** research, an architecture proposal, and a working CRuby baseline harness. There is no Tumbler compiler or Rails executable yet. Performance improvements are hypotheses until measured.
+**Current status:** a bounded compiler experiment can parse plain Ruby methods, produce Ruby-aware IR and LLVM IR, and build a native CRuby extension. Differential tests cover arithmetic, overflow, branches, loops, operator changes, exceptions, and GC roots. There is no Rails compiler or application executable yet. The first conservative native implementation is slower than CRuby on the tested arithmetic workloads.
 
 ## Start here
 
@@ -12,6 +12,16 @@ The proposed output is a native executable containing application code, its requ
 - [Crystal study](docs/crystal-study.md): useful implementation ideas and compatibility differences.
 - [Roadmap](docs/roadmap.md): the experiments that decide whether to build further.
 - [Benchmarks](benchmarks/README.md): reproducible CPU, allocation, and process-memory measurements.
+- [Native experiment](docs/native-experiment.md): implementation, supported subset, verification, and measured limits.
+
+Build and verify the native experiment with Docker:
+
+```sh
+python3 tools/native.py image
+python3 tools/native.py compile
+python3 tools/native.py verify
+python3 tools/native.py benchmark
+```
 
 Run the baseline with a local Ruby installation:
 
@@ -35,4 +45,4 @@ The harness uses Python's standard library and Ruby's standard library. It write
 4. Compile generated code when its inputs are known, while preserving when the original program creates methods and captures bindings.
 5. Measure complete applications. Small compute benchmarks cannot establish Rails throughput or deployment memory savings.
 
-The compiler implementation language, final collector, server, and native-extension policy remain open decisions. The Ruby and Python files here are measurement tools, not choices of compiler implementation language.
+The final compiler implementation language, collector, server, and native-extension policy remain open decisions. The prototype frontend is written in Ruby with a C runtime bridge; Python provides the local measurement and container launch tools. This experiment does not settle the long-term implementation language.

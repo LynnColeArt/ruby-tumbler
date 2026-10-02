@@ -1,0 +1,307 @@
+# frozen_string_literal: true
+
+require "prism"
+require "json"
+require "fileutils"
+require "rbconfig"
+require "open3"
+require "digest"
+
+module Tumbler
+  class Unsupported < StandardError; end
+
+  # A structured, Ruby-aware IR. Sends remain sends, not assumed integer operations.
+  class Frontend
+    OPERATORS = %i[+ - * < <= > >= ==].freeze
+
+    def initialize(path)
+      @path = path
+    end
+
+    def reject(node, message)
+      raise Unsupported, "#{@path}:#{node.location.start_line}: #{message} (#{node.type})"
+    end
+
+    def expression(node)
+      return { op: "nil" } unless node
+
+      location = { line: node.location.start_line }
+      value = case node
+      when Prism::IntegerNode
+        # Heap Integer literal identity needs a constant pool, not a fresh LL2NUM per call.
+        reject(node, "heap Integer literals need a constant pool; only Fixnum literals are supported") unless (-2**62...2**62).cover?(node.value)
+        { op: "integer", value: node.value }
+      when Prism::NilNode
+        { op: "nil" }
+      when Prism::TrueNode, Prism::FalseNode
+        { op: "boolean", value: node.is_a?(Prism::TrueNode) }
+      when Prism::LocalVariableReadNode
+        reject(node, "outer lexical locals are not supported") unless node.depth.zero?
+        { op: "read", name: node.name.to_s }
+      when Prism::LocalVariableWriteNode
+        reject(node, "outer lexical locals are not supported") unless node.depth.zero?
+        { op: "write", name: node.name.to_s, value: expression(node.value) }
+      when Prism::StatementsNode
+        { op: "sequence", body: node.body.map { |child| expression(child) } }
+      when Prism::ParenthesesNode
+        expression(node.body)
+      when Prism::CallNode
+        arguments = node.arguments&.arguments || []
+        unless node.receiver && OPERATORS.include?(node.name) && arguments.length == 1 &&
+               !node.block && !node.safe_navigation?
+          reject(node, "only explicit binary operator sends are supported")
+        end
+        { op: "send", operator: node.name.to_s,
+          receiver: expression(node.receiver), argument: expression(arguments.first) }
+      when Prism::IfNode
+        { op: "if", condition: expression(node.predicate),
+          then: expression(node.statements), else: expression(node.subsequent) }
+      when Prism::ElseNode
+        expression(node.statements)
+      when Prism::WhileNode
+        reject(node, "post-test while is not supported") if node.begin_modifier?
+        { op: "while", condition: expression(node.predicate), body: expression(node.statements) }
+      else
+        reject(node, "unsupported syntax")
+      end
+      value.merge(location)
+    end
+
+    def compile
+      parsed = Prism.parse_file(@path)
+      unless parsed.success?
+        raise Unsupported, parsed.errors.map { |error| "#{@path}:#{error.location.start_line}: #{error.message}" }.join("\n")
+      end
+      definitions = parsed.value.statements&.body || []
+      raise Unsupported, "#{@path}: expected at least one method definition" if definitions.empty?
+      names = []
+      definitions.map do |node|
+        reject(node, "only plain method definitions at top level are supported") unless node.is_a?(Prism::DefNode)
+        reject(node, "singleton methods are not supported") if node.receiver
+        reject(node, "method name must be a simple identifier") unless /\A[a-z_]\w*\z/.match?(node.name.to_s)
+        reject(node, "duplicate method definition") if names.include?(node.name)
+        names << node.name
+        parameters = node.parameters
+        if parameters && (!parameters.optionals.empty? || parameters.rest || !parameters.posts.empty? ||
+                          !parameters.keywords.empty? || parameters.keyword_rest || parameters.block ||
+                          parameters.requireds.any? { |param| !param.is_a?(Prism::RequiredParameterNode) })
+          reject(node, "only required positional parameters are supported")
+        end
+        { name: node.name.to_s, parameters: (parameters&.requireds || []).map { |param| param.name.to_s },
+          locals: node.locals.map(&:to_s), body: expression(node.body), line: node.location.start_line }
+      end
+    end
+  end
+
+  # Every Ruby VALUE lives in a registered root slot before a subsequent allocating call.
+  # LLVM can optimize loads and branches, but runtime sends retain dynamic dispatch.
+  class LLVM
+    attr_reader :slot_count
+
+    def initialize(method, index)
+      @method, @index = method, index
+      @slots = method[:locals].each_with_index.to_h
+      @slot_count = @slots.length
+      @serial = 0
+      @lines = []
+    end
+
+    def temp
+      @serial += 1
+      "%v#{@serial}"
+    end
+
+    def label
+      @serial += 1
+      "block#{@serial}"
+    end
+
+    def emit(line)
+      @lines << "  #{line}"
+    end
+
+    def block(name)
+      @lines << "#{name}:"
+    end
+
+    def allocate
+      slot = @slot_count
+      @slot_count += 1
+      slot
+    end
+
+    def load(slot)
+      pointer, value = temp, temp
+      emit "#{pointer} = getelementptr i64, ptr %slots, i64 #{slot}"
+      emit "#{value} = load i64, ptr #{pointer}, align 8"
+      value
+    end
+
+    def store(slot, value)
+      pointer = temp
+      emit "#{pointer} = getelementptr i64, ptr %slots, i64 #{slot}"
+      emit "store i64 #{value}, ptr #{pointer}, align 8"
+      slot
+    end
+
+    def helper(name, arguments)
+      value = temp
+      emit "#{value} = call i64 @#{name}(#{arguments})"
+      store(allocate, value)
+    end
+
+    def condition(node)
+      slot = expression(node)
+      value, truth = load(slot), temp
+      emit "#{truth} = call i32 @tumbler_truthy(i64 #{value})"
+      bit = temp
+      emit "#{bit} = icmp ne i32 #{truth}, 0"
+      bit
+    end
+
+    def expression(node)
+      case node[:op]
+      when "integer"
+        helper("tumbler_integer", "i64 #{node[:value]}")
+      when "nil"
+        helper("tumbler_nil", "")
+      when "boolean"
+        helper("tumbler_boolean", "i32 #{node[:value] ? 1 : 0}")
+      when "read"
+        # Copy: RHS evaluation may mutate the local after its receiver was evaluated.
+        store(allocate, load(@slots.fetch(node[:name])))
+      when "write"
+        value = expression(node[:value])
+        store(@slots.fetch(node[:name]), load(value))
+        value
+      when "sequence"
+        node[:body].empty? ? expression({ op: "nil" }) : node[:body].map { |child| expression(child) }.last
+      when "send"
+        receiver = expression(node[:receiver])
+        argument = expression(node[:argument])
+        operator = Frontend::OPERATORS.index(node[:operator].to_sym)
+        helper("tumbler_send", "i64 #{load(receiver)}, i64 #{load(argument)}, i32 #{operator}")
+      when "if"
+        result = allocate
+        truth = condition(node[:condition])
+        yes, no, done = label, label, label
+        emit "br i1 #{truth}, label %#{yes}, label %#{no}"
+        block(yes)
+        store(result, load(expression(node[:then])))
+        emit "br label %#{done}"
+        block(no)
+        store(result, load(expression(node[:else])))
+        emit "br label %#{done}"
+        block(done)
+        result
+      when "while"
+        check, body, done = label, label, label
+        emit "br label %#{check}"
+        block(check)
+        # An interrupt may run Ruby and redefine operators; sends recheck after it.
+        emit "call void @tumbler_safepoint()"
+        truth = condition(node[:condition])
+        emit "br i1 #{truth}, label %#{body}, label %#{done}"
+        block(body)
+        expression(node[:body])
+        emit "br label %#{check}"
+        block(done)
+        expression({ op: "nil" })
+      else
+        raise Unsupported, "invalid IR operation: #{node[:op]}"
+      end
+    end
+
+    def compile
+      block("entry")
+      result = expression(@method[:body])
+      emit "ret i64 #{load(result)}"
+      "define i64 @tumbler_body_#{@index}(ptr %slots) {\n#{@lines.join("\n")}\n}\n"
+    end
+  end
+
+  class Build
+    DECLARATIONS = <<~LLVM
+      declare i64 @tumbler_integer(i64)
+      declare i64 @tumbler_nil()
+      declare i64 @tumbler_boolean(i32)
+      declare i32 @tumbler_truthy(i64)
+      declare i64 @tumbler_send(i64, i64, i32)
+      declare void @tumbler_safepoint()
+    LLVM
+
+    def command(*args)
+      output, status = Open3.capture2e(*args)
+      raise Unsupported, "command failed: #{args.join(' ')}\n#{output}" unless status.success?
+      output
+    end
+
+    def compile(source, output_dir)
+      unless RUBY_ENGINE == "ruby" && RUBY_VERSION == "4.0.7" && [0].pack("J").bytesize == 8
+        raise Unsupported, "native experiment requires 64-bit CRuby 4.0.7"
+      end
+      methods = Frontend.new(source).compile
+      out = File.expand_path(output_dir)
+      FileUtils.mkdir_p(out)
+      generators = methods.each_with_index.map { |method, index| LLVM.new(method, index) }
+      llvm = DECLARATIONS + generators.map(&:compile).join("\n")
+      File.write(File.join(out, "methods.ll"), llvm)
+      File.write(File.join(out, "ruby-ir.json"), JSON.pretty_generate({ schema_version: 1, methods: methods }) + "\n")
+      wrappers = methods.each_with_index.map do |method, index|
+        param_slots = method[:parameters].map { |name| method[:locals].index(name) }
+        <<~C
+          extern VALUE tumbler_body_#{index}(VALUE *slots);
+          static VALUE entry_#{index}(int argc, VALUE *argv, VALUE self) {
+            rb_check_arity(argc, #{method[:parameters].length}, #{method[:parameters].length});
+            VALUE slots[#{[generators[index].slot_count, 1].max}];
+            static const size_t param_slots[] = {#{param_slots.empty? ? '0' : param_slots.join(', ')}};
+            struct tumbler_frame frame = {slots, #{generators[index].slot_count}, 0,
+              argv, argc, param_slots, tumbler_body_#{index}};
+            for (size_t i = 0; i < frame.count; ++i) slots[i] = Qnil;
+            return rb_ensure(tumbler_execute, (VALUE)&frame, tumbler_cleanup, (VALUE)&frame);
+          }
+        C
+      end.join("\n")
+      definitions = methods.each_with_index.map do |method, index|
+        "rb_define_singleton_method(mod, #{method[:name].to_json}, entry_#{index}, -1);"
+      end.join("\n")
+      runtime = File.read(File.expand_path("../runtime/native.c", __dir__))
+      File.write(File.join(out, "runtime.c"), runtime + wrappers + <<~C)
+        RUBY_FUNC_EXPORTED void Init_tumbler_native(void) {
+          tumbler_init_operators();
+          VALUE mod = rb_define_module("TumblerNative");
+          #{definitions}
+        }
+      C
+      headers = %w[rubyhdrdir rubyarchhdrdir].flat_map { |key| ["-I", RbConfig::CONFIG.fetch(key)] }
+      command("clang", "-O1", "-fPIC", "-fvisibility=hidden", "-emit-llvm", "-c", *headers,
+              File.join(out, "runtime.c"), "-o", File.join(out, "runtime.bc"))
+      command("llvm-link", File.join(out, "runtime.bc"), File.join(out, "methods.ll"), "-o", File.join(out, "linked.bc"))
+      command("opt", "-passes=default<O3>", "-S", File.join(out, "linked.bc"), "-o", File.join(out, "optimized.ll"))
+      command("clang", "-O3", "-fPIC", "-fuse-ld=lld", "-shared", File.join(out, "optimized.ll"), "-o", File.join(out, "tumbler_native.so"))
+      File.write(File.join(out, "manifest.json"), JSON.pretty_generate({
+        schema_version: 1, ruby: RUBY_DESCRIPTION, prism: Prism::VERSION,
+        clang: command("clang", "--version").lines.first.strip,
+        llvm: command("opt", "--version").lines.map(&:strip).find { |line| line.include?("LLVM version") },
+        source: File.expand_path(source), source_sha256: Digest::SHA256.file(source).hexdigest,
+        build_image: ENV["TUMBLER_BUILD_IMAGE"],
+        methods: methods.map { |method| method[:name] },
+        limitation: "Separate native entry points; no transparent method replacement or tracing/refinement support"
+      }) + "\n")
+      puts "Built #{out}/tumbler_native.so"
+    end
+  end
+end
+
+if $PROGRAM_NAME == __FILE__
+  if ARGV.length != 2
+    warn "Usage: ruby compiler/tumbler.rb SOURCE.rb OUTPUT_DIRECTORY"
+    exit 2
+  end
+  begin
+    Tumbler::Build.new.compile(*ARGV)
+  rescue Tumbler::Unsupported, SystemCallError => error
+    warn "tumbler: #{error.message}"
+    exit 2
+  end
+end

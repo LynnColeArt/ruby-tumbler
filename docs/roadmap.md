@@ -2,6 +2,8 @@
 
 Each stage must produce a concrete result before the next architectural commitment. No dates or performance promises have been assigned.
 
+Initial stage 1 experiment implemented: a Ruby/Prism frontend, structured Ruby-aware IR, LLVM lowering, and a native CRuby extension with differential verification. See [the experiment report](native-experiment.md). Operator guards and conservative rooting currently make the tested workloads slower than CRuby; transparent replacement and full compatibility remain open.
+
 | Stage | Deliverable | Evidence needed to continue |
 | --- | --- | --- |
 | 0: baseline | Repeatable CRuby measurements and representative semantic fixtures. | Stable outputs; recorded runtime and environment; CPU, allocations, RSS, and peak RSS distinguished. |
@@ -33,3 +35,9 @@ The Rails baseline should include application startup, idle and steady-state mem
 - Supported platform matrix and fully static versus dependency-bundled linking.
 
 Select these using the experiments. Do not build a new runtime, server, and ORM simultaneously before showing that native Ruby-aware transformations remove meaningful work.
+
+## Later: public Rails compatibility corpus
+
+Search GitHub for Rails applications after the compiler can cover a meaningful Rails slice. Select small applications first, then expand toward representative metaprogramming, native gems, assets, background jobs, and database adapters. Record repository URL, license, pinned commit, Ruby/Rails versions, lockfile, external dependencies, and reproducible behavior tests.
+
+Run the same application behavior tests under CRuby and Tumbler. Report unsupported constructs separately from build failures, runtime mismatches, and performance results. Dependency preparation and execution belong in disposable environments without host credentials. A successful compilation alone does not establish application compatibility.

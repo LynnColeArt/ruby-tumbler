@@ -1,0 +1,5 @@
+.git
+build
+work
+benchmarks/results
+__pycache__
