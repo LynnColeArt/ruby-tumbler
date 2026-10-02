@@ -7,3 +7,4 @@
 - Keep benchmark runtime versions, flags, input sizes, and execution environment in results. Compare at matched concurrency and latency constraints.
 - Use targeted verification. Avoid installing a host toolchain or choosing the compiler implementation language just to run the baseline harness.
 - Keep generated results in `benchmarks/results/` and temporary experiments in `work/`.
+- Prioritize executable CPU and memory costs over compiler throughput. Expensive build-time analysis is acceptable; measure runtime improvements separately from build time.

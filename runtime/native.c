@@ -17,6 +17,23 @@ VALUE tumbler_boolean(int truth) { return truth ? Qtrue : Qfalse; }
 int tumbler_truthy(VALUE value) { return RTEST(value); }
 void tumbler_safepoint(void) { rb_thread_check_ints(); }
 
+int tumbler_fast_eligible(int argc, const VALUE *argv, unsigned mask) {
+    for (int i = 0; i < argc; ++i) if (!RB_FIXNUM_P(argv[i])) return 0;
+    for (int op = 0; op < 8; ++op) {
+        if ((mask & (1u << op)) &&
+            (!rb_method_basic_definition_p(rb_cInteger, operators[op]) ||
+             !rb_method_boundp(rb_cInteger, operators[op], 3))) return 0;
+    }
+    return 1;
+}
+
+/* Called only with a proven immediate result; this cannot allocate or call Ruby. */
+VALUE tumbler_immediate(int64_t number, int kind) {
+    if (kind == 1) return Qnil;
+    if (kind == 2) return number ? Qtrue : Qfalse;
+    return LONG2FIX((long)number);
+}
+
 VALUE tumbler_send(VALUE receiver, VALUE argument, int operator) {
     /* Recheck on every operation: Ruby callbacks/interrupts can change methods. */
     if (RB_FIXNUM_P(receiver) && RB_FIXNUM_P(argument) &&

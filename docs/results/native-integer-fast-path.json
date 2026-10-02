@@ -1,0 +1,258 @@
+{
+  "schema_version": 1,
+  "recorded_at": "2026-10-02T22:54:40Z",
+  "runtime": "ruby 4.0.7 (2026-09-15 revision 229531a6cf) +PRISM [x86_64-linux-musl]",
+  "environment": {
+    "kind": "docker",
+    "kernel": {
+      "sysname": "Linux",
+      "nodename": "58fefc42a4ff",
+      "release": "7.0.0-34-generic",
+      "version": "#34~24.04.1-Ubuntu SMP PREEMPT_DYNAMIC Fri Sep  4 15:38:29 UTC 2",
+      "machine": "x86_64"
+    },
+    "cpu_model": "AMD Ryzen 5 5600X 6-Core Processor",
+    "memory_limit_bytes": 1073741824,
+    "pids_limit": 128,
+    "network": "none"
+  },
+  "yjit_enabled": false,
+  "zjit_enabled": false,
+  "configuration": {
+    "iterations": 2000,
+    "warmup": 100,
+    "repeats": 5,
+    "loop_limit": 1000,
+    "same_process": true,
+    "order": "alternating",
+    "compiler_manifest": {
+      "schema_version": 1,
+      "ruby": "ruby 4.0.7 (2026-09-15 revision 229531a6cf) +PRISM [x86_64-linux-musl]",
+      "prism": "1.8.1",
+      "clang": "Alpine clang version 22.1.3",
+      "llvm": "LLVM version 22.1.3",
+      "source": "/tumbler/examples/arithmetic.rb",
+      "source_sha256": "fffa3be3f319692cd787ab2eb587b38c682066f11bb4a5f71ff9c0e8a8070c88",
+      "build_image": "sha256:5f9fcfbd6bc4e38213b772aaf38e3f1b4265e366254f4f70f98f2c9f5fd4b47c",
+      "methods": [
+        "sum_to",
+        "branch",
+        "add",
+        "multiply"
+      ],
+      "integer_fast_paths": [
+        "sum_to",
+        "branch",
+        "add",
+        "multiply"
+      ],
+      "fast_path_loop_budget": 1024,
+      "limitation": "Separate native entry points; no transparent method replacement or tracing/refinement support"
+    }
+  },
+  "samples": [
+    {
+      "wall_ns": 124980,
+      "cpu_ns": 126820,
+      "checksum": 84000,
+      "allocated_objects": 11,
+      "scenario": "entry",
+      "implementation": "ruby",
+      "repeat": 1
+    },
+    {
+      "wall_ns": 146979,
+      "cpu_ns": 147950,
+      "checksum": 84000,
+      "allocated_objects": 0,
+      "scenario": "entry",
+      "implementation": "native",
+      "repeat": 1
+    },
+    {
+      "wall_ns": 150039,
+      "cpu_ns": 150981,
+      "checksum": 84000,
+      "allocated_objects": 0,
+      "scenario": "entry",
+      "implementation": "native",
+      "repeat": 2
+    },
+    {
+      "wall_ns": 124190,
+      "cpu_ns": 125110,
+      "checksum": 84000,
+      "allocated_objects": 0,
+      "scenario": "entry",
+      "implementation": "ruby",
+      "repeat": 2
+    },
+    {
+      "wall_ns": 124710,
+      "cpu_ns": 125620,
+      "checksum": 84000,
+      "allocated_objects": 0,
+      "scenario": "entry",
+      "implementation": "ruby",
+      "repeat": 3
+    },
+    {
+      "wall_ns": 147159,
+      "cpu_ns": 148300,
+      "checksum": 84000,
+      "allocated_objects": 0,
+      "scenario": "entry",
+      "implementation": "native",
+      "repeat": 3
+    },
+    {
+      "wall_ns": 145880,
+      "cpu_ns": 146830,
+      "checksum": 84000,
+      "allocated_objects": 0,
+      "scenario": "entry",
+      "implementation": "native",
+      "repeat": 4
+    },
+    {
+      "wall_ns": 128840,
+      "cpu_ns": 129770,
+      "checksum": 84000,
+      "allocated_objects": 0,
+      "scenario": "entry",
+      "implementation": "ruby",
+      "repeat": 4
+    },
+    {
+      "wall_ns": 123990,
+      "cpu_ns": 124960,
+      "checksum": 84000,
+      "allocated_objects": 0,
+      "scenario": "entry",
+      "implementation": "ruby",
+      "repeat": 5
+    },
+    {
+      "wall_ns": 145749,
+      "cpu_ns": 146670,
+      "checksum": 84000,
+      "allocated_objects": 0,
+      "scenario": "entry",
+      "implementation": "native",
+      "repeat": 5
+    },
+    {
+      "wall_ns": 27089876,
+      "cpu_ns": 27091647,
+      "checksum": 999000000,
+      "allocated_objects": 0,
+      "scenario": "loop",
+      "implementation": "ruby",
+      "repeat": 1
+    },
+    {
+      "wall_ns": 244699,
+      "cpu_ns": 246180,
+      "checksum": 999000000,
+      "allocated_objects": 0,
+      "scenario": "loop",
+      "implementation": "native",
+      "repeat": 1
+    },
+    {
+      "wall_ns": 167999,
+      "cpu_ns": 168980,
+      "checksum": 999000000,
+      "allocated_objects": 0,
+      "scenario": "loop",
+      "implementation": "native",
+      "repeat": 2
+    },
+    {
+      "wall_ns": 27058096,
+      "cpu_ns": 27059627,
+      "checksum": 999000000,
+      "allocated_objects": 0,
+      "scenario": "loop",
+      "implementation": "ruby",
+      "repeat": 2
+    },
+    {
+      "wall_ns": 28689950,
+      "cpu_ns": 28691518,
+      "checksum": 999000000,
+      "allocated_objects": 0,
+      "scenario": "loop",
+      "implementation": "ruby",
+      "repeat": 3
+    },
+    {
+      "wall_ns": 168019,
+      "cpu_ns": 168950,
+      "checksum": 999000000,
+      "allocated_objects": 0,
+      "scenario": "loop",
+      "implementation": "native",
+      "repeat": 3
+    },
+    {
+      "wall_ns": 167449,
+      "cpu_ns": 168380,
+      "checksum": 999000000,
+      "allocated_objects": 0,
+      "scenario": "loop",
+      "implementation": "native",
+      "repeat": 4
+    },
+    {
+      "wall_ns": 28691589,
+      "cpu_ns": 28692948,
+      "checksum": 999000000,
+      "allocated_objects": 0,
+      "scenario": "loop",
+      "implementation": "ruby",
+      "repeat": 4
+    },
+    {
+      "wall_ns": 29004748,
+      "cpu_ns": 29006438,
+      "checksum": 999000000,
+      "allocated_objects": 0,
+      "scenario": "loop",
+      "implementation": "ruby",
+      "repeat": 5
+    },
+    {
+      "wall_ns": 168679,
+      "cpu_ns": 169740,
+      "checksum": 999000000,
+      "allocated_objects": 0,
+      "scenario": "loop",
+      "implementation": "native",
+      "repeat": 5
+    }
+  ],
+  "medians": {
+    "entry/ruby": {
+      "wall_ns": 124710,
+      "cpu_ns": 125620,
+      "allocated_objects": 0
+    },
+    "entry/native": {
+      "wall_ns": 146979,
+      "cpu_ns": 147950,
+      "allocated_objects": 0
+    },
+    "loop/ruby": {
+      "wall_ns": 28689950,
+      "cpu_ns": 28691518,
+      "allocated_objects": 0
+    },
+    "loop/native": {
+      "wall_ns": 168019,
+      "cpu_ns": 168980,
+      "allocated_objects": 0
+    }
+  },
+  "limitation": "Arithmetic microbenchmark; no Rails, RSS, or retained-memory claim"
+}

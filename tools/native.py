@@ -16,7 +16,10 @@ def main():
     parser.add_argument("action", choices=("image", "compile", "verify", "benchmark"))
     parser.add_argument("--source", default="examples/arithmetic.rb", help="source within project")
     parser.add_argument("--output", default="build/native", help="output directory within project")
+    parser.add_argument("--jit", choices=("off", "yjit", "zjit"), default="off", help="benchmark runtime JIT")
     args = parser.parse_args()
+    if args.jit != "off" and args.action != "benchmark":
+        parser.error("--jit applies only to benchmark")
     if args.action == "image":
         subprocess.run(["docker", "build", "-f", "Dockerfile.native", "-t", IMAGE, "."],
                        cwd=ROOT, check=True)
@@ -33,7 +36,9 @@ def main():
     elif args.action == "verify":
         command = ["ruby", "tests/native/verify.rb"]
     else:
-        command = ["ruby", "benchmarks/native.rb", output]
+        flags = [] if args.jit == "off" else [f"--{args.jit}"]
+        report = "benchmarks/results/native.json" if args.jit == "off" else f"benchmarks/results/native-{args.jit}.json"
+        command = ["ruby", *flags, "benchmarks/native.rb", output, report]
     image_id = subprocess.check_output(
         ["docker", "image", "inspect", "--format", "{{.Id}}", IMAGE], text=True).strip()
     subprocess.run([

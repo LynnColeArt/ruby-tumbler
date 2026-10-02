@@ -4,7 +4,7 @@ An experimental ahead-of-time Ruby application compiler, aimed at running existi
 
 The proposed output is a native executable containing application code, its required runtime and resources, and an embedded HTTP server. Ruby remains Ruby: no new type annotations, ownership syntax, or silent changes to language behavior.
 
-**Current status:** a bounded compiler experiment can parse plain Ruby methods, produce Ruby-aware IR and LLVM IR, and build a native CRuby extension. Differential tests cover arithmetic, overflow, branches, loops, operator changes, exceptions, and GC roots. There is no Rails compiler or application executable yet. The first conservative native implementation is slower than CRuby on the tested arithmetic workloads.
+**Current status:** a bounded compiler experiment can parse plain Ruby methods, produce Ruby-aware IR and LLVM IR, and build a native CRuby extension. A proven integer variant avoids root registration and repeated operator checks inside eligible regions. Differential tests cover arithmetic, overflow, branches, loops, operator changes, exceptions, and GC roots. The arithmetic-loop experiment now runs faster than plain CRuby; single-addition entry overhead remains slightly higher. There is no Rails compiler or application executable yet, and no application memory-savings claim.
 
 ## Start here
 
@@ -44,5 +44,6 @@ The harness uses Python's standard library and Ruby's standard library. It write
 3. Prioritize eliminating allocations and intermediate representations. Changing the collector alone will not remove their cost.
 4. Compile generated code when its inputs are known, while preserving when the original program creates methods and captures bindings.
 5. Measure complete applications. Small compute benchmarks cannot establish Rails throughput or deployment memory savings.
+6. Optimize runtime performance and memory first. Longer compilation is acceptable when deeper analysis produces a safer or faster executable.
 
 The final compiler implementation language, collector, server, and native-extension policy remain open decisions. The prototype frontend is written in Ruby with a C runtime bridge; Python provides the local measurement and container launch tools. This experiment does not settle the long-term implementation language.

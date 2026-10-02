@@ -57,3 +57,45 @@ def compare(left, right)
     end
   end
 end
+
+def boolean_local(value)
+  positive = value > 0
+  positive
+end
+
+def nil_local
+  value = nil
+  value
+end
+
+def change_type(value)
+  value = false
+  if value
+    1
+  else
+    2
+  end
+end
+
+def maybe_assigned(limit)
+  index = 0
+  while index < limit
+    created = index + 1
+    index = index + 1
+  end
+  created
+end
+
+def nested_loop(rows, columns)
+  total = 0
+  outer = 0
+  while outer < rows
+    inner = 0
+    while inner < columns
+      total = total + inner
+      inner = inner + 1
+    end
+    outer = outer + 1
+  end
+  total
+end

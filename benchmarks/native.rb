@@ -53,6 +53,7 @@ report = {
   limitation: "Arithmetic microbenchmark; no Rails, RSS, or retained-memory claim"
 }
 FileUtils.mkdir_p("benchmarks/results")
-File.write("benchmarks/results/native.json", JSON.pretty_generate(report) + "\n")
+report_path = ARGV.fetch(1, "benchmarks/results/native.json")
+File.write(report_path, JSON.pretty_generate(report) + "\n")
 puts JSON.pretty_generate(medians)
-puts "Saved benchmarks/results/native.json"
+puts "Saved #{report_path}"

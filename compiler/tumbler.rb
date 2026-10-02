@@ -6,6 +6,7 @@ require "fileutils"
 require "rbconfig"
 require "open3"
 require "digest"
+require_relative "integer_fast_path"
 
 module Tumbler
   class Unsupported < StandardError; end
@@ -228,6 +229,10 @@ module Tumbler
       declare i32 @tumbler_truthy(i64)
       declare i64 @tumbler_send(i64, i64, i32)
       declare void @tumbler_safepoint()
+      declare i64 @tumbler_immediate(i64, i32)
+      declare {i64, i1} @llvm.sadd.with.overflow.i64(i64, i64)
+      declare {i64, i1} @llvm.ssub.with.overflow.i64(i64, i64)
+      declare {i64, i1} @llvm.smul.with.overflow.i64(i64, i64)
     LLVM
 
     def command(*args)
@@ -244,15 +249,30 @@ module Tumbler
       out = File.expand_path(output_dir)
       FileUtils.mkdir_p(out)
       generators = methods.each_with_index.map { |method, index| LLVM.new(method, index) }
-      llvm = DECLARATIONS + generators.map(&:compile).join("\n")
+      fast_paths = methods.each_with_index.map { |method, index| IntegerFastPath.new(method, index) }
+      llvm = DECLARATIONS + generators.map(&:compile).join("\n") + fast_paths.map(&:compile).join("\n")
       File.write(File.join(out, "methods.ll"), llvm)
       File.write(File.join(out, "ruby-ir.json"), JSON.pretty_generate({ schema_version: 1, methods: methods }) + "\n")
       wrappers = methods.each_with_index.map do |method, index|
         param_slots = method[:parameters].map { |name| method[:locals].index(name) }
+        fast_entry = if fast_paths[index].eligible?
+          <<~C
+            if (tumbler_fast_eligible(argc, argv, #{fast_paths[index].mask})) {
+              long arguments[#{[param_slots.length, 1].max}];
+              for (int i = 0; i < argc; ++i) arguments[i] = FIX2LONG(argv[i]);
+              VALUE result;
+              if (tumbler_fast_body_#{index}(arguments, &result)) return result;
+            }
+          C
+        else
+          ""
+        end
         <<~C
           extern VALUE tumbler_body_#{index}(VALUE *slots);
+          #{fast_paths[index].eligible? ? "extern int tumbler_fast_body_#{index}(long *arguments, VALUE *result);" : ''}
           static VALUE entry_#{index}(int argc, VALUE *argv, VALUE self) {
             rb_check_arity(argc, #{method[:parameters].length}, #{method[:parameters].length});
+            #{fast_entry}
             VALUE slots[#{[generators[index].slot_count, 1].max}];
             static const size_t param_slots[] = {#{param_slots.empty? ? '0' : param_slots.join(', ')}};
             struct tumbler_frame frame = {slots, #{generators[index].slot_count}, 0,
@@ -286,6 +306,8 @@ module Tumbler
         source: File.expand_path(source), source_sha256: Digest::SHA256.file(source).hexdigest,
         build_image: ENV["TUMBLER_BUILD_IMAGE"],
         methods: methods.map { |method| method[:name] },
+        integer_fast_paths: methods.each_with_index.filter_map { |method, index| method[:name] if fast_paths[index].eligible? },
+        fast_path_loop_budget: IntegerFastPath::LOOP_BUDGET,
         limitation: "Separate native entry points; no transparent method replacement or tracing/refinement support"
       }) + "\n")
       puts "Built #{out}/tumbler_native.so"

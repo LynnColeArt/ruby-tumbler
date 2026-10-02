@@ -2,7 +2,9 @@
 
 Each stage must produce a concrete result before the next architectural commitment. No dates or performance promises have been assigned.
 
-Initial stage 1 experiment implemented: a Ruby/Prism frontend, structured Ruby-aware IR, LLVM lowering, and a native CRuby extension with differential verification. See [the experiment report](native-experiment.md). Operator guards and conservative rooting currently make the tested workloads slower than CRuby; transparent replacement and full compatibility remain open.
+Initial stage 1 experiment implemented: a Ruby/Prism frontend, structured Ruby-aware IR, LLVM lowering, and a native CRuby extension with differential verification. See [the experiment report](native-experiment.md). The initial conservative bridge was slower than CRuby. A subsequent proven integer variant avoids rooting and repeated dispatch checks, allowing LLVM to vectorize the bounded arithmetic loop. Native entry overhead, general heap paths, transparent replacement, and full compatibility remain open.
+
+Runtime performance and memory reduction take priority over compilation throughput. Spend build time on proof, specialization, liveness, and optimization when they improve the resulting executable.
 
 | Stage | Deliverable | Evidence needed to continue |
 | --- | --- | --- |

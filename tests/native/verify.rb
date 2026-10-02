@@ -52,7 +52,7 @@ random = Random.new(1729)
   compare(original, :multiply, left, right)
   compare(original, :branch, left)
 end
-[-20, 0, 1, 2, 10, 1000, 3.5].each do |limit|
+[-20, 0, 1, 2, 10, 1000, 1023, 1024, 1025, 3000, 3.5].each do |limit|
   compare(original, :sum_to, limit)
   compare(original, :loop_result, limit)
 end
@@ -63,6 +63,11 @@ end
 compare(original, :add, 1)
 compare(original, :add, 1, 2, 3)
 compare(original, :evaluate_left_first, 7, 3)
+[-5, 0, 5].each { |value| compare(original, :boolean_local, value) }
+compare(original, :nil_local)
+compare(original, :change_type, 10)
+[0, 1, 3].each { |limit| compare(original, :maybe_assigned, limit) }
+[[1, 1], [10, 10], [32, 32]].each { |args| compare(original, :nested_loop, *args) }
 [nil, false, true, 0, "", Object.new].each do |value|
   compare(original, :truth, value)
   compare(original, :conditional_local, value)
@@ -170,7 +175,7 @@ compare(original, :add, PrivateOperator.new, 0)
 
 # An unbounded native loop must cooperate with Ruby interrupts, including cleanup.
 begin
-  Timeout.timeout(0.05) { TumblerNative.sum_to(2**100) }
+  Timeout.timeout(0.05) { TumblerNative.sum_to(2**62 - 1) }
   raise "FAIL: native loop ignored interruption"
 rescue Timeout::Error
   assert(true, "native loop interrupted")
@@ -202,4 +207,8 @@ end
 
 assert(File.read(File.join(output, "optimized.ll")).include?("llvm.smul.with.overflow"),
        "LLVM includes checked native multiplication")
+manifest = JSON.parse(File.read(File.join(output, "manifest.json")))
+assert(manifest["integer_fast_paths"].include?("sum_to"), "integer loop has a native variant")
+assert(!manifest["integer_fast_paths"].include?("maybe_assigned"), "possibly uninitialized local excludes native variant")
+assert(!manifest["integer_fast_paths"].include?("change_type"), "changing local type excludes native variant")
 puts "PASS: #{$checks.length} differential and boundary checks"
