@@ -2,6 +2,8 @@
 
 Implemented October 2, 2026. Tumbler now removes intermediate String allocations across a bounded sequence of local assignments without changing the Ruby source. The [earlier study](deferred-materialization.md) remains the record of the hypothesis and its semantic counterexamples; this report measures the implemented pass.
 
+A subsequent [byte-length consumer](bytesize-consumer.md) now avoids the final String as well when the only consumer is a guarded `bytesize` call. The results below remain the record of String-returning construction.
+
 ## What compiles
 
 The unchanged benchmark source includes:
@@ -68,7 +70,7 @@ RSS does not establish a consistent reduction. For example, YJIT small-case peak
 
 ## Next consumer
 
-A byte-length query is the next useful consumer: compute a checked length from virtual pieces and avoid even the final String allocation, while guarding String#bytesize and preserving original construction failures. That requires frontend support and new differential tests; it is not implemented here. More general consumers, branch/loop liveness, snapshot buffers across callbacks, and continuation state after observable effects remain later work. Streaming requires its own failure/visibility contract before any response bytes can be emitted early.
+The subsequent [byte-length consumer](bytesize-consumer.md) implements a checked length from virtual pieces without a final String allocation, guarding String#bytesize and preserving original construction failures. More general consumers, scalar length propagation, branch/loop liveness, snapshot buffers across callbacks, and continuation state after observable effects remain later work. Streaming requires its own failure/visibility contract before any response bytes can be emitted early.
 
 Reproduce:
 

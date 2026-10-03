@@ -82,7 +82,7 @@ The result demonstrates compiler removal of intermediate Strings from ordinary c
 
 ## Next experiment
 
-The subsequent [deferred String pass](deferred-string-pass.md) implements private staged-fragment fusion across bounded local assignments and measures both the unchanged Ruby source and an allocation-efficient Ruby control. Snapshot-sensitive conversions use entry fallback. Future work includes metadata-only consumers, richer effect/escape analysis, and a minimal Rack request path to measure sustained allocation pressure, latency, CPU, and memory before claiming application-level benefits.
+The subsequent [deferred String pass](deferred-string-pass.md) implements private staged-fragment fusion across bounded local assignments and measures both the unchanged Ruby source and an allocation-efficient Ruby control. Snapshot-sensitive conversions use entry fallback. A [byte-length consumer](bytesize-consumer.md) now avoids the final String too. Future work includes scalar propagation, richer effect/escape analysis, and a minimal Rack request path to measure sustained allocation pressure, latency, CPU, and memory before claiming application-level benefits.
 
 ## Implementation references
 

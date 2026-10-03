@@ -16,13 +16,17 @@ module Tumbler
     def initialize(method)
       @method = method
       @kind = "deferred"
+      @consumer = "string"
       @atoms, @atom_indices, @constructions, @bindings = [], {}, [], []
       @environment, @versions = {}, {}
       @uses_plus = false
       @serial = 0
       body = method[:body]
-      return unless body[:op] == "sequence" && (2..MAX_STATEMENTS).cover?(body[:body].length)
-      return unless body[:body].any? { |node| node[:op] == "write" }
+      return unless body[:op] == "sequence" && (1..MAX_STATEMENTS).cover?(body[:body].length)
+      terminal = body[:body].last
+      terminal = terminal[:body].first while terminal[:op] == "sequence" && terminal[:body].length == 1
+      @consumer = "bytesize" if terminal[:op] == "bytesize"
+      return unless @consumer == "bytesize" || body[:body].any? { |node| node[:op] == "write" }
 
       begin
         method[:parameters].each_with_index do |name, index|
@@ -30,8 +34,10 @@ module Tumbler
           @versions[name] = 0
         end
         result = nil
-        body[:body].each do |node|
-          if node[:op] == "write"
+        body[:body].each_with_index do |node, index|
+          if @consumer == "bytesize" && index == body[:body].length - 1
+            result = value(terminal[:receiver])
+          elsif node[:op] == "write"
             result = value(node[:value])
             name = node[:name]
             @environment[name] = result
@@ -42,8 +48,9 @@ module Tumbler
           end
         end
         # A borrowed parameter/frozen literal must retain its actual identity.
-        # The first pass materializes only a fresh returned construction.
-        return unless result.fresh && @constructions.length >= 2
+        # A bytesize consumer can eliminate even a single fresh construction.
+        minimum = @consumer == "bytesize" ? 1 : 2
+        return unless result.fresh && @constructions.length >= minimum
         @result = result
         @parts = result.pieces
         prune_atoms
@@ -127,6 +134,7 @@ module Tumbler
     def report
       return nil unless eligible?
       { name: @method[:name], atoms: @atoms, bindings: @bindings,
+        consumer: @consumer,
         constructions: @constructions, return_value: @result.id,
         output_pieces: @parts, uses_plus: @uses_plus }
     end
@@ -141,7 +149,8 @@ module Tumbler
         static const struct tumbler_string_check deferred_checks[] = {#{checks}};
         static const unsigned char deferred_output[] = {#{@parts.join(', ')}};
         VALUE materialized = tumbler_materialize_strings(#{@atoms.length}, deferred_atoms,
-          #{@constructions.length}, deferred_checks, #{@parts.length}, deferred_output, #{@uses_plus ? 1 : 0});
+          #{@constructions.length}, deferred_checks, #{@parts.length}, deferred_output,
+          #{@uses_plus ? 1 : 0}, #{@consumer == 'bytesize' ? 1 : 0});
         if (materialized != Qundef) return materialized;
       C
     end

@@ -7,10 +7,12 @@
 /* This bridge is intentionally pinned to CRuby 4.0.7 and a 64-bit VALUE ABI. */
 _Static_assert(sizeof(VALUE) == 8 && sizeof(long) == 8, "64-bit Ruby ABI required");
 static ID operators[8];
+static ID string_bytesize;
 
 static void tumbler_init_operators(void) {
     const char *names[] = {"+", "-", "*", "<", "<=", ">", ">=", "=="};
     for (int i = 0; i < 8; ++i) operators[i] = rb_intern(names[i]);
+    string_bytesize = rb_intern("bytesize");
 }
 
 VALUE tumbler_integer(int64_t number) { return LL2NUM(number); }
@@ -27,6 +29,14 @@ VALUE tumbler_literal(int index, int mutable) {
 VALUE tumbler_stringify(VALUE value) {
     VALUE result = rb_obj_as_string(value);
     RB_GC_GUARD(value);
+    return result;
+}
+
+/* Preserve arbitrary receiver dispatch, visibility, method_missing, and effects
+ * in the generic body. A length shortcut belongs only in a proven region. */
+VALUE tumbler_bytesize(VALUE receiver) {
+    VALUE result = rb_funcallv_public(receiver, string_bytesize, 0, NULL);
+    RB_GC_GUARD(receiver);
     return result;
 }
 
@@ -123,11 +133,13 @@ struct tumbler_string_check {
 
 VALUE tumbler_materialize_strings(int atom_count, const VALUE *atoms,
         int check_count, const struct tumbler_string_check *checks,
-        int output_count, const unsigned char *output_pieces, int uses_plus) {
+        int output_count, const unsigned char *output_pieces, int uses_plus, int bytesize_only) {
     volatile VALUE pinned[64];
     long lengths[64];
     int ranges[64];
     for (int i = 0; i < atom_count; ++i) pinned[i] = atoms[i];
+    if (bytesize_only && (!rb_method_basic_definition_p(rb_cString, string_bytesize) ||
+        !rb_method_boundp(rb_cString, string_bytesize, 3))) return Qundef;
     if (uses_plus && (!rb_method_basic_definition_p(rb_cString, operators[0]) ||
         !rb_method_boundp(rb_cString, operators[0], 3))) return Qundef;
     rb_encoding *encoding = NULL;
@@ -159,6 +171,12 @@ VALUE tumbler_materialize_strings(int atom_count, const VALUE *atoms,
         if (lengths[atom] > LONG_MAX - total) return Qundef;
         total += lengths[atom];
         coderange = RB_ENC_CODERANGE_AND(coderange, ranges[atom]);
+    }
+    if (bytesize_only) {
+        /* No String or byte buffer. LONG2NUM preserves heap Integer results too. */
+        VALUE result = LONG2NUM(total);
+        for (int i = 0; i < atom_count; ++i) RB_GC_GUARD(pinned[i]);
+        return result;
     }
     VALUE output = rb_enc_str_new(NULL, total, encoding);
     char *destination = RSTRING_PTR(output);

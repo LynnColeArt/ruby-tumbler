@@ -15,12 +15,12 @@ IMAGE = "tumbler-native-dev:local"
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("action", choices=("image", "compile", "verify", "benchmark", "strings", "rendering", "materialization", "materialization-check"))
+    parser.add_argument("action", choices=("image", "compile", "verify", "benchmark", "strings", "rendering", "materialization", "bytesize", "materialization-check"))
     parser.add_argument("--source", default="examples/arithmetic.rb", help="source within project")
     parser.add_argument("--output", default="build/native", help="output directory within project")
     parser.add_argument("--jit", choices=("off", "yjit", "zjit"), default="off", help="benchmark runtime JIT")
     args = parser.parse_args()
-    if args.jit != "off" and args.action not in ("benchmark", "strings", "rendering", "materialization"):
+    if args.jit != "off" and args.action not in ("benchmark", "strings", "rendering", "materialization", "bytesize"):
         parser.error("--jit applies only to benchmarks")
     if args.action == "image":
         subprocess.run(["docker", "build", "-f", "Dockerfile.native", "-t", IMAGE, "."],
@@ -53,7 +53,7 @@ def main():
         "--mount", f"type=bind,source={ROOT},target=/tumbler",
         IMAGE,
     ]
-    if args.action not in ("strings", "rendering", "materialization"):
+    if args.action not in ("strings", "rendering", "materialization", "bytesize"):
         subprocess.run([*container, *command], check=True)
         return
     flags = [] if args.jit == "off" else [f"--{args.jit}"]
@@ -62,6 +62,8 @@ def main():
         "strings": ("small", "medium"),
         "rendering": ("small", "medium", "interpolate_small", "interpolate_medium"),
         "materialization": ("small", "medium", "flat_small", "flat_medium"),
+        "bytesize": ("small", "medium", "large", "flat_small", "flat_medium", "flat_large",
+                     "materialize_small", "materialize_medium", "materialize_large"),
     }[args.action]
     for scenario in scenarios:
         for repeat in range(3):

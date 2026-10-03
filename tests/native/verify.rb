@@ -11,6 +11,8 @@ File.write(source, "# frozen_string_literal: true\n" + File.read(File.join(ROOT,
                    "\n" + File.read(File.join(ROOT, "examples/strings.rb")) +
                    "\n" + File.read(File.join(ROOT, "examples/rendering.rb")) +
                    "\n" + File.read(File.join(ROOT, "experiments/materialization.rb")) +
+                   "\n" + File.read(File.join(ROOT, "experiments/bytesize.rb")) +
+                   "\n" + File.read(File.join(__dir__, "bytesize-fixtures.rb")) +
                    "\n" + File.read(File.join(__dir__, "deferred-fixtures.rb")) +
                    "\n" + File.read(File.join(__dir__, "rendering-fixtures.rb")) +
                    "\n" + File.read(File.join(__dir__, "fixtures.rb")))
@@ -190,6 +192,9 @@ assert(TumblerNative.add(1, 2) == 3, "cleanup after interrupt")
 
 unsupported = {
   "call" => "def bad(x); puts x; end",
+  "bytesize arguments" => "def bad(x); x.bytesize(1); end",
+  "bytesize block" => "def bad(x); x.bytesize { 1 }; end",
+  "bytesize safe navigation" => "def bad(x); x&.bytesize; end",
   "eval" => "def bad(x); eval(x); end",
   "optional parameter" => "def bad(x = 1); x; end",
   "outer scope" => "using Something\ndef bad(x); x + 1; end",
@@ -219,11 +224,14 @@ assert(!manifest["integer_fast_paths"].include?("change_type"), "changing local 
 require_relative "strings"
 require_relative "rendering"
 require_relative "deferred"
+require_relative "bytesize"
 # Allocation checks precede global String method changes, which permanently
 # disable CRuby's basic-operator optimization flag even after restoration.
 mutable_original = verify_rendering(original)
 verify_deferred(original)
+verify_bytesize(original)
 verify_strings(original)
 verify_rendering_operators(original, mutable_original)
 verify_deferred_operators(original)
+verify_bytesize_operators(original)
 puts "PASS: #{$checks.length} differential and boundary checks"

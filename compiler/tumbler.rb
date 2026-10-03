@@ -83,12 +83,17 @@ module Tumbler
         expression(node.body)
       when Prism::CallNode
         arguments = node.arguments&.arguments || []
-        unless node.receiver && OPERATORS.include?(node.name) && arguments.length == 1 &&
-               !node.block && !node.safe_navigation?
-          reject(node, "only explicit binary operator sends are supported")
+        unless node.receiver && !node.block && !node.safe_navigation?
+          reject(node, "only explicit binary operators and zero-argument bytesize sends are supported")
         end
-        { op: "send", operator: node.name.to_s,
-          receiver: expression(node.receiver), argument: expression(arguments.first) }
+        if node.name == :bytesize && arguments.empty?
+          { op: "bytesize", receiver: expression(node.receiver) }
+        elsif OPERATORS.include?(node.name) && arguments.length == 1
+          { op: "send", operator: node.name.to_s,
+            receiver: expression(node.receiver), argument: expression(arguments.first) }
+        else
+          reject(node, "only explicit binary operators and zero-argument bytesize sends are supported")
+        end
       when Prism::IfNode
         { op: "if", condition: expression(node.predicate),
           then: expression(node.statements), else: expression(node.subsequent) }
@@ -256,6 +261,11 @@ module Tumbler
         release(receiver)
         release(argument)
         result
+      when "bytesize"
+        receiver = expression(node[:receiver])
+        result = helper("tumbler_bytesize", "i64 #{load(receiver)}")
+        release(receiver)
+        result
       when "if"
         result = allocate
         truth = condition(node[:condition])
@@ -309,6 +319,7 @@ module Tumbler
       declare i64 @tumbler_boolean(i32)
       declare i32 @tumbler_truthy(i64)
       declare i64 @tumbler_send(i64, i64, i32)
+      declare i64 @tumbler_bytesize(i64)
       declare void @tumbler_safepoint()
       declare i64 @tumbler_immediate(i64, i32)
       declare {i64, i1} @llvm.sadd.with.overflow.i64(i64, i64)
@@ -413,6 +424,7 @@ module Tumbler
         deferred_string_paths: methods.each_with_index.filter_map do |method, index|
           report = deferred_paths[index].report
           { name: method[:name], parts: deferred_paths[index].parts.length,
+            consumer: report[:consumer],
             virtual_constructions: report[:constructions].length,
             checked_atoms: report[:atoms].length } if report
         end,

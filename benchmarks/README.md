@@ -63,3 +63,15 @@ python3 tools/native.py materialization --output build/materialization --jit yji
 The harness compares `staged_page` with a hand-written `flat_page` control under both Ruby and the native compiler. Scenarios `small`/`medium` use the staged method; `flat_small`/`flat_medium` use the control, which is equivalent only in the measured plain-String domain. The original study measured a conservative staged method; current runs exercise the implemented cross-assignment pass on that same unchanged source. Samples reuse the output benchmark's measurement logic, with outputs of 26/1,168 bytes and inputs of 3/7 or 128/1,024 bytes. Historical and implemented-pass reports have separate filenames under `docs/results/`.
 
 The separate semantic study tests byte/encoding/frozen/class properties on pure inputs, both compiled variants, and counterexamples to naive flattening. It also demonstrates weak-reference liveness for an 8 MiB source retained by a hypothetical slice descriptor versus an eager tiny slice. That last case measures reachability and object storage, not process RSS. Findings and proposed compiler rules are in [the study report](../docs/deferred-materialization.md); implemented behavior, verification, and new measurements are in [the pass report](../docs/deferred-string-pass.md).
+
+## Byte-length consumer
+
+```sh
+python3 tools/native.py compile --source experiments/bytesize.rb --output build/bytesize
+python3 tools/native.py bytesize --output build/bytesize
+python3 tools/native.py bytesize --output build/bytesize --jit yjit
+```
+
+The same output harness measures staged/flat methods that return `bytesize` and a staged String-returning control queried from the caller. The latter's native form materializes one String; native length consumers allocate none. Scenarios `small`, `medium`, and `large` use the staged query; `flat_*` uses one interpolation; `materialize_*` uses the String-returning control. Each has three alternating fresh-process samples, 50,000 calls, and a separate 1,000-call allocation profile.
+
+Inputs are 3/7, 128/1,024, and 8,192/65,536 bytes, producing would-be Strings of 26, 1,168, and 73,744 bytes. `output_bytes` records that would-be size; `result_kind` distinguishes Integer and String results. Inputs are reused and warmed, including cached encoding code ranges. Checksums agree across all forms. These synthetic repeated-construction cases do not measure requests or general Ruby speedups. Local reports are `benchmarks/results/bytesize-{off,yjit}.json`; selected evidence and interpretation are in [the consumer report](../docs/bytesize-consumer.md).
