@@ -15,6 +15,7 @@ The proposed output is a native executable containing application code, its requ
 - [Native experiment](docs/native-experiment.md): implementation, supported subset, verification, and measured limits.
 - [String allocation experiment](docs/string-allocation.md): guarded concatenation, root liveness, and memory/CPU results.
 - [Rendering experiment](docs/rendering.md): literal templates, interpolation semantics, and comparisons with CRuby/YJIT.
+- [Deferred materialization study](docs/deferred-materialization.md): virtual objects, snapshot barriers, retention costs, and a staged-template opportunity.
 
 Build and verify the native experiment with Docker:
 

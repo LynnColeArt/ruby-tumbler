@@ -50,3 +50,16 @@ python3 tools/native.py rendering --output build/rendering --jit yjit
 Both wrappers use `benchmarks/output.rb` for identical measurement/profiling logic. Each sample loads the Ruby originals and native extension, warms 1,000 calls, and measures 50,000 calls in a fresh process. Three samples per implementation/scenario alternate Ruby/native order. A separate 1,000-call allocation-tracing pass measures newly allocated String objects and `ObjectSpace.memsize_of` storage outside timing and RSS measurements.
 
 Rendering compares both a concatenation template and an equivalent interpolation template against compilation of their unchanged source. The small output is 96 bytes and the medium output is 1,298 bytes; inputs are already escaped HTML fragments. This excludes escaping, template-engine execution, requests, and Rails. The interpolation case helps distinguish compiler savings from an algorithm that ordinary Ruby already performs efficiently. Local reports go to `benchmarks/results/rendering-{off,yjit}.json`; selected results and limits are in [the rendering report](../docs/rendering.md).
+
+## Deferred materialization study
+
+```sh
+python3 tools/native.py compile --source experiments/materialization.rb --output build/materialization
+python3 tools/native.py materialization-check --output build/materialization
+python3 tools/native.py materialization --output build/materialization
+python3 tools/native.py materialization --output build/materialization --jit yjit
+```
+
+The study compares `staged_page` with a hand-written `flat_page` candidate, under both Ruby and the existing native compiler. Scenarios `small`/`medium` use the staged method; `flat_small`/`flat_medium` use the candidate. The candidate is equivalent only in the measured plain-String domain. This does not measure a newly implemented cross-assignment optimization. Samples reuse the output benchmark's measurement logic, with outputs of 26/1,168 bytes and inputs of 3/7 or 128/1,024 bytes.
+
+The separate semantic study tests byte/encoding/frozen/class properties on pure inputs, both compiled variants, and counterexamples to naive flattening. It also demonstrates weak-reference liveness for an 8 MiB source retained by a hypothetical slice descriptor versus an eager tiny slice. That last case measures reachability and object storage, not process RSS. Findings and proposed compiler rules are in [the study report](../docs/deferred-materialization.md).

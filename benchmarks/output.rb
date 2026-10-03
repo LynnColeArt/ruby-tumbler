@@ -5,26 +5,35 @@ require "objspace"
 require "time"
 require "etc"
 workload = ARGV.fetch(4)
-abort "unknown workload" unless %w[strings rendering].include?(workload)
-require_relative "../examples/#{workload}"
+abort "unknown workload" unless %w[strings rendering materialization].include?(workload)
+if workload == "materialization"
+  require_relative "../experiments/materialization"
+else
+  require_relative "../examples/#{workload}"
+end
 require File.expand_path("tumbler_native.so", ARGV.fetch(0))
 
 implementation = ARGV.fetch(1)
 scenario = ARGV.fetch(2)
 iterations = Integer(ARGV.fetch(3, "50000"))
 profile_iterations = 1000
-size = scenario.delete_prefix("interpolate_")
+size = scenario.delete_prefix("interpolate_").delete_prefix("flat_")
 parts = case size
 when "small" then ["pre", "payload", "tail"]
 when "medium" then ["p" * 128, "v" * 1024, "s" * 64]
 else abort "unknown scenario"
 end
-name = if workload == "strings" then :assemble
+parts = parts.take(2) if workload == "materialization"
+name = if workload == "materialization"
+         scenario.start_with?("flat_") ? :flat_page : :staged_page
+       elsif workload == "strings" then :assemble
        elsif scenario.start_with?("interpolate_") then :interpolate_card
        else :render_card end
 operation = implementation == "ruby" ? method(name) : TumblerNative.method(name)
 expected = if workload == "strings"
   parts.join
+elsif workload == "materialization"
+  "<h1>#{parts[0]}</h1><p>#{parts[1]}</p>"
 else
   '<article class="card"><h2>' + parts[0] + '</h2><div class="body">' + parts[1] + '</div><footer>' + parts[2] + '</footer></article>'
 end

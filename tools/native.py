@@ -15,12 +15,12 @@ IMAGE = "tumbler-native-dev:local"
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("action", choices=("image", "compile", "verify", "benchmark", "strings", "rendering"))
+    parser.add_argument("action", choices=("image", "compile", "verify", "benchmark", "strings", "rendering", "materialization", "materialization-check"))
     parser.add_argument("--source", default="examples/arithmetic.rb", help="source within project")
     parser.add_argument("--output", default="build/native", help="output directory within project")
     parser.add_argument("--jit", choices=("off", "yjit", "zjit"), default="off", help="benchmark runtime JIT")
     args = parser.parse_args()
-    if args.jit != "off" and args.action not in ("benchmark", "strings", "rendering"):
+    if args.jit != "off" and args.action not in ("benchmark", "strings", "rendering", "materialization"):
         parser.error("--jit applies only to benchmarks")
     if args.action == "image":
         subprocess.run(["docker", "build", "-f", "Dockerfile.native", "-t", IMAGE, "."],
@@ -37,6 +37,8 @@ def main():
         command = ["ruby", "compiler/tumbler.rb", source, output]
     elif args.action == "verify":
         command = ["ruby", "tests/native/verify.rb"]
+    elif args.action == "materialization-check":
+        command = ["ruby", "experiments/materialization_semantics.rb", output]
     else:
         flags = [] if args.jit == "off" else [f"--{args.jit}"]
         report = "benchmarks/results/native.json" if args.jit == "off" else f"benchmarks/results/native-{args.jit}.json"
@@ -51,13 +53,16 @@ def main():
         "--mount", f"type=bind,source={ROOT},target=/tumbler",
         IMAGE,
     ]
-    if args.action not in ("strings", "rendering"):
+    if args.action not in ("strings", "rendering", "materialization"):
         subprocess.run([*container, *command], check=True)
         return
     flags = [] if args.jit == "off" else [f"--{args.jit}"]
     samples = []
-    scenarios = ("small", "medium") if args.action == "strings" else (
-        "small", "medium", "interpolate_small", "interpolate_medium")
+    scenarios = {
+        "strings": ("small", "medium"),
+        "rendering": ("small", "medium", "interpolate_small", "interpolate_medium"),
+        "materialization": ("small", "medium", "flat_small", "flat_medium"),
+    }[args.action]
     for scenario in scenarios:
         for repeat in range(3):
             for implementation in (("ruby", "native") if repeat % 2 == 0 else ("native", "ruby")):

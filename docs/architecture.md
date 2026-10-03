@@ -57,6 +57,8 @@ Optimize the work before replacing the collector:
 5. Stream serialization into output buffers and bound buffer growth.
 6. Keep unknown or escaping objects on a tracing heap initially.
 
+The [deferred materialization study](deferred-materialization.md) explores virtual String state across local assignments. It separates delaying a Ruby object allocation from preserving the original byte-snapshot point, and demonstrates a retained-input cost that allocation counters miss. This remains a proposed pass, not implemented cross-assignment fusion.
+
 Object identity, reflection, finalizers, mutable aliases, and native extensions can make an otherwise attractive representation change invalid. Ruby integers also require overflow paths to preserve arbitrary-precision behavior. Strings carry encoding and mutation semantics.
 
 Zig's allocator discipline is useful inside the implementation: make allocation purpose and lifetime explicit, and use arenas for compiler scratch data and runtime buffers with established lifetimes. Request completion is not a sufficient lifetime proof for all Ruby objects. Caches, jobs, closures, streaming responses, and upgraded connections can retain objects beyond a request.
