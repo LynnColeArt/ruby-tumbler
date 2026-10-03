@@ -22,26 +22,40 @@ module Tumbler
           @environment[name] = Plan.new(id: "arg#{argument}", pieces: [atom("argv[#{argument}]")], fresh: false)
           @versions[name] = 0
         end
-        body[:body].each do |node|
-          result = value(node[:op] == "write" ? node[:value] : node)
-          if node[:op] == "write"
-            name = node[:name]
-            @environment[name] = result
-            @versions[name] = @versions.fetch(name, -1) + 1
-            @bindings << { name: name, version: @versions[name],
-                           value: result.is_a?(Scalar) ? "s#{result.id}" : result.id, line: node[:line] }
-          end
-          # Even dead scalar operations retain their guards/overflow checkpoints.
-          @steps << result if result.is_a?(Scalar)
-          @result = result
-        end
-        return unless @result.is_a?(Scalar) && !@queries.empty? && !@constructions.empty?
-        remap = prune_atom_table(@queries.flat_map { |query| query[:pieces] })
+        body[:body].each { |node| @result = statement_value(node) }
+        return unless accepted_result? && !@queries.empty? && !@constructions.empty?
+        remap = prune_atom_table(@queries.flat_map { |query| query[:pieces] } + extra_pieces)
         @queries.each { |query| query[:pieces] = query[:pieces].map { |atom| remap.fetch(atom) }.freeze }
+        remap_result(remap)
         @parts = @queries.flat_map { |query| query[:pieces] }.uniq.freeze
       rescue Ineligible
         @parts = nil
       end
+    end
+
+    def accepted_result?
+      @result.is_a?(Scalar)
+    end
+
+    def extra_pieces
+      []
+    end
+
+    def remap_result(remap)
+    end
+
+    def statement_value(node)
+      result = value(node[:op] == 'write' ? node[:value] : node)
+      if node[:op] == 'write'
+        name = node[:name]
+        @environment[name] = result
+        @versions[name] = @versions.fetch(name, -1) + 1
+        identifier = result.is_a?(Scalar) ? "s#{result.id}" : result.respond_to?(:id) ? result.id : 'aggregate'
+        @bindings << { name: name, version: @versions[name], value: identifier, line: node[:line] }
+      end
+      # Even dead scalar operations retain their guards/overflow checkpoints.
+      @steps << result if result.is_a?(Scalar)
+      result
     end
 
     def scalar(type, op, data, line)
@@ -123,8 +137,8 @@ module Tumbler
       return nil unless eligible?
       { name: @method[:name], consumer: "scalar", atoms: @atoms, bindings: @bindings,
         constructions: @constructions, queries: @queries, integer_mask: @integer_mask,
-        integer_arguments: @integer_inputs.keys, return_value: "s#{@result.id}",
-        result_type: @result.type, steps: @steps.map(&:id),
+        integer_arguments: @integer_inputs.keys, return_value: @result.is_a?(Scalar) ? "s#{@result.id}" : 'aggregate',
+        result_type: @result.is_a?(Scalar) ? @result.type : :array, steps: @steps.map(&:id),
         scalars: @nodes.map { |node| { id: node.id, type: node.type, op: node.op, **node.data, line: node.line } } }
     end
 

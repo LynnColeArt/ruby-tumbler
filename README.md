@@ -4,7 +4,7 @@ An experimental ahead-of-time Ruby application compiler, aimed at running existi
 
 The proposed output is a native executable containing application code, its required runtime and resources, and an embedded HTTP server. Ruby remains Ruby: no new type annotations, ownership syntax, or silent changes to language behavior.
 
-**Current status:** a bounded compiler experiment parses plain Ruby methods, produces Ruby-aware IR and LLVM IR, and builds a native CRuby extension. Proven integer regions execute unboxed; guarded templates eliminate intermediate Strings; virtual byte lengths now flow through local assignments, arithmetic, comparisons, and scalar branches without heap allocation. Immutable literal metadata is cached while mutable dependencies remain guarded. A Rack 3.2.7 fixture keeps routing/headers/body lifetime in Ruby and compiles three kernels from unchanged source. Its medium mixed GET/HEAD case measures 2.54x faster with YJIT, 32% fewer total objects, and 84% less allocated String storage; medium fixture peak RSS also falls. Verification passes 13,450 native differential/boundary checks and 718 Rack checks. There is no Rails compiler or application executable yet; fixture measurements do not establish application RAM savings. See the [scalar and Rack report](docs/scalar-and-rack.md) for controls, environment, and limits.
+**Current status:** the bounded Ruby/Prism compiler produces Ruby-aware IR, LLVM IR, and native CRuby extensions. Guarded call fusion now carries virtual String facts across methods and materializes nested response Arrays/Hashes only at the boundary. A String-returning helper followed by `bytesize` can allocate nothing. Fusion is 1.35–1.47x faster than generic compilation of the same response graph with YJIT; complete requests remain close to our earlier native fixture, and the manual Ruby control remains faster. The mixed medium graph is 2.42x faster than the identical Ruby source, with 32% fewer objects and 84% less allocated String storage. Verification passes 13,450 native, 2,716 call-fusion, and 718 Rack checks. The experimental method adapter is pinned to a tested Linux CRuby library; there is no Rails compiler or application executable yet. See the [call-fusion report](docs/call-fusion.md) for controls and limits.
 
 ## Start here
 
@@ -18,6 +18,7 @@ The proposed output is a native executable containing application code, its requ
 - [Deferred materialization study](docs/deferred-materialization.md): virtual objects, snapshot barriers, retention costs, and a staged-template opportunity.
 - [Deferred String pass](docs/deferred-string-pass.md): implemented fusion across local assignments, guards/fallback, verification, and matched benchmarks.
 - [Byte-length consumer](docs/bytesize-consumer.md): eliminate all String construction when a guarded final `bytesize` query needs only the length.
+- [Call fusion and response graphs](docs/call-fusion.md): guarded inlining, shared facts, nested response materialization, and dynamic lookup fallback.
 - [Scalar and Rack experiment](docs/scalar-and-rack.md): propagate virtual lengths through scalar control flow, cache literal facts, and measure a verified Rack fixture.
 
 Build and verify the native experiment with Docker:
@@ -65,6 +66,17 @@ python3 tools/native.py literal-guards --output build/literal-guards --jit yjit
 ```
 
 Build the native development image first. `rack-image` adds the pinned Rack gem in a container; `rack-verify` builds the kernels and checks them through `Rack::Lint`. The literal comparison builds both metadata modes automatically.
+
+Verify and measure caller fusion through a complete response graph:
+
+```sh
+python3 tools/native.py calls-verify --output build/call-tests
+python3 tools/native.py rack-calls-verify --output build/rack-calls
+python3 tools/native.py request-fusion --output build/request-fusion
+python3 tools/native.py request-fusion --output build/request-fusion --jit yjit
+```
+
+`request-fusion` builds fused/generic variants automatically and measures six controls in rotating order.
 
 Run the baseline with a local Ruby installation:
 

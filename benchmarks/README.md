@@ -101,3 +101,18 @@ python3 tools/native.py literal-guards --output build/literal-guards --jit yjit
 The action compiles `experiments/request_kernels.rb` into cached/dynamic variants automatically. The internal flag `TUMBLER_DISABLE_LITERAL_CACHE=1` changes literal metadata lookup at entry; both variants still initialize the metadata pool. This isolates reuse of immutable facts, not boot work or metadata storage. The manifest records the choice.
 
 The shared output harness measures allocation-free length/cost kernels with medium warmed inputs, 3,000,000 calls, three fresh processes per mode, alternating order, and a separate 1,000-call String allocation profile. Method/class dependencies and dynamic inputs remain checked in both modes. Matching checksums and zero String allocations prevent attributing differences to a changed result or materialization strategy. Local reports are `benchmarks/results/literal-guards-{off,yjit}.json`; the [combined report](../docs/scalar-and-rack.md) interprets the focused results separately from noisier whole-request timings.
+
+## Guarded call fusion and response graphs
+
+```sh
+python3 tools/native.py calls-verify --output build/call-tests
+python3 tools/native.py rack-calls-verify --output build/rack-calls
+python3 tools/native.py request-fusion --output build/request-fusion
+python3 tools/native.py request-fusion --output build/request-fusion --jit yjit
+```
+
+The action joins the unchanged kernel/caller source and automatically builds fused and generic artifacts; `TUMBLER_DISABLE_CALL_FUSION=1` disables only the caller pass. It compares earlier Ruby/native wrappers, the manual Ruby algorithm control, the joined caller in Ruby, and generic/fused compilation of that exact caller. Routing and body lifetime remain Ruby; headers and response arrays lie inside the new compiled boundary.
+
+Five scenarios, six implementations, six fresh-process repetitions, and rotating order produce 180 samples per JIT setting, with every implementation in each position once. Workloads, 50,000 timed requests, 1,000 warmups, fresh wrappers, concurrency one, matched clocks, separate 1,000-operation String profiling, and transport match the earlier request fixture. Checksums cover status, headers, and consumed bytes. Image/runtime/compiler flags and source hashes are recorded. `Rack::Lint` runs during verification rather than timing.
+
+Reports go to `benchmarks/results/request-fusion-{off,yjit}.json`; selected evidence and the intermediate-packet boundary lesson are in [the call-fusion report](../docs/call-fusion.md). Fusion's generic-caller CPU improvement is distinct from older allocation removal: full request counts match the earlier native kernels, and request timings remain close. There is no network or Rails throughput claim.

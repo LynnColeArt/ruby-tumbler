@@ -16,12 +16,12 @@ RACK_IMAGE = "tumbler-rack-dev:local"
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("action", choices=("image", "rack-image", "compile", "verify", "rack-verify", "benchmark", "strings", "rendering", "materialization", "bytesize", "request", "literal-guards", "materialization-check"))
+    parser.add_argument("action", choices=("image", "rack-image", "compile", "verify", "calls-verify", "calls-build", "rack-calls-verify", "rack-verify", "benchmark", "strings", "rendering", "materialization", "bytesize", "request", "request-fusion", "literal-guards", "materialization-check"))
     parser.add_argument("--source", default="examples/arithmetic.rb", help="source within project")
     parser.add_argument("--output", default="build/native", help="output directory within project")
     parser.add_argument("--jit", choices=("off", "yjit", "zjit"), default="off", help="benchmark runtime JIT")
     args = parser.parse_args()
-    if args.jit != "off" and args.action not in ("benchmark", "strings", "rendering", "materialization", "bytesize", "request", "literal-guards"):
+    if args.jit != "off" and args.action not in ("benchmark", "strings", "rendering", "materialization", "bytesize", "request", "request-fusion", "literal-guards"):
         parser.error("--jit applies only to benchmarks")
     if args.action in ("image", "rack-image"):
         filename, image = ("Dockerfile.native", IMAGE) if args.action == "image" else ("Dockerfile.rack", RACK_IMAGE)
@@ -39,15 +39,19 @@ def main():
         command = ["ruby", "compiler/tumbler.rb", source, output]
     elif args.action == "verify":
         command = ["ruby", "tests/native/verify.rb"]
-    elif args.action == "rack-verify":
-        command = ["ruby", "tests/rack/verify.rb", output]
+    elif args.action == 'calls-verify':
+        command = ['ruby', 'tests/calls/verify.rb', output]
+    elif args.action == 'calls-build':
+        command = ['ruby', 'experiments/build_request_calls.rb', output]
+    elif args.action in ("rack-verify", "rack-calls-verify"):
+        command = ["ruby", "tests/rack/verify.rb", output, *(["graph"] if args.action == "rack-calls-verify" else [])]
     elif args.action == "materialization-check":
         command = ["ruby", "experiments/materialization_semantics.rb", output]
     else:
         flags = [] if args.jit == "off" else [f"--{args.jit}"]
         report = "benchmarks/results/native.json" if args.jit == "off" else f"benchmarks/results/native-{args.jit}.json"
         command = ["ruby", *flags, "benchmarks/native.rb", output, report]
-    image = RACK_IMAGE if args.action in ("rack-verify", "request") else IMAGE
+    image = RACK_IMAGE if args.action in ("rack-verify", "rack-calls-verify", "request", "request-fusion") else IMAGE
     image_id = subprocess.check_output(
         ["docker", "image", "inspect", "--format", "{{.Id}}", image], text=True).strip()
     container = [
@@ -58,10 +62,14 @@ def main():
         "--mount", f"type=bind,source={ROOT},target=/tumbler",
         image,
     ]
-    if args.action not in ("strings", "rendering", "materialization", "bytesize", "request", "literal-guards"):
+    if args.action not in ("strings", "rendering", "materialization", "bytesize", "request", "request-fusion", "literal-guards"):
         subprocess.run([*container, *command], check=True)
         return
     flags = [] if args.jit == "off" else [f"--{args.jit}"]
+    if args.action == 'request-fusion':
+        for mode in ('fused', 'generic'):
+            subprocess.run([*container[:-1], '--env', f'TUMBLER_DISABLE_CALL_FUSION={int(mode == "generic")}',
+                            container[-1], 'ruby', 'experiments/build_request_calls.rb', f'{output}/{mode}'], check=True)
     if args.action == "literal-guards":
         for mode in ("cached", "dynamic"):
             subprocess.run([*container[:-1], "--env", f"TUMBLER_DISABLE_LITERAL_CACHE={int(mode == 'dynamic')}",
@@ -75,13 +83,16 @@ def main():
         "bytesize": ("small", "medium", "large", "flat_small", "flat_medium", "flat_large",
                      "materialize_small", "materialize_medium", "materialize_large"),
         "request": ("get_small", "get_medium", "head_small", "head_medium", "mixed_medium"),
+        "request-fusion": ("get_small", "get_medium", "head_small", "head_medium", "mixed_medium"),
         "literal-guards": ("length", "cost"),
     }[args.action]
-    implementations = (("ruby", "native", "manual") if args.action == "request" else
+    implementations = (("ruby", "native", "manual", "ruby_graph", "native_generic_graph", "native_graph") if args.action == 'request-fusion' else
+                       ("ruby", "native", "manual") if args.action == "request" else
                        ("cached", "dynamic") if args.action == "literal-guards" else ("ruby", "native"))
     for scenario in scenarios:
-        for repeat in range(3):
-            if args.action == "request":
+        repeats = len(implementations) if args.action == 'request-fusion' else 3
+        for repeat in range(repeats):
+            if args.action in ('request', 'request-fusion'):
                 order = implementations[repeat:] + implementations[:repeat]
             else:
                 order = implementations if repeat % 2 == 0 else tuple(reversed(implementations))
@@ -92,7 +103,7 @@ def main():
                 sample = json.loads(result.stdout)
                 sample["repeat"] = repeat + 1
                 samples.append(sample)
-                print(f"{scenario}/{implementation} {repeat + 1}/3: "
+                print(f"{scenario}/{implementation} {repeat + 1}/{repeats}: "
                       f"{sample['metrics']['wall_ns'] / 1e6:.2f} ms", file=sys.stderr)
     medians = {}
     for scenario in scenarios:
@@ -107,7 +118,7 @@ def main():
     report_path.write_text(json.dumps({
         "schema_version": 1,
         "configuration": {"fresh_process_per_sample": True,
-                          "order": "rotating" if args.action == "request" else "alternating",
+                          "order": "rotating" if args.action in ('request', 'request-fusion') else "alternating",
                           "jit": args.jit, "container_memory_limit_bytes": 1024**3,
                           "pids_limit": 128, "network": "none", "image": image_id},
         "samples": samples, "medians": medians,

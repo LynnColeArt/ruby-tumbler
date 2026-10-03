@@ -198,7 +198,7 @@ GC.start
 assert(TumblerNative.add(1, 2) == 3, "cleanup after interrupt")
 
 unsupported = {
-  "call" => "def bad(x); puts x; end",
+  "general receiver call" => "def bad(x); x.some_method; end",
   "bytesize arguments" => "def bad(x); x.bytesize(1); end",
   "bytesize block" => "def bad(x); x.bytesize { 1 }; end",
   "bytesize safe navigation" => "def bad(x); x&.bytesize; end",

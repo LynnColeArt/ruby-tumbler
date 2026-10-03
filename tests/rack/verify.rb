@@ -8,11 +8,16 @@ require 'rack/mock_request'
 
 root = File.expand_path('../..', __dir__)
 output = File.expand_path(ARGV.fetch(0), root)
-Tumbler::Build.new.compile(File.join(root, 'experiments/request_kernels.rb'), output)
+graph = ARGV[1] == 'graph'
+if graph
+  require_relative '../../experiments/build_request_calls'
+else
+  Tumbler::Build.new.compile(File.join(root, 'experiments/request_kernels.rb'), output)
+end
 require File.join(output, 'tumbler_native.so')
-original = TumblerRack.original_kernels
-ruby_app = Rack::Lint.new(TumblerRack::App.new(original))
-native_app = Rack::Lint.new(TumblerRack::App.new(TumblerNative))
+original = TumblerRack.original_kernels(calls: graph)
+ruby_app = Rack::Lint.new(TumblerRack::App.new(original, graph: graph))
+native_app = Rack::Lint.new(TumblerRack::App.new(TumblerNative, graph: graph))
 manual_app = Rack::Lint.new(TumblerRack::App.new(original, manual: true))
 checks = []
 assert = lambda do |condition, name|
@@ -104,7 +109,7 @@ report = { schema_version: 1, runtime: RUBY_DESCRIPTION,
            rack: Gem.loaded_specs.fetch('rack').version.to_s,
            compiler_manifest: JSON.parse(File.read(File.join(output, 'manifest.json'))),
            checks: checks, count: checks.length }
-path = File.join(root, 'benchmarks/results/rack-verification.json')
+path = File.join(root, graph ? 'benchmarks/results/rack-call-verification.json' : 'benchmarks/results/rack-verification.json')
 FileUtils.mkdir_p(File.dirname(path))
 File.write(path, JSON.pretty_generate(report) + "\n")
 puts "PASS: #{checks.length} Rack::Lint and behavior checks"

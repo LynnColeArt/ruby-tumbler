@@ -8,6 +8,8 @@
 _Static_assert(sizeof(VALUE) == 8 && sizeof(long) == 8, "64-bit Ruby ABI required");
 static ID operators[8];
 static ID string_bytesize;
+static ID integer_to_s;
+static ID tumbler_method_ids[TUMBLER_CALL_COUNT];
 
 /* The rooted literal pool is frozen. Byte length, encoding, and code range are
  * initialized once; class checks and mutable method dependencies stay dynamic. */
@@ -22,6 +24,7 @@ static void tumbler_init_operators(void) {
     const char *names[] = {"+", "-", "*", "<", "<=", ">", ">=", "=="};
     for (int i = 0; i < 8; ++i) operators[i] = rb_intern(names[i]);
     string_bytesize = rb_intern("bytesize");
+    integer_to_s = rb_intern("to_s");
 }
 
 VALUE tumbler_integer(int64_t number) { return LL2NUM(number); }
@@ -47,6 +50,42 @@ VALUE tumbler_bytesize(VALUE receiver) {
     VALUE result = rb_funcallv_public(receiver, string_bytesize, 0, NULL);
     RB_GC_GUARD(receiver);
     return result;
+}
+
+VALUE tumbler_call(VALUE receiver, int method, VALUE *slots, int count, const int *indices) {
+    VALUE arguments[16];
+    for (int i = 0; i < count; ++i) arguments[i] = slots[indices[i]];
+    /* Implicit and literal-self sends allow private/protected methods in Ruby.
+     * Re-dispatch every call; conversion in an earlier call may replace a later
+     * method. Receiver/arguments stay rooted in the caller's registered slots. */
+    VALUE result = rb_funcallv(receiver, tumbler_method_ids[method], count, arguments);
+    RB_GC_GUARD(receiver);
+    return result;
+}
+
+VALUE tumbler_array(VALUE *slots, int count, const int *indices) {
+    VALUE values[16];
+    for (int i = 0; i < count; ++i) values[i] = slots[indices[i]];
+    return rb_ary_new_from_values(count, values);
+}
+
+VALUE tumbler_hash(VALUE *slots, int count, const int *indices) {
+    volatile VALUE hash = rb_hash_new();
+    for (int i = 0; i < count; i += 2)
+        rb_hash_aset(hash, slots[indices[i]], slots[indices[i + 1]]);
+    RB_GC_GUARD(hash);
+    return hash;
+}
+
+VALUE tumbler_to_s(VALUE receiver) {
+    VALUE result = rb_funcallv_public(receiver, integer_to_s, 0, NULL);
+    RB_GC_GUARD(receiver);
+    return result;
+}
+
+static int tumbler_builtin_decimal(void) {
+    return rb_method_basic_definition_p(rb_cInteger, integer_to_s) &&
+           rb_method_boundp(rb_cInteger, integer_to_s, 3);
 }
 
 VALUE tumbler_interpolate(VALUE *slots, int count, const int *indices) {
@@ -188,6 +227,27 @@ static int tumbler_check_strings(int atom_count, const VALUE *atoms,
     return 1;
 }
 
+static VALUE tumbler_materialize_checked(int output_count, const unsigned char *output_pieces,
+        const volatile VALUE *pinned, const long *lengths, const int *ranges, rb_encoding *encoding) {
+    long total = 0;
+    enum ruby_coderange_type coderange = RUBY_ENC_CODERANGE_7BIT;
+    for (int i = 0; i < output_count; ++i) {
+        int atom = output_pieces[i];
+        /* The original construction checkpoint has already checked this sum. */
+        total += lengths[atom];
+        coderange = RB_ENC_CODERANGE_AND(coderange, ranges[atom]);
+    }
+    VALUE output = rb_enc_str_new(NULL, total, encoding);
+    char *destination = RSTRING_PTR(output);
+    for (int i = 0; i < output_count; ++i) {
+        int atom = output_pieces[i];
+        memcpy(destination, RSTRING_PTR(pinned[atom]), (size_t)lengths[atom]);
+        destination += lengths[atom];
+    }
+    RB_ENC_CODERANGE_SET(output, coderange);
+    return output;
+}
+
 VALUE tumbler_materialize_strings(int atom_count, const VALUE *atoms,
         int check_count, const struct tumbler_string_check *checks,
         int output_count, const unsigned char *output_pieces,
@@ -260,7 +320,8 @@ struct tumbler_frame {
     VALUE *argv;
     int argc;
     const size_t *param_slots;
-    VALUE (*body)(VALUE *slots);
+    VALUE (*body)(VALUE *slots, VALUE self);
+    VALUE self;
 };
 
 static VALUE tumbler_execute(VALUE pointer) {
@@ -270,7 +331,7 @@ static VALUE tumbler_execute(VALUE pointer) {
         frame->registered++;
     }
     for (int i = 0; i < frame->argc; ++i) frame->slots[frame->param_slots[i]] = frame->argv[i];
-    return frame->body(frame->slots);
+    return frame->body(frame->slots, frame->self);
 }
 
 static VALUE tumbler_cleanup(VALUE pointer) {

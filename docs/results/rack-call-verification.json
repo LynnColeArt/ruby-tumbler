@@ -1,0 +1,3024 @@
+{
+  "schema_version": 1,
+  "runtime": "ruby 4.0.7 (2026-09-15 revision 229531a6cf) +PRISM [x86_64-linux-musl]",
+  "rack": "3.2.7",
+  "compiler_manifest": {
+    "schema_version": 1,
+    "ruby": "ruby 4.0.7 (2026-09-15 revision 229531a6cf) +PRISM [x86_64-linux-musl]",
+    "prism": "1.8.1",
+    "clang": "Alpine clang version 22.1.3",
+    "llvm": "LLVM version 22.1.3",
+    "source": "/tumbler/build/rack-calls/request-source.rb",
+    "source_sha256": "84bdda2c138f922a8528ec20eaad05b30782ba165ee6b6dc208e6832e478dc97",
+    "build_image": "sha256:408645ac3822092e36ba439c12e8cda34a8b8a447ebc4f8b69fb39410ede0d7e",
+    "methods": [
+      "response_page",
+      "response_length",
+      "response_cost",
+      "response_get",
+      "response_head",
+      "fusion_length",
+      "response_rack_get",
+      "response_rack_head"
+    ],
+    "integer_fast_paths": [],
+    "string_concat_paths": [],
+    "string_literals": 8,
+    "literal_metadata_cache": true,
+    "native_lookup_bridge": {
+      "available": true,
+      "library_sha256": "99a0f56297c9b5f39b0fc75119e74842e49685a370aaa9acaa5399cb51d675f0",
+      "build_id": "60b2a06380df9b7f6f3cf63712fcf9c9b0fb289d",
+      "expected_build_id": "60b2a06380df9b7f6f3cf63712fcf9c9b0fb289d",
+      "offsets": {
+        "rb_method_entry": 3700176,
+        "rb_method_boundp": 3701040
+      }
+    },
+    "call_fusion_paths": [
+      {
+        "name": "response_get",
+        "result_type": "array",
+        "calls": 2,
+        "method_dependencies": [
+          "response_cost",
+          "response_page"
+        ],
+        "virtual_constructions": 6,
+        "distinct_construction_checks": 3,
+        "original_queries": 2,
+        "distinct_lengths": 1,
+        "uses_decimal": false
+      },
+      {
+        "name": "response_head",
+        "result_type": "array",
+        "calls": 2,
+        "method_dependencies": [
+          "response_cost",
+          "response_length"
+        ],
+        "virtual_constructions": 6,
+        "distinct_construction_checks": 3,
+        "original_queries": 2,
+        "distinct_lengths": 1,
+        "uses_decimal": false
+      },
+      {
+        "name": "fusion_length",
+        "result_type": "integer",
+        "calls": 1,
+        "method_dependencies": [
+          "response_page"
+        ],
+        "virtual_constructions": 3,
+        "distinct_construction_checks": 3,
+        "original_queries": 1,
+        "distinct_lengths": 1,
+        "uses_decimal": false
+      },
+      {
+        "name": "response_rack_get",
+        "result_type": "array",
+        "calls": 2,
+        "method_dependencies": [
+          "response_cost",
+          "response_page"
+        ],
+        "virtual_constructions": 6,
+        "distinct_construction_checks": 3,
+        "original_queries": 2,
+        "distinct_lengths": 1,
+        "uses_decimal": true
+      },
+      {
+        "name": "response_rack_head",
+        "result_type": "array",
+        "calls": 2,
+        "method_dependencies": [
+          "response_cost",
+          "response_length"
+        ],
+        "virtual_constructions": 6,
+        "distinct_construction_checks": 3,
+        "original_queries": 2,
+        "distinct_lengths": 1,
+        "uses_decimal": true
+      }
+    ],
+    "scalar_string_paths": [
+      {
+        "name": "response_length",
+        "queries": 1,
+        "virtual_constructions": 3,
+        "integer_arguments": [],
+        "integer_mask": 0,
+        "result_type": "integer"
+      },
+      {
+        "name": "response_cost",
+        "queries": 1,
+        "virtual_constructions": 3,
+        "integer_arguments": [],
+        "integer_mask": 37,
+        "result_type": "integer"
+      }
+    ],
+    "deferred_string_paths": [
+      {
+        "name": "response_page",
+        "parts": 6,
+        "consumer": "string",
+        "virtual_constructions": 3,
+        "checked_atoms": 6
+      }
+    ],
+    "conservative_root_slots": {
+      "response_page": 8,
+      "response_length": 10,
+      "response_cost": 11,
+      "response_get": 10,
+      "response_head": 9,
+      "fusion_length": 7,
+      "response_rack_get": 14,
+      "response_rack_head": 13
+    },
+    "fast_path_loop_budget": 1024,
+    "limitation": "Separate native entry points; no transparent method replacement or tracing/refinement support"
+  },
+  "checks": [
+    {
+      "name": "body closes once 0/GET",
+      "passed": true
+    },
+    {
+      "name": "body closes once 0/GET",
+      "passed": true
+    },
+    {
+      "name": "body closes once 0/GET",
+      "passed": true
+    },
+    {
+      "name": "status/headers/bytes agree 0/GET",
+      "passed": true
+    },
+    {
+      "name": "body closes once 0/HEAD",
+      "passed": true
+    },
+    {
+      "name": "HEAD emits no chunks 0",
+      "passed": true
+    },
+    {
+      "name": "body closes once 0/HEAD",
+      "passed": true
+    },
+    {
+      "name": "HEAD emits no chunks 0",
+      "passed": true
+    },
+    {
+      "name": "body closes once 0/HEAD",
+      "passed": true
+    },
+    {
+      "name": "HEAD emits no chunks 0",
+      "passed": true
+    },
+    {
+      "name": "status/headers/bytes agree 0/HEAD",
+      "passed": true
+    },
+    {
+      "name": "body closes once 1/GET",
+      "passed": true
+    },
+    {
+      "name": "body closes once 1/GET",
+      "passed": true
+    },
+    {
+      "name": "body closes once 1/GET",
+      "passed": true
+    },
+    {
+      "name": "status/headers/bytes agree 1/GET",
+      "passed": true
+    },
+    {
+      "name": "body closes once 1/HEAD",
+      "passed": true
+    },
+    {
+      "name": "HEAD emits no chunks 1",
+      "passed": true
+    },
+    {
+      "name": "body closes once 1/HEAD",
+      "passed": true
+    },
+    {
+      "name": "HEAD emits no chunks 1",
+      "passed": true
+    },
+    {
+      "name": "body closes once 1/HEAD",
+      "passed": true
+    },
+    {
+      "name": "HEAD emits no chunks 1",
+      "passed": true
+    },
+    {
+      "name": "status/headers/bytes agree 1/HEAD",
+      "passed": true
+    },
+    {
+      "name": "body closes once 2/GET",
+      "passed": true
+    },
+    {
+      "name": "body closes once 2/GET",
+      "passed": true
+    },
+    {
+      "name": "body closes once 2/GET",
+      "passed": true
+    },
+    {
+      "name": "status/headers/bytes agree 2/GET",
+      "passed": true
+    },
+    {
+      "name": "body closes once 2/HEAD",
+      "passed": true
+    },
+    {
+      "name": "HEAD emits no chunks 2",
+      "passed": true
+    },
+    {
+      "name": "body closes once 2/HEAD",
+      "passed": true
+    },
+    {
+      "name": "HEAD emits no chunks 2",
+      "passed": true
+    },
+    {
+      "name": "body closes once 2/HEAD",
+      "passed": true
+    },
+    {
+      "name": "HEAD emits no chunks 2",
+      "passed": true
+    },
+    {
+      "name": "status/headers/bytes agree 2/HEAD",
+      "passed": true
+    },
+    {
+      "name": "body closes once 3/GET",
+      "passed": true
+    },
+    {
+      "name": "body closes once 3/GET",
+      "passed": true
+    },
+    {
+      "name": "body closes once 3/GET",
+      "passed": true
+    },
+    {
+      "name": "status/headers/bytes agree 3/GET",
+      "passed": true
+    },
+    {
+      "name": "body closes once 3/HEAD",
+      "passed": true
+    },
+    {
+      "name": "HEAD emits no chunks 3",
+      "passed": true
+    },
+    {
+      "name": "body closes once 3/HEAD",
+      "passed": true
+    },
+    {
+      "name": "HEAD emits no chunks 3",
+      "passed": true
+    },
+    {
+      "name": "body closes once 3/HEAD",
+      "passed": true
+    },
+    {
+      "name": "HEAD emits no chunks 3",
+      "passed": true
+    },
+    {
+      "name": "status/headers/bytes agree 3/HEAD",
+      "passed": true
+    },
+    {
+      "name": "body closes once 4/GET",
+      "passed": true
+    },
+    {
+      "name": "body closes once 4/GET",
+      "passed": true
+    },
+    {
+      "name": "body closes once 4/GET",
+      "passed": true
+    },
+    {
+      "name": "status/headers/bytes agree 4/GET",
+      "passed": true
+    },
+    {
+      "name": "body closes once 4/HEAD",
+      "passed": true
+    },
+    {
+      "name": "HEAD emits no chunks 4",
+      "passed": true
+    },
+    {
+      "name": "body closes once 4/HEAD",
+      "passed": true
+    },
+    {
+      "name": "HEAD emits no chunks 4",
+      "passed": true
+    },
+    {
+      "name": "body closes once 4/HEAD",
+      "passed": true
+    },
+    {
+      "name": "HEAD emits no chunks 4",
+      "passed": true
+    },
+    {
+      "name": "status/headers/bytes agree 4/HEAD",
+      "passed": true
+    },
+    {
+      "name": "body closes once 5/GET",
+      "passed": true
+    },
+    {
+      "name": "body closes once 5/GET",
+      "passed": true
+    },
+    {
+      "name": "body closes once 5/GET",
+      "passed": true
+    },
+    {
+      "name": "status/headers/bytes agree 5/GET",
+      "passed": true
+    },
+    {
+      "name": "body closes once 5/HEAD",
+      "passed": true
+    },
+    {
+      "name": "HEAD emits no chunks 5",
+      "passed": true
+    },
+    {
+      "name": "body closes once 5/HEAD",
+      "passed": true
+    },
+    {
+      "name": "HEAD emits no chunks 5",
+      "passed": true
+    },
+    {
+      "name": "body closes once 5/HEAD",
+      "passed": true
+    },
+    {
+      "name": "HEAD emits no chunks 5",
+      "passed": true
+    },
+    {
+      "name": "status/headers/bytes agree 5/HEAD",
+      "passed": true
+    },
+    {
+      "name": "body closes once 6/GET",
+      "passed": true
+    },
+    {
+      "name": "body closes once 6/GET",
+      "passed": true
+    },
+    {
+      "name": "body closes once 6/GET",
+      "passed": true
+    },
+    {
+      "name": "status/headers/bytes agree 6/GET",
+      "passed": true
+    },
+    {
+      "name": "body closes once 6/HEAD",
+      "passed": true
+    },
+    {
+      "name": "HEAD emits no chunks 6",
+      "passed": true
+    },
+    {
+      "name": "body closes once 6/HEAD",
+      "passed": true
+    },
+    {
+      "name": "HEAD emits no chunks 6",
+      "passed": true
+    },
+    {
+      "name": "body closes once 6/HEAD",
+      "passed": true
+    },
+    {
+      "name": "HEAD emits no chunks 6",
+      "passed": true
+    },
+    {
+      "name": "status/headers/bytes agree 6/HEAD",
+      "passed": true
+    },
+    {
+      "name": "body closes once 7/GET",
+      "passed": true
+    },
+    {
+      "name": "body closes once 7/GET",
+      "passed": true
+    },
+    {
+      "name": "body closes once 7/GET",
+      "passed": true
+    },
+    {
+      "name": "status/headers/bytes agree 7/GET",
+      "passed": true
+    },
+    {
+      "name": "body closes once 7/HEAD",
+      "passed": true
+    },
+    {
+      "name": "HEAD emits no chunks 7",
+      "passed": true
+    },
+    {
+      "name": "body closes once 7/HEAD",
+      "passed": true
+    },
+    {
+      "name": "HEAD emits no chunks 7",
+      "passed": true
+    },
+    {
+      "name": "body closes once 7/HEAD",
+      "passed": true
+    },
+    {
+      "name": "HEAD emits no chunks 7",
+      "passed": true
+    },
+    {
+      "name": "status/headers/bytes agree 7/HEAD",
+      "passed": true
+    },
+    {
+      "name": "body closes once 8/GET",
+      "passed": true
+    },
+    {
+      "name": "body closes once 8/GET",
+      "passed": true
+    },
+    {
+      "name": "body closes once 8/GET",
+      "passed": true
+    },
+    {
+      "name": "status/headers/bytes agree 8/GET",
+      "passed": true
+    },
+    {
+      "name": "body closes once 8/HEAD",
+      "passed": true
+    },
+    {
+      "name": "HEAD emits no chunks 8",
+      "passed": true
+    },
+    {
+      "name": "body closes once 8/HEAD",
+      "passed": true
+    },
+    {
+      "name": "HEAD emits no chunks 8",
+      "passed": true
+    },
+    {
+      "name": "body closes once 8/HEAD",
+      "passed": true
+    },
+    {
+      "name": "HEAD emits no chunks 8",
+      "passed": true
+    },
+    {
+      "name": "status/headers/bytes agree 8/HEAD",
+      "passed": true
+    },
+    {
+      "name": "body closes once 9/GET",
+      "passed": true
+    },
+    {
+      "name": "body closes once 9/GET",
+      "passed": true
+    },
+    {
+      "name": "body closes once 9/GET",
+      "passed": true
+    },
+    {
+      "name": "status/headers/bytes agree 9/GET",
+      "passed": true
+    },
+    {
+      "name": "body closes once 9/HEAD",
+      "passed": true
+    },
+    {
+      "name": "HEAD emits no chunks 9",
+      "passed": true
+    },
+    {
+      "name": "body closes once 9/HEAD",
+      "passed": true
+    },
+    {
+      "name": "HEAD emits no chunks 9",
+      "passed": true
+    },
+    {
+      "name": "body closes once 9/HEAD",
+      "passed": true
+    },
+    {
+      "name": "HEAD emits no chunks 9",
+      "passed": true
+    },
+    {
+      "name": "status/headers/bytes agree 9/HEAD",
+      "passed": true
+    },
+    {
+      "name": "body closes once 10/GET",
+      "passed": true
+    },
+    {
+      "name": "body closes once 10/GET",
+      "passed": true
+    },
+    {
+      "name": "body closes once 10/GET",
+      "passed": true
+    },
+    {
+      "name": "status/headers/bytes agree 10/GET",
+      "passed": true
+    },
+    {
+      "name": "body closes once 10/HEAD",
+      "passed": true
+    },
+    {
+      "name": "HEAD emits no chunks 10",
+      "passed": true
+    },
+    {
+      "name": "body closes once 10/HEAD",
+      "passed": true
+    },
+    {
+      "name": "HEAD emits no chunks 10",
+      "passed": true
+    },
+    {
+      "name": "body closes once 10/HEAD",
+      "passed": true
+    },
+    {
+      "name": "HEAD emits no chunks 10",
+      "passed": true
+    },
+    {
+      "name": "status/headers/bytes agree 10/HEAD",
+      "passed": true
+    },
+    {
+      "name": "body closes once 11/GET",
+      "passed": true
+    },
+    {
+      "name": "body closes once 11/GET",
+      "passed": true
+    },
+    {
+      "name": "body closes once 11/GET",
+      "passed": true
+    },
+    {
+      "name": "status/headers/bytes agree 11/GET",
+      "passed": true
+    },
+    {
+      "name": "body closes once 11/HEAD",
+      "passed": true
+    },
+    {
+      "name": "HEAD emits no chunks 11",
+      "passed": true
+    },
+    {
+      "name": "body closes once 11/HEAD",
+      "passed": true
+    },
+    {
+      "name": "HEAD emits no chunks 11",
+      "passed": true
+    },
+    {
+      "name": "body closes once 11/HEAD",
+      "passed": true
+    },
+    {
+      "name": "HEAD emits no chunks 11",
+      "passed": true
+    },
+    {
+      "name": "status/headers/bytes agree 11/HEAD",
+      "passed": true
+    },
+    {
+      "name": "body closes once 12/GET",
+      "passed": true
+    },
+    {
+      "name": "body closes once 12/GET",
+      "passed": true
+    },
+    {
+      "name": "body closes once 12/GET",
+      "passed": true
+    },
+    {
+      "name": "status/headers/bytes agree 12/GET",
+      "passed": true
+    },
+    {
+      "name": "body closes once 12/HEAD",
+      "passed": true
+    },
+    {
+      "name": "HEAD emits no chunks 12",
+      "passed": true
+    },
+    {
+      "name": "body closes once 12/HEAD",
+      "passed": true
+    },
+    {
+      "name": "HEAD emits no chunks 12",
+      "passed": true
+    },
+    {
+      "name": "body closes once 12/HEAD",
+      "passed": true
+    },
+    {
+      "name": "HEAD emits no chunks 12",
+      "passed": true
+    },
+    {
+      "name": "status/headers/bytes agree 12/HEAD",
+      "passed": true
+    },
+    {
+      "name": "body closes once 13/GET",
+      "passed": true
+    },
+    {
+      "name": "body closes once 13/GET",
+      "passed": true
+    },
+    {
+      "name": "body closes once 13/GET",
+      "passed": true
+    },
+    {
+      "name": "status/headers/bytes agree 13/GET",
+      "passed": true
+    },
+    {
+      "name": "body closes once 13/HEAD",
+      "passed": true
+    },
+    {
+      "name": "HEAD emits no chunks 13",
+      "passed": true
+    },
+    {
+      "name": "body closes once 13/HEAD",
+      "passed": true
+    },
+    {
+      "name": "HEAD emits no chunks 13",
+      "passed": true
+    },
+    {
+      "name": "body closes once 13/HEAD",
+      "passed": true
+    },
+    {
+      "name": "HEAD emits no chunks 13",
+      "passed": true
+    },
+    {
+      "name": "status/headers/bytes agree 13/HEAD",
+      "passed": true
+    },
+    {
+      "name": "body closes once 14/GET",
+      "passed": true
+    },
+    {
+      "name": "body closes once 14/GET",
+      "passed": true
+    },
+    {
+      "name": "body closes once 14/GET",
+      "passed": true
+    },
+    {
+      "name": "status/headers/bytes agree 14/GET",
+      "passed": true
+    },
+    {
+      "name": "body closes once 14/HEAD",
+      "passed": true
+    },
+    {
+      "name": "HEAD emits no chunks 14",
+      "passed": true
+    },
+    {
+      "name": "body closes once 14/HEAD",
+      "passed": true
+    },
+    {
+      "name": "HEAD emits no chunks 14",
+      "passed": true
+    },
+    {
+      "name": "body closes once 14/HEAD",
+      "passed": true
+    },
+    {
+      "name": "HEAD emits no chunks 14",
+      "passed": true
+    },
+    {
+      "name": "status/headers/bytes agree 14/HEAD",
+      "passed": true
+    },
+    {
+      "name": "body closes once 15/GET",
+      "passed": true
+    },
+    {
+      "name": "body closes once 15/GET",
+      "passed": true
+    },
+    {
+      "name": "body closes once 15/GET",
+      "passed": true
+    },
+    {
+      "name": "status/headers/bytes agree 15/GET",
+      "passed": true
+    },
+    {
+      "name": "body closes once 15/HEAD",
+      "passed": true
+    },
+    {
+      "name": "HEAD emits no chunks 15",
+      "passed": true
+    },
+    {
+      "name": "body closes once 15/HEAD",
+      "passed": true
+    },
+    {
+      "name": "HEAD emits no chunks 15",
+      "passed": true
+    },
+    {
+      "name": "body closes once 15/HEAD",
+      "passed": true
+    },
+    {
+      "name": "HEAD emits no chunks 15",
+      "passed": true
+    },
+    {
+      "name": "status/headers/bytes agree 15/HEAD",
+      "passed": true
+    },
+    {
+      "name": "body closes once 16/GET",
+      "passed": true
+    },
+    {
+      "name": "body closes once 16/GET",
+      "passed": true
+    },
+    {
+      "name": "body closes once 16/GET",
+      "passed": true
+    },
+    {
+      "name": "status/headers/bytes agree 16/GET",
+      "passed": true
+    },
+    {
+      "name": "body closes once 16/HEAD",
+      "passed": true
+    },
+    {
+      "name": "HEAD emits no chunks 16",
+      "passed": true
+    },
+    {
+      "name": "body closes once 16/HEAD",
+      "passed": true
+    },
+    {
+      "name": "HEAD emits no chunks 16",
+      "passed": true
+    },
+    {
+      "name": "body closes once 16/HEAD",
+      "passed": true
+    },
+    {
+      "name": "HEAD emits no chunks 16",
+      "passed": true
+    },
+    {
+      "name": "status/headers/bytes agree 16/HEAD",
+      "passed": true
+    },
+    {
+      "name": "body closes once 17/GET",
+      "passed": true
+    },
+    {
+      "name": "body closes once 17/GET",
+      "passed": true
+    },
+    {
+      "name": "body closes once 17/GET",
+      "passed": true
+    },
+    {
+      "name": "status/headers/bytes agree 17/GET",
+      "passed": true
+    },
+    {
+      "name": "body closes once 17/HEAD",
+      "passed": true
+    },
+    {
+      "name": "HEAD emits no chunks 17",
+      "passed": true
+    },
+    {
+      "name": "body closes once 17/HEAD",
+      "passed": true
+    },
+    {
+      "name": "HEAD emits no chunks 17",
+      "passed": true
+    },
+    {
+      "name": "body closes once 17/HEAD",
+      "passed": true
+    },
+    {
+      "name": "HEAD emits no chunks 17",
+      "passed": true
+    },
+    {
+      "name": "status/headers/bytes agree 17/HEAD",
+      "passed": true
+    },
+    {
+      "name": "body closes once 18/GET",
+      "passed": true
+    },
+    {
+      "name": "body closes once 18/GET",
+      "passed": true
+    },
+    {
+      "name": "body closes once 18/GET",
+      "passed": true
+    },
+    {
+      "name": "status/headers/bytes agree 18/GET",
+      "passed": true
+    },
+    {
+      "name": "body closes once 18/HEAD",
+      "passed": true
+    },
+    {
+      "name": "HEAD emits no chunks 18",
+      "passed": true
+    },
+    {
+      "name": "body closes once 18/HEAD",
+      "passed": true
+    },
+    {
+      "name": "HEAD emits no chunks 18",
+      "passed": true
+    },
+    {
+      "name": "body closes once 18/HEAD",
+      "passed": true
+    },
+    {
+      "name": "HEAD emits no chunks 18",
+      "passed": true
+    },
+    {
+      "name": "status/headers/bytes agree 18/HEAD",
+      "passed": true
+    },
+    {
+      "name": "body closes once 19/GET",
+      "passed": true
+    },
+    {
+      "name": "body closes once 19/GET",
+      "passed": true
+    },
+    {
+      "name": "body closes once 19/GET",
+      "passed": true
+    },
+    {
+      "name": "status/headers/bytes agree 19/GET",
+      "passed": true
+    },
+    {
+      "name": "body closes once 19/HEAD",
+      "passed": true
+    },
+    {
+      "name": "HEAD emits no chunks 19",
+      "passed": true
+    },
+    {
+      "name": "body closes once 19/HEAD",
+      "passed": true
+    },
+    {
+      "name": "HEAD emits no chunks 19",
+      "passed": true
+    },
+    {
+      "name": "body closes once 19/HEAD",
+      "passed": true
+    },
+    {
+      "name": "HEAD emits no chunks 19",
+      "passed": true
+    },
+    {
+      "name": "status/headers/bytes agree 19/HEAD",
+      "passed": true
+    },
+    {
+      "name": "body closes once 20/GET",
+      "passed": true
+    },
+    {
+      "name": "body closes once 20/GET",
+      "passed": true
+    },
+    {
+      "name": "body closes once 20/GET",
+      "passed": true
+    },
+    {
+      "name": "status/headers/bytes agree 20/GET",
+      "passed": true
+    },
+    {
+      "name": "body closes once 20/HEAD",
+      "passed": true
+    },
+    {
+      "name": "HEAD emits no chunks 20",
+      "passed": true
+    },
+    {
+      "name": "body closes once 20/HEAD",
+      "passed": true
+    },
+    {
+      "name": "HEAD emits no chunks 20",
+      "passed": true
+    },
+    {
+      "name": "body closes once 20/HEAD",
+      "passed": true
+    },
+    {
+      "name": "HEAD emits no chunks 20",
+      "passed": true
+    },
+    {
+      "name": "status/headers/bytes agree 20/HEAD",
+      "passed": true
+    },
+    {
+      "name": "body closes once 21/GET",
+      "passed": true
+    },
+    {
+      "name": "body closes once 21/GET",
+      "passed": true
+    },
+    {
+      "name": "body closes once 21/GET",
+      "passed": true
+    },
+    {
+      "name": "status/headers/bytes agree 21/GET",
+      "passed": true
+    },
+    {
+      "name": "body closes once 21/HEAD",
+      "passed": true
+    },
+    {
+      "name": "HEAD emits no chunks 21",
+      "passed": true
+    },
+    {
+      "name": "body closes once 21/HEAD",
+      "passed": true
+    },
+    {
+      "name": "HEAD emits no chunks 21",
+      "passed": true
+    },
+    {
+      "name": "body closes once 21/HEAD",
+      "passed": true
+    },
+    {
+      "name": "HEAD emits no chunks 21",
+      "passed": true
+    },
+    {
+      "name": "status/headers/bytes agree 21/HEAD",
+      "passed": true
+    },
+    {
+      "name": "body closes once 22/GET",
+      "passed": true
+    },
+    {
+      "name": "body closes once 22/GET",
+      "passed": true
+    },
+    {
+      "name": "body closes once 22/GET",
+      "passed": true
+    },
+    {
+      "name": "status/headers/bytes agree 22/GET",
+      "passed": true
+    },
+    {
+      "name": "body closes once 22/HEAD",
+      "passed": true
+    },
+    {
+      "name": "HEAD emits no chunks 22",
+      "passed": true
+    },
+    {
+      "name": "body closes once 22/HEAD",
+      "passed": true
+    },
+    {
+      "name": "HEAD emits no chunks 22",
+      "passed": true
+    },
+    {
+      "name": "body closes once 22/HEAD",
+      "passed": true
+    },
+    {
+      "name": "HEAD emits no chunks 22",
+      "passed": true
+    },
+    {
+      "name": "status/headers/bytes agree 22/HEAD",
+      "passed": true
+    },
+    {
+      "name": "body closes once 23/GET",
+      "passed": true
+    },
+    {
+      "name": "body closes once 23/GET",
+      "passed": true
+    },
+    {
+      "name": "body closes once 23/GET",
+      "passed": true
+    },
+    {
+      "name": "status/headers/bytes agree 23/GET",
+      "passed": true
+    },
+    {
+      "name": "body closes once 23/HEAD",
+      "passed": true
+    },
+    {
+      "name": "HEAD emits no chunks 23",
+      "passed": true
+    },
+    {
+      "name": "body closes once 23/HEAD",
+      "passed": true
+    },
+    {
+      "name": "HEAD emits no chunks 23",
+      "passed": true
+    },
+    {
+      "name": "body closes once 23/HEAD",
+      "passed": true
+    },
+    {
+      "name": "HEAD emits no chunks 23",
+      "passed": true
+    },
+    {
+      "name": "status/headers/bytes agree 23/HEAD",
+      "passed": true
+    },
+    {
+      "name": "body closes once 24/GET",
+      "passed": true
+    },
+    {
+      "name": "body closes once 24/GET",
+      "passed": true
+    },
+    {
+      "name": "body closes once 24/GET",
+      "passed": true
+    },
+    {
+      "name": "status/headers/bytes agree 24/GET",
+      "passed": true
+    },
+    {
+      "name": "body closes once 24/HEAD",
+      "passed": true
+    },
+    {
+      "name": "HEAD emits no chunks 24",
+      "passed": true
+    },
+    {
+      "name": "body closes once 24/HEAD",
+      "passed": true
+    },
+    {
+      "name": "HEAD emits no chunks 24",
+      "passed": true
+    },
+    {
+      "name": "body closes once 24/HEAD",
+      "passed": true
+    },
+    {
+      "name": "HEAD emits no chunks 24",
+      "passed": true
+    },
+    {
+      "name": "status/headers/bytes agree 24/HEAD",
+      "passed": true
+    },
+    {
+      "name": "body closes once 25/GET",
+      "passed": true
+    },
+    {
+      "name": "body closes once 25/GET",
+      "passed": true
+    },
+    {
+      "name": "body closes once 25/GET",
+      "passed": true
+    },
+    {
+      "name": "status/headers/bytes agree 25/GET",
+      "passed": true
+    },
+    {
+      "name": "body closes once 25/HEAD",
+      "passed": true
+    },
+    {
+      "name": "HEAD emits no chunks 25",
+      "passed": true
+    },
+    {
+      "name": "body closes once 25/HEAD",
+      "passed": true
+    },
+    {
+      "name": "HEAD emits no chunks 25",
+      "passed": true
+    },
+    {
+      "name": "body closes once 25/HEAD",
+      "passed": true
+    },
+    {
+      "name": "HEAD emits no chunks 25",
+      "passed": true
+    },
+    {
+      "name": "status/headers/bytes agree 25/HEAD",
+      "passed": true
+    },
+    {
+      "name": "body closes once 26/GET",
+      "passed": true
+    },
+    {
+      "name": "body closes once 26/GET",
+      "passed": true
+    },
+    {
+      "name": "body closes once 26/GET",
+      "passed": true
+    },
+    {
+      "name": "status/headers/bytes agree 26/GET",
+      "passed": true
+    },
+    {
+      "name": "body closes once 26/HEAD",
+      "passed": true
+    },
+    {
+      "name": "HEAD emits no chunks 26",
+      "passed": true
+    },
+    {
+      "name": "body closes once 26/HEAD",
+      "passed": true
+    },
+    {
+      "name": "HEAD emits no chunks 26",
+      "passed": true
+    },
+    {
+      "name": "body closes once 26/HEAD",
+      "passed": true
+    },
+    {
+      "name": "HEAD emits no chunks 26",
+      "passed": true
+    },
+    {
+      "name": "status/headers/bytes agree 26/HEAD",
+      "passed": true
+    },
+    {
+      "name": "body closes once 27/GET",
+      "passed": true
+    },
+    {
+      "name": "body closes once 27/GET",
+      "passed": true
+    },
+    {
+      "name": "body closes once 27/GET",
+      "passed": true
+    },
+    {
+      "name": "status/headers/bytes agree 27/GET",
+      "passed": true
+    },
+    {
+      "name": "body closes once 27/HEAD",
+      "passed": true
+    },
+    {
+      "name": "HEAD emits no chunks 27",
+      "passed": true
+    },
+    {
+      "name": "body closes once 27/HEAD",
+      "passed": true
+    },
+    {
+      "name": "HEAD emits no chunks 27",
+      "passed": true
+    },
+    {
+      "name": "body closes once 27/HEAD",
+      "passed": true
+    },
+    {
+      "name": "HEAD emits no chunks 27",
+      "passed": true
+    },
+    {
+      "name": "status/headers/bytes agree 27/HEAD",
+      "passed": true
+    },
+    {
+      "name": "body closes once 28/GET",
+      "passed": true
+    },
+    {
+      "name": "body closes once 28/GET",
+      "passed": true
+    },
+    {
+      "name": "body closes once 28/GET",
+      "passed": true
+    },
+    {
+      "name": "status/headers/bytes agree 28/GET",
+      "passed": true
+    },
+    {
+      "name": "body closes once 28/HEAD",
+      "passed": true
+    },
+    {
+      "name": "HEAD emits no chunks 28",
+      "passed": true
+    },
+    {
+      "name": "body closes once 28/HEAD",
+      "passed": true
+    },
+    {
+      "name": "HEAD emits no chunks 28",
+      "passed": true
+    },
+    {
+      "name": "body closes once 28/HEAD",
+      "passed": true
+    },
+    {
+      "name": "HEAD emits no chunks 28",
+      "passed": true
+    },
+    {
+      "name": "status/headers/bytes agree 28/HEAD",
+      "passed": true
+    },
+    {
+      "name": "body closes once 29/GET",
+      "passed": true
+    },
+    {
+      "name": "body closes once 29/GET",
+      "passed": true
+    },
+    {
+      "name": "body closes once 29/GET",
+      "passed": true
+    },
+    {
+      "name": "status/headers/bytes agree 29/GET",
+      "passed": true
+    },
+    {
+      "name": "body closes once 29/HEAD",
+      "passed": true
+    },
+    {
+      "name": "HEAD emits no chunks 29",
+      "passed": true
+    },
+    {
+      "name": "body closes once 29/HEAD",
+      "passed": true
+    },
+    {
+      "name": "HEAD emits no chunks 29",
+      "passed": true
+    },
+    {
+      "name": "body closes once 29/HEAD",
+      "passed": true
+    },
+    {
+      "name": "HEAD emits no chunks 29",
+      "passed": true
+    },
+    {
+      "name": "status/headers/bytes agree 29/HEAD",
+      "passed": true
+    },
+    {
+      "name": "body closes once 30/GET",
+      "passed": true
+    },
+    {
+      "name": "body closes once 30/GET",
+      "passed": true
+    },
+    {
+      "name": "body closes once 30/GET",
+      "passed": true
+    },
+    {
+      "name": "status/headers/bytes agree 30/GET",
+      "passed": true
+    },
+    {
+      "name": "body closes once 30/HEAD",
+      "passed": true
+    },
+    {
+      "name": "HEAD emits no chunks 30",
+      "passed": true
+    },
+    {
+      "name": "body closes once 30/HEAD",
+      "passed": true
+    },
+    {
+      "name": "HEAD emits no chunks 30",
+      "passed": true
+    },
+    {
+      "name": "body closes once 30/HEAD",
+      "passed": true
+    },
+    {
+      "name": "HEAD emits no chunks 30",
+      "passed": true
+    },
+    {
+      "name": "status/headers/bytes agree 30/HEAD",
+      "passed": true
+    },
+    {
+      "name": "body closes once 31/GET",
+      "passed": true
+    },
+    {
+      "name": "body closes once 31/GET",
+      "passed": true
+    },
+    {
+      "name": "body closes once 31/GET",
+      "passed": true
+    },
+    {
+      "name": "status/headers/bytes agree 31/GET",
+      "passed": true
+    },
+    {
+      "name": "body closes once 31/HEAD",
+      "passed": true
+    },
+    {
+      "name": "HEAD emits no chunks 31",
+      "passed": true
+    },
+    {
+      "name": "body closes once 31/HEAD",
+      "passed": true
+    },
+    {
+      "name": "HEAD emits no chunks 31",
+      "passed": true
+    },
+    {
+      "name": "body closes once 31/HEAD",
+      "passed": true
+    },
+    {
+      "name": "HEAD emits no chunks 31",
+      "passed": true
+    },
+    {
+      "name": "status/headers/bytes agree 31/HEAD",
+      "passed": true
+    },
+    {
+      "name": "body closes once 32/GET",
+      "passed": true
+    },
+    {
+      "name": "body closes once 32/GET",
+      "passed": true
+    },
+    {
+      "name": "body closes once 32/GET",
+      "passed": true
+    },
+    {
+      "name": "status/headers/bytes agree 32/GET",
+      "passed": true
+    },
+    {
+      "name": "body closes once 32/HEAD",
+      "passed": true
+    },
+    {
+      "name": "HEAD emits no chunks 32",
+      "passed": true
+    },
+    {
+      "name": "body closes once 32/HEAD",
+      "passed": true
+    },
+    {
+      "name": "HEAD emits no chunks 32",
+      "passed": true
+    },
+    {
+      "name": "body closes once 32/HEAD",
+      "passed": true
+    },
+    {
+      "name": "HEAD emits no chunks 32",
+      "passed": true
+    },
+    {
+      "name": "status/headers/bytes agree 32/HEAD",
+      "passed": true
+    },
+    {
+      "name": "body closes once 33/GET",
+      "passed": true
+    },
+    {
+      "name": "body closes once 33/GET",
+      "passed": true
+    },
+    {
+      "name": "body closes once 33/GET",
+      "passed": true
+    },
+    {
+      "name": "status/headers/bytes agree 33/GET",
+      "passed": true
+    },
+    {
+      "name": "body closes once 33/HEAD",
+      "passed": true
+    },
+    {
+      "name": "HEAD emits no chunks 33",
+      "passed": true
+    },
+    {
+      "name": "body closes once 33/HEAD",
+      "passed": true
+    },
+    {
+      "name": "HEAD emits no chunks 33",
+      "passed": true
+    },
+    {
+      "name": "body closes once 33/HEAD",
+      "passed": true
+    },
+    {
+      "name": "HEAD emits no chunks 33",
+      "passed": true
+    },
+    {
+      "name": "status/headers/bytes agree 33/HEAD",
+      "passed": true
+    },
+    {
+      "name": "body closes once 34/GET",
+      "passed": true
+    },
+    {
+      "name": "body closes once 34/GET",
+      "passed": true
+    },
+    {
+      "name": "body closes once 34/GET",
+      "passed": true
+    },
+    {
+      "name": "status/headers/bytes agree 34/GET",
+      "passed": true
+    },
+    {
+      "name": "body closes once 34/HEAD",
+      "passed": true
+    },
+    {
+      "name": "HEAD emits no chunks 34",
+      "passed": true
+    },
+    {
+      "name": "body closes once 34/HEAD",
+      "passed": true
+    },
+    {
+      "name": "HEAD emits no chunks 34",
+      "passed": true
+    },
+    {
+      "name": "body closes once 34/HEAD",
+      "passed": true
+    },
+    {
+      "name": "HEAD emits no chunks 34",
+      "passed": true
+    },
+    {
+      "name": "status/headers/bytes agree 34/HEAD",
+      "passed": true
+    },
+    {
+      "name": "body closes once 35/GET",
+      "passed": true
+    },
+    {
+      "name": "body closes once 35/GET",
+      "passed": true
+    },
+    {
+      "name": "body closes once 35/GET",
+      "passed": true
+    },
+    {
+      "name": "status/headers/bytes agree 35/GET",
+      "passed": true
+    },
+    {
+      "name": "body closes once 35/HEAD",
+      "passed": true
+    },
+    {
+      "name": "HEAD emits no chunks 35",
+      "passed": true
+    },
+    {
+      "name": "body closes once 35/HEAD",
+      "passed": true
+    },
+    {
+      "name": "HEAD emits no chunks 35",
+      "passed": true
+    },
+    {
+      "name": "body closes once 35/HEAD",
+      "passed": true
+    },
+    {
+      "name": "HEAD emits no chunks 35",
+      "passed": true
+    },
+    {
+      "name": "status/headers/bytes agree 35/HEAD",
+      "passed": true
+    },
+    {
+      "name": "body closes once 36/GET",
+      "passed": true
+    },
+    {
+      "name": "body closes once 36/GET",
+      "passed": true
+    },
+    {
+      "name": "body closes once 36/GET",
+      "passed": true
+    },
+    {
+      "name": "status/headers/bytes agree 36/GET",
+      "passed": true
+    },
+    {
+      "name": "body closes once 36/HEAD",
+      "passed": true
+    },
+    {
+      "name": "HEAD emits no chunks 36",
+      "passed": true
+    },
+    {
+      "name": "body closes once 36/HEAD",
+      "passed": true
+    },
+    {
+      "name": "HEAD emits no chunks 36",
+      "passed": true
+    },
+    {
+      "name": "body closes once 36/HEAD",
+      "passed": true
+    },
+    {
+      "name": "HEAD emits no chunks 36",
+      "passed": true
+    },
+    {
+      "name": "status/headers/bytes agree 36/HEAD",
+      "passed": true
+    },
+    {
+      "name": "body closes once 37/GET",
+      "passed": true
+    },
+    {
+      "name": "body closes once 37/GET",
+      "passed": true
+    },
+    {
+      "name": "body closes once 37/GET",
+      "passed": true
+    },
+    {
+      "name": "status/headers/bytes agree 37/GET",
+      "passed": true
+    },
+    {
+      "name": "body closes once 37/HEAD",
+      "passed": true
+    },
+    {
+      "name": "HEAD emits no chunks 37",
+      "passed": true
+    },
+    {
+      "name": "body closes once 37/HEAD",
+      "passed": true
+    },
+    {
+      "name": "HEAD emits no chunks 37",
+      "passed": true
+    },
+    {
+      "name": "body closes once 37/HEAD",
+      "passed": true
+    },
+    {
+      "name": "HEAD emits no chunks 37",
+      "passed": true
+    },
+    {
+      "name": "status/headers/bytes agree 37/HEAD",
+      "passed": true
+    },
+    {
+      "name": "body closes once 38/GET",
+      "passed": true
+    },
+    {
+      "name": "body closes once 38/GET",
+      "passed": true
+    },
+    {
+      "name": "body closes once 38/GET",
+      "passed": true
+    },
+    {
+      "name": "status/headers/bytes agree 38/GET",
+      "passed": true
+    },
+    {
+      "name": "body closes once 38/HEAD",
+      "passed": true
+    },
+    {
+      "name": "HEAD emits no chunks 38",
+      "passed": true
+    },
+    {
+      "name": "body closes once 38/HEAD",
+      "passed": true
+    },
+    {
+      "name": "HEAD emits no chunks 38",
+      "passed": true
+    },
+    {
+      "name": "body closes once 38/HEAD",
+      "passed": true
+    },
+    {
+      "name": "HEAD emits no chunks 38",
+      "passed": true
+    },
+    {
+      "name": "status/headers/bytes agree 38/HEAD",
+      "passed": true
+    },
+    {
+      "name": "body closes once 39/GET",
+      "passed": true
+    },
+    {
+      "name": "body closes once 39/GET",
+      "passed": true
+    },
+    {
+      "name": "body closes once 39/GET",
+      "passed": true
+    },
+    {
+      "name": "status/headers/bytes agree 39/GET",
+      "passed": true
+    },
+    {
+      "name": "body closes once 39/HEAD",
+      "passed": true
+    },
+    {
+      "name": "HEAD emits no chunks 39",
+      "passed": true
+    },
+    {
+      "name": "body closes once 39/HEAD",
+      "passed": true
+    },
+    {
+      "name": "HEAD emits no chunks 39",
+      "passed": true
+    },
+    {
+      "name": "body closes once 39/HEAD",
+      "passed": true
+    },
+    {
+      "name": "HEAD emits no chunks 39",
+      "passed": true
+    },
+    {
+      "name": "status/headers/bytes agree 39/HEAD",
+      "passed": true
+    },
+    {
+      "name": "body closes once 40/GET",
+      "passed": true
+    },
+    {
+      "name": "body closes once 40/GET",
+      "passed": true
+    },
+    {
+      "name": "body closes once 40/GET",
+      "passed": true
+    },
+    {
+      "name": "status/headers/bytes agree 40/GET",
+      "passed": true
+    },
+    {
+      "name": "body closes once 40/HEAD",
+      "passed": true
+    },
+    {
+      "name": "HEAD emits no chunks 40",
+      "passed": true
+    },
+    {
+      "name": "body closes once 40/HEAD",
+      "passed": true
+    },
+    {
+      "name": "HEAD emits no chunks 40",
+      "passed": true
+    },
+    {
+      "name": "body closes once 40/HEAD",
+      "passed": true
+    },
+    {
+      "name": "HEAD emits no chunks 40",
+      "passed": true
+    },
+    {
+      "name": "status/headers/bytes agree 40/HEAD",
+      "passed": true
+    },
+    {
+      "name": "body closes once 41/GET",
+      "passed": true
+    },
+    {
+      "name": "body closes once 41/GET",
+      "passed": true
+    },
+    {
+      "name": "body closes once 41/GET",
+      "passed": true
+    },
+    {
+      "name": "status/headers/bytes agree 41/GET",
+      "passed": true
+    },
+    {
+      "name": "body closes once 41/HEAD",
+      "passed": true
+    },
+    {
+      "name": "HEAD emits no chunks 41",
+      "passed": true
+    },
+    {
+      "name": "body closes once 41/HEAD",
+      "passed": true
+    },
+    {
+      "name": "HEAD emits no chunks 41",
+      "passed": true
+    },
+    {
+      "name": "body closes once 41/HEAD",
+      "passed": true
+    },
+    {
+      "name": "HEAD emits no chunks 41",
+      "passed": true
+    },
+    {
+      "name": "status/headers/bytes agree 41/HEAD",
+      "passed": true
+    },
+    {
+      "name": "body closes once 42/GET",
+      "passed": true
+    },
+    {
+      "name": "body closes once 42/GET",
+      "passed": true
+    },
+    {
+      "name": "body closes once 42/GET",
+      "passed": true
+    },
+    {
+      "name": "status/headers/bytes agree 42/GET",
+      "passed": true
+    },
+    {
+      "name": "body closes once 42/HEAD",
+      "passed": true
+    },
+    {
+      "name": "HEAD emits no chunks 42",
+      "passed": true
+    },
+    {
+      "name": "body closes once 42/HEAD",
+      "passed": true
+    },
+    {
+      "name": "HEAD emits no chunks 42",
+      "passed": true
+    },
+    {
+      "name": "body closes once 42/HEAD",
+      "passed": true
+    },
+    {
+      "name": "HEAD emits no chunks 42",
+      "passed": true
+    },
+    {
+      "name": "status/headers/bytes agree 42/HEAD",
+      "passed": true
+    },
+    {
+      "name": "body closes once 43/GET",
+      "passed": true
+    },
+    {
+      "name": "body closes once 43/GET",
+      "passed": true
+    },
+    {
+      "name": "body closes once 43/GET",
+      "passed": true
+    },
+    {
+      "name": "status/headers/bytes agree 43/GET",
+      "passed": true
+    },
+    {
+      "name": "body closes once 43/HEAD",
+      "passed": true
+    },
+    {
+      "name": "HEAD emits no chunks 43",
+      "passed": true
+    },
+    {
+      "name": "body closes once 43/HEAD",
+      "passed": true
+    },
+    {
+      "name": "HEAD emits no chunks 43",
+      "passed": true
+    },
+    {
+      "name": "body closes once 43/HEAD",
+      "passed": true
+    },
+    {
+      "name": "HEAD emits no chunks 43",
+      "passed": true
+    },
+    {
+      "name": "status/headers/bytes agree 43/HEAD",
+      "passed": true
+    },
+    {
+      "name": "body closes once 44/GET",
+      "passed": true
+    },
+    {
+      "name": "body closes once 44/GET",
+      "passed": true
+    },
+    {
+      "name": "body closes once 44/GET",
+      "passed": true
+    },
+    {
+      "name": "status/headers/bytes agree 44/GET",
+      "passed": true
+    },
+    {
+      "name": "body closes once 44/HEAD",
+      "passed": true
+    },
+    {
+      "name": "HEAD emits no chunks 44",
+      "passed": true
+    },
+    {
+      "name": "body closes once 44/HEAD",
+      "passed": true
+    },
+    {
+      "name": "HEAD emits no chunks 44",
+      "passed": true
+    },
+    {
+      "name": "body closes once 44/HEAD",
+      "passed": true
+    },
+    {
+      "name": "HEAD emits no chunks 44",
+      "passed": true
+    },
+    {
+      "name": "status/headers/bytes agree 44/HEAD",
+      "passed": true
+    },
+    {
+      "name": "body closes once 45/GET",
+      "passed": true
+    },
+    {
+      "name": "body closes once 45/GET",
+      "passed": true
+    },
+    {
+      "name": "body closes once 45/GET",
+      "passed": true
+    },
+    {
+      "name": "status/headers/bytes agree 45/GET",
+      "passed": true
+    },
+    {
+      "name": "body closes once 45/HEAD",
+      "passed": true
+    },
+    {
+      "name": "HEAD emits no chunks 45",
+      "passed": true
+    },
+    {
+      "name": "body closes once 45/HEAD",
+      "passed": true
+    },
+    {
+      "name": "HEAD emits no chunks 45",
+      "passed": true
+    },
+    {
+      "name": "body closes once 45/HEAD",
+      "passed": true
+    },
+    {
+      "name": "HEAD emits no chunks 45",
+      "passed": true
+    },
+    {
+      "name": "status/headers/bytes agree 45/HEAD",
+      "passed": true
+    },
+    {
+      "name": "body closes once 46/GET",
+      "passed": true
+    },
+    {
+      "name": "body closes once 46/GET",
+      "passed": true
+    },
+    {
+      "name": "body closes once 46/GET",
+      "passed": true
+    },
+    {
+      "name": "status/headers/bytes agree 46/GET",
+      "passed": true
+    },
+    {
+      "name": "body closes once 46/HEAD",
+      "passed": true
+    },
+    {
+      "name": "HEAD emits no chunks 46",
+      "passed": true
+    },
+    {
+      "name": "body closes once 46/HEAD",
+      "passed": true
+    },
+    {
+      "name": "HEAD emits no chunks 46",
+      "passed": true
+    },
+    {
+      "name": "body closes once 46/HEAD",
+      "passed": true
+    },
+    {
+      "name": "HEAD emits no chunks 46",
+      "passed": true
+    },
+    {
+      "name": "status/headers/bytes agree 46/HEAD",
+      "passed": true
+    },
+    {
+      "name": "body closes once 47/GET",
+      "passed": true
+    },
+    {
+      "name": "body closes once 47/GET",
+      "passed": true
+    },
+    {
+      "name": "body closes once 47/GET",
+      "passed": true
+    },
+    {
+      "name": "status/headers/bytes agree 47/GET",
+      "passed": true
+    },
+    {
+      "name": "body closes once 47/HEAD",
+      "passed": true
+    },
+    {
+      "name": "HEAD emits no chunks 47",
+      "passed": true
+    },
+    {
+      "name": "body closes once 47/HEAD",
+      "passed": true
+    },
+    {
+      "name": "HEAD emits no chunks 47",
+      "passed": true
+    },
+    {
+      "name": "body closes once 47/HEAD",
+      "passed": true
+    },
+    {
+      "name": "HEAD emits no chunks 47",
+      "passed": true
+    },
+    {
+      "name": "status/headers/bytes agree 47/HEAD",
+      "passed": true
+    },
+    {
+      "name": "body closes once 48/GET",
+      "passed": true
+    },
+    {
+      "name": "body closes once 48/GET",
+      "passed": true
+    },
+    {
+      "name": "body closes once 48/GET",
+      "passed": true
+    },
+    {
+      "name": "status/headers/bytes agree 48/GET",
+      "passed": true
+    },
+    {
+      "name": "body closes once 48/HEAD",
+      "passed": true
+    },
+    {
+      "name": "HEAD emits no chunks 48",
+      "passed": true
+    },
+    {
+      "name": "body closes once 48/HEAD",
+      "passed": true
+    },
+    {
+      "name": "HEAD emits no chunks 48",
+      "passed": true
+    },
+    {
+      "name": "body closes once 48/HEAD",
+      "passed": true
+    },
+    {
+      "name": "HEAD emits no chunks 48",
+      "passed": true
+    },
+    {
+      "name": "status/headers/bytes agree 48/HEAD",
+      "passed": true
+    },
+    {
+      "name": "body closes once 49/GET",
+      "passed": true
+    },
+    {
+      "name": "body closes once 49/GET",
+      "passed": true
+    },
+    {
+      "name": "body closes once 49/GET",
+      "passed": true
+    },
+    {
+      "name": "status/headers/bytes agree 49/GET",
+      "passed": true
+    },
+    {
+      "name": "body closes once 49/HEAD",
+      "passed": true
+    },
+    {
+      "name": "HEAD emits no chunks 49",
+      "passed": true
+    },
+    {
+      "name": "body closes once 49/HEAD",
+      "passed": true
+    },
+    {
+      "name": "HEAD emits no chunks 49",
+      "passed": true
+    },
+    {
+      "name": "body closes once 49/HEAD",
+      "passed": true
+    },
+    {
+      "name": "HEAD emits no chunks 49",
+      "passed": true
+    },
+    {
+      "name": "status/headers/bytes agree 49/HEAD",
+      "passed": true
+    },
+    {
+      "name": "body closes once 50/GET",
+      "passed": true
+    },
+    {
+      "name": "body closes once 50/GET",
+      "passed": true
+    },
+    {
+      "name": "body closes once 50/GET",
+      "passed": true
+    },
+    {
+      "name": "status/headers/bytes agree 50/GET",
+      "passed": true
+    },
+    {
+      "name": "body closes once 50/HEAD",
+      "passed": true
+    },
+    {
+      "name": "HEAD emits no chunks 50",
+      "passed": true
+    },
+    {
+      "name": "body closes once 50/HEAD",
+      "passed": true
+    },
+    {
+      "name": "HEAD emits no chunks 50",
+      "passed": true
+    },
+    {
+      "name": "body closes once 50/HEAD",
+      "passed": true
+    },
+    {
+      "name": "HEAD emits no chunks 50",
+      "passed": true
+    },
+    {
+      "name": "status/headers/bytes agree 50/HEAD",
+      "passed": true
+    },
+    {
+      "name": "body closes once 51/GET",
+      "passed": true
+    },
+    {
+      "name": "body closes once 51/GET",
+      "passed": true
+    },
+    {
+      "name": "body closes once 51/GET",
+      "passed": true
+    },
+    {
+      "name": "status/headers/bytes agree 51/GET",
+      "passed": true
+    },
+    {
+      "name": "body closes once 51/HEAD",
+      "passed": true
+    },
+    {
+      "name": "HEAD emits no chunks 51",
+      "passed": true
+    },
+    {
+      "name": "body closes once 51/HEAD",
+      "passed": true
+    },
+    {
+      "name": "HEAD emits no chunks 51",
+      "passed": true
+    },
+    {
+      "name": "body closes once 51/HEAD",
+      "passed": true
+    },
+    {
+      "name": "HEAD emits no chunks 51",
+      "passed": true
+    },
+    {
+      "name": "status/headers/bytes agree 51/HEAD",
+      "passed": true
+    },
+    {
+      "name": "body closes once 52/GET",
+      "passed": true
+    },
+    {
+      "name": "body closes once 52/GET",
+      "passed": true
+    },
+    {
+      "name": "body closes once 52/GET",
+      "passed": true
+    },
+    {
+      "name": "status/headers/bytes agree 52/GET",
+      "passed": true
+    },
+    {
+      "name": "body closes once 52/HEAD",
+      "passed": true
+    },
+    {
+      "name": "HEAD emits no chunks 52",
+      "passed": true
+    },
+    {
+      "name": "body closes once 52/HEAD",
+      "passed": true
+    },
+    {
+      "name": "HEAD emits no chunks 52",
+      "passed": true
+    },
+    {
+      "name": "body closes once 52/HEAD",
+      "passed": true
+    },
+    {
+      "name": "HEAD emits no chunks 52",
+      "passed": true
+    },
+    {
+      "name": "status/headers/bytes agree 52/HEAD",
+      "passed": true
+    },
+    {
+      "name": "body closes once 53/GET",
+      "passed": true
+    },
+    {
+      "name": "body closes once 53/GET",
+      "passed": true
+    },
+    {
+      "name": "body closes once 53/GET",
+      "passed": true
+    },
+    {
+      "name": "status/headers/bytes agree 53/GET",
+      "passed": true
+    },
+    {
+      "name": "body closes once 53/HEAD",
+      "passed": true
+    },
+    {
+      "name": "HEAD emits no chunks 53",
+      "passed": true
+    },
+    {
+      "name": "body closes once 53/HEAD",
+      "passed": true
+    },
+    {
+      "name": "HEAD emits no chunks 53",
+      "passed": true
+    },
+    {
+      "name": "body closes once 53/HEAD",
+      "passed": true
+    },
+    {
+      "name": "HEAD emits no chunks 53",
+      "passed": true
+    },
+    {
+      "name": "status/headers/bytes agree 53/HEAD",
+      "passed": true
+    },
+    {
+      "name": "body closes once 54/GET",
+      "passed": true
+    },
+    {
+      "name": "body closes once 54/GET",
+      "passed": true
+    },
+    {
+      "name": "body closes once 54/GET",
+      "passed": true
+    },
+    {
+      "name": "status/headers/bytes agree 54/GET",
+      "passed": true
+    },
+    {
+      "name": "body closes once 54/HEAD",
+      "passed": true
+    },
+    {
+      "name": "HEAD emits no chunks 54",
+      "passed": true
+    },
+    {
+      "name": "body closes once 54/HEAD",
+      "passed": true
+    },
+    {
+      "name": "HEAD emits no chunks 54",
+      "passed": true
+    },
+    {
+      "name": "body closes once 54/HEAD",
+      "passed": true
+    },
+    {
+      "name": "HEAD emits no chunks 54",
+      "passed": true
+    },
+    {
+      "name": "status/headers/bytes agree 54/HEAD",
+      "passed": true
+    },
+    {
+      "name": "body closes once 55/GET",
+      "passed": true
+    },
+    {
+      "name": "body closes once 55/GET",
+      "passed": true
+    },
+    {
+      "name": "body closes once 55/GET",
+      "passed": true
+    },
+    {
+      "name": "status/headers/bytes agree 55/GET",
+      "passed": true
+    },
+    {
+      "name": "body closes once 55/HEAD",
+      "passed": true
+    },
+    {
+      "name": "HEAD emits no chunks 55",
+      "passed": true
+    },
+    {
+      "name": "body closes once 55/HEAD",
+      "passed": true
+    },
+    {
+      "name": "HEAD emits no chunks 55",
+      "passed": true
+    },
+    {
+      "name": "body closes once 55/HEAD",
+      "passed": true
+    },
+    {
+      "name": "HEAD emits no chunks 55",
+      "passed": true
+    },
+    {
+      "name": "status/headers/bytes agree 55/HEAD",
+      "passed": true
+    },
+    {
+      "name": "body closes once 56/GET",
+      "passed": true
+    },
+    {
+      "name": "body closes once 56/GET",
+      "passed": true
+    },
+    {
+      "name": "body closes once 56/GET",
+      "passed": true
+    },
+    {
+      "name": "status/headers/bytes agree 56/GET",
+      "passed": true
+    },
+    {
+      "name": "body closes once 56/HEAD",
+      "passed": true
+    },
+    {
+      "name": "HEAD emits no chunks 56",
+      "passed": true
+    },
+    {
+      "name": "body closes once 56/HEAD",
+      "passed": true
+    },
+    {
+      "name": "HEAD emits no chunks 56",
+      "passed": true
+    },
+    {
+      "name": "body closes once 56/HEAD",
+      "passed": true
+    },
+    {
+      "name": "HEAD emits no chunks 56",
+      "passed": true
+    },
+    {
+      "name": "status/headers/bytes agree 56/HEAD",
+      "passed": true
+    },
+    {
+      "name": "body closes once 57/GET",
+      "passed": true
+    },
+    {
+      "name": "body closes once 57/GET",
+      "passed": true
+    },
+    {
+      "name": "body closes once 57/GET",
+      "passed": true
+    },
+    {
+      "name": "status/headers/bytes agree 57/GET",
+      "passed": true
+    },
+    {
+      "name": "body closes once 57/HEAD",
+      "passed": true
+    },
+    {
+      "name": "HEAD emits no chunks 57",
+      "passed": true
+    },
+    {
+      "name": "body closes once 57/HEAD",
+      "passed": true
+    },
+    {
+      "name": "HEAD emits no chunks 57",
+      "passed": true
+    },
+    {
+      "name": "body closes once 57/HEAD",
+      "passed": true
+    },
+    {
+      "name": "HEAD emits no chunks 57",
+      "passed": true
+    },
+    {
+      "name": "status/headers/bytes agree 57/HEAD",
+      "passed": true
+    },
+    {
+      "name": "body closes once 58/GET",
+      "passed": true
+    },
+    {
+      "name": "body closes once 58/GET",
+      "passed": true
+    },
+    {
+      "name": "body closes once 58/GET",
+      "passed": true
+    },
+    {
+      "name": "status/headers/bytes agree 58/GET",
+      "passed": true
+    },
+    {
+      "name": "body closes once 58/HEAD",
+      "passed": true
+    },
+    {
+      "name": "HEAD emits no chunks 58",
+      "passed": true
+    },
+    {
+      "name": "body closes once 58/HEAD",
+      "passed": true
+    },
+    {
+      "name": "HEAD emits no chunks 58",
+      "passed": true
+    },
+    {
+      "name": "body closes once 58/HEAD",
+      "passed": true
+    },
+    {
+      "name": "HEAD emits no chunks 58",
+      "passed": true
+    },
+    {
+      "name": "status/headers/bytes agree 58/HEAD",
+      "passed": true
+    },
+    {
+      "name": "body closes once 59/GET",
+      "passed": true
+    },
+    {
+      "name": "body closes once 59/GET",
+      "passed": true
+    },
+    {
+      "name": "body closes once 59/GET",
+      "passed": true
+    },
+    {
+      "name": "status/headers/bytes agree 59/GET",
+      "passed": true
+    },
+    {
+      "name": "body closes once 59/HEAD",
+      "passed": true
+    },
+    {
+      "name": "HEAD emits no chunks 59",
+      "passed": true
+    },
+    {
+      "name": "body closes once 59/HEAD",
+      "passed": true
+    },
+    {
+      "name": "HEAD emits no chunks 59",
+      "passed": true
+    },
+    {
+      "name": "body closes once 59/HEAD",
+      "passed": true
+    },
+    {
+      "name": "HEAD emits no chunks 59",
+      "passed": true
+    },
+    {
+      "name": "status/headers/bytes agree 59/HEAD",
+      "passed": true
+    },
+    {
+      "name": "body closes once 60/GET",
+      "passed": true
+    },
+    {
+      "name": "body closes once 60/GET",
+      "passed": true
+    },
+    {
+      "name": "body closes once 60/GET",
+      "passed": true
+    },
+    {
+      "name": "status/headers/bytes agree 60/GET",
+      "passed": true
+    },
+    {
+      "name": "body closes once 60/HEAD",
+      "passed": true
+    },
+    {
+      "name": "HEAD emits no chunks 60",
+      "passed": true
+    },
+    {
+      "name": "body closes once 60/HEAD",
+      "passed": true
+    },
+    {
+      "name": "HEAD emits no chunks 60",
+      "passed": true
+    },
+    {
+      "name": "body closes once 60/HEAD",
+      "passed": true
+    },
+    {
+      "name": "HEAD emits no chunks 60",
+      "passed": true
+    },
+    {
+      "name": "status/headers/bytes agree 60/HEAD",
+      "passed": true
+    },
+    {
+      "name": "body closes once 61/GET",
+      "passed": true
+    },
+    {
+      "name": "body closes once 61/GET",
+      "passed": true
+    },
+    {
+      "name": "body closes once 61/GET",
+      "passed": true
+    },
+    {
+      "name": "status/headers/bytes agree 61/GET",
+      "passed": true
+    },
+    {
+      "name": "body closes once 61/HEAD",
+      "passed": true
+    },
+    {
+      "name": "HEAD emits no chunks 61",
+      "passed": true
+    },
+    {
+      "name": "body closes once 61/HEAD",
+      "passed": true
+    },
+    {
+      "name": "HEAD emits no chunks 61",
+      "passed": true
+    },
+    {
+      "name": "body closes once 61/HEAD",
+      "passed": true
+    },
+    {
+      "name": "HEAD emits no chunks 61",
+      "passed": true
+    },
+    {
+      "name": "status/headers/bytes agree 61/HEAD",
+      "passed": true
+    },
+    {
+      "name": "body closes once 62/GET",
+      "passed": true
+    },
+    {
+      "name": "body closes once 62/GET",
+      "passed": true
+    },
+    {
+      "name": "body closes once 62/GET",
+      "passed": true
+    },
+    {
+      "name": "status/headers/bytes agree 62/GET",
+      "passed": true
+    },
+    {
+      "name": "body closes once 62/HEAD",
+      "passed": true
+    },
+    {
+      "name": "HEAD emits no chunks 62",
+      "passed": true
+    },
+    {
+      "name": "body closes once 62/HEAD",
+      "passed": true
+    },
+    {
+      "name": "HEAD emits no chunks 62",
+      "passed": true
+    },
+    {
+      "name": "body closes once 62/HEAD",
+      "passed": true
+    },
+    {
+      "name": "HEAD emits no chunks 62",
+      "passed": true
+    },
+    {
+      "name": "status/headers/bytes agree 62/HEAD",
+      "passed": true
+    },
+    {
+      "name": "body closes once 63/GET",
+      "passed": true
+    },
+    {
+      "name": "body closes once 63/GET",
+      "passed": true
+    },
+    {
+      "name": "body closes once 63/GET",
+      "passed": true
+    },
+    {
+      "name": "status/headers/bytes agree 63/GET",
+      "passed": true
+    },
+    {
+      "name": "body closes once 63/HEAD",
+      "passed": true
+    },
+    {
+      "name": "HEAD emits no chunks 63",
+      "passed": true
+    },
+    {
+      "name": "body closes once 63/HEAD",
+      "passed": true
+    },
+    {
+      "name": "HEAD emits no chunks 63",
+      "passed": true
+    },
+    {
+      "name": "body closes once 63/HEAD",
+      "passed": true
+    },
+    {
+      "name": "HEAD emits no chunks 63",
+      "passed": true
+    },
+    {
+      "name": "status/headers/bytes agree 63/HEAD",
+      "passed": true
+    },
+    {
+      "name": "routing agrees GET /missing",
+      "passed": true
+    },
+    {
+      "name": "routing status GET /missing",
+      "passed": true
+    },
+    {
+      "name": "routing agrees HEAD /missing",
+      "passed": true
+    },
+    {
+      "name": "routing status HEAD /missing",
+      "passed": true
+    },
+    {
+      "name": "routing agrees POST /page",
+      "passed": true
+    },
+    {
+      "name": "routing status POST /page",
+      "passed": true
+    },
+    {
+      "name": "Rack fallback 0",
+      "passed": true
+    },
+    {
+      "name": "Rack fallback 1",
+      "passed": true
+    },
+    {
+      "name": "Rack fallback 2",
+      "passed": true
+    },
+    {
+      "name": "Rack fallback 3",
+      "passed": true
+    },
+    {
+      "name": "Rack preserves conversions and snapshots across its two kernel calls",
+      "passed": true
+    },
+    {
+      "name": "Rack observes changed String operator on the page route",
+      "passed": true
+    },
+    {
+      "name": "Rack preserves private operator error from the rendering kernel",
+      "passed": true
+    },
+    {
+      "name": "Rack works after fallback exceptions and compaction",
+      "passed": true
+    }
+  ],
+  "count": 718
+}

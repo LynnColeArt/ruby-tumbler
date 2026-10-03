@@ -20,11 +20,11 @@ module TumblerRack
     end
   end
 
-  # Ruby owns routing, headers, and body lifetime. Only three plain kernel
-  # methods are compiled; this is integration evidence, not a Rack compiler.
+  # Ruby owns routing and body lifetime. The graph variant also compiles
+  # response headers and arrays; this is a bounded integration fixture.
   class App
-    def initialize(kernels, manual: false)
-      @kernels, @manual = kernels, manual
+    def initialize(kernels, manual: false, calls: false, graph: false)
+      @kernels, @manual, @calls, @graph = kernels, manual, calls, graph
     end
 
     def call(env)
@@ -41,6 +41,12 @@ module TumblerRack
         length = head ? title.bytesize + text.bytesize + 16 : page.bytesize
         budget = length * 2
         cost = budget > 4096 ? budget + 128 : budget + 32
+      elsif @graph
+        response = head ? @kernels.response_rack_head(title, text) : @kernels.response_rack_get(title, text)
+        response[2] = Body.new(response[2], env['tumbler.close_log'])
+        return response
+      elsif @calls
+        page, length, cost = head ? @kernels.response_head(title, text) : @kernels.response_get(title, text)
       else
         cost = @kernels.response_cost(title, text)
         if head
@@ -62,8 +68,10 @@ module TumblerRack
     end
   end
 
-  def self.original_kernels
+  def self.original_kernels(calls: false)
     source = File.expand_path('request_kernels.rb', __dir__)
-    Object.new.extend(Module.new { module_eval(File.read(source), source) })
+    text = File.read(source)
+    text += "\n" + File.read(File.expand_path('request_calls.rb', __dir__)) if calls
+    Object.new.extend(Module.new { module_eval(text, source) })
   end
 end

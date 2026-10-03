@@ -7,14 +7,20 @@ require 'etc'
 gem 'rack', '3.2.7'
 require 'rack'
 require_relative '../experiments/rack_fixture'
-require File.expand_path('tumbler_native.so', ARGV.fetch(0))
 implementation, scenario = ARGV.fetch(1), ARGV.fetch(2)
+fusion_comparison = ARGV[4] == 'call_fusion'
+directory = ARGV.fetch(0)
+directory = File.join(directory, %w[native_calls native_graph].include?(implementation) ? 'fused' : 'generic') if fusion_comparison
+require File.expand_path('tumbler_native.so', directory)
 iterations = Integer(ARGV.fetch(3, '50000'))
 profile_iterations = 1000
 size = scenario.split('_').last
 title, text = size == 'small' ? %w[pre payload] : ['p' * 128, 'v' * 1024]
-app = TumblerRack::App.new(implementation == 'native' ? TumblerNative : TumblerRack.original_kernels,
-                          manual: implementation == 'manual')
+graph = %w[ruby_graph native_graph native_generic_graph].include?(implementation)
+calls = graph || %w[ruby_calls native_calls native_generic_calls].include?(implementation)
+native = %w[native native_calls native_generic_calls native_graph native_generic_graph].include?(implementation)
+app = TumblerRack::App.new(native ? TumblerNative : TumblerRack.original_kernels(calls: calls),
+                          manual: implementation == 'manual', calls: calls && !graph, graph: graph)
 base_env = { 'SCRIPT_NAME' => '', 'PATH_INFO' => '/page', 'QUERY_STRING' => '',
              'SERVER_NAME' => 'example.test', 'SERVER_PORT' => '80', 'SERVER_PROTOCOL' => 'HTTP/1.1',
              'rack.url_scheme' => 'http', 'rack.errors' => $stderr }
@@ -103,16 +109,16 @@ ObjectSpace.trace_object_allocations_clear
 GC.start
 puts JSON.generate({
   schema_version: 1, recorded_at: Time.now.utc.iso8601,
-  implementation: implementation, scenario: scenario, workload: 'rack_request',
+  implementation: implementation, scenario: scenario, workload: fusion_comparison ? 'rack_call_fusion' : 'rack_request',
   runtime: RUBY_DESCRIPTION, rack: Gem.loaded_specs.fetch('rack').version.to_s,
   yjit_enabled: RubyVM::YJIT.enabled?, zjit_enabled: RubyVM::ZJIT.enabled?,
   environment: { kernel: Etc.uname, cpu_model: File.read('/proc/cpuinfo')[/^model name\s*:\s*(.+)$/, 1] },
-  configuration: { iterations: iterations, warmup: 1000, profile_iterations: profile_iterations,
+  configuration: { response_graph: graph, iterations: iterations, warmup: 1000, profile_iterations: profile_iterations,
                    concurrency: 1, transport: 'in_process', fresh_input_wrappers: true,
                    input_bytes: [title.bytesize, text.bytesize], output_bytes: page_length,
                    checksum_per_get: get_token, checksum_per_head: head_token,
                    latency_timing: 'every request; includes input preparation and response consumption',
-                   compiler_manifest: JSON.parse(File.read(File.join(ARGV.fetch(0), 'manifest.json'))) },
+                   compiler_manifest: JSON.parse(File.read(File.join(directory, 'manifest.json'))) },
   checksum: checksum,
   metrics: { wall_ns: wall, cpu_ns: cpu, gc_time_ns: gc_time,
              gc_count: stats_after[:count] - stats_before[:count],

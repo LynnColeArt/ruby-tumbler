@@ -10,6 +10,7 @@ require_relative "integer_fast_path"
 require_relative "string_concat"
 require_relative "deferred_strings"
 require_relative "scalar_strings"
+require_relative "call_fusion"
 
 module Tumbler
   class Unsupported < StandardError; end
@@ -75,6 +76,18 @@ module Tumbler
       when Prism::LocalVariableReadNode
         reject(node, "outer lexical locals are not supported") unless node.depth.zero?
         { op: "read", name: node.name.to_s }
+      when Prism::SelfNode
+        { op: 'self' }
+      when Prism::ArrayNode
+        reject(node, 'array literals are limited to 16 elements') if node.elements.length > 16
+        { op: 'array', values: node.elements.map { |element| expression(element) } }
+      when Prism::HashNode
+        reject(node, 'hash literals are limited to 16 pairs') if node.elements.length > 16
+        pairs = node.elements.map do |element|
+          reject(element, 'hash splats are not supported') unless element.is_a?(Prism::AssocNode)
+          [expression(element.key), expression(element.value)]
+        end
+        { op: 'hash', pairs: pairs }
       when Prism::LocalVariableWriteNode
         reject(node, "outer lexical locals are not supported") unless node.depth.zero?
         { op: "write", name: node.name.to_s, value: expression(node.value) }
@@ -84,16 +97,21 @@ module Tumbler
         expression(node.body)
       when Prism::CallNode
         arguments = node.arguments&.arguments || []
-        unless node.receiver && !node.block && !node.safe_navigation?
-          reject(node, "only explicit binary operators and zero-argument bytesize sends are supported")
-        end
-        if node.name == :bytesize && arguments.empty?
+        reject(node, 'blocks and safe navigation are not supported') if node.block || node.safe_navigation?
+        if (!node.receiver || node.receiver.is_a?(Prism::SelfNode)) && /\A[a-z_]\w*\z/.match?(node.name.to_s)
+          reject(node, 'bare zero-argument calls require parentheses in this experiment') if node.variable_call?
+          reject(node, 'frame-dependent calls are not supported') if %i[binding eval __method__ __callee__ caller caller_locations local_variables require_relative].include?(node.name)
+          reject(node, 'calls are limited to 16 arguments') if arguments.length > 16
+          { op: 'call', name: node.name.to_s, arguments: arguments.map { |argument| expression(argument) } }
+        elsif node.name == :bytesize && arguments.empty? && node.receiver
           { op: "bytesize", receiver: expression(node.receiver) }
+        elsif node.name == :to_s && arguments.empty? && node.receiver
+          { op: 'to_s', receiver: expression(node.receiver) }
         elsif OPERATORS.include?(node.name) && arguments.length == 1
           { op: "send", operator: node.name.to_s,
             receiver: expression(node.receiver), argument: expression(arguments.first) }
         else
-          reject(node, "only explicit binary operators and zero-argument bytesize sends are supported")
+          reject(node, 'only same-receiver calls, binary operators, and zero-argument bytesize/to_s sends are supported')
         end
       when Prism::IfNode
         { op: "if", condition: expression(node.predicate),
@@ -141,14 +159,27 @@ module Tumbler
   class LLVM
     attr_reader :slot_count
 
-    def initialize(method, index)
+    def initialize(method, index, call_ids = {})
       @method, @index = method, index
+      @call_ids = call_ids
       @slots = method[:locals].each_with_index.to_h
       @slot_count = @slots.length
+      if self_used?(method[:body])
+        @self_slot = @slot_count
+        @slot_count += 1
+      end
       @free_slots = []
       @serial = 0
       @lines = []
       @constants = []
+    end
+
+    def self_used?(value)
+      case value
+      when Hash then %w[self call].include?(value[:op]) || value.values.any? { |child| self_used?(child) }
+      when Array then value.any? { |child| self_used?(child) }
+      else false
+      end
     end
 
     def temp
@@ -242,6 +273,23 @@ module Tumbler
       when "read"
         # Copy: RHS evaluation may mutate the local after its receiver was evaluated.
         store(allocate, load(@slots.fetch(node[:name])))
+      when 'self'
+        store(allocate, load(@self_slot))
+      when 'call', 'array', 'hash'
+        children = node[:op] == 'call' ? node[:arguments] : node[:op] == 'hash' ? node[:pairs].flatten(1) : node[:values]
+        arguments = children.map { |argument| expression(argument) }
+        name = "@arguments_#{@index}_#{@constants.length}"
+        @constants << "#{name} = private constant [#{[arguments.length, 1].max} x i32] [#{(arguments.empty? ? [0] : arguments).map { |slot| "i32 #{slot}" }.join(', ')}]"
+        call = node[:op] == 'call' ? "i64 #{load(@self_slot)}, i32 #{@call_ids.fetch(node[:name])}, " : ''
+        result = helper(node[:op] == 'call' ? 'tumbler_call' : node[:op] == 'hash' ? 'tumbler_hash' : 'tumbler_array',
+                        "#{call}ptr %slots, i32 #{arguments.length}, ptr #{name}")
+        arguments.each { |argument| release(argument) }
+        result
+      when 'to_s'
+        receiver = expression(node[:receiver])
+        result = helper('tumbler_to_s', "i64 #{load(receiver)}")
+        release(receiver)
+        result
       when "write"
         value = expression(node[:value])
         store(@slots.fetch(node[:name]), load(value))
@@ -304,9 +352,10 @@ module Tumbler
 
     def compile
       block("entry")
+      store(@self_slot, '%self') if @self_slot
       result = expression(@method[:body])
       emit "ret i64 #{load(result)}"
-      @constants.join("\n") + "\ndefine hidden i64 @tumbler_body_#{@index}(ptr %slots) {\n#{@lines.join("\n")}\n}\n"
+      @constants.join("\n") + "\ndefine hidden i64 @tumbler_body_#{@index}(ptr %slots, i64 %self) {\n#{@lines.join("\n")}\n}\n"
     end
   end
 
@@ -321,6 +370,10 @@ module Tumbler
       declare i32 @tumbler_truthy(i64)
       declare i64 @tumbler_send(i64, i64, i32)
       declare i64 @tumbler_bytesize(i64)
+      declare i64 @tumbler_call(i64, i32, ptr, i32, ptr)
+      declare i64 @tumbler_array(ptr, i32, ptr)
+      declare i64 @tumbler_hash(ptr, i32, ptr)
+      declare i64 @tumbler_to_s(i64)
       declare void @tumbler_safepoint()
       declare i64 @tumbler_immediate(i64, i32)
       declare {i64, i1} @llvm.sadd.with.overflow.i64(i64, i64)
@@ -334,6 +387,34 @@ module Tumbler
       output
     end
 
+    def native_lookup_bridge(enabled)
+      return { available: false, reason: 'no fused methods' } unless enabled
+      library = File.realpath(File.join(RbConfig::CONFIG.fetch('libdir'), RbConfig::CONFIG.fetch('LIBRUBY_SO')))
+      symbols = command('nm', library)
+      offsets = %w[rb_method_entry rb_method_boundp].to_h do |name|
+        match = /^([0-9a-f]+) [Tt] #{name}$/.match(symbols)
+        raise Unsupported, "runtime has no #{name} symbol" unless match
+        [name, match[1].to_i(16)]
+      end
+      id = /Build ID: ([0-9a-f]+)/.match(command('readelf', '-n', library))&.[](1)
+      raise Unsupported, 'runtime has no ELF build ID' unless id && id.length == 40
+      expected = ENV.fetch('TUMBLER_LOOKUP_BUILD_ID_FOR_TEST', id)
+      raise Unsupported, 'lookup build ID must be 40 hexadecimal digits' unless /\A[0-9a-f]{40}\z/.match?(expected)
+      { available: true, library_sha256: Digest::SHA256.file(library).hexdigest,
+        build_id: id, expected_build_id: expected, offsets: offsets }
+    rescue Unsupported, Errno::ENOENT => error
+      { available: false, reason: error.message }
+    end
+
+    def call_names(value)
+      case value
+      when Hash
+        (value[:op] == 'call' ? [value[:name]] : []) + value.values.flat_map { |child| call_names(child) }
+      when Array then value.flat_map { |child| call_names(child) }
+      else []
+      end
+    end
+
     def compile(source, output_dir)
       unless RUBY_ENGINE == "ruby" && RUBY_VERSION == "4.0.7" && [0].pack("J").bytesize == 8
         raise Unsupported, "native experiment requires 64-bit CRuby 4.0.7"
@@ -342,19 +423,24 @@ module Tumbler
       methods = frontend.compile
       out = File.expand_path(output_dir)
       FileUtils.mkdir_p(out)
-      generators = methods.each_with_index.map { |method, index| LLVM.new(method, index) }
+      names = (methods.map { |method| method[:name] } + call_names(methods)).uniq
+      call_ids = names.each_with_index.to_h
+      generators = methods.each_with_index.map { |method, index| LLVM.new(method, index, call_ids) }
       fast_paths = methods.each_with_index.map { |method, index| IntegerFastPath.new(method, index) }
       string_paths = methods.map { |method| StringConcat.new(method) }
       deferred_paths = methods.map { |method| DeferredStrings.new(method) }
       scalar_paths = methods.each_with_index.map do |method, index|
         ScalarStrings.new(method, index) unless deferred_paths[index].eligible?
       end
+      fused_paths = methods.each_with_index.map { |method, index| CallFusion.new(method, index, methods) }
+      bridge = native_lookup_bridge(fused_paths.any?(&:eligible?))
       llvm = DECLARATIONS + generators.map(&:compile).join("\n") + fast_paths.map(&:compile).join("\n")
       File.write(File.join(out, "methods.ll"), llvm)
       File.write(File.join(out, "ruby-ir.json"), JSON.pretty_generate({ schema_version: 1,
         literals: frontend.literals, methods: methods,
         deferred_strings: deferred_paths.filter_map(&:report),
-        scalar_strings: scalar_paths.compact.filter_map(&:report) }) + "\n")
+        scalar_strings: scalar_paths.compact.filter_map(&:report),
+        call_fusion: fused_paths.filter_map(&:report) }, max_nesting: false) + "\n")
       wrappers = methods.each_with_index.map do |method, index|
         param_slots = method[:parameters].map { |name| method[:locals].index(name) }
         fast_entry = if fast_paths[index].eligible?
@@ -371,10 +457,12 @@ module Tumbler
         end
         <<~C
           #{scalar_paths[index]&.definition}
-          extern VALUE tumbler_body_#{index}(VALUE *slots);
+          #{fused_paths[index].definition}
+          extern VALUE tumbler_body_#{index}(VALUE *slots, VALUE self);
           #{fast_paths[index].eligible? ? "extern int tumbler_fast_body_#{index}(long *arguments, VALUE *result);" : ''}
           static VALUE entry_#{index}(int argc, VALUE *argv, VALUE self) {
             rb_check_arity(argc, #{method[:parameters].length}, #{method[:parameters].length});
+            #{fused_paths[index].entry}
             #{string_paths[index].entry}
             #{fast_entry}
             #{deferred_paths[index].entry}
@@ -382,14 +470,14 @@ module Tumbler
             VALUE slots[#{[generators[index].slot_count, 1].max}];
             static const size_t param_slots[] = {#{param_slots.empty? ? '0' : param_slots.join(', ')}};
             struct tumbler_frame frame = {slots, #{generators[index].slot_count}, 0,
-              argv, argc, param_slots, tumbler_body_#{index}};
+              argv, argc, param_slots, tumbler_body_#{index}, self};
             for (size_t i = 0; i < frame.count; ++i) slots[i] = Qnil;
             return rb_ensure(tumbler_execute, (VALUE)&frame, tumbler_cleanup, (VALUE)&frame);
           }
         C
       end.join("\n")
       definitions = methods.each_with_index.map do |method, index|
-        "rb_define_singleton_method(mod, #{method[:name].to_json}, entry_#{index}, -1);"
+        "rb_define_singleton_method(mod, #{method[:name].to_json}, entry_#{index}, -1);\ntumbler_capture_method(mod, #{index});"
       end.join("\n")
       pool_initializers = frontend.literals.each_with_index.map do |literal, index|
         # Fixed-width octal escapes preserve arbitrary source bytes without C escapes.
@@ -403,7 +491,22 @@ module Tumbler
         C
       end.join("\n")
       runtime = File.read(File.expand_path("../runtime/native.c", __dir__))
-      runtime = "#include <ruby.h>\n#define TUMBLER_LITERAL_COUNT #{[frontend.literals.length, 1].max}\nstatic VALUE literal_values[TUMBLER_LITERAL_COUNT];\n" + runtime
+      runtime += File.read(File.expand_path('../runtime/method_lookup.c', __dir__))
+      build_id = bridge.fetch(:expected_build_id, '00' * 20).scan(/../).map { |byte| "0x#{byte}" }.join(', ')
+      runtime = <<~C + runtime
+        #ifndef _GNU_SOURCE
+        #define _GNU_SOURCE
+        #endif
+        #include <ruby.h>
+        #define TUMBLER_LITERAL_COUNT #{[frontend.literals.length, 1].max}
+        #define TUMBLER_METHOD_COUNT #{methods.length}
+        #define TUMBLER_CALL_COUNT #{[names.length, 1].max}
+        #define TUMBLER_LOOKUP_ENABLED #{bridge[:available] ? 1 : 0}
+        #define TUMBLER_LOOKUP_OFFSET #{bridge.dig(:offsets, 'rb_method_entry') || 0}UL
+        #define TUMBLER_LOOKUP_ANCHOR #{bridge.dig(:offsets, 'rb_method_boundp') || 0}UL
+        static const unsigned char tumbler_expected_build_id[] = {#{build_id}};
+        static VALUE literal_values[TUMBLER_LITERAL_COUNT];
+      C
       File.write(File.join(out, "runtime.c"), runtime + wrappers + <<~C)
         RUBY_FUNC_EXPORTED void Init_tumbler_native(void) {
           tumbler_init_operators();
@@ -413,6 +516,8 @@ module Tumbler
           }
           #{pool_initializers}
           VALUE mod = rb_define_module("TumblerNative");
+          #{names.each_with_index.map { |name, index| "tumbler_method_ids[#{index}] = rb_intern(#{name.to_json});" }.join("\n")}
+          tumbler_init_lookup(mod);
           #{definitions}
         }
       C
@@ -435,6 +540,15 @@ module Tumbler
         end,
         string_literals: frontend.literals.length,
         literal_metadata_cache: ENV['TUMBLER_DISABLE_LITERAL_CACHE'] != '1',
+        native_lookup_bridge: bridge,
+        call_fusion_paths: fused_paths.filter_map do |path|
+          report = path.report
+          { name: report[:name], result_type: report[:result_type], calls: report[:calls].length,
+            method_dependencies: report[:method_dependencies], virtual_constructions: report[:constructions].length,
+            distinct_construction_checks: report[:distinct_construction_checks],
+            original_queries: report[:original_queries], distinct_lengths: report[:distinct_lengths],
+            uses_decimal: report[:uses_decimal] } if report
+        end,
         scalar_string_paths: scalar_paths.compact.filter_map do |path|
           report = path.report
           { name: report[:name], queries: report[:queries].length,
