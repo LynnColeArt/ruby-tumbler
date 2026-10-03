@@ -12,6 +12,7 @@ Earlier [guarded call fusion](docs/call-fusion.md) shares virtual String facts a
 
 ## Start here
 
+- [External Rails baseline](docs/rails-baseline.md): an unchanged, pinned Rails 8.1.2 store passes ordinary CRuby functionality checks on Ruby 3.4.7 and 4.0.7. Request CPU/allocation/memory profiles expose real framework costs; Tumbler accepts only five empty isolated actions and compiles no useful work from it yet.
 - [Inferred signatures and unboxed calls](docs/typed-calls.md): specialize primitive callees, propagate return types, preserve guards/fallback, and measure CPU/code-size tradeoffs.
 - [Derived byte views](docs/derived-byte-views.md): allocation-free byte windows, whole-loop range proofs, SIMD, shared reductions, and backend layout/retention controls.
 - [Architecture](docs/architecture.md): compilation boundaries, dynamic Ruby, memory, and deployment.

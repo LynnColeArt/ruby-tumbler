@@ -1,5 +1,12 @@
 # CRuby baseline
 
+The [external Rails baseline](../docs/rails-baseline.md) uses a pinned, unchanged
+Rails 8.1.2 store app and its original lockfile. See
+[the fixture commands](../experiments/rails/README.md) for local Docker setup,
+ordinary CRuby functionality checks, a balanced Ruby/JIT matrix, and separate
+CPU/allocation profiles. It measures sequential in-process Rails requests in the
+test environment; it is not Tumbler compilation or production server throughput.
+
 These micro-workloads establish a measurement tool. They do not measure Tumbler, Rails compatibility, or a compiler speedup.
 
 ```sh

@@ -1,0 +1,7 @@
+{
+  "repository": "https://github.com/mfmfuyu/store",
+  "commit": "32aa59370d4dd010ee2a5e21beea12adfc2bc9c4",
+  "license": "MIT",
+  "declared_ruby": "3.4.7",
+  "rails": "8.1.2"
+}

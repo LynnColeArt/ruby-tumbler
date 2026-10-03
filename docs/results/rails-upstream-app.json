@@ -1,0 +1,14 @@
+{
+  "app": {
+    "repository": "https://github.com/mfmfuyu/store",
+    "commit": "32aa59370d4dd010ee2a5e21beea12adfc2bc9c4",
+    "license": "MIT",
+    "declared_ruby": "3.4.7",
+    "rails": "8.1.2"
+  },
+  "image": "sha256:b8d860151107797ae92192468849b4508011e68236162828abaeb5fdffa511d2",
+  "exit_code": 0,
+  "summary": "12 runs, 48 assertions, 0 failures, 0 errors, 0 skips",
+  "stdout": "\nRun options: --seed 17097\n\n# Running:\n\n............\n\nFinished in 0.743539s, 16.1390 runs/s, 64.5561 assertions/s.\n12 runs, 48 assertions, 0 failures, 0 errors, 0 skips\n",
+  "stderr": "`/` is not writable.\nBundler will use `/tmp/bundler20261003-8-6uf18q8' as your home directory temporarily.\n`/` is not writable.\nBundler will use `/tmp/bundler20261003-1-dcv7fb1' as your home directory temporarily.\n"
+}

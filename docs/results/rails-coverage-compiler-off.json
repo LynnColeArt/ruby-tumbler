@@ -1,0 +1,318 @@
+{
+  "schema_version": 1,
+  "app": {
+    "repository": "https://github.com/mfmfuyu/store",
+    "commit": "32aa59370d4dd010ee2a5e21beea12adfc2bc9c4",
+    "license": "MIT",
+    "declared_ruby": "3.4.7",
+    "rails": "8.1.2"
+  },
+  "image": "sha256:aeeb70b16a379d119ac15c63aa097e41b3b2c63f1fe27d4235f5470ae53d569e",
+  "lock_sha256": "a8aad56caf8e887e28b9ddd24f1b274d8a07df30e84ffe4b0e24972c735ee7f2",
+  "probe_sha256": "bb6c1d732df849c5d385a8473b60c9069e8f3e24e7c1c06919bd790c0ad3598a",
+  "host": {
+    "kernel": "7.0.0-38-generic",
+    "architecture": "x86_64",
+    "cpu": "AMD Ryzen 5 5600X 6-Core Processor",
+    "cpu_pinned": false
+  },
+  "samples": [
+    {
+      "ruby": "ruby 4.0.7 (2026-09-15 revision 229531a6cf) +PRISM [x86_64-linux-musl]",
+      "prism": "1.8.1",
+      "files": [
+        {
+          "path": "app/channels/application_cable/connection.rb",
+          "accepted": false,
+          "reason": "app/channels/application_cable/connection.rb:1: only plain method definitions at top level are supported (module_node)"
+        },
+        {
+          "path": "app/controllers/application_controller.rb",
+          "accepted": false,
+          "reason": "app/controllers/application_controller.rb:1: only plain method definitions at top level are supported (class_node)"
+        },
+        {
+          "path": "app/controllers/concerns/authentication.rb",
+          "accepted": false,
+          "reason": "app/controllers/concerns/authentication.rb:1: only plain method definitions at top level are supported (module_node)"
+        },
+        {
+          "path": "app/controllers/passwords_controller.rb",
+          "accepted": false,
+          "reason": "app/controllers/passwords_controller.rb:1: only plain method definitions at top level are supported (class_node)"
+        },
+        {
+          "path": "app/controllers/products_controller.rb",
+          "accepted": false,
+          "reason": "app/controllers/products_controller.rb:1: only plain method definitions at top level are supported (class_node)"
+        },
+        {
+          "path": "app/controllers/sessions_controller.rb",
+          "accepted": false,
+          "reason": "app/controllers/sessions_controller.rb:1: only plain method definitions at top level are supported (class_node)"
+        },
+        {
+          "path": "app/helpers/application_helper.rb",
+          "accepted": false,
+          "reason": "app/helpers/application_helper.rb:1: only plain method definitions at top level are supported (module_node)"
+        },
+        {
+          "path": "app/helpers/products_helper.rb",
+          "accepted": false,
+          "reason": "app/helpers/products_helper.rb:1: only plain method definitions at top level are supported (module_node)"
+        },
+        {
+          "path": "app/jobs/application_job.rb",
+          "accepted": false,
+          "reason": "app/jobs/application_job.rb:1: only plain method definitions at top level are supported (class_node)"
+        },
+        {
+          "path": "app/mailers/application_mailer.rb",
+          "accepted": false,
+          "reason": "app/mailers/application_mailer.rb:1: only plain method definitions at top level are supported (class_node)"
+        },
+        {
+          "path": "app/mailers/passwords_mailer.rb",
+          "accepted": false,
+          "reason": "app/mailers/passwords_mailer.rb:1: only plain method definitions at top level are supported (class_node)"
+        },
+        {
+          "path": "app/models/application_record.rb",
+          "accepted": false,
+          "reason": "app/models/application_record.rb:1: only plain method definitions at top level are supported (class_node)"
+        },
+        {
+          "path": "app/models/current.rb",
+          "accepted": false,
+          "reason": "app/models/current.rb:1: only plain method definitions at top level are supported (class_node)"
+        },
+        {
+          "path": "app/models/product.rb",
+          "accepted": false,
+          "reason": "app/models/product.rb:1: only plain method definitions at top level are supported (class_node)"
+        },
+        {
+          "path": "app/models/session.rb",
+          "accepted": false,
+          "reason": "app/models/session.rb:1: only plain method definitions at top level are supported (class_node)"
+        },
+        {
+          "path": "app/models/user.rb",
+          "accepted": false,
+          "reason": "app/models/user.rb:1: only plain method definitions at top level are supported (class_node)"
+        }
+      ],
+      "methods": [
+        {
+          "path": "app/channels/application_cable/connection.rb",
+          "line": 5,
+          "name": "connect",
+          "accepted": false,
+          "reason": "app/channels/application_cable/connection.rb:6: unsupported syntax (or_node)"
+        },
+        {
+          "path": "app/channels/application_cable/connection.rb",
+          "line": 10,
+          "name": "set_current_user",
+          "accepted": false,
+          "reason": "app/channels/application_cable/connection.rb:11: only same-receiver calls, binary operators, and zero-argument bytesize/to_s sends are supported (call_node)"
+        },
+        {
+          "path": "app/controllers/concerns/authentication.rb",
+          "line": 16,
+          "name": "authenticated?",
+          "accepted": false,
+          "reason": "app/controllers/concerns/authentication.rb:16: method name must be a simple identifier (def_node)"
+        },
+        {
+          "path": "app/controllers/concerns/authentication.rb",
+          "line": 20,
+          "name": "require_authentication",
+          "accepted": false,
+          "reason": "app/controllers/concerns/authentication.rb:21: unsupported syntax (or_node)"
+        },
+        {
+          "path": "app/controllers/concerns/authentication.rb",
+          "line": 24,
+          "name": "resume_session",
+          "accepted": false,
+          "reason": "app/controllers/concerns/authentication.rb:25: unsupported syntax (call_or_write_node)"
+        },
+        {
+          "path": "app/controllers/concerns/authentication.rb",
+          "line": 28,
+          "name": "find_session_by_cookie",
+          "accepted": false,
+          "reason": "app/controllers/concerns/authentication.rb:29: only same-receiver calls, binary operators, and zero-argument bytesize/to_s sends are supported (call_node)"
+        },
+        {
+          "path": "app/controllers/concerns/authentication.rb",
+          "line": 32,
+          "name": "request_authentication",
+          "accepted": false,
+          "reason": "app/controllers/concerns/authentication.rb:33: only same-receiver calls, binary operators, and zero-argument bytesize/to_s sends are supported (call_node)"
+        },
+        {
+          "path": "app/controllers/concerns/authentication.rb",
+          "line": 37,
+          "name": "after_authentication_url",
+          "accepted": false,
+          "reason": "app/controllers/concerns/authentication.rb:38: unsupported syntax (or_node)"
+        },
+        {
+          "path": "app/controllers/concerns/authentication.rb",
+          "line": 41,
+          "name": "start_new_session_for",
+          "accepted": false,
+          "reason": "app/controllers/concerns/authentication.rb:42: blocks and safe navigation are not supported (call_node)"
+        },
+        {
+          "path": "app/controllers/concerns/authentication.rb",
+          "line": 48,
+          "name": "terminate_session",
+          "accepted": false,
+          "reason": "app/controllers/concerns/authentication.rb:49: only same-receiver calls, binary operators, and zero-argument bytesize/to_s sends are supported (call_node)"
+        },
+        {
+          "path": "app/controllers/concerns/authentication.rb",
+          "line": 10,
+          "name": "allow_unauthenticated_access",
+          "accepted": false,
+          "reason": "app/controllers/concerns/authentication.rb:10: only required positional parameters are supported (def_node)"
+        },
+        {
+          "path": "app/controllers/passwords_controller.rb",
+          "line": 6,
+          "name": "new",
+          "accepted": true,
+          "integer_candidate": true,
+          "empty_body": true
+        },
+        {
+          "path": "app/controllers/passwords_controller.rb",
+          "line": 9,
+          "name": "create",
+          "accepted": false,
+          "reason": "app/controllers/passwords_controller.rb:10: only same-receiver calls, binary operators, and zero-argument bytesize/to_s sends are supported (call_node)"
+        },
+        {
+          "path": "app/controllers/passwords_controller.rb",
+          "line": 17,
+          "name": "edit",
+          "accepted": true,
+          "integer_candidate": true,
+          "empty_body": true
+        },
+        {
+          "path": "app/controllers/passwords_controller.rb",
+          "line": 20,
+          "name": "update",
+          "accepted": false,
+          "reason": "app/controllers/passwords_controller.rb:21: only same-receiver calls, binary operators, and zero-argument bytesize/to_s sends are supported (call_node)"
+        },
+        {
+          "path": "app/controllers/passwords_controller.rb",
+          "line": 30,
+          "name": "set_user_by_token",
+          "accepted": false,
+          "reason": "app/controllers/passwords_controller.rb:30: unsupported syntax (begin_node)"
+        },
+        {
+          "path": "app/controllers/products_controller.rb",
+          "line": 5,
+          "name": "index",
+          "accepted": false,
+          "reason": "app/controllers/products_controller.rb:6: unsupported syntax (instance_variable_write_node)"
+        },
+        {
+          "path": "app/controllers/products_controller.rb",
+          "line": 9,
+          "name": "show",
+          "accepted": true,
+          "integer_candidate": true,
+          "empty_body": true
+        },
+        {
+          "path": "app/controllers/products_controller.rb",
+          "line": 12,
+          "name": "new",
+          "accepted": false,
+          "reason": "app/controllers/products_controller.rb:13: unsupported syntax (instance_variable_write_node)"
+        },
+        {
+          "path": "app/controllers/products_controller.rb",
+          "line": 16,
+          "name": "create",
+          "accepted": false,
+          "reason": "app/controllers/products_controller.rb:17: unsupported syntax (instance_variable_write_node)"
+        },
+        {
+          "path": "app/controllers/products_controller.rb",
+          "line": 25,
+          "name": "edit",
+          "accepted": true,
+          "integer_candidate": true,
+          "empty_body": true
+        },
+        {
+          "path": "app/controllers/products_controller.rb",
+          "line": 28,
+          "name": "update",
+          "accepted": false,
+          "reason": "app/controllers/products_controller.rb:29: only same-receiver calls, binary operators, and zero-argument bytesize/to_s sends are supported (call_node)"
+        },
+        {
+          "path": "app/controllers/products_controller.rb",
+          "line": 36,
+          "name": "destroy",
+          "accepted": false,
+          "reason": "app/controllers/products_controller.rb:37: only same-receiver calls, binary operators, and zero-argument bytesize/to_s sends are supported (call_node)"
+        },
+        {
+          "path": "app/controllers/products_controller.rb",
+          "line": 42,
+          "name": "set_product",
+          "accepted": false,
+          "reason": "app/controllers/products_controller.rb:43: unsupported syntax (instance_variable_write_node)"
+        },
+        {
+          "path": "app/controllers/products_controller.rb",
+          "line": 46,
+          "name": "product_params",
+          "accepted": false,
+          "reason": "app/controllers/products_controller.rb:47: only same-receiver calls, binary operators, and zero-argument bytesize/to_s sends are supported (call_node)"
+        },
+        {
+          "path": "app/controllers/sessions_controller.rb",
+          "line": 5,
+          "name": "new",
+          "accepted": true,
+          "integer_candidate": true,
+          "empty_body": true
+        },
+        {
+          "path": "app/controllers/sessions_controller.rb",
+          "line": 8,
+          "name": "create",
+          "accepted": false,
+          "reason": "app/controllers/sessions_controller.rb:9: only same-receiver calls, binary operators, and zero-argument bytesize/to_s sends are supported (call_node)"
+        },
+        {
+          "path": "app/controllers/sessions_controller.rb",
+          "line": 17,
+          "name": "destroy",
+          "accepted": false,
+          "reason": "app/controllers/sessions_controller.rb:18: bare zero-argument calls require parentheses in this experiment (call_node)"
+        },
+        {
+          "path": "app/mailers/passwords_mailer.rb",
+          "line": 2,
+          "name": "reset",
+          "accepted": false,
+          "reason": "app/mailers/passwords_mailer.rb:3: unsupported syntax (instance_variable_write_node)"
+        }
+      ],
+      "repeat": 1
+    }
+  ]
+}

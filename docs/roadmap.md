@@ -44,6 +44,14 @@ Select these using the experiments. Do not build a new runtime, server, and ORM 
 
 ## Later: public Rails compatibility corpus
 
+The first [external Rails baseline](rails-baseline.md) is now pinned and functional
+on ordinary CRuby 3.4.7 and 4.0.7, with authentication/CRUD probes, request CPU/RSS
+measurements and profiles. It was brought forward to expose coverage gaps: none of
+its complete application files are supported, and only five empty isolated methods
+pass the current frontend. It is a behavior/performance baseline, not a compiled
+Rails slice. Production asset/server measurements and class-aware lowering with
+fallback should precede optimization claims or a wider corpus.
+
 Search GitHub for Rails applications after the compiler can cover a meaningful Rails slice. Select small applications first, then expand toward representative metaprogramming, native gems, assets, background jobs, and database adapters. Record repository URL, license, pinned commit, Ruby/Rails versions, lockfile, external dependencies, and reproducible behavior tests.
 
 Run the same application behavior tests under CRuby and Tumbler. Report unsupported constructs separately from build failures, runtime mismatches, and performance results. Dependency preparation and execution belong in disposable environments without host credentials. A successful compilation alone does not establish application compatibility.

@@ -1,0 +1,57 @@
+{
+  "app_commit": "32aa59370d4dd010ee2a5e21beea12adfc2bc9c4",
+  "probe_sha256": "260c7078e0c2eec55a2c10573ce5848564fbabbb21eb60ac55e805610212d9d1",
+  "timing_samples": 16,
+  "timed_requests": 16000,
+  "configurations": [
+    {
+      "ruby": "3.4.7",
+      "jit": "off",
+      "cpu_ms": 2092.7890690000004,
+      "wall_ms": 2093.0683149999822,
+      "objects_per_request": 2655.035,
+      "rss_before_mib": 131.396484375,
+      "rss_after_gc_mib": 131.51171875,
+      "gc_time_ms": 123.0,
+      "p95_ms": 3.2658595009706914,
+      "boot_seconds": 2.0827158900010545
+    },
+    {
+      "ruby": "3.4.7",
+      "jit": "yjit",
+      "cpu_ms": 1242.5084705000004,
+      "wall_ms": 1242.703434500072,
+      "objects_per_request": 2661.4845,
+      "rss_before_mib": 154.716796875,
+      "rss_after_gc_mib": 155.197265625,
+      "gc_time_ms": 134.0,
+      "p95_ms": 1.991101999010425,
+      "boot_seconds": 4.623850210498858
+    },
+    {
+      "ruby": "4.0.7",
+      "jit": "off",
+      "cpu_ms": 1963.2894295,
+      "wall_ms": 1963.5164829996938,
+      "objects_per_request": 2650.515,
+      "rss_before_mib": 128.052734375,
+      "rss_after_gc_mib": 128.02734375,
+      "gc_time_ms": 90.0,
+      "p95_ms": 2.999035998072941,
+      "boot_seconds": 1.995774621500459
+    },
+    {
+      "ruby": "4.0.7",
+      "jit": "yjit",
+      "cpu_ms": 1161.0506470000005,
+      "wall_ms": 1161.1576925006375,
+      "objects_per_request": 2657.955,
+      "rss_before_mib": 153.611328125,
+      "rss_after_gc_mib": 154.025390625,
+      "gc_time_ms": 90.0,
+      "p95_ms": 1.80695849849144,
+      "boot_seconds": 4.576639985500151
+    }
+  ],
+  "app_patches": []
+}
