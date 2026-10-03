@@ -34,3 +34,19 @@ Cases:
 The output includes every raw sample and per-case medians, versions, platform information, arguments, and container restrictions. Run repeated comparisons on the same machine under similar load. Keep runtime flags and input sizes identical. Do not compare a container result with a host result as though the environments were interchangeable. Do not interpret a microbenchmark RSS number as Rails memory usage.
 
 Default output is ignored by Git. Save selected experiment results with a written interpretation when they become project evidence.
+
+## Native output-building comparisons
+
+The bounded native compiler has separate allocation and rendering benchmarks:
+
+```sh
+python3 tools/native.py compile --source examples/strings.rb --output build/strings
+python3 tools/native.py strings --output build/strings
+python3 tools/native.py compile --source examples/rendering.rb --output build/rendering
+python3 tools/native.py rendering --output build/rendering
+python3 tools/native.py rendering --output build/rendering --jit yjit
+```
+
+Both wrappers use `benchmarks/output.rb` for identical measurement/profiling logic. Each sample loads the Ruby originals and native extension, warms 1,000 calls, and measures 50,000 calls in a fresh process. Three samples per implementation/scenario alternate Ruby/native order. A separate 1,000-call allocation-tracing pass measures newly allocated String objects and `ObjectSpace.memsize_of` storage outside timing and RSS measurements.
+
+Rendering compares both a concatenation template and an equivalent interpolation template against compilation of their unchanged source. The small output is 96 bytes and the medium output is 1,298 bytes; inputs are already escaped HTML fragments. This excludes escaping, template-engine execution, requests, and Rails. The interpolation case helps distinguish compiler savings from an algorithm that ordinary Ruby already performs efficiently. Local reports go to `benchmarks/results/rendering-{off,yjit}.json`; selected results and limits are in [the rendering report](../docs/rendering.md).

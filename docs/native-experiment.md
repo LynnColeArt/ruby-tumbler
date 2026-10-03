@@ -49,7 +49,7 @@ For the `sum_to` example, LLVM can move the budget check to an input bound and v
 
 ## Supported boundary
 
-The source unit accepts only plain top-level method definitions with required positional parameters. Within them it supports local reads and writes, immediate integer literals, nil and booleans, parentheses, binary `+`, `-`, `*`, `<`, `<=`, `>`, `>=`, and `==`, `if`/`else`, and pre-test `while` loops. Expressions use Ruby truthiness and implicit return behavior.
+The source unit accepts only plain top-level method definitions with required positional parameters. Within them it supports local reads and writes, immediate integer literals, nil and booleans, parentheses, binary `+`, `-`, `*`, `<`, `<=`, `>`, `>=`, and `==`, `if`/`else`, and pre-test `while` loops. Expressions use Ruby truthiness and implicit return behavior. A subsequent [rendering experiment](rendering.md) adds string literals with explicit frozen/mutable policy and interpolation of supported expressions.
 
 Unsupported syntax produces a diagnostic with the source path and line. Heap Integer literals currently require a future constant pool: constructing a fresh Bignum on every call would change literal identity. Arbitrary-size integers passed as arguments or produced by operations already use the CRuby fallback.
 

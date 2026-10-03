@@ -1,0 +1,2064 @@
+{
+  "schema_version": 1,
+  "configuration": {
+    "fresh_process_per_sample": true,
+    "order": "alternating",
+    "jit": "off",
+    "container_memory_limit_bytes": 1073741824,
+    "pids_limit": 128,
+    "network": "none",
+    "image": "sha256:5f9fcfbd6bc4e38213b772aaf38e3f1b4265e366254f4f70f98f2c9f5fd4b47c"
+  },
+  "samples": [
+    {
+      "schema_version": 1,
+      "recorded_at": "2026-10-03T00:29:44Z",
+      "implementation": "ruby",
+      "scenario": "small",
+      "workload": "rendering",
+      "method": "render_card",
+      "runtime": "ruby 4.0.7 (2026-09-15 revision 229531a6cf) +PRISM [x86_64-linux-musl]",
+      "yjit_enabled": false,
+      "zjit_enabled": false,
+      "environment": {
+        "kernel": {
+          "sysname": "Linux",
+          "nodename": "fafa2f0b0556",
+          "release": "7.0.0-34-generic",
+          "version": "#34~24.04.1-Ubuntu SMP PREEMPT_DYNAMIC Fri Sep  4 15:38:29 UTC 2",
+          "machine": "x86_64"
+        },
+        "cpu_model": "AMD Ryzen 5 5600X 6-Core Processor"
+      },
+      "configuration": {
+        "iterations": 50000,
+        "warmup": 1000,
+        "profile_iterations": 1000,
+        "input_bytes": [
+          3,
+          7,
+          4
+        ],
+        "output_bytes": 96,
+        "compiler_manifest": {
+          "schema_version": 1,
+          "ruby": "ruby 4.0.7 (2026-09-15 revision 229531a6cf) +PRISM [x86_64-linux-musl]",
+          "prism": "1.8.1",
+          "clang": "Alpine clang version 22.1.3",
+          "llvm": "LLVM version 22.1.3",
+          "source": "/tumbler/examples/rendering.rb",
+          "source_sha256": "b1035a2baef56df8534444fc08e1c095992c8dfaaddd2d608be883b555ea51fe",
+          "build_image": "sha256:5f9fcfbd6bc4e38213b772aaf38e3f1b4265e366254f4f70f98f2c9f5fd4b47c",
+          "methods": [
+            "render_card",
+            "interpolate_card"
+          ],
+          "integer_fast_paths": [],
+          "string_concat_paths": [
+            {
+              "name": "render_card",
+              "parts": 7,
+              "kind": "plus"
+            },
+            {
+              "name": "interpolate_card",
+              "parts": 7,
+              "kind": "interpolation"
+            }
+          ],
+          "string_literals": 4,
+          "conservative_root_slots": {
+            "render_card": 6,
+            "interpolate_card": 11
+          },
+          "fast_path_loop_budget": 1024,
+          "limitation": "Separate native entry points; no transparent method replacement or tracing/refinement support"
+        }
+      },
+      "checksum": 4800000,
+      "metrics": {
+        "wall_ns": 21751422,
+        "cpu_ns": 21742576,
+        "gc_time_ns": 3402761,
+        "gc_count": 21,
+        "allocated_objects": 300016,
+        "profiled_string_objects": 6000,
+        "profiled_string_storage_bytes": 800000,
+        "rss_before_bytes": 16506880,
+        "rss_after_bytes": 17354752,
+        "peak_rss_bytes": 17354752,
+        "rss_after_gc_bytes": 17354752
+      },
+      "repeat": 1
+    },
+    {
+      "schema_version": 1,
+      "recorded_at": "2026-10-03T00:29:45Z",
+      "implementation": "native",
+      "scenario": "small",
+      "workload": "rendering",
+      "method": "render_card",
+      "runtime": "ruby 4.0.7 (2026-09-15 revision 229531a6cf) +PRISM [x86_64-linux-musl]",
+      "yjit_enabled": false,
+      "zjit_enabled": false,
+      "environment": {
+        "kernel": {
+          "sysname": "Linux",
+          "nodename": "8f96750508d0",
+          "release": "7.0.0-34-generic",
+          "version": "#34~24.04.1-Ubuntu SMP PREEMPT_DYNAMIC Fri Sep  4 15:38:29 UTC 2",
+          "machine": "x86_64"
+        },
+        "cpu_model": "AMD Ryzen 5 5600X 6-Core Processor"
+      },
+      "configuration": {
+        "iterations": 50000,
+        "warmup": 1000,
+        "profile_iterations": 1000,
+        "input_bytes": [
+          3,
+          7,
+          4
+        ],
+        "output_bytes": 96,
+        "compiler_manifest": {
+          "schema_version": 1,
+          "ruby": "ruby 4.0.7 (2026-09-15 revision 229531a6cf) +PRISM [x86_64-linux-musl]",
+          "prism": "1.8.1",
+          "clang": "Alpine clang version 22.1.3",
+          "llvm": "LLVM version 22.1.3",
+          "source": "/tumbler/examples/rendering.rb",
+          "source_sha256": "b1035a2baef56df8534444fc08e1c095992c8dfaaddd2d608be883b555ea51fe",
+          "build_image": "sha256:5f9fcfbd6bc4e38213b772aaf38e3f1b4265e366254f4f70f98f2c9f5fd4b47c",
+          "methods": [
+            "render_card",
+            "interpolate_card"
+          ],
+          "integer_fast_paths": [],
+          "string_concat_paths": [
+            {
+              "name": "render_card",
+              "parts": 7,
+              "kind": "plus"
+            },
+            {
+              "name": "interpolate_card",
+              "parts": 7,
+              "kind": "interpolation"
+            }
+          ],
+          "string_literals": 4,
+          "conservative_root_slots": {
+            "render_card": 6,
+            "interpolate_card": 11
+          },
+          "fast_path_loop_budget": 1024,
+          "limitation": "Separate native entry points; no transparent method replacement or tracing/refinement support"
+        }
+      },
+      "checksum": 4800000,
+      "metrics": {
+        "wall_ns": 11242273,
+        "cpu_ns": 11244883,
+        "gc_time_ns": 930721,
+        "gc_count": 5,
+        "allocated_objects": 50016,
+        "profiled_string_objects": 1000,
+        "profiled_string_storage_bytes": 160000,
+        "rss_before_bytes": 15884288,
+        "rss_after_bytes": 17059840,
+        "peak_rss_bytes": 17059840,
+        "rss_after_gc_bytes": 17059840
+      },
+      "repeat": 1
+    },
+    {
+      "schema_version": 1,
+      "recorded_at": "2026-10-03T00:29:45Z",
+      "implementation": "native",
+      "scenario": "small",
+      "workload": "rendering",
+      "method": "render_card",
+      "runtime": "ruby 4.0.7 (2026-09-15 revision 229531a6cf) +PRISM [x86_64-linux-musl]",
+      "yjit_enabled": false,
+      "zjit_enabled": false,
+      "environment": {
+        "kernel": {
+          "sysname": "Linux",
+          "nodename": "6dc0932a38a4",
+          "release": "7.0.0-34-generic",
+          "version": "#34~24.04.1-Ubuntu SMP PREEMPT_DYNAMIC Fri Sep  4 15:38:29 UTC 2",
+          "machine": "x86_64"
+        },
+        "cpu_model": "AMD Ryzen 5 5600X 6-Core Processor"
+      },
+      "configuration": {
+        "iterations": 50000,
+        "warmup": 1000,
+        "profile_iterations": 1000,
+        "input_bytes": [
+          3,
+          7,
+          4
+        ],
+        "output_bytes": 96,
+        "compiler_manifest": {
+          "schema_version": 1,
+          "ruby": "ruby 4.0.7 (2026-09-15 revision 229531a6cf) +PRISM [x86_64-linux-musl]",
+          "prism": "1.8.1",
+          "clang": "Alpine clang version 22.1.3",
+          "llvm": "LLVM version 22.1.3",
+          "source": "/tumbler/examples/rendering.rb",
+          "source_sha256": "b1035a2baef56df8534444fc08e1c095992c8dfaaddd2d608be883b555ea51fe",
+          "build_image": "sha256:5f9fcfbd6bc4e38213b772aaf38e3f1b4265e366254f4f70f98f2c9f5fd4b47c",
+          "methods": [
+            "render_card",
+            "interpolate_card"
+          ],
+          "integer_fast_paths": [],
+          "string_concat_paths": [
+            {
+              "name": "render_card",
+              "parts": 7,
+              "kind": "plus"
+            },
+            {
+              "name": "interpolate_card",
+              "parts": 7,
+              "kind": "interpolation"
+            }
+          ],
+          "string_literals": 4,
+          "conservative_root_slots": {
+            "render_card": 6,
+            "interpolate_card": 11
+          },
+          "fast_path_loop_budget": 1024,
+          "limitation": "Separate native entry points; no transparent method replacement or tracing/refinement support"
+        }
+      },
+      "checksum": 4800000,
+      "metrics": {
+        "wall_ns": 11776420,
+        "cpu_ns": 11779123,
+        "gc_time_ns": 967270,
+        "gc_count": 5,
+        "allocated_objects": 50016,
+        "profiled_string_objects": 1000,
+        "profiled_string_storage_bytes": 160000,
+        "rss_before_bytes": 15962112,
+        "rss_after_bytes": 17137664,
+        "peak_rss_bytes": 17137664,
+        "rss_after_gc_bytes": 17137664
+      },
+      "repeat": 2
+    },
+    {
+      "schema_version": 1,
+      "recorded_at": "2026-10-03T00:29:45Z",
+      "implementation": "ruby",
+      "scenario": "small",
+      "workload": "rendering",
+      "method": "render_card",
+      "runtime": "ruby 4.0.7 (2026-09-15 revision 229531a6cf) +PRISM [x86_64-linux-musl]",
+      "yjit_enabled": false,
+      "zjit_enabled": false,
+      "environment": {
+        "kernel": {
+          "sysname": "Linux",
+          "nodename": "c595320580a8",
+          "release": "7.0.0-34-generic",
+          "version": "#34~24.04.1-Ubuntu SMP PREEMPT_DYNAMIC Fri Sep  4 15:38:29 UTC 2",
+          "machine": "x86_64"
+        },
+        "cpu_model": "AMD Ryzen 5 5600X 6-Core Processor"
+      },
+      "configuration": {
+        "iterations": 50000,
+        "warmup": 1000,
+        "profile_iterations": 1000,
+        "input_bytes": [
+          3,
+          7,
+          4
+        ],
+        "output_bytes": 96,
+        "compiler_manifest": {
+          "schema_version": 1,
+          "ruby": "ruby 4.0.7 (2026-09-15 revision 229531a6cf) +PRISM [x86_64-linux-musl]",
+          "prism": "1.8.1",
+          "clang": "Alpine clang version 22.1.3",
+          "llvm": "LLVM version 22.1.3",
+          "source": "/tumbler/examples/rendering.rb",
+          "source_sha256": "b1035a2baef56df8534444fc08e1c095992c8dfaaddd2d608be883b555ea51fe",
+          "build_image": "sha256:5f9fcfbd6bc4e38213b772aaf38e3f1b4265e366254f4f70f98f2c9f5fd4b47c",
+          "methods": [
+            "render_card",
+            "interpolate_card"
+          ],
+          "integer_fast_paths": [],
+          "string_concat_paths": [
+            {
+              "name": "render_card",
+              "parts": 7,
+              "kind": "plus"
+            },
+            {
+              "name": "interpolate_card",
+              "parts": 7,
+              "kind": "interpolation"
+            }
+          ],
+          "string_literals": 4,
+          "conservative_root_slots": {
+            "render_card": 6,
+            "interpolate_card": 11
+          },
+          "fast_path_loop_budget": 1024,
+          "limitation": "Separate native entry points; no transparent method replacement or tracing/refinement support"
+        }
+      },
+      "checksum": 4800000,
+      "metrics": {
+        "wall_ns": 21202595,
+        "cpu_ns": 21205426,
+        "gc_time_ns": 3282081,
+        "gc_count": 21,
+        "allocated_objects": 300016,
+        "profiled_string_objects": 6000,
+        "profiled_string_storage_bytes": 800000,
+        "rss_before_bytes": 16343040,
+        "rss_after_bytes": 17190912,
+        "peak_rss_bytes": 17190912,
+        "rss_after_gc_bytes": 17190912
+      },
+      "repeat": 2
+    },
+    {
+      "schema_version": 1,
+      "recorded_at": "2026-10-03T00:29:45Z",
+      "implementation": "ruby",
+      "scenario": "small",
+      "workload": "rendering",
+      "method": "render_card",
+      "runtime": "ruby 4.0.7 (2026-09-15 revision 229531a6cf) +PRISM [x86_64-linux-musl]",
+      "yjit_enabled": false,
+      "zjit_enabled": false,
+      "environment": {
+        "kernel": {
+          "sysname": "Linux",
+          "nodename": "1897770ee553",
+          "release": "7.0.0-34-generic",
+          "version": "#34~24.04.1-Ubuntu SMP PREEMPT_DYNAMIC Fri Sep  4 15:38:29 UTC 2",
+          "machine": "x86_64"
+        },
+        "cpu_model": "AMD Ryzen 5 5600X 6-Core Processor"
+      },
+      "configuration": {
+        "iterations": 50000,
+        "warmup": 1000,
+        "profile_iterations": 1000,
+        "input_bytes": [
+          3,
+          7,
+          4
+        ],
+        "output_bytes": 96,
+        "compiler_manifest": {
+          "schema_version": 1,
+          "ruby": "ruby 4.0.7 (2026-09-15 revision 229531a6cf) +PRISM [x86_64-linux-musl]",
+          "prism": "1.8.1",
+          "clang": "Alpine clang version 22.1.3",
+          "llvm": "LLVM version 22.1.3",
+          "source": "/tumbler/examples/rendering.rb",
+          "source_sha256": "b1035a2baef56df8534444fc08e1c095992c8dfaaddd2d608be883b555ea51fe",
+          "build_image": "sha256:5f9fcfbd6bc4e38213b772aaf38e3f1b4265e366254f4f70f98f2c9f5fd4b47c",
+          "methods": [
+            "render_card",
+            "interpolate_card"
+          ],
+          "integer_fast_paths": [],
+          "string_concat_paths": [
+            {
+              "name": "render_card",
+              "parts": 7,
+              "kind": "plus"
+            },
+            {
+              "name": "interpolate_card",
+              "parts": 7,
+              "kind": "interpolation"
+            }
+          ],
+          "string_literals": 4,
+          "conservative_root_slots": {
+            "render_card": 6,
+            "interpolate_card": 11
+          },
+          "fast_path_loop_budget": 1024,
+          "limitation": "Separate native entry points; no transparent method replacement or tracing/refinement support"
+        }
+      },
+      "checksum": 4800000,
+      "metrics": {
+        "wall_ns": 21527107,
+        "cpu_ns": 21530715,
+        "gc_time_ns": 3406860,
+        "gc_count": 21,
+        "allocated_objects": 300016,
+        "profiled_string_objects": 6000,
+        "profiled_string_storage_bytes": 800000,
+        "rss_before_bytes": 16650240,
+        "rss_after_bytes": 17498112,
+        "peak_rss_bytes": 17498112,
+        "rss_after_gc_bytes": 17498112
+      },
+      "repeat": 3
+    },
+    {
+      "schema_version": 1,
+      "recorded_at": "2026-10-03T00:29:45Z",
+      "implementation": "native",
+      "scenario": "small",
+      "workload": "rendering",
+      "method": "render_card",
+      "runtime": "ruby 4.0.7 (2026-09-15 revision 229531a6cf) +PRISM [x86_64-linux-musl]",
+      "yjit_enabled": false,
+      "zjit_enabled": false,
+      "environment": {
+        "kernel": {
+          "sysname": "Linux",
+          "nodename": "5ce699aed868",
+          "release": "7.0.0-34-generic",
+          "version": "#34~24.04.1-Ubuntu SMP PREEMPT_DYNAMIC Fri Sep  4 15:38:29 UTC 2",
+          "machine": "x86_64"
+        },
+        "cpu_model": "AMD Ryzen 5 5600X 6-Core Processor"
+      },
+      "configuration": {
+        "iterations": 50000,
+        "warmup": 1000,
+        "profile_iterations": 1000,
+        "input_bytes": [
+          3,
+          7,
+          4
+        ],
+        "output_bytes": 96,
+        "compiler_manifest": {
+          "schema_version": 1,
+          "ruby": "ruby 4.0.7 (2026-09-15 revision 229531a6cf) +PRISM [x86_64-linux-musl]",
+          "prism": "1.8.1",
+          "clang": "Alpine clang version 22.1.3",
+          "llvm": "LLVM version 22.1.3",
+          "source": "/tumbler/examples/rendering.rb",
+          "source_sha256": "b1035a2baef56df8534444fc08e1c095992c8dfaaddd2d608be883b555ea51fe",
+          "build_image": "sha256:5f9fcfbd6bc4e38213b772aaf38e3f1b4265e366254f4f70f98f2c9f5fd4b47c",
+          "methods": [
+            "render_card",
+            "interpolate_card"
+          ],
+          "integer_fast_paths": [],
+          "string_concat_paths": [
+            {
+              "name": "render_card",
+              "parts": 7,
+              "kind": "plus"
+            },
+            {
+              "name": "interpolate_card",
+              "parts": 7,
+              "kind": "interpolation"
+            }
+          ],
+          "string_literals": 4,
+          "conservative_root_slots": {
+            "render_card": 6,
+            "interpolate_card": 11
+          },
+          "fast_path_loop_budget": 1024,
+          "limitation": "Separate native entry points; no transparent method replacement or tracing/refinement support"
+        }
+      },
+      "checksum": 4800000,
+      "metrics": {
+        "wall_ns": 11320260,
+        "cpu_ns": 11322903,
+        "gc_time_ns": 926581,
+        "gc_count": 5,
+        "allocated_objects": 50016,
+        "profiled_string_objects": 1000,
+        "profiled_string_storage_bytes": 160000,
+        "rss_before_bytes": 16052224,
+        "rss_after_bytes": 17227776,
+        "peak_rss_bytes": 17227776,
+        "rss_after_gc_bytes": 17227776
+      },
+      "repeat": 3
+    },
+    {
+      "schema_version": 1,
+      "recorded_at": "2026-10-03T00:29:46Z",
+      "implementation": "ruby",
+      "scenario": "medium",
+      "workload": "rendering",
+      "method": "render_card",
+      "runtime": "ruby 4.0.7 (2026-09-15 revision 229531a6cf) +PRISM [x86_64-linux-musl]",
+      "yjit_enabled": false,
+      "zjit_enabled": false,
+      "environment": {
+        "kernel": {
+          "sysname": "Linux",
+          "nodename": "9c70e72137b5",
+          "release": "7.0.0-34-generic",
+          "version": "#34~24.04.1-Ubuntu SMP PREEMPT_DYNAMIC Fri Sep  4 15:38:29 UTC 2",
+          "machine": "x86_64"
+        },
+        "cpu_model": "AMD Ryzen 5 5600X 6-Core Processor"
+      },
+      "configuration": {
+        "iterations": 50000,
+        "warmup": 1000,
+        "profile_iterations": 1000,
+        "input_bytes": [
+          128,
+          1024,
+          64
+        ],
+        "output_bytes": 1298,
+        "compiler_manifest": {
+          "schema_version": 1,
+          "ruby": "ruby 4.0.7 (2026-09-15 revision 229531a6cf) +PRISM [x86_64-linux-musl]",
+          "prism": "1.8.1",
+          "clang": "Alpine clang version 22.1.3",
+          "llvm": "LLVM version 22.1.3",
+          "source": "/tumbler/examples/rendering.rb",
+          "source_sha256": "b1035a2baef56df8534444fc08e1c095992c8dfaaddd2d608be883b555ea51fe",
+          "build_image": "sha256:5f9fcfbd6bc4e38213b772aaf38e3f1b4265e366254f4f70f98f2c9f5fd4b47c",
+          "methods": [
+            "render_card",
+            "interpolate_card"
+          ],
+          "integer_fast_paths": [],
+          "string_concat_paths": [
+            {
+              "name": "render_card",
+              "parts": 7,
+              "kind": "plus"
+            },
+            {
+              "name": "interpolate_card",
+              "parts": 7,
+              "kind": "interpolation"
+            }
+          ],
+          "string_literals": 4,
+          "conservative_root_slots": {
+            "render_card": 6,
+            "interpolate_card": 11
+          },
+          "fast_path_loop_budget": 1024,
+          "limitation": "Separate native entry points; no transparent method replacement or tracing/refinement support"
+        }
+      },
+      "checksum": 64900000,
+      "metrics": {
+        "wall_ns": 199004601,
+        "cpu_ns": 198912854,
+        "gc_time_ns": 52855065,
+        "gc_count": 38,
+        "allocated_objects": 300016,
+        "profiled_string_objects": 6000,
+        "profiled_string_storage_bytes": 5797000,
+        "rss_before_bytes": 16666624,
+        "rss_after_bytes": 21307392,
+        "peak_rss_bytes": 23859200,
+        "rss_after_gc_bytes": 16863232
+      },
+      "repeat": 1
+    },
+    {
+      "schema_version": 1,
+      "recorded_at": "2026-10-03T00:29:46Z",
+      "implementation": "native",
+      "scenario": "medium",
+      "workload": "rendering",
+      "method": "render_card",
+      "runtime": "ruby 4.0.7 (2026-09-15 revision 229531a6cf) +PRISM [x86_64-linux-musl]",
+      "yjit_enabled": false,
+      "zjit_enabled": false,
+      "environment": {
+        "kernel": {
+          "sysname": "Linux",
+          "nodename": "3607733bcfc6",
+          "release": "7.0.0-34-generic",
+          "version": "#34~24.04.1-Ubuntu SMP PREEMPT_DYNAMIC Fri Sep  4 15:38:29 UTC 2",
+          "machine": "x86_64"
+        },
+        "cpu_model": "AMD Ryzen 5 5600X 6-Core Processor"
+      },
+      "configuration": {
+        "iterations": 50000,
+        "warmup": 1000,
+        "profile_iterations": 1000,
+        "input_bytes": [
+          128,
+          1024,
+          64
+        ],
+        "output_bytes": 1298,
+        "compiler_manifest": {
+          "schema_version": 1,
+          "ruby": "ruby 4.0.7 (2026-09-15 revision 229531a6cf) +PRISM [x86_64-linux-musl]",
+          "prism": "1.8.1",
+          "clang": "Alpine clang version 22.1.3",
+          "llvm": "LLVM version 22.1.3",
+          "source": "/tumbler/examples/rendering.rb",
+          "source_sha256": "b1035a2baef56df8534444fc08e1c095992c8dfaaddd2d608be883b555ea51fe",
+          "build_image": "sha256:5f9fcfbd6bc4e38213b772aaf38e3f1b4265e366254f4f70f98f2c9f5fd4b47c",
+          "methods": [
+            "render_card",
+            "interpolate_card"
+          ],
+          "integer_fast_paths": [],
+          "string_concat_paths": [
+            {
+              "name": "render_card",
+              "parts": 7,
+              "kind": "plus"
+            },
+            {
+              "name": "interpolate_card",
+              "parts": 7,
+              "kind": "interpolation"
+            }
+          ],
+          "string_literals": 4,
+          "conservative_root_slots": {
+            "render_card": 6,
+            "interpolate_card": 11
+          },
+          "fast_path_loop_budget": 1024,
+          "limitation": "Separate native entry points; no transparent method replacement or tracing/refinement support"
+        }
+      },
+      "checksum": 64900000,
+      "metrics": {
+        "wall_ns": 63784292,
+        "cpu_ns": 63788837,
+        "gc_time_ns": 14399096,
+        "gc_count": 9,
+        "allocated_objects": 50016,
+        "profiled_string_objects": 1000,
+        "profiled_string_storage_bytes": 1339000,
+        "rss_before_bytes": 16121856,
+        "rss_after_bytes": 20500480,
+        "peak_rss_bytes": 23154688,
+        "rss_after_gc_bytes": 16125952
+      },
+      "repeat": 1
+    },
+    {
+      "schema_version": 1,
+      "recorded_at": "2026-10-03T00:29:46Z",
+      "implementation": "native",
+      "scenario": "medium",
+      "workload": "rendering",
+      "method": "render_card",
+      "runtime": "ruby 4.0.7 (2026-09-15 revision 229531a6cf) +PRISM [x86_64-linux-musl]",
+      "yjit_enabled": false,
+      "zjit_enabled": false,
+      "environment": {
+        "kernel": {
+          "sysname": "Linux",
+          "nodename": "48d58981fe2f",
+          "release": "7.0.0-34-generic",
+          "version": "#34~24.04.1-Ubuntu SMP PREEMPT_DYNAMIC Fri Sep  4 15:38:29 UTC 2",
+          "machine": "x86_64"
+        },
+        "cpu_model": "AMD Ryzen 5 5600X 6-Core Processor"
+      },
+      "configuration": {
+        "iterations": 50000,
+        "warmup": 1000,
+        "profile_iterations": 1000,
+        "input_bytes": [
+          128,
+          1024,
+          64
+        ],
+        "output_bytes": 1298,
+        "compiler_manifest": {
+          "schema_version": 1,
+          "ruby": "ruby 4.0.7 (2026-09-15 revision 229531a6cf) +PRISM [x86_64-linux-musl]",
+          "prism": "1.8.1",
+          "clang": "Alpine clang version 22.1.3",
+          "llvm": "LLVM version 22.1.3",
+          "source": "/tumbler/examples/rendering.rb",
+          "source_sha256": "b1035a2baef56df8534444fc08e1c095992c8dfaaddd2d608be883b555ea51fe",
+          "build_image": "sha256:5f9fcfbd6bc4e38213b772aaf38e3f1b4265e366254f4f70f98f2c9f5fd4b47c",
+          "methods": [
+            "render_card",
+            "interpolate_card"
+          ],
+          "integer_fast_paths": [],
+          "string_concat_paths": [
+            {
+              "name": "render_card",
+              "parts": 7,
+              "kind": "plus"
+            },
+            {
+              "name": "interpolate_card",
+              "parts": 7,
+              "kind": "interpolation"
+            }
+          ],
+          "string_literals": 4,
+          "conservative_root_slots": {
+            "render_card": 6,
+            "interpolate_card": 11
+          },
+          "fast_path_loop_budget": 1024,
+          "limitation": "Separate native entry points; no transparent method replacement or tracing/refinement support"
+        }
+      },
+      "checksum": 64900000,
+      "metrics": {
+        "wall_ns": 59573268,
+        "cpu_ns": 59577406,
+        "gc_time_ns": 13251804,
+        "gc_count": 9,
+        "allocated_objects": 50016,
+        "profiled_string_objects": 1000,
+        "profiled_string_storage_bytes": 1339000,
+        "rss_before_bytes": 15892480,
+        "rss_after_bytes": 20271104,
+        "peak_rss_bytes": 22892544,
+        "rss_after_gc_bytes": 15896576
+      },
+      "repeat": 2
+    },
+    {
+      "schema_version": 1,
+      "recorded_at": "2026-10-03T00:29:47Z",
+      "implementation": "ruby",
+      "scenario": "medium",
+      "workload": "rendering",
+      "method": "render_card",
+      "runtime": "ruby 4.0.7 (2026-09-15 revision 229531a6cf) +PRISM [x86_64-linux-musl]",
+      "yjit_enabled": false,
+      "zjit_enabled": false,
+      "environment": {
+        "kernel": {
+          "sysname": "Linux",
+          "nodename": "415f51a63021",
+          "release": "7.0.0-34-generic",
+          "version": "#34~24.04.1-Ubuntu SMP PREEMPT_DYNAMIC Fri Sep  4 15:38:29 UTC 2",
+          "machine": "x86_64"
+        },
+        "cpu_model": "AMD Ryzen 5 5600X 6-Core Processor"
+      },
+      "configuration": {
+        "iterations": 50000,
+        "warmup": 1000,
+        "profile_iterations": 1000,
+        "input_bytes": [
+          128,
+          1024,
+          64
+        ],
+        "output_bytes": 1298,
+        "compiler_manifest": {
+          "schema_version": 1,
+          "ruby": "ruby 4.0.7 (2026-09-15 revision 229531a6cf) +PRISM [x86_64-linux-musl]",
+          "prism": "1.8.1",
+          "clang": "Alpine clang version 22.1.3",
+          "llvm": "LLVM version 22.1.3",
+          "source": "/tumbler/examples/rendering.rb",
+          "source_sha256": "b1035a2baef56df8534444fc08e1c095992c8dfaaddd2d608be883b555ea51fe",
+          "build_image": "sha256:5f9fcfbd6bc4e38213b772aaf38e3f1b4265e366254f4f70f98f2c9f5fd4b47c",
+          "methods": [
+            "render_card",
+            "interpolate_card"
+          ],
+          "integer_fast_paths": [],
+          "string_concat_paths": [
+            {
+              "name": "render_card",
+              "parts": 7,
+              "kind": "plus"
+            },
+            {
+              "name": "interpolate_card",
+              "parts": 7,
+              "kind": "interpolation"
+            }
+          ],
+          "string_literals": 4,
+          "conservative_root_slots": {
+            "render_card": 6,
+            "interpolate_card": 11
+          },
+          "fast_path_loop_budget": 1024,
+          "limitation": "Separate native entry points; no transparent method replacement or tracing/refinement support"
+        }
+      },
+      "checksum": 64900000,
+      "metrics": {
+        "wall_ns": 192400205,
+        "cpu_ns": 192384082,
+        "gc_time_ns": 50377139,
+        "gc_count": 38,
+        "allocated_objects": 300016,
+        "profiled_string_objects": 6000,
+        "profiled_string_storage_bytes": 5797000,
+        "rss_before_bytes": 16371712,
+        "rss_after_bytes": 22028288,
+        "peak_rss_bytes": 23535616,
+        "rss_after_gc_bytes": 16568320
+      },
+      "repeat": 2
+    },
+    {
+      "schema_version": 1,
+      "recorded_at": "2026-10-03T00:29:47Z",
+      "implementation": "ruby",
+      "scenario": "medium",
+      "workload": "rendering",
+      "method": "render_card",
+      "runtime": "ruby 4.0.7 (2026-09-15 revision 229531a6cf) +PRISM [x86_64-linux-musl]",
+      "yjit_enabled": false,
+      "zjit_enabled": false,
+      "environment": {
+        "kernel": {
+          "sysname": "Linux",
+          "nodename": "160ccda53cdb",
+          "release": "7.0.0-34-generic",
+          "version": "#34~24.04.1-Ubuntu SMP PREEMPT_DYNAMIC Fri Sep  4 15:38:29 UTC 2",
+          "machine": "x86_64"
+        },
+        "cpu_model": "AMD Ryzen 5 5600X 6-Core Processor"
+      },
+      "configuration": {
+        "iterations": 50000,
+        "warmup": 1000,
+        "profile_iterations": 1000,
+        "input_bytes": [
+          128,
+          1024,
+          64
+        ],
+        "output_bytes": 1298,
+        "compiler_manifest": {
+          "schema_version": 1,
+          "ruby": "ruby 4.0.7 (2026-09-15 revision 229531a6cf) +PRISM [x86_64-linux-musl]",
+          "prism": "1.8.1",
+          "clang": "Alpine clang version 22.1.3",
+          "llvm": "LLVM version 22.1.3",
+          "source": "/tumbler/examples/rendering.rb",
+          "source_sha256": "b1035a2baef56df8534444fc08e1c095992c8dfaaddd2d608be883b555ea51fe",
+          "build_image": "sha256:5f9fcfbd6bc4e38213b772aaf38e3f1b4265e366254f4f70f98f2c9f5fd4b47c",
+          "methods": [
+            "render_card",
+            "interpolate_card"
+          ],
+          "integer_fast_paths": [],
+          "string_concat_paths": [
+            {
+              "name": "render_card",
+              "parts": 7,
+              "kind": "plus"
+            },
+            {
+              "name": "interpolate_card",
+              "parts": 7,
+              "kind": "interpolation"
+            }
+          ],
+          "string_literals": 4,
+          "conservative_root_slots": {
+            "render_card": 6,
+            "interpolate_card": 11
+          },
+          "fast_path_loop_budget": 1024,
+          "limitation": "Separate native entry points; no transparent method replacement or tracing/refinement support"
+        }
+      },
+      "checksum": 64900000,
+      "metrics": {
+        "wall_ns": 185566762,
+        "cpu_ns": 185554840,
+        "gc_time_ns": 48286634,
+        "gc_count": 38,
+        "allocated_objects": 300016,
+        "profiled_string_objects": 6000,
+        "profiled_string_storage_bytes": 5797000,
+        "rss_before_bytes": 16576512,
+        "rss_after_bytes": 22233088,
+        "peak_rss_bytes": 23695360,
+        "rss_after_gc_bytes": 16773120
+      },
+      "repeat": 3
+    },
+    {
+      "schema_version": 1,
+      "recorded_at": "2026-10-03T00:29:47Z",
+      "implementation": "native",
+      "scenario": "medium",
+      "workload": "rendering",
+      "method": "render_card",
+      "runtime": "ruby 4.0.7 (2026-09-15 revision 229531a6cf) +PRISM [x86_64-linux-musl]",
+      "yjit_enabled": false,
+      "zjit_enabled": false,
+      "environment": {
+        "kernel": {
+          "sysname": "Linux",
+          "nodename": "bd31f34ce4ca",
+          "release": "7.0.0-34-generic",
+          "version": "#34~24.04.1-Ubuntu SMP PREEMPT_DYNAMIC Fri Sep  4 15:38:29 UTC 2",
+          "machine": "x86_64"
+        },
+        "cpu_model": "AMD Ryzen 5 5600X 6-Core Processor"
+      },
+      "configuration": {
+        "iterations": 50000,
+        "warmup": 1000,
+        "profile_iterations": 1000,
+        "input_bytes": [
+          128,
+          1024,
+          64
+        ],
+        "output_bytes": 1298,
+        "compiler_manifest": {
+          "schema_version": 1,
+          "ruby": "ruby 4.0.7 (2026-09-15 revision 229531a6cf) +PRISM [x86_64-linux-musl]",
+          "prism": "1.8.1",
+          "clang": "Alpine clang version 22.1.3",
+          "llvm": "LLVM version 22.1.3",
+          "source": "/tumbler/examples/rendering.rb",
+          "source_sha256": "b1035a2baef56df8534444fc08e1c095992c8dfaaddd2d608be883b555ea51fe",
+          "build_image": "sha256:5f9fcfbd6bc4e38213b772aaf38e3f1b4265e366254f4f70f98f2c9f5fd4b47c",
+          "methods": [
+            "render_card",
+            "interpolate_card"
+          ],
+          "integer_fast_paths": [],
+          "string_concat_paths": [
+            {
+              "name": "render_card",
+              "parts": 7,
+              "kind": "plus"
+            },
+            {
+              "name": "interpolate_card",
+              "parts": 7,
+              "kind": "interpolation"
+            }
+          ],
+          "string_literals": 4,
+          "conservative_root_slots": {
+            "render_card": 6,
+            "interpolate_card": 11
+          },
+          "fast_path_loop_budget": 1024,
+          "limitation": "Separate native entry points; no transparent method replacement or tracing/refinement support"
+        }
+      },
+      "checksum": 64900000,
+      "metrics": {
+        "wall_ns": 57392250,
+        "cpu_ns": 57396336,
+        "gc_time_ns": 12817354,
+        "gc_count": 9,
+        "allocated_objects": 50016,
+        "profiled_string_objects": 1000,
+        "profiled_string_storage_bytes": 1339000,
+        "rss_before_bytes": 15818752,
+        "rss_after_bytes": 20185088,
+        "peak_rss_bytes": 22622208,
+        "rss_after_gc_bytes": 15822848
+      },
+      "repeat": 3
+    },
+    {
+      "schema_version": 1,
+      "recorded_at": "2026-10-03T00:29:47Z",
+      "implementation": "ruby",
+      "scenario": "interpolate_small",
+      "workload": "rendering",
+      "method": "interpolate_card",
+      "runtime": "ruby 4.0.7 (2026-09-15 revision 229531a6cf) +PRISM [x86_64-linux-musl]",
+      "yjit_enabled": false,
+      "zjit_enabled": false,
+      "environment": {
+        "kernel": {
+          "sysname": "Linux",
+          "nodename": "7f949abcdce2",
+          "release": "7.0.0-34-generic",
+          "version": "#34~24.04.1-Ubuntu SMP PREEMPT_DYNAMIC Fri Sep  4 15:38:29 UTC 2",
+          "machine": "x86_64"
+        },
+        "cpu_model": "AMD Ryzen 5 5600X 6-Core Processor"
+      },
+      "configuration": {
+        "iterations": 50000,
+        "warmup": 1000,
+        "profile_iterations": 1000,
+        "input_bytes": [
+          3,
+          7,
+          4
+        ],
+        "output_bytes": 96,
+        "compiler_manifest": {
+          "schema_version": 1,
+          "ruby": "ruby 4.0.7 (2026-09-15 revision 229531a6cf) +PRISM [x86_64-linux-musl]",
+          "prism": "1.8.1",
+          "clang": "Alpine clang version 22.1.3",
+          "llvm": "LLVM version 22.1.3",
+          "source": "/tumbler/examples/rendering.rb",
+          "source_sha256": "b1035a2baef56df8534444fc08e1c095992c8dfaaddd2d608be883b555ea51fe",
+          "build_image": "sha256:5f9fcfbd6bc4e38213b772aaf38e3f1b4265e366254f4f70f98f2c9f5fd4b47c",
+          "methods": [
+            "render_card",
+            "interpolate_card"
+          ],
+          "integer_fast_paths": [],
+          "string_concat_paths": [
+            {
+              "name": "render_card",
+              "parts": 7,
+              "kind": "plus"
+            },
+            {
+              "name": "interpolate_card",
+              "parts": 7,
+              "kind": "interpolation"
+            }
+          ],
+          "string_literals": 4,
+          "conservative_root_slots": {
+            "render_card": 6,
+            "interpolate_card": 11
+          },
+          "fast_path_loop_budget": 1024,
+          "limitation": "Separate native entry points; no transparent method replacement or tracing/refinement support"
+        }
+      },
+      "checksum": 4800000,
+      "metrics": {
+        "wall_ns": 12580002,
+        "cpu_ns": 12582634,
+        "gc_time_ns": 926680,
+        "gc_count": 5,
+        "allocated_objects": 50016,
+        "profiled_string_objects": 1000,
+        "profiled_string_storage_bytes": 160000,
+        "rss_before_bytes": 15785984,
+        "rss_after_bytes": 16961536,
+        "peak_rss_bytes": 16961536,
+        "rss_after_gc_bytes": 16961536
+      },
+      "repeat": 1
+    },
+    {
+      "schema_version": 1,
+      "recorded_at": "2026-10-03T00:29:48Z",
+      "implementation": "native",
+      "scenario": "interpolate_small",
+      "workload": "rendering",
+      "method": "interpolate_card",
+      "runtime": "ruby 4.0.7 (2026-09-15 revision 229531a6cf) +PRISM [x86_64-linux-musl]",
+      "yjit_enabled": false,
+      "zjit_enabled": false,
+      "environment": {
+        "kernel": {
+          "sysname": "Linux",
+          "nodename": "bb98d1fcc3f2",
+          "release": "7.0.0-34-generic",
+          "version": "#34~24.04.1-Ubuntu SMP PREEMPT_DYNAMIC Fri Sep  4 15:38:29 UTC 2",
+          "machine": "x86_64"
+        },
+        "cpu_model": "AMD Ryzen 5 5600X 6-Core Processor"
+      },
+      "configuration": {
+        "iterations": 50000,
+        "warmup": 1000,
+        "profile_iterations": 1000,
+        "input_bytes": [
+          3,
+          7,
+          4
+        ],
+        "output_bytes": 96,
+        "compiler_manifest": {
+          "schema_version": 1,
+          "ruby": "ruby 4.0.7 (2026-09-15 revision 229531a6cf) +PRISM [x86_64-linux-musl]",
+          "prism": "1.8.1",
+          "clang": "Alpine clang version 22.1.3",
+          "llvm": "LLVM version 22.1.3",
+          "source": "/tumbler/examples/rendering.rb",
+          "source_sha256": "b1035a2baef56df8534444fc08e1c095992c8dfaaddd2d608be883b555ea51fe",
+          "build_image": "sha256:5f9fcfbd6bc4e38213b772aaf38e3f1b4265e366254f4f70f98f2c9f5fd4b47c",
+          "methods": [
+            "render_card",
+            "interpolate_card"
+          ],
+          "integer_fast_paths": [],
+          "string_concat_paths": [
+            {
+              "name": "render_card",
+              "parts": 7,
+              "kind": "plus"
+            },
+            {
+              "name": "interpolate_card",
+              "parts": 7,
+              "kind": "interpolation"
+            }
+          ],
+          "string_literals": 4,
+          "conservative_root_slots": {
+            "render_card": 6,
+            "interpolate_card": 11
+          },
+          "fast_path_loop_budget": 1024,
+          "limitation": "Separate native entry points; no transparent method replacement or tracing/refinement support"
+        }
+      },
+      "checksum": 4800000,
+      "metrics": {
+        "wall_ns": 10277356,
+        "cpu_ns": 10280213,
+        "gc_time_ns": 902542,
+        "gc_count": 5,
+        "allocated_objects": 50016,
+        "profiled_string_objects": 1000,
+        "profiled_string_storage_bytes": 160000,
+        "rss_before_bytes": 15896576,
+        "rss_after_bytes": 17072128,
+        "peak_rss_bytes": 17072128,
+        "rss_after_gc_bytes": 17072128
+      },
+      "repeat": 1
+    },
+    {
+      "schema_version": 1,
+      "recorded_at": "2026-10-03T00:29:48Z",
+      "implementation": "native",
+      "scenario": "interpolate_small",
+      "workload": "rendering",
+      "method": "interpolate_card",
+      "runtime": "ruby 4.0.7 (2026-09-15 revision 229531a6cf) +PRISM [x86_64-linux-musl]",
+      "yjit_enabled": false,
+      "zjit_enabled": false,
+      "environment": {
+        "kernel": {
+          "sysname": "Linux",
+          "nodename": "0de0b52a6a3a",
+          "release": "7.0.0-34-generic",
+          "version": "#34~24.04.1-Ubuntu SMP PREEMPT_DYNAMIC Fri Sep  4 15:38:29 UTC 2",
+          "machine": "x86_64"
+        },
+        "cpu_model": "AMD Ryzen 5 5600X 6-Core Processor"
+      },
+      "configuration": {
+        "iterations": 50000,
+        "warmup": 1000,
+        "profile_iterations": 1000,
+        "input_bytes": [
+          3,
+          7,
+          4
+        ],
+        "output_bytes": 96,
+        "compiler_manifest": {
+          "schema_version": 1,
+          "ruby": "ruby 4.0.7 (2026-09-15 revision 229531a6cf) +PRISM [x86_64-linux-musl]",
+          "prism": "1.8.1",
+          "clang": "Alpine clang version 22.1.3",
+          "llvm": "LLVM version 22.1.3",
+          "source": "/tumbler/examples/rendering.rb",
+          "source_sha256": "b1035a2baef56df8534444fc08e1c095992c8dfaaddd2d608be883b555ea51fe",
+          "build_image": "sha256:5f9fcfbd6bc4e38213b772aaf38e3f1b4265e366254f4f70f98f2c9f5fd4b47c",
+          "methods": [
+            "render_card",
+            "interpolate_card"
+          ],
+          "integer_fast_paths": [],
+          "string_concat_paths": [
+            {
+              "name": "render_card",
+              "parts": 7,
+              "kind": "plus"
+            },
+            {
+              "name": "interpolate_card",
+              "parts": 7,
+              "kind": "interpolation"
+            }
+          ],
+          "string_literals": 4,
+          "conservative_root_slots": {
+            "render_card": 6,
+            "interpolate_card": 11
+          },
+          "fast_path_loop_budget": 1024,
+          "limitation": "Separate native entry points; no transparent method replacement or tracing/refinement support"
+        }
+      },
+      "checksum": 4800000,
+      "metrics": {
+        "wall_ns": 10369713,
+        "cpu_ns": 10366503,
+        "gc_time_ns": 974860,
+        "gc_count": 5,
+        "allocated_objects": 50016,
+        "profiled_string_objects": 1000,
+        "profiled_string_storage_bytes": 160000,
+        "rss_before_bytes": 15962112,
+        "rss_after_bytes": 17137664,
+        "peak_rss_bytes": 17137664,
+        "rss_after_gc_bytes": 17137664
+      },
+      "repeat": 2
+    },
+    {
+      "schema_version": 1,
+      "recorded_at": "2026-10-03T00:29:48Z",
+      "implementation": "ruby",
+      "scenario": "interpolate_small",
+      "workload": "rendering",
+      "method": "interpolate_card",
+      "runtime": "ruby 4.0.7 (2026-09-15 revision 229531a6cf) +PRISM [x86_64-linux-musl]",
+      "yjit_enabled": false,
+      "zjit_enabled": false,
+      "environment": {
+        "kernel": {
+          "sysname": "Linux",
+          "nodename": "37353947558c",
+          "release": "7.0.0-34-generic",
+          "version": "#34~24.04.1-Ubuntu SMP PREEMPT_DYNAMIC Fri Sep  4 15:38:29 UTC 2",
+          "machine": "x86_64"
+        },
+        "cpu_model": "AMD Ryzen 5 5600X 6-Core Processor"
+      },
+      "configuration": {
+        "iterations": 50000,
+        "warmup": 1000,
+        "profile_iterations": 1000,
+        "input_bytes": [
+          3,
+          7,
+          4
+        ],
+        "output_bytes": 96,
+        "compiler_manifest": {
+          "schema_version": 1,
+          "ruby": "ruby 4.0.7 (2026-09-15 revision 229531a6cf) +PRISM [x86_64-linux-musl]",
+          "prism": "1.8.1",
+          "clang": "Alpine clang version 22.1.3",
+          "llvm": "LLVM version 22.1.3",
+          "source": "/tumbler/examples/rendering.rb",
+          "source_sha256": "b1035a2baef56df8534444fc08e1c095992c8dfaaddd2d608be883b555ea51fe",
+          "build_image": "sha256:5f9fcfbd6bc4e38213b772aaf38e3f1b4265e366254f4f70f98f2c9f5fd4b47c",
+          "methods": [
+            "render_card",
+            "interpolate_card"
+          ],
+          "integer_fast_paths": [],
+          "string_concat_paths": [
+            {
+              "name": "render_card",
+              "parts": 7,
+              "kind": "plus"
+            },
+            {
+              "name": "interpolate_card",
+              "parts": 7,
+              "kind": "interpolation"
+            }
+          ],
+          "string_literals": 4,
+          "conservative_root_slots": {
+            "render_card": 6,
+            "interpolate_card": 11
+          },
+          "fast_path_loop_budget": 1024,
+          "limitation": "Separate native entry points; no transparent method replacement or tracing/refinement support"
+        }
+      },
+      "checksum": 4800000,
+      "metrics": {
+        "wall_ns": 12854047,
+        "cpu_ns": 12856873,
+        "gc_time_ns": 1040181,
+        "gc_count": 5,
+        "allocated_objects": 50016,
+        "profiled_string_objects": 1000,
+        "profiled_string_storage_bytes": 160000,
+        "rss_before_bytes": 16039936,
+        "rss_after_bytes": 17215488,
+        "peak_rss_bytes": 17215488,
+        "rss_after_gc_bytes": 17215488
+      },
+      "repeat": 2
+    },
+    {
+      "schema_version": 1,
+      "recorded_at": "2026-10-03T00:29:48Z",
+      "implementation": "ruby",
+      "scenario": "interpolate_small",
+      "workload": "rendering",
+      "method": "interpolate_card",
+      "runtime": "ruby 4.0.7 (2026-09-15 revision 229531a6cf) +PRISM [x86_64-linux-musl]",
+      "yjit_enabled": false,
+      "zjit_enabled": false,
+      "environment": {
+        "kernel": {
+          "sysname": "Linux",
+          "nodename": "738239edc6eb",
+          "release": "7.0.0-34-generic",
+          "version": "#34~24.04.1-Ubuntu SMP PREEMPT_DYNAMIC Fri Sep  4 15:38:29 UTC 2",
+          "machine": "x86_64"
+        },
+        "cpu_model": "AMD Ryzen 5 5600X 6-Core Processor"
+      },
+      "configuration": {
+        "iterations": 50000,
+        "warmup": 1000,
+        "profile_iterations": 1000,
+        "input_bytes": [
+          3,
+          7,
+          4
+        ],
+        "output_bytes": 96,
+        "compiler_manifest": {
+          "schema_version": 1,
+          "ruby": "ruby 4.0.7 (2026-09-15 revision 229531a6cf) +PRISM [x86_64-linux-musl]",
+          "prism": "1.8.1",
+          "clang": "Alpine clang version 22.1.3",
+          "llvm": "LLVM version 22.1.3",
+          "source": "/tumbler/examples/rendering.rb",
+          "source_sha256": "b1035a2baef56df8534444fc08e1c095992c8dfaaddd2d608be883b555ea51fe",
+          "build_image": "sha256:5f9fcfbd6bc4e38213b772aaf38e3f1b4265e366254f4f70f98f2c9f5fd4b47c",
+          "methods": [
+            "render_card",
+            "interpolate_card"
+          ],
+          "integer_fast_paths": [],
+          "string_concat_paths": [
+            {
+              "name": "render_card",
+              "parts": 7,
+              "kind": "plus"
+            },
+            {
+              "name": "interpolate_card",
+              "parts": 7,
+              "kind": "interpolation"
+            }
+          ],
+          "string_literals": 4,
+          "conservative_root_slots": {
+            "render_card": 6,
+            "interpolate_card": 11
+          },
+          "fast_path_loop_budget": 1024,
+          "limitation": "Separate native entry points; no transparent method replacement or tracing/refinement support"
+        }
+      },
+      "checksum": 4800000,
+      "metrics": {
+        "wall_ns": 12636531,
+        "cpu_ns": 12639144,
+        "gc_time_ns": 969230,
+        "gc_count": 5,
+        "allocated_objects": 50016,
+        "profiled_string_objects": 1000,
+        "profiled_string_storage_bytes": 160000,
+        "rss_before_bytes": 15876096,
+        "rss_after_bytes": 17051648,
+        "peak_rss_bytes": 17051648,
+        "rss_after_gc_bytes": 17051648
+      },
+      "repeat": 3
+    },
+    {
+      "schema_version": 1,
+      "recorded_at": "2026-10-03T00:29:48Z",
+      "implementation": "native",
+      "scenario": "interpolate_small",
+      "workload": "rendering",
+      "method": "interpolate_card",
+      "runtime": "ruby 4.0.7 (2026-09-15 revision 229531a6cf) +PRISM [x86_64-linux-musl]",
+      "yjit_enabled": false,
+      "zjit_enabled": false,
+      "environment": {
+        "kernel": {
+          "sysname": "Linux",
+          "nodename": "5f5763181cf6",
+          "release": "7.0.0-34-generic",
+          "version": "#34~24.04.1-Ubuntu SMP PREEMPT_DYNAMIC Fri Sep  4 15:38:29 UTC 2",
+          "machine": "x86_64"
+        },
+        "cpu_model": "AMD Ryzen 5 5600X 6-Core Processor"
+      },
+      "configuration": {
+        "iterations": 50000,
+        "warmup": 1000,
+        "profile_iterations": 1000,
+        "input_bytes": [
+          3,
+          7,
+          4
+        ],
+        "output_bytes": 96,
+        "compiler_manifest": {
+          "schema_version": 1,
+          "ruby": "ruby 4.0.7 (2026-09-15 revision 229531a6cf) +PRISM [x86_64-linux-musl]",
+          "prism": "1.8.1",
+          "clang": "Alpine clang version 22.1.3",
+          "llvm": "LLVM version 22.1.3",
+          "source": "/tumbler/examples/rendering.rb",
+          "source_sha256": "b1035a2baef56df8534444fc08e1c095992c8dfaaddd2d608be883b555ea51fe",
+          "build_image": "sha256:5f9fcfbd6bc4e38213b772aaf38e3f1b4265e366254f4f70f98f2c9f5fd4b47c",
+          "methods": [
+            "render_card",
+            "interpolate_card"
+          ],
+          "integer_fast_paths": [],
+          "string_concat_paths": [
+            {
+              "name": "render_card",
+              "parts": 7,
+              "kind": "plus"
+            },
+            {
+              "name": "interpolate_card",
+              "parts": 7,
+              "kind": "interpolation"
+            }
+          ],
+          "string_literals": 4,
+          "conservative_root_slots": {
+            "render_card": 6,
+            "interpolate_card": 11
+          },
+          "fast_path_loop_budget": 1024,
+          "limitation": "Separate native entry points; no transparent method replacement or tracing/refinement support"
+        }
+      },
+      "checksum": 4800000,
+      "metrics": {
+        "wall_ns": 11342051,
+        "cpu_ns": 11344813,
+        "gc_time_ns": 1141720,
+        "gc_count": 5,
+        "allocated_objects": 50016,
+        "profiled_string_objects": 1000,
+        "profiled_string_storage_bytes": 160000,
+        "rss_before_bytes": 15872000,
+        "rss_after_bytes": 17047552,
+        "peak_rss_bytes": 17047552,
+        "rss_after_gc_bytes": 17047552
+      },
+      "repeat": 3
+    },
+    {
+      "schema_version": 1,
+      "recorded_at": "2026-10-03T00:29:49Z",
+      "implementation": "ruby",
+      "scenario": "interpolate_medium",
+      "workload": "rendering",
+      "method": "interpolate_card",
+      "runtime": "ruby 4.0.7 (2026-09-15 revision 229531a6cf) +PRISM [x86_64-linux-musl]",
+      "yjit_enabled": false,
+      "zjit_enabled": false,
+      "environment": {
+        "kernel": {
+          "sysname": "Linux",
+          "nodename": "67525668d7c0",
+          "release": "7.0.0-34-generic",
+          "version": "#34~24.04.1-Ubuntu SMP PREEMPT_DYNAMIC Fri Sep  4 15:38:29 UTC 2",
+          "machine": "x86_64"
+        },
+        "cpu_model": "AMD Ryzen 5 5600X 6-Core Processor"
+      },
+      "configuration": {
+        "iterations": 50000,
+        "warmup": 1000,
+        "profile_iterations": 1000,
+        "input_bytes": [
+          128,
+          1024,
+          64
+        ],
+        "output_bytes": 1298,
+        "compiler_manifest": {
+          "schema_version": 1,
+          "ruby": "ruby 4.0.7 (2026-09-15 revision 229531a6cf) +PRISM [x86_64-linux-musl]",
+          "prism": "1.8.1",
+          "clang": "Alpine clang version 22.1.3",
+          "llvm": "LLVM version 22.1.3",
+          "source": "/tumbler/examples/rendering.rb",
+          "source_sha256": "b1035a2baef56df8534444fc08e1c095992c8dfaaddd2d608be883b555ea51fe",
+          "build_image": "sha256:5f9fcfbd6bc4e38213b772aaf38e3f1b4265e366254f4f70f98f2c9f5fd4b47c",
+          "methods": [
+            "render_card",
+            "interpolate_card"
+          ],
+          "integer_fast_paths": [],
+          "string_concat_paths": [
+            {
+              "name": "render_card",
+              "parts": 7,
+              "kind": "plus"
+            },
+            {
+              "name": "interpolate_card",
+              "parts": 7,
+              "kind": "interpolation"
+            }
+          ],
+          "string_literals": 4,
+          "conservative_root_slots": {
+            "render_card": 6,
+            "interpolate_card": 11
+          },
+          "fast_path_loop_budget": 1024,
+          "limitation": "Separate native entry points; no transparent method replacement or tracing/refinement support"
+        }
+      },
+      "checksum": 64900000,
+      "metrics": {
+        "wall_ns": 60014672,
+        "cpu_ns": 60019206,
+        "gc_time_ns": 13451242,
+        "gc_count": 9,
+        "allocated_objects": 50016,
+        "profiled_string_objects": 1000,
+        "profiled_string_storage_bytes": 1340000,
+        "rss_before_bytes": 15966208,
+        "rss_after_bytes": 20283392,
+        "peak_rss_bytes": 22491136,
+        "rss_after_gc_bytes": 15970304
+      },
+      "repeat": 1
+    },
+    {
+      "schema_version": 1,
+      "recorded_at": "2026-10-03T00:29:49Z",
+      "implementation": "native",
+      "scenario": "interpolate_medium",
+      "workload": "rendering",
+      "method": "interpolate_card",
+      "runtime": "ruby 4.0.7 (2026-09-15 revision 229531a6cf) +PRISM [x86_64-linux-musl]",
+      "yjit_enabled": false,
+      "zjit_enabled": false,
+      "environment": {
+        "kernel": {
+          "sysname": "Linux",
+          "nodename": "87f2b385a5c0",
+          "release": "7.0.0-34-generic",
+          "version": "#34~24.04.1-Ubuntu SMP PREEMPT_DYNAMIC Fri Sep  4 15:38:29 UTC 2",
+          "machine": "x86_64"
+        },
+        "cpu_model": "AMD Ryzen 5 5600X 6-Core Processor"
+      },
+      "configuration": {
+        "iterations": 50000,
+        "warmup": 1000,
+        "profile_iterations": 1000,
+        "input_bytes": [
+          128,
+          1024,
+          64
+        ],
+        "output_bytes": 1298,
+        "compiler_manifest": {
+          "schema_version": 1,
+          "ruby": "ruby 4.0.7 (2026-09-15 revision 229531a6cf) +PRISM [x86_64-linux-musl]",
+          "prism": "1.8.1",
+          "clang": "Alpine clang version 22.1.3",
+          "llvm": "LLVM version 22.1.3",
+          "source": "/tumbler/examples/rendering.rb",
+          "source_sha256": "b1035a2baef56df8534444fc08e1c095992c8dfaaddd2d608be883b555ea51fe",
+          "build_image": "sha256:5f9fcfbd6bc4e38213b772aaf38e3f1b4265e366254f4f70f98f2c9f5fd4b47c",
+          "methods": [
+            "render_card",
+            "interpolate_card"
+          ],
+          "integer_fast_paths": [],
+          "string_concat_paths": [
+            {
+              "name": "render_card",
+              "parts": 7,
+              "kind": "plus"
+            },
+            {
+              "name": "interpolate_card",
+              "parts": 7,
+              "kind": "interpolation"
+            }
+          ],
+          "string_literals": 4,
+          "conservative_root_slots": {
+            "render_card": 6,
+            "interpolate_card": 11
+          },
+          "fast_path_loop_budget": 1024,
+          "limitation": "Separate native entry points; no transparent method replacement or tracing/refinement support"
+        }
+      },
+      "checksum": 64900000,
+      "metrics": {
+        "wall_ns": 63319806,
+        "cpu_ns": 63281557,
+        "gc_time_ns": 14765125,
+        "gc_count": 9,
+        "allocated_objects": 50016,
+        "profiled_string_objects": 1000,
+        "profiled_string_storage_bytes": 1339000,
+        "rss_before_bytes": 16039936,
+        "rss_after_bytes": 20406272,
+        "peak_rss_bytes": 22691840,
+        "rss_after_gc_bytes": 16044032
+      },
+      "repeat": 1
+    },
+    {
+      "schema_version": 1,
+      "recorded_at": "2026-10-03T00:29:49Z",
+      "implementation": "native",
+      "scenario": "interpolate_medium",
+      "workload": "rendering",
+      "method": "interpolate_card",
+      "runtime": "ruby 4.0.7 (2026-09-15 revision 229531a6cf) +PRISM [x86_64-linux-musl]",
+      "yjit_enabled": false,
+      "zjit_enabled": false,
+      "environment": {
+        "kernel": {
+          "sysname": "Linux",
+          "nodename": "9c58b29a58ae",
+          "release": "7.0.0-34-generic",
+          "version": "#34~24.04.1-Ubuntu SMP PREEMPT_DYNAMIC Fri Sep  4 15:38:29 UTC 2",
+          "machine": "x86_64"
+        },
+        "cpu_model": "AMD Ryzen 5 5600X 6-Core Processor"
+      },
+      "configuration": {
+        "iterations": 50000,
+        "warmup": 1000,
+        "profile_iterations": 1000,
+        "input_bytes": [
+          128,
+          1024,
+          64
+        ],
+        "output_bytes": 1298,
+        "compiler_manifest": {
+          "schema_version": 1,
+          "ruby": "ruby 4.0.7 (2026-09-15 revision 229531a6cf) +PRISM [x86_64-linux-musl]",
+          "prism": "1.8.1",
+          "clang": "Alpine clang version 22.1.3",
+          "llvm": "LLVM version 22.1.3",
+          "source": "/tumbler/examples/rendering.rb",
+          "source_sha256": "b1035a2baef56df8534444fc08e1c095992c8dfaaddd2d608be883b555ea51fe",
+          "build_image": "sha256:5f9fcfbd6bc4e38213b772aaf38e3f1b4265e366254f4f70f98f2c9f5fd4b47c",
+          "methods": [
+            "render_card",
+            "interpolate_card"
+          ],
+          "integer_fast_paths": [],
+          "string_concat_paths": [
+            {
+              "name": "render_card",
+              "parts": 7,
+              "kind": "plus"
+            },
+            {
+              "name": "interpolate_card",
+              "parts": 7,
+              "kind": "interpolation"
+            }
+          ],
+          "string_literals": 4,
+          "conservative_root_slots": {
+            "render_card": 6,
+            "interpolate_card": 11
+          },
+          "fast_path_loop_budget": 1024,
+          "limitation": "Separate native entry points; no transparent method replacement or tracing/refinement support"
+        }
+      },
+      "checksum": 64900000,
+      "metrics": {
+        "wall_ns": 57450361,
+        "cpu_ns": 57437435,
+        "gc_time_ns": 13002304,
+        "gc_count": 9,
+        "allocated_objects": 50016,
+        "profiled_string_objects": 1000,
+        "profiled_string_storage_bytes": 1339000,
+        "rss_before_bytes": 15888384,
+        "rss_after_bytes": 20254720,
+        "peak_rss_bytes": 22855680,
+        "rss_after_gc_bytes": 15892480
+      },
+      "repeat": 2
+    },
+    {
+      "schema_version": 1,
+      "recorded_at": "2026-10-03T00:29:49Z",
+      "implementation": "ruby",
+      "scenario": "interpolate_medium",
+      "workload": "rendering",
+      "method": "interpolate_card",
+      "runtime": "ruby 4.0.7 (2026-09-15 revision 229531a6cf) +PRISM [x86_64-linux-musl]",
+      "yjit_enabled": false,
+      "zjit_enabled": false,
+      "environment": {
+        "kernel": {
+          "sysname": "Linux",
+          "nodename": "a16e05451c61",
+          "release": "7.0.0-34-generic",
+          "version": "#34~24.04.1-Ubuntu SMP PREEMPT_DYNAMIC Fri Sep  4 15:38:29 UTC 2",
+          "machine": "x86_64"
+        },
+        "cpu_model": "AMD Ryzen 5 5600X 6-Core Processor"
+      },
+      "configuration": {
+        "iterations": 50000,
+        "warmup": 1000,
+        "profile_iterations": 1000,
+        "input_bytes": [
+          128,
+          1024,
+          64
+        ],
+        "output_bytes": 1298,
+        "compiler_manifest": {
+          "schema_version": 1,
+          "ruby": "ruby 4.0.7 (2026-09-15 revision 229531a6cf) +PRISM [x86_64-linux-musl]",
+          "prism": "1.8.1",
+          "clang": "Alpine clang version 22.1.3",
+          "llvm": "LLVM version 22.1.3",
+          "source": "/tumbler/examples/rendering.rb",
+          "source_sha256": "b1035a2baef56df8534444fc08e1c095992c8dfaaddd2d608be883b555ea51fe",
+          "build_image": "sha256:5f9fcfbd6bc4e38213b772aaf38e3f1b4265e366254f4f70f98f2c9f5fd4b47c",
+          "methods": [
+            "render_card",
+            "interpolate_card"
+          ],
+          "integer_fast_paths": [],
+          "string_concat_paths": [
+            {
+              "name": "render_card",
+              "parts": 7,
+              "kind": "plus"
+            },
+            {
+              "name": "interpolate_card",
+              "parts": 7,
+              "kind": "interpolation"
+            }
+          ],
+          "string_literals": 4,
+          "conservative_root_slots": {
+            "render_card": 6,
+            "interpolate_card": 11
+          },
+          "fast_path_loop_budget": 1024,
+          "limitation": "Separate native entry points; no transparent method replacement or tracing/refinement support"
+        }
+      },
+      "checksum": 64900000,
+      "metrics": {
+        "wall_ns": 60940441,
+        "cpu_ns": 60937437,
+        "gc_time_ns": 13969203,
+        "gc_count": 9,
+        "allocated_objects": 50016,
+        "profiled_string_objects": 1000,
+        "profiled_string_storage_bytes": 1340000,
+        "rss_before_bytes": 16199680,
+        "rss_after_bytes": 20529152,
+        "peak_rss_bytes": 22953984,
+        "rss_after_gc_bytes": 16203776
+      },
+      "repeat": 2
+    },
+    {
+      "schema_version": 1,
+      "recorded_at": "2026-10-03T00:29:50Z",
+      "implementation": "ruby",
+      "scenario": "interpolate_medium",
+      "workload": "rendering",
+      "method": "interpolate_card",
+      "runtime": "ruby 4.0.7 (2026-09-15 revision 229531a6cf) +PRISM [x86_64-linux-musl]",
+      "yjit_enabled": false,
+      "zjit_enabled": false,
+      "environment": {
+        "kernel": {
+          "sysname": "Linux",
+          "nodename": "f3451a020073",
+          "release": "7.0.0-34-generic",
+          "version": "#34~24.04.1-Ubuntu SMP PREEMPT_DYNAMIC Fri Sep  4 15:38:29 UTC 2",
+          "machine": "x86_64"
+        },
+        "cpu_model": "AMD Ryzen 5 5600X 6-Core Processor"
+      },
+      "configuration": {
+        "iterations": 50000,
+        "warmup": 1000,
+        "profile_iterations": 1000,
+        "input_bytes": [
+          128,
+          1024,
+          64
+        ],
+        "output_bytes": 1298,
+        "compiler_manifest": {
+          "schema_version": 1,
+          "ruby": "ruby 4.0.7 (2026-09-15 revision 229531a6cf) +PRISM [x86_64-linux-musl]",
+          "prism": "1.8.1",
+          "clang": "Alpine clang version 22.1.3",
+          "llvm": "LLVM version 22.1.3",
+          "source": "/tumbler/examples/rendering.rb",
+          "source_sha256": "b1035a2baef56df8534444fc08e1c095992c8dfaaddd2d608be883b555ea51fe",
+          "build_image": "sha256:5f9fcfbd6bc4e38213b772aaf38e3f1b4265e366254f4f70f98f2c9f5fd4b47c",
+          "methods": [
+            "render_card",
+            "interpolate_card"
+          ],
+          "integer_fast_paths": [],
+          "string_concat_paths": [
+            {
+              "name": "render_card",
+              "parts": 7,
+              "kind": "plus"
+            },
+            {
+              "name": "interpolate_card",
+              "parts": 7,
+              "kind": "interpolation"
+            }
+          ],
+          "string_literals": 4,
+          "conservative_root_slots": {
+            "render_card": 6,
+            "interpolate_card": 11
+          },
+          "fast_path_loop_budget": 1024,
+          "limitation": "Separate native entry points; no transparent method replacement or tracing/refinement support"
+        }
+      },
+      "checksum": 64900000,
+      "metrics": {
+        "wall_ns": 57806443,
+        "cpu_ns": 57789835,
+        "gc_time_ns": 12747033,
+        "gc_count": 9,
+        "allocated_objects": 50016,
+        "profiled_string_objects": 1000,
+        "profiled_string_storage_bytes": 1340000,
+        "rss_before_bytes": 16195584,
+        "rss_after_bytes": 20525056,
+        "peak_rss_bytes": 22867968,
+        "rss_after_gc_bytes": 16199680
+      },
+      "repeat": 3
+    },
+    {
+      "schema_version": 1,
+      "recorded_at": "2026-10-03T00:29:50Z",
+      "implementation": "native",
+      "scenario": "interpolate_medium",
+      "workload": "rendering",
+      "method": "interpolate_card",
+      "runtime": "ruby 4.0.7 (2026-09-15 revision 229531a6cf) +PRISM [x86_64-linux-musl]",
+      "yjit_enabled": false,
+      "zjit_enabled": false,
+      "environment": {
+        "kernel": {
+          "sysname": "Linux",
+          "nodename": "1291ab3a7102",
+          "release": "7.0.0-34-generic",
+          "version": "#34~24.04.1-Ubuntu SMP PREEMPT_DYNAMIC Fri Sep  4 15:38:29 UTC 2",
+          "machine": "x86_64"
+        },
+        "cpu_model": "AMD Ryzen 5 5600X 6-Core Processor"
+      },
+      "configuration": {
+        "iterations": 50000,
+        "warmup": 1000,
+        "profile_iterations": 1000,
+        "input_bytes": [
+          128,
+          1024,
+          64
+        ],
+        "output_bytes": 1298,
+        "compiler_manifest": {
+          "schema_version": 1,
+          "ruby": "ruby 4.0.7 (2026-09-15 revision 229531a6cf) +PRISM [x86_64-linux-musl]",
+          "prism": "1.8.1",
+          "clang": "Alpine clang version 22.1.3",
+          "llvm": "LLVM version 22.1.3",
+          "source": "/tumbler/examples/rendering.rb",
+          "source_sha256": "b1035a2baef56df8534444fc08e1c095992c8dfaaddd2d608be883b555ea51fe",
+          "build_image": "sha256:5f9fcfbd6bc4e38213b772aaf38e3f1b4265e366254f4f70f98f2c9f5fd4b47c",
+          "methods": [
+            "render_card",
+            "interpolate_card"
+          ],
+          "integer_fast_paths": [],
+          "string_concat_paths": [
+            {
+              "name": "render_card",
+              "parts": 7,
+              "kind": "plus"
+            },
+            {
+              "name": "interpolate_card",
+              "parts": 7,
+              "kind": "interpolation"
+            }
+          ],
+          "string_literals": 4,
+          "conservative_root_slots": {
+            "render_card": 6,
+            "interpolate_card": 11
+          },
+          "fast_path_loop_budget": 1024,
+          "limitation": "Separate native entry points; no transparent method replacement or tracing/refinement support"
+        }
+      },
+      "checksum": 64900000,
+      "metrics": {
+        "wall_ns": 58697843,
+        "cpu_ns": 58702496,
+        "gc_time_ns": 13343856,
+        "gc_count": 9,
+        "allocated_objects": 50016,
+        "profiled_string_objects": 1000,
+        "profiled_string_storage_bytes": 1339000,
+        "rss_before_bytes": 15781888,
+        "rss_after_bytes": 20135936,
+        "peak_rss_bytes": 22712320,
+        "rss_after_gc_bytes": 15785984
+      },
+      "repeat": 3
+    }
+  ],
+  "medians": {
+    "small/ruby": {
+      "wall_ns": 21527107,
+      "cpu_ns": 21530715,
+      "gc_time_ns": 3402761,
+      "gc_count": 21,
+      "allocated_objects": 300016,
+      "profiled_string_objects": 6000,
+      "profiled_string_storage_bytes": 800000,
+      "rss_before_bytes": 16506880,
+      "rss_after_bytes": 17354752,
+      "peak_rss_bytes": 17354752,
+      "rss_after_gc_bytes": 17354752
+    },
+    "small/native": {
+      "wall_ns": 11320260,
+      "cpu_ns": 11322903,
+      "gc_time_ns": 930721,
+      "gc_count": 5,
+      "allocated_objects": 50016,
+      "profiled_string_objects": 1000,
+      "profiled_string_storage_bytes": 160000,
+      "rss_before_bytes": 15962112,
+      "rss_after_bytes": 17137664,
+      "peak_rss_bytes": 17137664,
+      "rss_after_gc_bytes": 17137664
+    },
+    "medium/ruby": {
+      "wall_ns": 192400205,
+      "cpu_ns": 192384082,
+      "gc_time_ns": 50377139,
+      "gc_count": 38,
+      "allocated_objects": 300016,
+      "profiled_string_objects": 6000,
+      "profiled_string_storage_bytes": 5797000,
+      "rss_before_bytes": 16576512,
+      "rss_after_bytes": 22028288,
+      "peak_rss_bytes": 23695360,
+      "rss_after_gc_bytes": 16773120
+    },
+    "medium/native": {
+      "wall_ns": 59573268,
+      "cpu_ns": 59577406,
+      "gc_time_ns": 13251804,
+      "gc_count": 9,
+      "allocated_objects": 50016,
+      "profiled_string_objects": 1000,
+      "profiled_string_storage_bytes": 1339000,
+      "rss_before_bytes": 15892480,
+      "rss_after_bytes": 20271104,
+      "peak_rss_bytes": 22892544,
+      "rss_after_gc_bytes": 15896576
+    },
+    "interpolate_small/ruby": {
+      "wall_ns": 12636531,
+      "cpu_ns": 12639144,
+      "gc_time_ns": 969230,
+      "gc_count": 5,
+      "allocated_objects": 50016,
+      "profiled_string_objects": 1000,
+      "profiled_string_storage_bytes": 160000,
+      "rss_before_bytes": 15876096,
+      "rss_after_bytes": 17051648,
+      "peak_rss_bytes": 17051648,
+      "rss_after_gc_bytes": 17051648
+    },
+    "interpolate_small/native": {
+      "wall_ns": 10369713,
+      "cpu_ns": 10366503,
+      "gc_time_ns": 974860,
+      "gc_count": 5,
+      "allocated_objects": 50016,
+      "profiled_string_objects": 1000,
+      "profiled_string_storage_bytes": 160000,
+      "rss_before_bytes": 15896576,
+      "rss_after_bytes": 17072128,
+      "peak_rss_bytes": 17072128,
+      "rss_after_gc_bytes": 17072128
+    },
+    "interpolate_medium/ruby": {
+      "wall_ns": 60014672,
+      "cpu_ns": 60019206,
+      "gc_time_ns": 13451242,
+      "gc_count": 9,
+      "allocated_objects": 50016,
+      "profiled_string_objects": 1000,
+      "profiled_string_storage_bytes": 1340000,
+      "rss_before_bytes": 16195584,
+      "rss_after_bytes": 20525056,
+      "peak_rss_bytes": 22867968,
+      "rss_after_gc_bytes": 16199680
+    },
+    "interpolate_medium/native": {
+      "wall_ns": 58697843,
+      "cpu_ns": 58702496,
+      "gc_time_ns": 13343856,
+      "gc_count": 9,
+      "allocated_objects": 50016,
+      "profiled_string_objects": 1000,
+      "profiled_string_storage_bytes": 1339000,
+      "rss_before_bytes": 15888384,
+      "rss_after_bytes": 20254720,
+      "peak_rss_bytes": 22712320,
+      "rss_after_gc_bytes": 15892480
+    }
+  }
+}

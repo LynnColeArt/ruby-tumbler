@@ -70,7 +70,7 @@ Resident process memory did not show a consistent material reduction. Peak RSS d
 
 The combined suite checks arithmetic and heap paths against Ruby, including encoding and byte properties, invalid encoding sequences, encoding compatibility errors, empty and large strings, embedded null bytes, frozen inputs, aliases, fresh output identity, storage independence, instance variables, subclasses, singleton methods, operator visibility/redefinition, and coercion that mutates a later argument. GC stress and automatic/forced compaction exercise both fused and generic paths, including live intermediate heap results. A separate allocation assertion verifies that at least one allocation per three-part call is removed.
 
-Next, expand toward actual output building: string literals/interpolation, explicit effects and escape facts, and local-root liveness across control flow. Native loops need continuation state across safepoints. Application memory measurements should follow on a sustained Rack/Rails workload with representative caches, concurrency, and serialization.
+A subsequent [rendering experiment](rendering.md) implements literal/interpolated templates with a guarded proof for read-only pieces. These measurements describe the earlier parameter-only revision. Next, expand effect/escape analysis beyond whole-expression patterns and add local-root liveness across control flow. Native loops need continuation state across safepoints. Application memory measurements should follow on a sustained Rack/Rails workload with representative caches, concurrency, and serialization.
 
 ## API references
 

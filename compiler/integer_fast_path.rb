@@ -217,7 +217,7 @@ module Tumbler
       emit "ret i32 1"
       block("bailout")
       emit "ret i32 0"
-      "define i32 @tumbler_fast_body_#{@index}(ptr %arguments, ptr %result) {\n#{@lines.join("\n")}\n}\n"
+      "define hidden i32 @tumbler_fast_body_#{@index}(ptr %arguments, ptr %result) {\n#{@lines.join("\n")}\n}\n"
     end
   end
 end

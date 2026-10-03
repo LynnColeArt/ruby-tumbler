@@ -15,9 +15,18 @@ module Tumbler
   # A structured, Ruby-aware IR. Sends remain sends, not assumed integer operations.
   class Frontend
     OPERATORS = %i[+ - * < <= > >= ==].freeze
+    attr_reader :literals
 
     def initialize(path)
       @path = path
+      @literals = []
+    end
+
+    def literal(bytes, encoding, mutable, line)
+      data = { bytes: bytes, encoding: encoding }
+      index = @literals.index(data) || @literals.length
+      @literals << data if index == @literals.length
+      { op: "string", literal: index, mutable: mutable, line: line }
     end
 
     def reject(node, message)
@@ -33,6 +42,30 @@ module Tumbler
         # Heap Integer literal identity needs a constant pool, not a fresh LL2NUM per call.
         reject(node, "heap Integer literals need a constant pool; only Fixnum literals are supported") unless (-2**62...2**62).cover?(node.value)
         { op: "integer", value: node.value }
+      when Prism::StringNode
+        unless node.frozen? || node.mutable?
+          reject(node, "chilled literals are not supported; specify frozen_string_literal: true or false")
+        end
+        encoding = if node.forced_utf8_encoding? then "UTF-8"
+                   elsif node.forced_binary_encoding? then "ASCII-8BIT"
+                   else @encoding.name end
+        literal(node.unescaped.bytes, encoding, node.mutable?, node.location.start_line)
+      when Prism::InterpolatedStringNode
+        reject(node, "frozen interpolated strings are not supported") if node.frozen?
+        parts = node.parts.map do |part|
+          if part.is_a?(Prism::EmbeddedStatementsNode)
+            { op: "stringify", value: expression(part.statements), line: part.location.start_line }
+          else
+            expression(part)
+          end
+        end
+        # A lone dynamic piece gets a source-encoded empty literal in CRuby.
+        # Multiple pieces start with the first piece's encoding instead.
+        if parts.length == 1 && parts.first[:op] == "stringify"
+          parts.unshift(literal([], @encoding.name, false, node.location.start_line))
+        end
+        reject(node, "interpolation is limited to 64 pieces") if parts.length > 64
+        { op: "interpolate", parts: parts }
       when Prism::NilNode
         { op: "nil" }
       when Prism::TrueNode, Prism::FalseNode
@@ -71,6 +104,7 @@ module Tumbler
 
     def compile
       parsed = Prism.parse_file(@path)
+      @encoding = parsed.source.encoding
       unless parsed.success?
         raise Unsupported, parsed.errors.map { |error| "#{@path}:#{error.location.start_line}: #{error.message}" }.join("\n")
       end
@@ -107,6 +141,7 @@ module Tumbler
       @free_slots = []
       @serial = 0
       @lines = []
+      @constants = []
     end
 
     def temp
@@ -177,6 +212,22 @@ module Tumbler
       case node[:op]
       when "integer"
         helper("tumbler_integer", "i64 #{node[:value]}")
+      when "string"
+        helper("tumbler_literal", "i32 #{node[:literal]}, i32 #{node[:mutable] ? 1 : 0}")
+      when "stringify"
+        value = expression(node[:value])
+        result = helper("tumbler_stringify", "i64 #{load(value)}")
+        release(value)
+        result
+      when "interpolate"
+        # Keep every piece rooted until ALL conversions have run. Later conversions
+        # can mutate a String returned by an earlier one before concatenation.
+        pieces = node[:parts].map { |part| expression(part) }
+        name = "@pieces_#{@index}_#{@constants.length}"
+        @constants << "#{name} = private constant [#{pieces.length} x i32] [#{pieces.map { |slot| "i32 #{slot}" }.join(', ')}]"
+        result = helper("tumbler_interpolate", "ptr %slots, i32 #{pieces.length}, ptr #{name}")
+        pieces.each { |piece| release(piece) }
+        result
       when "nil"
         helper("tumbler_nil", "")
       when "boolean"
@@ -243,13 +294,16 @@ module Tumbler
       block("entry")
       result = expression(@method[:body])
       emit "ret i64 #{load(result)}"
-      "define i64 @tumbler_body_#{@index}(ptr %slots) {\n#{@lines.join("\n")}\n}\n"
+      @constants.join("\n") + "\ndefine hidden i64 @tumbler_body_#{@index}(ptr %slots) {\n#{@lines.join("\n")}\n}\n"
     end
   end
 
   class Build
     DECLARATIONS = <<~LLVM
       declare i64 @tumbler_integer(i64)
+      declare i64 @tumbler_literal(i32, i32)
+      declare i64 @tumbler_stringify(i64)
+      declare i64 @tumbler_interpolate(ptr, i32, ptr)
       declare i64 @tumbler_nil()
       declare i64 @tumbler_boolean(i32)
       declare i32 @tumbler_truthy(i64)
@@ -271,7 +325,8 @@ module Tumbler
       unless RUBY_ENGINE == "ruby" && RUBY_VERSION == "4.0.7" && [0].pack("J").bytesize == 8
         raise Unsupported, "native experiment requires 64-bit CRuby 4.0.7"
       end
-      methods = Frontend.new(source).compile
+      frontend = Frontend.new(source)
+      methods = frontend.compile
       out = File.expand_path(output_dir)
       FileUtils.mkdir_p(out)
       generators = methods.each_with_index.map { |method, index| LLVM.new(method, index) }
@@ -279,7 +334,7 @@ module Tumbler
       string_paths = methods.map { |method| StringConcat.new(method) }
       llvm = DECLARATIONS + generators.map(&:compile).join("\n") + fast_paths.map(&:compile).join("\n")
       File.write(File.join(out, "methods.ll"), llvm)
-      File.write(File.join(out, "ruby-ir.json"), JSON.pretty_generate({ schema_version: 1, methods: methods }) + "\n")
+      File.write(File.join(out, "ruby-ir.json"), JSON.pretty_generate({ schema_version: 1, literals: frontend.literals, methods: methods }) + "\n")
       wrappers = methods.each_with_index.map do |method, index|
         param_slots = method[:parameters].map { |name| method[:locals].index(name) }
         fast_entry = if fast_paths[index].eligible?
@@ -313,10 +368,21 @@ module Tumbler
       definitions = methods.each_with_index.map do |method, index|
         "rb_define_singleton_method(mod, #{method[:name].to_json}, entry_#{index}, -1);"
       end.join("\n")
+      pool_initializers = frontend.literals.each_with_index.map do |literal, index|
+        # Fixed-width octal escapes preserve arbitrary source bytes without C escapes.
+        bytes = literal[:bytes].map { |byte| "\\%03o" % byte }.join
+        "literal_values[#{index}] = rb_str_to_interned_str(rb_enc_str_new(\"#{bytes}\", #{literal[:bytes].length}, rb_enc_find(#{literal[:encoding].to_json})));"
+      end.join("\n")
       runtime = File.read(File.expand_path("../runtime/native.c", __dir__))
+      runtime = "#include <ruby.h>\nstatic VALUE literal_values[#{[frontend.literals.length, 1].max}];\n" + runtime
       File.write(File.join(out, "runtime.c"), runtime + wrappers + <<~C)
         RUBY_FUNC_EXPORTED void Init_tumbler_native(void) {
           tumbler_init_operators();
+          for (size_t i = 0; i < #{frontend.literals.length}; ++i) {
+            literal_values[i] = Qnil;
+            rb_gc_register_address(&literal_values[i]);
+          }
+          #{pool_initializers}
           VALUE mod = rb_define_module("TumblerNative");
           #{definitions}
         }
@@ -336,8 +402,9 @@ module Tumbler
         methods: methods.map { |method| method[:name] },
         integer_fast_paths: methods.each_with_index.filter_map { |method, index| method[:name] if fast_paths[index].eligible? },
         string_concat_paths: methods.each_with_index.filter_map do |method, index|
-          { name: method[:name], parts: string_paths[index].parameters.length } if string_paths[index].eligible?
+          { name: method[:name], parts: string_paths[index].parts.length, kind: string_paths[index].kind } if string_paths[index].eligible?
         end,
+        string_literals: frontend.literals.length,
         conservative_root_slots: methods.each_with_index.to_h { |method, index| [method[:name], generators[index].slot_count] },
         fast_path_loop_budget: IntegerFastPath::LOOP_BUDGET,
         limitation: "Separate native entry points; no transparent method replacement or tracing/refinement support"

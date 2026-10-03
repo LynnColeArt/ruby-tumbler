@@ -15,7 +15,7 @@ def compare_strings(original, name, *parts)
   before = parts.select { |part| part.is_a?(String) }.map { |part| [part.bytes, part.encoding, part.frozen?] }
   expected = string_outcome { original.public_send(name, *parts) }
   actual = string_outcome { TumblerNative.public_send(name, *parts) }
-  assert(expected == actual, "string semantics: #{name}, #{parts.map(&:class)}")
+  assert(expected == actual, "string semantics: #{name}, #{parts.map(&:class)}: #{expected.inspect} != #{actual.inspect}")
   after = parts.select { |part| part.is_a?(String) }.map { |part| [part.bytes, part.encoding, part.frozen?] }
   assert(before == after, "string inputs were not mutated")
 end

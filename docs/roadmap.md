@@ -8,6 +8,8 @@ Runtime performance and memory reduction take priority over compilation throughp
 
 Initial stage 2 experiment implemented: left-associated chains of read-only String parameters can produce one output allocation under exact-class, built-in-operator, and encoding guards. Temporary roots are released and reused in the conservative path. The [string experiment](string-allocation.md) records about 49–50% less allocated String storage and CPU improvements on the tested micro-workloads; sustained application RAM remains unproven.
 
+A subsequent [rendering experiment](rendering.md) compiles an unchanged HTML output template, including literals and interpolation. Its concatenation form allocates one output rather than six, uses 77–80% less allocated String storage, and runs 1.7–3.0x faster with YJIT in the tested cases. Ordinary Ruby interpolation already achieves one output allocation and comparable performance on the larger case; that comparison limits what the result establishes.
+
 | Stage | Deliverable | Evidence needed to continue |
 | --- | --- | --- |
 | 0: baseline | Repeatable CRuby measurements and representative semantic fixtures. | Stable outputs; recorded runtime and environment; CPU, allocations, RSS, and peak RSS distinguished. |
@@ -48,4 +50,4 @@ Run the same application behavior tests under CRuby and Tumbler. Report unsuppor
 
 ## Next implementation focus
 
-Keep the allocation proof narrow while expanding toward actual rendering and serialization. Add supported string literals/interpolation and effects tracking, then optimize a representative output-building path without changing its Ruby source. Extend liveness to local variables with explicit control-flow analysis. General native loops will need safepoints and continuation state rather than restarting after a bounded pure region. A Rack slice follows once these execution and memory boundaries are reliable.
+Move beyond whole-expression patterns: track effects and escapes across local assignments so independently built fragments can be fused when they remain private. Measure a staged rendering/serialization path against both ordinary Ruby and an allocation-efficient Ruby implementation. Extend liveness to local variables with explicit control-flow analysis. General native loops will need safepoints and continuation state rather than restarting after a bounded pure region. A minimal Rack integration can then establish request behavior and sustained CPU/memory measurements before expanding to Rails.

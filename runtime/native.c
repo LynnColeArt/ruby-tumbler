@@ -19,6 +19,42 @@ VALUE tumbler_boolean(int truth) { return truth ? Qtrue : Qfalse; }
 int tumbler_truthy(VALUE value) { return RTEST(value); }
 void tumbler_safepoint(void) { rb_thread_check_ints(); }
 
+VALUE tumbler_literal(int index, int mutable) {
+    VALUE value = literal_values[index];
+    return mutable ? rb_str_dup(value) : value;
+}
+
+VALUE tumbler_stringify(VALUE value) {
+    VALUE result = rb_obj_as_string(value);
+    RB_GC_GUARD(value);
+    return result;
+}
+
+VALUE tumbler_interpolate(VALUE *slots, int count, const int *indices) {
+    volatile VALUE pinned[64];
+    long capacity = 1;
+    for (int i = 0; i < count; ++i) {
+        pinned[i] = slots[indices[i]];
+        long length = RSTRING_LEN(pinned[i]);
+        if (length > LONG_MAX - capacity) rb_raise(rb_eArgError, "string size too big");
+        capacity += length;
+    }
+    /* Match CRuby concatstrings: convert every piece first, then append in order.
+     * Use its encoding-aware buffer API, including US-ASCII encoding promotion. */
+    volatile VALUE output = rb_str_buf_new(capacity);
+    rb_enc_set_index(output, rb_enc_get_index(pinned[0]));
+    int ascii = rb_usascii_encindex();
+    for (int i = 0; i < count; ++i) {
+        int encoding = rb_enc_get_index(pinned[i]);
+        rb_str_buf_append(output, pinned[i]);
+        if (encoding != ascii && rb_enc_get_index(output) == ascii)
+            rb_enc_set_index(output, encoding);
+    }
+    for (int i = 0; i < count; ++i) RB_GC_GUARD(pinned[i]);
+    RB_GC_GUARD(output);
+    return output;
+}
+
 int tumbler_fast_eligible(int argc, const VALUE *argv, unsigned mask) {
     for (int i = 0; i < argc; ++i) if (!RB_FIXNUM_P(argv[i])) return 0;
     for (int op = 0; op < 8; ++op) {
@@ -36,13 +72,13 @@ VALUE tumbler_immediate(int64_t number, int kind) {
     return LONG2FIX((long)number);
 }
 
-VALUE tumbler_concat_parts(int count, const VALUE *parts) {
+VALUE tumbler_concat_parts(int count, const VALUE *parts, int uses_plus) {
     if (count < 3 || count > 16) return Qundef;
     /* Explicit stack stores pin input aliases during compacting collection. */
     volatile VALUE pinned[16];
     for (int i = 0; i < count; ++i) pinned[i] = parts[i];
-    if (!rb_method_basic_definition_p(rb_cString, operators[0]) ||
-        !rb_method_boundp(rb_cString, operators[0], 3)) return Qundef;
+    if (uses_plus && (!rb_method_basic_definition_p(rb_cString, operators[0]) ||
+        !rb_method_boundp(rb_cString, operators[0], 3))) return Qundef;
     rb_encoding *encoding = NULL;
     long total = 0;
     enum ruby_coderange_type coderange = RUBY_ENC_CODERANGE_7BIT;
