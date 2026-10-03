@@ -4,7 +4,7 @@ An experimental ahead-of-time Ruby application compiler, aimed at running existi
 
 The proposed output is a native executable containing application code, its required runtime and resources, and an embedded HTTP server. Ruby remains Ruby: no new type annotations, ownership syntax, or silent changes to language behavior.
 
-**Current status:** a bounded compiler experiment can parse plain Ruby methods, produce Ruby-aware IR and LLVM IR, and build a native CRuby extension. Proven integer regions execute unboxed; string literals and interpolation preserve tested encoding/conversion behavior; guarded String templates allocate one output instead of intermediate strings, including across straight-line local assignments. The unchanged staged template allocates one String instead of three, uses 50–54% less allocated String storage, and runs 1.2–1.6x faster with YJIT in the measured cases. A guarded final `bytesize` consumer now removes every String allocation, running about 1.8x faster on the small staged case and 13x on the medium case with YJIT. Differential tests cover arithmetic, overflow, encodings, aliases, method changes, exceptions, and GC. There is no Rails compiler or application executable yet, and no application RAM-savings claim.
+**Current status:** a bounded compiler experiment parses plain Ruby methods, produces Ruby-aware IR and LLVM IR, and builds a native CRuby extension. Proven integer regions execute unboxed; guarded templates eliminate intermediate Strings; virtual byte lengths now flow through local assignments, arithmetic, comparisons, and scalar branches without heap allocation. Immutable literal metadata is cached while mutable dependencies remain guarded. A Rack 3.2.7 fixture keeps routing/headers/body lifetime in Ruby and compiles three kernels from unchanged source. Its medium mixed GET/HEAD case measures 2.54x faster with YJIT, 32% fewer total objects, and 84% less allocated String storage; medium fixture peak RSS also falls. Verification passes 13,450 native differential/boundary checks and 718 Rack checks. There is no Rails compiler or application executable yet; fixture measurements do not establish application RAM savings. See the [scalar and Rack report](docs/scalar-and-rack.md) for controls, environment, and limits.
 
 ## Start here
 
@@ -18,6 +18,7 @@ The proposed output is a native executable containing application code, its requ
 - [Deferred materialization study](docs/deferred-materialization.md): virtual objects, snapshot barriers, retention costs, and a staged-template opportunity.
 - [Deferred String pass](docs/deferred-string-pass.md): implemented fusion across local assignments, guards/fallback, verification, and matched benchmarks.
 - [Byte-length consumer](docs/bytesize-consumer.md): eliminate all String construction when a guarded final `bytesize` query needs only the length.
+- [Scalar and Rack experiment](docs/scalar-and-rack.md): propagate virtual lengths through scalar control flow, cache literal facts, and measure a verified Rack fixture.
 
 Build and verify the native experiment with Docker:
 
@@ -52,6 +53,19 @@ python3 tools/native.py bytesize --output build/bytesize
 python3 tools/native.py bytesize --output build/bytesize --jit yjit
 ```
 
+Verify and measure the Rack fixture, then isolate literal guard costs:
+
+```sh
+python3 tools/native.py rack-image
+python3 tools/native.py rack-verify --output build/rack
+python3 tools/native.py request --output build/rack
+python3 tools/native.py request --output build/rack --jit yjit
+python3 tools/native.py literal-guards --output build/literal-guards
+python3 tools/native.py literal-guards --output build/literal-guards --jit yjit
+```
+
+Build the native development image first. `rack-image` adds the pinned Rack gem in a container; `rack-verify` builds the kernels and checks them through `Rack::Lint`. The literal comparison builds both metadata modes automatically.
+
 Run the baseline with a local Ruby installation:
 
 ```sh
@@ -64,7 +78,7 @@ Or use Docker and the recorded Ruby image digest:
 python3 tools/baseline.py --docker-image "$(cat benchmarks/runtime-image.txt)"
 ```
 
-The harness uses Python's standard library and Ruby's standard library. It writes machine-readable results to `benchmarks/results/`, which Git ignores.
+The baseline and native harnesses use Python's and Ruby's standard libraries. The Rack fixture also uses the pinned container gem. Machine-readable results go to `benchmarks/results/`, which Git ignores; selected measurements are preserved with reports under `docs/results/`.
 
 ## Guiding decisions
 

@@ -15,7 +15,7 @@ end
 
 The method above is compiled as written. The frontend represents an explicit, zero-argument `bytesize` send as its own Ruby-aware IR operation; it does not assume the receiver is a String or that the method returns an Integer. LLVM's generic body evaluates and roots the receiver, performs public Ruby method dispatch, and roots the returned value. Overrides, arbitrary return values, exceptions, visibility, and `method_missing` remain observable there.
 
-The virtual String analysis recognizes `bytesize` only as the final expression of a bounded pure region. Its receiver must be a fresh construction. This permits the staged example, aliases of a constructed fragment, a single interpolation such as `"[#{value}]".bytesize`, and `(left + right).bytesize`. A mutable literal can also qualify. Bare parameter and frozen-literal queries stay generic because there is no fresh allocation to eliminate. Intermediate queries, assigning the query result to a local, branches, and loops compile conservatively; scalar length propagation through arithmetic is not implemented yet.
+This initial virtual String analysis recognizes `bytesize` only as the final expression of a bounded pure region. Its receiver must be a fresh construction. This permits the staged example, aliases of a constructed fragment, a single interpolation such as `"[#{value}]".bytesize`, and `(left + right).bytesize`. A mutable literal can also qualify. Bare parameter and frozen-literal queries stay generic because there is no fresh allocation to eliminate. At this revision, intermediate queries, assigning the query result to a local, branches, and loops compiled conservatively. A subsequent [scalar pass](scalar-and-rack.md) now handles assigned/intermediate lengths, arithmetic, comparisons, and bounded scalar branches. The measurements below remain the earlier revision's results.
 
 The existing limits remain: at most 16 flattened pieces per construction, 64 construction nodes, 64 statements, and 64 atoms before pruning unused raw bindings. Single-expression length consumers need at least one construction; String-returning regions retain the previous minimum of two. `ruby-ir.json` and the manifest now identify each plan's `consumer` as `bytesize` or `string`.
 
@@ -76,7 +76,7 @@ The larger loop also avoids measured process-memory pressure: YJIT staged Ruby's
 
 ## Next boundary
 
-Propagating a virtual byte length through local scalar arithmetic would extend this benefit beyond a terminal query. That needs explicit value types and method dependencies for the scalar operations, plus preserved failure checkpoints; it is not implemented here. Unknown consumers and callbacks still require materialization or entry fallback. More general partial optimization needs snapshot state and a continuation once observable effects have run.
+The subsequent [scalar and Rack experiment](scalar-and-rack.md) implements virtual byte lengths through local scalar arithmetic and branches, with explicit value types, method dependencies, overflow checks, and preserved failure checkpoints. Its report contains newer verification and request measurements. Unknown consumers and callbacks still require materialization or entry fallback. More general partial optimization needs snapshot state and a continuation once observable effects have run.
 
 Reproduce:
 

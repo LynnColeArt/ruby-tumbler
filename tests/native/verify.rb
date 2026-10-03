@@ -12,6 +12,8 @@ File.write(source, "# frozen_string_literal: true\n" + File.read(File.join(ROOT,
                    "\n" + File.read(File.join(ROOT, "examples/rendering.rb")) +
                    "\n" + File.read(File.join(ROOT, "experiments/materialization.rb")) +
                    "\n" + File.read(File.join(ROOT, "experiments/bytesize.rb")) +
+                   "\n" + File.read(File.join(ROOT, "experiments/request_kernels.rb")) +
+                   "\n" + File.read(File.join(__dir__, "scalar-fixtures.rb")) +
                    "\n" + File.read(File.join(__dir__, "bytesize-fixtures.rb")) +
                    "\n" + File.read(File.join(__dir__, "deferred-fixtures.rb")) +
                    "\n" + File.read(File.join(__dir__, "rendering-fixtures.rb")) +
@@ -47,6 +49,11 @@ def compare(original, name, *arguments)
   native = outcome { TumblerNative.public_send(name, *arguments) }
   assert(ruby == native, "#{name}(#{arguments.inspect}): #{ruby.inspect} != #{native.inspect}")
 end
+
+# These allocation checks run before Integer method mutation invalidates guards.
+require_relative "scalar"
+verify_scalar_strings(original)
+verify_scalar_guards
 
 boundaries = [-2**100, -2**63, -2**62, -1, 0, 1, 2**62 - 1, 2**62, 2**63 - 1, 2**100]
 boundaries.product(boundaries).each do |left, right|
@@ -234,4 +241,5 @@ verify_strings(original)
 verify_rendering_operators(original, mutable_original)
 verify_deferred_operators(original)
 verify_bytesize_operators(original)
+verify_scalar_operators(original)
 puts "PASS: #{$checks.length} differential and boundary checks"

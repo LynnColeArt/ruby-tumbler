@@ -1,0 +1,2 @@
+FROM tumbler-native-dev:local
+RUN gem install rack --version 3.2.7 --no-document

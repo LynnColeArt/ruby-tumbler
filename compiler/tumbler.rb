@@ -9,6 +9,7 @@ require "digest"
 require_relative "integer_fast_path"
 require_relative "string_concat"
 require_relative "deferred_strings"
+require_relative "scalar_strings"
 
 module Tumbler
   class Unsupported < StandardError; end
@@ -345,11 +346,15 @@ module Tumbler
       fast_paths = methods.each_with_index.map { |method, index| IntegerFastPath.new(method, index) }
       string_paths = methods.map { |method| StringConcat.new(method) }
       deferred_paths = methods.map { |method| DeferredStrings.new(method) }
+      scalar_paths = methods.each_with_index.map do |method, index|
+        ScalarStrings.new(method, index) unless deferred_paths[index].eligible?
+      end
       llvm = DECLARATIONS + generators.map(&:compile).join("\n") + fast_paths.map(&:compile).join("\n")
       File.write(File.join(out, "methods.ll"), llvm)
       File.write(File.join(out, "ruby-ir.json"), JSON.pretty_generate({ schema_version: 1,
         literals: frontend.literals, methods: methods,
-        deferred_strings: deferred_paths.filter_map(&:report) }) + "\n")
+        deferred_strings: deferred_paths.filter_map(&:report),
+        scalar_strings: scalar_paths.compact.filter_map(&:report) }) + "\n")
       wrappers = methods.each_with_index.map do |method, index|
         param_slots = method[:parameters].map { |name| method[:locals].index(name) }
         fast_entry = if fast_paths[index].eligible?
@@ -365,6 +370,7 @@ module Tumbler
           ""
         end
         <<~C
+          #{scalar_paths[index]&.definition}
           extern VALUE tumbler_body_#{index}(VALUE *slots);
           #{fast_paths[index].eligible? ? "extern int tumbler_fast_body_#{index}(long *arguments, VALUE *result);" : ''}
           static VALUE entry_#{index}(int argc, VALUE *argv, VALUE self) {
@@ -372,6 +378,7 @@ module Tumbler
             #{string_paths[index].entry}
             #{fast_entry}
             #{deferred_paths[index].entry}
+            #{scalar_paths[index]&.entry}
             VALUE slots[#{[generators[index].slot_count, 1].max}];
             static const size_t param_slots[] = {#{param_slots.empty? ? '0' : param_slots.join(', ')}};
             struct tumbler_frame frame = {slots, #{generators[index].slot_count}, 0,
@@ -387,10 +394,16 @@ module Tumbler
       pool_initializers = frontend.literals.each_with_index.map do |literal, index|
         # Fixed-width octal escapes preserve arbitrary source bytes without C escapes.
         bytes = literal[:bytes].map { |byte| "\\%03o" % byte }.join
-        "literal_values[#{index}] = rb_str_to_interned_str(rb_enc_str_new(\"#{bytes}\", #{literal[:bytes].length}, rb_enc_find(#{literal[:encoding].to_json})));"
+        <<~C
+          literal_values[#{index}] = rb_str_to_interned_str(rb_enc_str_new("#{bytes}", #{literal[:bytes].length}, rb_enc_find(#{literal[:encoding].to_json})));
+          literal_metadata[#{index}].length = RSTRING_LEN(literal_values[#{index}]);
+          literal_metadata[#{index}].encoding = rb_enc_get(literal_values[#{index}]);
+          literal_metadata[#{index}].dummy = rb_enc_dummy_p(literal_metadata[#{index}].encoding);
+          literal_metadata[#{index}].range = rb_enc_str_coderange(literal_values[#{index}]);
+        C
       end.join("\n")
       runtime = File.read(File.expand_path("../runtime/native.c", __dir__))
-      runtime = "#include <ruby.h>\nstatic VALUE literal_values[#{[frontend.literals.length, 1].max}];\n" + runtime
+      runtime = "#include <ruby.h>\n#define TUMBLER_LITERAL_COUNT #{[frontend.literals.length, 1].max}\nstatic VALUE literal_values[TUMBLER_LITERAL_COUNT];\n" + runtime
       File.write(File.join(out, "runtime.c"), runtime + wrappers + <<~C)
         RUBY_FUNC_EXPORTED void Init_tumbler_native(void) {
           tumbler_init_operators();
@@ -421,6 +434,14 @@ module Tumbler
           { name: method[:name], parts: string_paths[index].parts.length, kind: string_paths[index].kind } if string_paths[index].eligible?
         end,
         string_literals: frontend.literals.length,
+        literal_metadata_cache: ENV['TUMBLER_DISABLE_LITERAL_CACHE'] != '1',
+        scalar_string_paths: scalar_paths.compact.filter_map do |path|
+          report = path.report
+          { name: report[:name], queries: report[:queries].length,
+            virtual_constructions: report[:constructions].length,
+            integer_arguments: report[:integer_arguments], integer_mask: report[:integer_mask],
+            result_type: report[:result_type] } if report
+        end,
         deferred_string_paths: methods.each_with_index.filter_map do |method, index|
           report = deferred_paths[index].report
           { name: method[:name], parts: deferred_paths[index].parts.length,

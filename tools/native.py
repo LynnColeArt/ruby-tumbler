@@ -11,19 +11,21 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 IMAGE = "tumbler-native-dev:local"
+RACK_IMAGE = "tumbler-rack-dev:local"
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("action", choices=("image", "compile", "verify", "benchmark", "strings", "rendering", "materialization", "bytesize", "materialization-check"))
+    parser.add_argument("action", choices=("image", "rack-image", "compile", "verify", "rack-verify", "benchmark", "strings", "rendering", "materialization", "bytesize", "request", "literal-guards", "materialization-check"))
     parser.add_argument("--source", default="examples/arithmetic.rb", help="source within project")
     parser.add_argument("--output", default="build/native", help="output directory within project")
     parser.add_argument("--jit", choices=("off", "yjit", "zjit"), default="off", help="benchmark runtime JIT")
     args = parser.parse_args()
-    if args.jit != "off" and args.action not in ("benchmark", "strings", "rendering", "materialization", "bytesize"):
+    if args.jit != "off" and args.action not in ("benchmark", "strings", "rendering", "materialization", "bytesize", "request", "literal-guards"):
         parser.error("--jit applies only to benchmarks")
-    if args.action == "image":
-        subprocess.run(["docker", "build", "-f", "Dockerfile.native", "-t", IMAGE, "."],
+    if args.action in ("image", "rack-image"):
+        filename, image = ("Dockerfile.native", IMAGE) if args.action == "image" else ("Dockerfile.rack", RACK_IMAGE)
+        subprocess.run(["docker", "build", "-f", filename, "-t", image, "."],
                        cwd=ROOT, check=True)
         return
     paths = []
@@ -37,26 +39,34 @@ def main():
         command = ["ruby", "compiler/tumbler.rb", source, output]
     elif args.action == "verify":
         command = ["ruby", "tests/native/verify.rb"]
+    elif args.action == "rack-verify":
+        command = ["ruby", "tests/rack/verify.rb", output]
     elif args.action == "materialization-check":
         command = ["ruby", "experiments/materialization_semantics.rb", output]
     else:
         flags = [] if args.jit == "off" else [f"--{args.jit}"]
         report = "benchmarks/results/native.json" if args.jit == "off" else f"benchmarks/results/native-{args.jit}.json"
         command = ["ruby", *flags, "benchmarks/native.rb", output, report]
+    image = RACK_IMAGE if args.action in ("rack-verify", "request") else IMAGE
     image_id = subprocess.check_output(
-        ["docker", "image", "inspect", "--format", "{{.Id}}", IMAGE], text=True).strip()
+        ["docker", "image", "inspect", "--format", "{{.Id}}", image], text=True).strip()
     container = [
         "docker", "run", "--rm", "--network", "none", "--read-only",
         "--tmpfs", "/tmp:rw,nosuid,size=128m", "--memory", "1g", "--pids-limit", "128",
         "--user", f"{os.getuid()}:{os.getgid()}",
         "--env", f"TUMBLER_BUILD_IMAGE={image_id}",
         "--mount", f"type=bind,source={ROOT},target=/tumbler",
-        IMAGE,
+        image,
     ]
-    if args.action not in ("strings", "rendering", "materialization", "bytesize"):
+    if args.action not in ("strings", "rendering", "materialization", "bytesize", "request", "literal-guards"):
         subprocess.run([*container, *command], check=True)
         return
     flags = [] if args.jit == "off" else [f"--{args.jit}"]
+    if args.action == "literal-guards":
+        for mode in ("cached", "dynamic"):
+            subprocess.run([*container[:-1], "--env", f"TUMBLER_DISABLE_LITERAL_CACHE={int(mode == 'dynamic')}",
+                            container[-1], "ruby", "compiler/tumbler.rb", "experiments/request_kernels.rb",
+                            f"{output}/{mode}"], check=True)
     samples = []
     scenarios = {
         "strings": ("small", "medium"),
@@ -64,10 +74,18 @@ def main():
         "materialization": ("small", "medium", "flat_small", "flat_medium"),
         "bytesize": ("small", "medium", "large", "flat_small", "flat_medium", "flat_large",
                      "materialize_small", "materialize_medium", "materialize_large"),
+        "request": ("get_small", "get_medium", "head_small", "head_medium", "mixed_medium"),
+        "literal-guards": ("length", "cost"),
     }[args.action]
+    implementations = (("ruby", "native", "manual") if args.action == "request" else
+                       ("cached", "dynamic") if args.action == "literal-guards" else ("ruby", "native"))
     for scenario in scenarios:
         for repeat in range(3):
-            for implementation in (("ruby", "native") if repeat % 2 == 0 else ("native", "ruby")):
+            if args.action == "request":
+                order = implementations[repeat:] + implementations[:repeat]
+            else:
+                order = implementations if repeat % 2 == 0 else tuple(reversed(implementations))
+            for implementation in order:
                 result = subprocess.run([*container, "ruby", *flags, f"benchmarks/{args.action}.rb",
                                          output, implementation, scenario],
                                         capture_output=True, text=True, check=True, timeout=120)
@@ -78,7 +96,7 @@ def main():
                       f"{sample['metrics']['wall_ns'] / 1e6:.2f} ms", file=sys.stderr)
     medians = {}
     for scenario in scenarios:
-        for implementation in ("ruby", "native"):
+        for implementation in implementations:
             group = [sample for sample in samples if sample["scenario"] == scenario
                      and sample["implementation"] == implementation]
             medians[f"{scenario}/{implementation}"] = {
@@ -88,7 +106,8 @@ def main():
     report_path.parent.mkdir(parents=True, exist_ok=True)
     report_path.write_text(json.dumps({
         "schema_version": 1,
-        "configuration": {"fresh_process_per_sample": True, "order": "alternating",
+        "configuration": {"fresh_process_per_sample": True,
+                          "order": "rotating" if args.action == "request" else "alternating",
                           "jit": args.jit, "container_memory_limit_bytes": 1024**3,
                           "pids_limit": 128, "network": "none", "image": image_id},
         "samples": samples, "medians": medians,

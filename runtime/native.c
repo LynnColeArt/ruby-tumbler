@@ -9,6 +9,15 @@ _Static_assert(sizeof(VALUE) == 8 && sizeof(long) == 8, "64-bit Ruby ABI require
 static ID operators[8];
 static ID string_bytesize;
 
+/* The rooted literal pool is frozen. Byte length, encoding, and code range are
+ * initialized once; class checks and mutable method dependencies stay dynamic. */
+struct tumbler_literal_metadata {
+    long length;
+    int range, dummy;
+    rb_encoding *encoding;
+};
+static struct tumbler_literal_metadata literal_metadata[TUMBLER_LITERAL_COUNT];
+
 static void tumbler_init_operators(void) {
     const char *names[] = {"+", "-", "*", "<", "<=", ">", ">=", "=="};
     for (int i = 0; i < 8; ++i) operators[i] = rb_intern(names[i]);
@@ -131,28 +140,39 @@ struct tumbler_string_check {
     unsigned char pieces[16];
 };
 
-VALUE tumbler_materialize_strings(int atom_count, const VALUE *atoms,
+/* Allocation-free validation shared by String and scalar consumers. Callers
+ * retain/pin the VALUEs if a later operation can allocate. */
+static int tumbler_check_strings(int atom_count, const VALUE *atoms,
         int check_count, const struct tumbler_string_check *checks,
-        int output_count, const unsigned char *output_pieces, int uses_plus, int bytesize_only) {
-    volatile VALUE pinned[64];
-    long lengths[64];
-    int ranges[64];
-    for (int i = 0; i < atom_count; ++i) pinned[i] = atoms[i];
-    if (bytesize_only && (!rb_method_basic_definition_p(rb_cString, string_bytesize) ||
-        !rb_method_boundp(rb_cString, string_bytesize, 3))) return Qundef;
+        const int *literal_indices, int uses_plus, int uses_bytesize, long *lengths, int *ranges,
+        rb_encoding **output_encoding) {
+    if (uses_bytesize && (!rb_method_basic_definition_p(rb_cString, string_bytesize) ||
+        !rb_method_boundp(rb_cString, string_bytesize, 3))) return 0;
     if (uses_plus && (!rb_method_basic_definition_p(rb_cString, operators[0]) ||
-        !rb_method_boundp(rb_cString, operators[0], 3))) return Qundef;
+        !rb_method_boundp(rb_cString, operators[0], 3))) return 0;
     rb_encoding *encoding = NULL;
     for (int i = 0; i < atom_count; ++i) {
-        VALUE part = pinned[i];
-        if (!RB_TYPE_P(part, T_STRING) || CLASS_OF(part) != rb_cString) return Qundef;
-        rb_encoding *current = rb_enc_get(part);
-        if (rb_enc_dummy_p(current) || (encoding && encoding != current)) return Qundef;
+        VALUE part = atoms[i];
+        if (!RB_TYPE_P(part, T_STRING) || CLASS_OF(part) != rb_cString) return 0;
+        int literal = literal_indices[i];
+        rb_encoding *current;
+        int dummy;
+        if (literal >= 0) {
+            const struct tumbler_literal_metadata *metadata = &literal_metadata[literal];
+            current = metadata->encoding;
+            dummy = metadata->dummy;
+            ranges[i] = metadata->range;
+            lengths[i] = metadata->length;
+        } else {
+            current = rb_enc_get(part);
+            dummy = rb_enc_dummy_p(current);
+            ranges[i] = rb_enc_str_coderange(part);
+            lengths[i] = RSTRING_LEN(part);
+        }
+        if (dummy || (encoding && encoding != current)) return 0;
         encoding = current;
-        ranges[i] = rb_enc_str_coderange(part);
         if (ranges[i] != RUBY_ENC_CODERANGE_7BIT && ranges[i] != RUBY_ENC_CODERANGE_VALID)
-            return Qundef;
-        lengths[i] = RSTRING_LEN(part);
+            return 0;
     }
     /* A failing original intermediate must not disappear just because its
      * result is dead. Bail out BEFORE effects; the generic body raises in order. */
@@ -160,10 +180,25 @@ VALUE tumbler_materialize_strings(int atom_count, const VALUE *atoms,
         long total = checks[i].reserve;
         for (int j = 0; j < checks[i].count; ++j) {
             long length = lengths[checks[i].pieces[j]];
-            if (length > LONG_MAX - total) return Qundef;
+            if (length > LONG_MAX - total) return 0;
             total += length;
         }
     }
+    *output_encoding = encoding;
+    return 1;
+}
+
+VALUE tumbler_materialize_strings(int atom_count, const VALUE *atoms,
+        int check_count, const struct tumbler_string_check *checks,
+        int output_count, const unsigned char *output_pieces,
+        const int *literal_indices, int uses_plus, int bytesize_only) {
+    volatile VALUE pinned[64];
+    long lengths[64];
+    int ranges[64];
+    rb_encoding *encoding;
+    for (int i = 0; i < atom_count; ++i) pinned[i] = atoms[i];
+    if (!tumbler_check_strings(atom_count, atoms, check_count, checks,
+            literal_indices, uses_plus, bytesize_only, lengths, ranges, &encoding)) return Qundef;
     long total = 0;
     enum ruby_coderange_type coderange = RUBY_ENC_CODERANGE_7BIT;
     for (int i = 0; i < output_count; ++i) {

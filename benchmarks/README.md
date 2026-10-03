@@ -75,3 +75,29 @@ python3 tools/native.py bytesize --output build/bytesize --jit yjit
 The same output harness measures staged/flat methods that return `bytesize` and a staged String-returning control queried from the caller. The latter's native form materializes one String; native length consumers allocate none. Scenarios `small`, `medium`, and `large` use the staged query; `flat_*` uses one interpolation; `materialize_*` uses the String-returning control. Each has three alternating fresh-process samples, 50,000 calls, and a separate 1,000-call allocation profile.
 
 Inputs are 3/7, 128/1,024, and 8,192/65,536 bytes, producing would-be Strings of 26, 1,168, and 73,744 bytes. `output_bytes` records that would-be size; `result_kind` distinguishes Integer and String results. Inputs are reused and warmed, including cached encoding code ranges. Checksums agree across all forms. These synthetic repeated-construction cases do not measure requests or general Ruby speedups. Local reports are `benchmarks/results/bytesize-{off,yjit}.json`; selected evidence and interpretation are in [the consumer report](../docs/bytesize-consumer.md).
+
+## Rack request fixture
+
+```sh
+python3 tools/native.py rack-image
+python3 tools/native.py rack-verify --output build/rack
+python3 tools/native.py request --output build/rack
+python3 tools/native.py request --output build/rack --jit yjit
+```
+
+Build the native image first. `Dockerfile.rack` adds Rack 3.2.7 in a container. Verification compiles the three request kernels and checks Ruby/native/manual responses through `Rack::Lint`; the benchmark uses that artifact without lint overhead. Ruby owns routing, headers, response objects, and body lifetime. This is an in-process hybrid fixture, not a compiled Rack application or HTTP server.
+
+Five scenarios cover small/medium GET and HEAD plus alternating medium GET/HEAD. Each has three samples per implementation with rotating order, 1,000 warmups, and 50,000 complete operations in fresh processes. Every operation constructs a new environment hash and duplicates input String wrappers, calls the application, reads headers, enumerates the body, and closes it. `dup` may share backing buffers and cached code ranges. Each operation includes matched clock instrumentation for p50/p95/p99; these are in-process percentiles, not network latency or maximum sustainable throughput.
+
+The manual Ruby control uses a flat interpolation for GET and input byte lengths for HEAD, sharing the computed result with cost calculation. Its equivalence is limited to the measured plain-String inputs. Native compilation uses the original kernels unchanged and still makes two kernel calls per request. Separate 1,000-operation allocation tracing measures the full fixture outside timing and RSS. Reports record CPU, GC time/count, object counts, String storage, RSS/peak, versions, flags, and checksums. Local results are `benchmarks/results/request-{off,yjit}.json`; selected measurements and compatibility limits are in [the scalar and Rack report](../docs/scalar-and-rack.md).
+
+## Immutable literal guard comparison
+
+```sh
+python3 tools/native.py literal-guards --output build/literal-guards
+python3 tools/native.py literal-guards --output build/literal-guards --jit yjit
+```
+
+The action compiles `experiments/request_kernels.rb` into cached/dynamic variants automatically. The internal flag `TUMBLER_DISABLE_LITERAL_CACHE=1` changes literal metadata lookup at entry; both variants still initialize the metadata pool. This isolates reuse of immutable facts, not boot work or metadata storage. The manifest records the choice.
+
+The shared output harness measures allocation-free length/cost kernels with medium warmed inputs, 3,000,000 calls, three fresh processes per mode, alternating order, and a separate 1,000-call String allocation profile. Method/class dependencies and dynamic inputs remain checked in both modes. Matching checksums and zero String allocations prevent attributing differences to a changed result or materialization strategy. Local reports are `benchmarks/results/literal-guards-{off,yjit}.json`; the [combined report](../docs/scalar-and-rack.md) interprets the focused results separately from noisier whole-request timings.

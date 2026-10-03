@@ -1,0 +1,5116 @@
+{
+  "schema_version": 1,
+  "configuration": {
+    "fresh_process_per_sample": true,
+    "order": "rotating",
+    "jit": "yjit",
+    "container_memory_limit_bytes": 1073741824,
+    "pids_limit": 128,
+    "network": "none",
+    "image": "sha256:408645ac3822092e36ba439c12e8cda34a8b8a447ebc4f8b69fb39410ede0d7e"
+  },
+  "samples": [
+    {
+      "schema_version": 1,
+      "recorded_at": "2026-10-03T03:10:41Z",
+      "implementation": "ruby",
+      "scenario": "get_small",
+      "workload": "rack_request",
+      "runtime": "ruby 4.0.7 (2026-09-15 revision 229531a6cf) +YJIT +PRISM [x86_64-linux-musl]",
+      "rack": "3.2.7",
+      "yjit_enabled": true,
+      "zjit_enabled": false,
+      "environment": {
+        "kernel": {
+          "sysname": "Linux",
+          "nodename": "6894f3ad0056",
+          "release": "7.0.0-34-generic",
+          "version": "#34~24.04.1-Ubuntu SMP PREEMPT_DYNAMIC Fri Sep  4 15:38:29 UTC 2",
+          "machine": "x86_64"
+        },
+        "cpu_model": "AMD Ryzen 5 5600X 6-Core Processor"
+      },
+      "configuration": {
+        "iterations": 50000,
+        "warmup": 1000,
+        "profile_iterations": 1000,
+        "concurrency": 1,
+        "transport": "in_process",
+        "fresh_input_wrappers": true,
+        "input_bytes": [
+          3,
+          7
+        ],
+        "output_bytes": 26,
+        "checksum_per_get": 336,
+        "checksum_per_head": 310,
+        "latency_timing": "every request; includes input preparation and response consumption",
+        "compiler_manifest": {
+          "schema_version": 1,
+          "ruby": "ruby 4.0.7 (2026-09-15 revision 229531a6cf) +PRISM [x86_64-linux-musl]",
+          "prism": "1.8.1",
+          "clang": "Alpine clang version 22.1.3",
+          "llvm": "LLVM version 22.1.3",
+          "source": "/tumbler/experiments/request_kernels.rb",
+          "source_sha256": "88562464f8d3aaa6a2caf8556d4ff0336011ba5111ff2998c3f2734c117f65e0",
+          "build_image": "sha256:408645ac3822092e36ba439c12e8cda34a8b8a447ebc4f8b69fb39410ede0d7e",
+          "methods": [
+            "response_page",
+            "response_length",
+            "response_cost"
+          ],
+          "integer_fast_paths": [],
+          "string_concat_paths": [],
+          "string_literals": 4,
+          "literal_metadata_cache": true,
+          "scalar_string_paths": [
+            {
+              "name": "response_length",
+              "queries": 1,
+              "virtual_constructions": 3,
+              "integer_arguments": [],
+              "integer_mask": 0,
+              "result_type": "integer"
+            },
+            {
+              "name": "response_cost",
+              "queries": 1,
+              "virtual_constructions": 3,
+              "integer_arguments": [],
+              "integer_mask": 37,
+              "result_type": "integer"
+            }
+          ],
+          "deferred_string_paths": [
+            {
+              "name": "response_page",
+              "parts": 6,
+              "consumer": "string",
+              "virtual_constructions": 3,
+              "checked_atoms": 6
+            }
+          ],
+          "conservative_root_slots": {
+            "response_page": 8,
+            "response_length": 10,
+            "response_cost": 11
+          },
+          "fast_path_loop_budget": 1024,
+          "limitation": "Separate native entry points; no transparent method replacement or tracing/refinement support"
+        }
+      },
+      "checksum": 16800000,
+      "metrics": {
+        "wall_ns": 103673570,
+        "cpu_ns": 103677219,
+        "gc_time_ns": 19611687,
+        "gc_count": 66,
+        "allocated_objects": 850019,
+        "profiled_string_objects": 10000,
+        "profiled_string_storage_bytes": 480000,
+        "latency_p50_ns": 1260,
+        "latency_p95_ns": 2890,
+        "latency_p99_ns": 5790,
+        "rss_before_bytes": 17211392,
+        "rss_after_bytes": 17510400,
+        "peak_rss_bytes": 17567744,
+        "rss_after_gc_bytes": 17408000
+      },
+      "repeat": 1
+    },
+    {
+      "schema_version": 1,
+      "recorded_at": "2026-10-03T03:10:41Z",
+      "implementation": "native",
+      "scenario": "get_small",
+      "workload": "rack_request",
+      "runtime": "ruby 4.0.7 (2026-09-15 revision 229531a6cf) +YJIT +PRISM [x86_64-linux-musl]",
+      "rack": "3.2.7",
+      "yjit_enabled": true,
+      "zjit_enabled": false,
+      "environment": {
+        "kernel": {
+          "sysname": "Linux",
+          "nodename": "67f59cca448c",
+          "release": "7.0.0-34-generic",
+          "version": "#34~24.04.1-Ubuntu SMP PREEMPT_DYNAMIC Fri Sep  4 15:38:29 UTC 2",
+          "machine": "x86_64"
+        },
+        "cpu_model": "AMD Ryzen 5 5600X 6-Core Processor"
+      },
+      "configuration": {
+        "iterations": 50000,
+        "warmup": 1000,
+        "profile_iterations": 1000,
+        "concurrency": 1,
+        "transport": "in_process",
+        "fresh_input_wrappers": true,
+        "input_bytes": [
+          3,
+          7
+        ],
+        "output_bytes": 26,
+        "checksum_per_get": 336,
+        "checksum_per_head": 310,
+        "latency_timing": "every request; includes input preparation and response consumption",
+        "compiler_manifest": {
+          "schema_version": 1,
+          "ruby": "ruby 4.0.7 (2026-09-15 revision 229531a6cf) +PRISM [x86_64-linux-musl]",
+          "prism": "1.8.1",
+          "clang": "Alpine clang version 22.1.3",
+          "llvm": "LLVM version 22.1.3",
+          "source": "/tumbler/experiments/request_kernels.rb",
+          "source_sha256": "88562464f8d3aaa6a2caf8556d4ff0336011ba5111ff2998c3f2734c117f65e0",
+          "build_image": "sha256:408645ac3822092e36ba439c12e8cda34a8b8a447ebc4f8b69fb39410ede0d7e",
+          "methods": [
+            "response_page",
+            "response_length",
+            "response_cost"
+          ],
+          "integer_fast_paths": [],
+          "string_concat_paths": [],
+          "string_literals": 4,
+          "literal_metadata_cache": true,
+          "scalar_string_paths": [
+            {
+              "name": "response_length",
+              "queries": 1,
+              "virtual_constructions": 3,
+              "integer_arguments": [],
+              "integer_mask": 0,
+              "result_type": "integer"
+            },
+            {
+              "name": "response_cost",
+              "queries": 1,
+              "virtual_constructions": 3,
+              "integer_arguments": [],
+              "integer_mask": 37,
+              "result_type": "integer"
+            }
+          ],
+          "deferred_string_paths": [
+            {
+              "name": "response_page",
+              "parts": 6,
+              "consumer": "string",
+              "virtual_constructions": 3,
+              "checked_atoms": 6
+            }
+          ],
+          "conservative_root_slots": {
+            "response_page": 8,
+            "response_length": 10,
+            "response_cost": 11
+          },
+          "fast_path_loop_budget": 1024,
+          "limitation": "Separate native entry points; no transparent method replacement or tracing/refinement support"
+        }
+      },
+      "checksum": 16800000,
+      "metrics": {
+        "wall_ns": 94276060,
+        "cpu_ns": 94278695,
+        "gc_time_ns": 15783664,
+        "gc_count": 55,
+        "allocated_objects": 600019,
+        "profiled_string_objects": 5000,
+        "profiled_string_storage_bytes": 240000,
+        "latency_p50_ns": 1170,
+        "latency_p95_ns": 2810,
+        "latency_p99_ns": 5420,
+        "rss_before_bytes": 16977920,
+        "rss_after_bytes": 17268736,
+        "peak_rss_bytes": 17268736,
+        "rss_after_gc_bytes": 17174528
+      },
+      "repeat": 1
+    },
+    {
+      "schema_version": 1,
+      "recorded_at": "2026-10-03T03:10:42Z",
+      "implementation": "manual",
+      "scenario": "get_small",
+      "workload": "rack_request",
+      "runtime": "ruby 4.0.7 (2026-09-15 revision 229531a6cf) +YJIT +PRISM [x86_64-linux-musl]",
+      "rack": "3.2.7",
+      "yjit_enabled": true,
+      "zjit_enabled": false,
+      "environment": {
+        "kernel": {
+          "sysname": "Linux",
+          "nodename": "48f40b0c3273",
+          "release": "7.0.0-34-generic",
+          "version": "#34~24.04.1-Ubuntu SMP PREEMPT_DYNAMIC Fri Sep  4 15:38:29 UTC 2",
+          "machine": "x86_64"
+        },
+        "cpu_model": "AMD Ryzen 5 5600X 6-Core Processor"
+      },
+      "configuration": {
+        "iterations": 50000,
+        "warmup": 1000,
+        "profile_iterations": 1000,
+        "concurrency": 1,
+        "transport": "in_process",
+        "fresh_input_wrappers": true,
+        "input_bytes": [
+          3,
+          7
+        ],
+        "output_bytes": 26,
+        "checksum_per_get": 336,
+        "checksum_per_head": 310,
+        "latency_timing": "every request; includes input preparation and response consumption",
+        "compiler_manifest": {
+          "schema_version": 1,
+          "ruby": "ruby 4.0.7 (2026-09-15 revision 229531a6cf) +PRISM [x86_64-linux-musl]",
+          "prism": "1.8.1",
+          "clang": "Alpine clang version 22.1.3",
+          "llvm": "LLVM version 22.1.3",
+          "source": "/tumbler/experiments/request_kernels.rb",
+          "source_sha256": "88562464f8d3aaa6a2caf8556d4ff0336011ba5111ff2998c3f2734c117f65e0",
+          "build_image": "sha256:408645ac3822092e36ba439c12e8cda34a8b8a447ebc4f8b69fb39410ede0d7e",
+          "methods": [
+            "response_page",
+            "response_length",
+            "response_cost"
+          ],
+          "integer_fast_paths": [],
+          "string_concat_paths": [],
+          "string_literals": 4,
+          "literal_metadata_cache": true,
+          "scalar_string_paths": [
+            {
+              "name": "response_length",
+              "queries": 1,
+              "virtual_constructions": 3,
+              "integer_arguments": [],
+              "integer_mask": 0,
+              "result_type": "integer"
+            },
+            {
+              "name": "response_cost",
+              "queries": 1,
+              "virtual_constructions": 3,
+              "integer_arguments": [],
+              "integer_mask": 37,
+              "result_type": "integer"
+            }
+          ],
+          "deferred_string_paths": [
+            {
+              "name": "response_page",
+              "parts": 6,
+              "consumer": "string",
+              "virtual_constructions": 3,
+              "checked_atoms": 6
+            }
+          ],
+          "conservative_root_slots": {
+            "response_page": 8,
+            "response_length": 10,
+            "response_cost": 11
+          },
+          "fast_path_loop_budget": 1024,
+          "limitation": "Separate native entry points; no transparent method replacement or tracing/refinement support"
+        }
+      },
+      "checksum": 16800000,
+      "metrics": {
+        "wall_ns": 87224227,
+        "cpu_ns": 87190944,
+        "gc_time_ns": 16158552,
+        "gc_count": 46,
+        "allocated_objects": 600019,
+        "profiled_string_objects": 5000,
+        "profiled_string_storage_bytes": 240000,
+        "latency_p50_ns": 1010,
+        "latency_p95_ns": 2660,
+        "latency_p99_ns": 5360,
+        "rss_before_bytes": 17084416,
+        "rss_after_bytes": 17313792,
+        "peak_rss_bytes": 17313792,
+        "rss_after_gc_bytes": 17281024
+      },
+      "repeat": 1
+    },
+    {
+      "schema_version": 1,
+      "recorded_at": "2026-10-03T03:10:42Z",
+      "implementation": "native",
+      "scenario": "get_small",
+      "workload": "rack_request",
+      "runtime": "ruby 4.0.7 (2026-09-15 revision 229531a6cf) +YJIT +PRISM [x86_64-linux-musl]",
+      "rack": "3.2.7",
+      "yjit_enabled": true,
+      "zjit_enabled": false,
+      "environment": {
+        "kernel": {
+          "sysname": "Linux",
+          "nodename": "1bb111649c9b",
+          "release": "7.0.0-34-generic",
+          "version": "#34~24.04.1-Ubuntu SMP PREEMPT_DYNAMIC Fri Sep  4 15:38:29 UTC 2",
+          "machine": "x86_64"
+        },
+        "cpu_model": "AMD Ryzen 5 5600X 6-Core Processor"
+      },
+      "configuration": {
+        "iterations": 50000,
+        "warmup": 1000,
+        "profile_iterations": 1000,
+        "concurrency": 1,
+        "transport": "in_process",
+        "fresh_input_wrappers": true,
+        "input_bytes": [
+          3,
+          7
+        ],
+        "output_bytes": 26,
+        "checksum_per_get": 336,
+        "checksum_per_head": 310,
+        "latency_timing": "every request; includes input preparation and response consumption",
+        "compiler_manifest": {
+          "schema_version": 1,
+          "ruby": "ruby 4.0.7 (2026-09-15 revision 229531a6cf) +PRISM [x86_64-linux-musl]",
+          "prism": "1.8.1",
+          "clang": "Alpine clang version 22.1.3",
+          "llvm": "LLVM version 22.1.3",
+          "source": "/tumbler/experiments/request_kernels.rb",
+          "source_sha256": "88562464f8d3aaa6a2caf8556d4ff0336011ba5111ff2998c3f2734c117f65e0",
+          "build_image": "sha256:408645ac3822092e36ba439c12e8cda34a8b8a447ebc4f8b69fb39410ede0d7e",
+          "methods": [
+            "response_page",
+            "response_length",
+            "response_cost"
+          ],
+          "integer_fast_paths": [],
+          "string_concat_paths": [],
+          "string_literals": 4,
+          "literal_metadata_cache": true,
+          "scalar_string_paths": [
+            {
+              "name": "response_length",
+              "queries": 1,
+              "virtual_constructions": 3,
+              "integer_arguments": [],
+              "integer_mask": 0,
+              "result_type": "integer"
+            },
+            {
+              "name": "response_cost",
+              "queries": 1,
+              "virtual_constructions": 3,
+              "integer_arguments": [],
+              "integer_mask": 37,
+              "result_type": "integer"
+            }
+          ],
+          "deferred_string_paths": [
+            {
+              "name": "response_page",
+              "parts": 6,
+              "consumer": "string",
+              "virtual_constructions": 3,
+              "checked_atoms": 6
+            }
+          ],
+          "conservative_root_slots": {
+            "response_page": 8,
+            "response_length": 10,
+            "response_cost": 11
+          },
+          "fast_path_loop_budget": 1024,
+          "limitation": "Separate native entry points; no transparent method replacement or tracing/refinement support"
+        }
+      },
+      "checksum": 16800000,
+      "metrics": {
+        "wall_ns": 95752453,
+        "cpu_ns": 95755136,
+        "gc_time_ns": 15769272,
+        "gc_count": 55,
+        "allocated_objects": 600019,
+        "profiled_string_objects": 5000,
+        "profiled_string_storage_bytes": 240000,
+        "latency_p50_ns": 1150,
+        "latency_p95_ns": 2770,
+        "latency_p99_ns": 5970,
+        "rss_before_bytes": 16916480,
+        "rss_after_bytes": 17207296,
+        "peak_rss_bytes": 17207296,
+        "rss_after_gc_bytes": 17125376
+      },
+      "repeat": 2
+    },
+    {
+      "schema_version": 1,
+      "recorded_at": "2026-10-03T03:10:42Z",
+      "implementation": "manual",
+      "scenario": "get_small",
+      "workload": "rack_request",
+      "runtime": "ruby 4.0.7 (2026-09-15 revision 229531a6cf) +YJIT +PRISM [x86_64-linux-musl]",
+      "rack": "3.2.7",
+      "yjit_enabled": true,
+      "zjit_enabled": false,
+      "environment": {
+        "kernel": {
+          "sysname": "Linux",
+          "nodename": "6ca42102e3a2",
+          "release": "7.0.0-34-generic",
+          "version": "#34~24.04.1-Ubuntu SMP PREEMPT_DYNAMIC Fri Sep  4 15:38:29 UTC 2",
+          "machine": "x86_64"
+        },
+        "cpu_model": "AMD Ryzen 5 5600X 6-Core Processor"
+      },
+      "configuration": {
+        "iterations": 50000,
+        "warmup": 1000,
+        "profile_iterations": 1000,
+        "concurrency": 1,
+        "transport": "in_process",
+        "fresh_input_wrappers": true,
+        "input_bytes": [
+          3,
+          7
+        ],
+        "output_bytes": 26,
+        "checksum_per_get": 336,
+        "checksum_per_head": 310,
+        "latency_timing": "every request; includes input preparation and response consumption",
+        "compiler_manifest": {
+          "schema_version": 1,
+          "ruby": "ruby 4.0.7 (2026-09-15 revision 229531a6cf) +PRISM [x86_64-linux-musl]",
+          "prism": "1.8.1",
+          "clang": "Alpine clang version 22.1.3",
+          "llvm": "LLVM version 22.1.3",
+          "source": "/tumbler/experiments/request_kernels.rb",
+          "source_sha256": "88562464f8d3aaa6a2caf8556d4ff0336011ba5111ff2998c3f2734c117f65e0",
+          "build_image": "sha256:408645ac3822092e36ba439c12e8cda34a8b8a447ebc4f8b69fb39410ede0d7e",
+          "methods": [
+            "response_page",
+            "response_length",
+            "response_cost"
+          ],
+          "integer_fast_paths": [],
+          "string_concat_paths": [],
+          "string_literals": 4,
+          "literal_metadata_cache": true,
+          "scalar_string_paths": [
+            {
+              "name": "response_length",
+              "queries": 1,
+              "virtual_constructions": 3,
+              "integer_arguments": [],
+              "integer_mask": 0,
+              "result_type": "integer"
+            },
+            {
+              "name": "response_cost",
+              "queries": 1,
+              "virtual_constructions": 3,
+              "integer_arguments": [],
+              "integer_mask": 37,
+              "result_type": "integer"
+            }
+          ],
+          "deferred_string_paths": [
+            {
+              "name": "response_page",
+              "parts": 6,
+              "consumer": "string",
+              "virtual_constructions": 3,
+              "checked_atoms": 6
+            }
+          ],
+          "conservative_root_slots": {
+            "response_page": 8,
+            "response_length": 10,
+            "response_cost": 11
+          },
+          "fast_path_loop_budget": 1024,
+          "limitation": "Separate native entry points; no transparent method replacement or tracing/refinement support"
+        }
+      },
+      "checksum": 16800000,
+      "metrics": {
+        "wall_ns": 86192253,
+        "cpu_ns": 86169103,
+        "gc_time_ns": 15931327,
+        "gc_count": 46,
+        "allocated_objects": 600019,
+        "profiled_string_objects": 5000,
+        "profiled_string_storage_bytes": 240000,
+        "latency_p50_ns": 1010,
+        "latency_p95_ns": 2640,
+        "latency_p99_ns": 5200,
+        "rss_before_bytes": 17018880,
+        "rss_after_bytes": 17256448,
+        "peak_rss_bytes": 17563648,
+        "rss_after_gc_bytes": 17215488
+      },
+      "repeat": 2
+    },
+    {
+      "schema_version": 1,
+      "recorded_at": "2026-10-03T03:10:43Z",
+      "implementation": "ruby",
+      "scenario": "get_small",
+      "workload": "rack_request",
+      "runtime": "ruby 4.0.7 (2026-09-15 revision 229531a6cf) +YJIT +PRISM [x86_64-linux-musl]",
+      "rack": "3.2.7",
+      "yjit_enabled": true,
+      "zjit_enabled": false,
+      "environment": {
+        "kernel": {
+          "sysname": "Linux",
+          "nodename": "245604a7a835",
+          "release": "7.0.0-34-generic",
+          "version": "#34~24.04.1-Ubuntu SMP PREEMPT_DYNAMIC Fri Sep  4 15:38:29 UTC 2",
+          "machine": "x86_64"
+        },
+        "cpu_model": "AMD Ryzen 5 5600X 6-Core Processor"
+      },
+      "configuration": {
+        "iterations": 50000,
+        "warmup": 1000,
+        "profile_iterations": 1000,
+        "concurrency": 1,
+        "transport": "in_process",
+        "fresh_input_wrappers": true,
+        "input_bytes": [
+          3,
+          7
+        ],
+        "output_bytes": 26,
+        "checksum_per_get": 336,
+        "checksum_per_head": 310,
+        "latency_timing": "every request; includes input preparation and response consumption",
+        "compiler_manifest": {
+          "schema_version": 1,
+          "ruby": "ruby 4.0.7 (2026-09-15 revision 229531a6cf) +PRISM [x86_64-linux-musl]",
+          "prism": "1.8.1",
+          "clang": "Alpine clang version 22.1.3",
+          "llvm": "LLVM version 22.1.3",
+          "source": "/tumbler/experiments/request_kernels.rb",
+          "source_sha256": "88562464f8d3aaa6a2caf8556d4ff0336011ba5111ff2998c3f2734c117f65e0",
+          "build_image": "sha256:408645ac3822092e36ba439c12e8cda34a8b8a447ebc4f8b69fb39410ede0d7e",
+          "methods": [
+            "response_page",
+            "response_length",
+            "response_cost"
+          ],
+          "integer_fast_paths": [],
+          "string_concat_paths": [],
+          "string_literals": 4,
+          "literal_metadata_cache": true,
+          "scalar_string_paths": [
+            {
+              "name": "response_length",
+              "queries": 1,
+              "virtual_constructions": 3,
+              "integer_arguments": [],
+              "integer_mask": 0,
+              "result_type": "integer"
+            },
+            {
+              "name": "response_cost",
+              "queries": 1,
+              "virtual_constructions": 3,
+              "integer_arguments": [],
+              "integer_mask": 37,
+              "result_type": "integer"
+            }
+          ],
+          "deferred_string_paths": [
+            {
+              "name": "response_page",
+              "parts": 6,
+              "consumer": "string",
+              "virtual_constructions": 3,
+              "checked_atoms": 6
+            }
+          ],
+          "conservative_root_slots": {
+            "response_page": 8,
+            "response_length": 10,
+            "response_cost": 11
+          },
+          "fast_path_loop_budget": 1024,
+          "limitation": "Separate native entry points; no transparent method replacement or tracing/refinement support"
+        }
+      },
+      "checksum": 16800000,
+      "metrics": {
+        "wall_ns": 102706153,
+        "cpu_ns": 102700787,
+        "gc_time_ns": 18569832,
+        "gc_count": 66,
+        "allocated_objects": 850019,
+        "profiled_string_objects": 10000,
+        "profiled_string_storage_bytes": 480000,
+        "latency_p50_ns": 1260,
+        "latency_p95_ns": 2900,
+        "latency_p99_ns": 5900,
+        "rss_before_bytes": 17096704,
+        "rss_after_bytes": 17403904,
+        "peak_rss_bytes": 17584128,
+        "rss_after_gc_bytes": 17289216
+      },
+      "repeat": 2
+    },
+    {
+      "schema_version": 1,
+      "recorded_at": "2026-10-03T03:10:43Z",
+      "implementation": "manual",
+      "scenario": "get_small",
+      "workload": "rack_request",
+      "runtime": "ruby 4.0.7 (2026-09-15 revision 229531a6cf) +YJIT +PRISM [x86_64-linux-musl]",
+      "rack": "3.2.7",
+      "yjit_enabled": true,
+      "zjit_enabled": false,
+      "environment": {
+        "kernel": {
+          "sysname": "Linux",
+          "nodename": "93499f520d01",
+          "release": "7.0.0-34-generic",
+          "version": "#34~24.04.1-Ubuntu SMP PREEMPT_DYNAMIC Fri Sep  4 15:38:29 UTC 2",
+          "machine": "x86_64"
+        },
+        "cpu_model": "AMD Ryzen 5 5600X 6-Core Processor"
+      },
+      "configuration": {
+        "iterations": 50000,
+        "warmup": 1000,
+        "profile_iterations": 1000,
+        "concurrency": 1,
+        "transport": "in_process",
+        "fresh_input_wrappers": true,
+        "input_bytes": [
+          3,
+          7
+        ],
+        "output_bytes": 26,
+        "checksum_per_get": 336,
+        "checksum_per_head": 310,
+        "latency_timing": "every request; includes input preparation and response consumption",
+        "compiler_manifest": {
+          "schema_version": 1,
+          "ruby": "ruby 4.0.7 (2026-09-15 revision 229531a6cf) +PRISM [x86_64-linux-musl]",
+          "prism": "1.8.1",
+          "clang": "Alpine clang version 22.1.3",
+          "llvm": "LLVM version 22.1.3",
+          "source": "/tumbler/experiments/request_kernels.rb",
+          "source_sha256": "88562464f8d3aaa6a2caf8556d4ff0336011ba5111ff2998c3f2734c117f65e0",
+          "build_image": "sha256:408645ac3822092e36ba439c12e8cda34a8b8a447ebc4f8b69fb39410ede0d7e",
+          "methods": [
+            "response_page",
+            "response_length",
+            "response_cost"
+          ],
+          "integer_fast_paths": [],
+          "string_concat_paths": [],
+          "string_literals": 4,
+          "literal_metadata_cache": true,
+          "scalar_string_paths": [
+            {
+              "name": "response_length",
+              "queries": 1,
+              "virtual_constructions": 3,
+              "integer_arguments": [],
+              "integer_mask": 0,
+              "result_type": "integer"
+            },
+            {
+              "name": "response_cost",
+              "queries": 1,
+              "virtual_constructions": 3,
+              "integer_arguments": [],
+              "integer_mask": 37,
+              "result_type": "integer"
+            }
+          ],
+          "deferred_string_paths": [
+            {
+              "name": "response_page",
+              "parts": 6,
+              "consumer": "string",
+              "virtual_constructions": 3,
+              "checked_atoms": 6
+            }
+          ],
+          "conservative_root_slots": {
+            "response_page": 8,
+            "response_length": 10,
+            "response_cost": 11
+          },
+          "fast_path_loop_budget": 1024,
+          "limitation": "Separate native entry points; no transparent method replacement or tracing/refinement support"
+        }
+      },
+      "checksum": 16800000,
+      "metrics": {
+        "wall_ns": 86300641,
+        "cpu_ns": 86304004,
+        "gc_time_ns": 15836675,
+        "gc_count": 46,
+        "allocated_objects": 600019,
+        "profiled_string_objects": 5000,
+        "profiled_string_storage_bytes": 240000,
+        "latency_p50_ns": 990,
+        "latency_p95_ns": 2600,
+        "latency_p99_ns": 5290,
+        "rss_before_bytes": 16928768,
+        "rss_after_bytes": 17158144,
+        "peak_rss_bytes": 17285120,
+        "rss_after_gc_bytes": 17125376
+      },
+      "repeat": 3
+    },
+    {
+      "schema_version": 1,
+      "recorded_at": "2026-10-03T03:10:43Z",
+      "implementation": "ruby",
+      "scenario": "get_small",
+      "workload": "rack_request",
+      "runtime": "ruby 4.0.7 (2026-09-15 revision 229531a6cf) +YJIT +PRISM [x86_64-linux-musl]",
+      "rack": "3.2.7",
+      "yjit_enabled": true,
+      "zjit_enabled": false,
+      "environment": {
+        "kernel": {
+          "sysname": "Linux",
+          "nodename": "ed99efeafc54",
+          "release": "7.0.0-34-generic",
+          "version": "#34~24.04.1-Ubuntu SMP PREEMPT_DYNAMIC Fri Sep  4 15:38:29 UTC 2",
+          "machine": "x86_64"
+        },
+        "cpu_model": "AMD Ryzen 5 5600X 6-Core Processor"
+      },
+      "configuration": {
+        "iterations": 50000,
+        "warmup": 1000,
+        "profile_iterations": 1000,
+        "concurrency": 1,
+        "transport": "in_process",
+        "fresh_input_wrappers": true,
+        "input_bytes": [
+          3,
+          7
+        ],
+        "output_bytes": 26,
+        "checksum_per_get": 336,
+        "checksum_per_head": 310,
+        "latency_timing": "every request; includes input preparation and response consumption",
+        "compiler_manifest": {
+          "schema_version": 1,
+          "ruby": "ruby 4.0.7 (2026-09-15 revision 229531a6cf) +PRISM [x86_64-linux-musl]",
+          "prism": "1.8.1",
+          "clang": "Alpine clang version 22.1.3",
+          "llvm": "LLVM version 22.1.3",
+          "source": "/tumbler/experiments/request_kernels.rb",
+          "source_sha256": "88562464f8d3aaa6a2caf8556d4ff0336011ba5111ff2998c3f2734c117f65e0",
+          "build_image": "sha256:408645ac3822092e36ba439c12e8cda34a8b8a447ebc4f8b69fb39410ede0d7e",
+          "methods": [
+            "response_page",
+            "response_length",
+            "response_cost"
+          ],
+          "integer_fast_paths": [],
+          "string_concat_paths": [],
+          "string_literals": 4,
+          "literal_metadata_cache": true,
+          "scalar_string_paths": [
+            {
+              "name": "response_length",
+              "queries": 1,
+              "virtual_constructions": 3,
+              "integer_arguments": [],
+              "integer_mask": 0,
+              "result_type": "integer"
+            },
+            {
+              "name": "response_cost",
+              "queries": 1,
+              "virtual_constructions": 3,
+              "integer_arguments": [],
+              "integer_mask": 37,
+              "result_type": "integer"
+            }
+          ],
+          "deferred_string_paths": [
+            {
+              "name": "response_page",
+              "parts": 6,
+              "consumer": "string",
+              "virtual_constructions": 3,
+              "checked_atoms": 6
+            }
+          ],
+          "conservative_root_slots": {
+            "response_page": 8,
+            "response_length": 10,
+            "response_cost": 11
+          },
+          "fast_path_loop_budget": 1024,
+          "limitation": "Separate native entry points; no transparent method replacement or tracing/refinement support"
+        }
+      },
+      "checksum": 16800000,
+      "metrics": {
+        "wall_ns": 109389363,
+        "cpu_ns": 109312580,
+        "gc_time_ns": 20693454,
+        "gc_count": 66,
+        "allocated_objects": 850019,
+        "profiled_string_objects": 10000,
+        "profiled_string_storage_bytes": 480000,
+        "latency_p50_ns": 1240,
+        "latency_p95_ns": 3040,
+        "latency_p99_ns": 7090,
+        "rss_before_bytes": 16965632,
+        "rss_after_bytes": 17272832,
+        "peak_rss_bytes": 17334272,
+        "rss_after_gc_bytes": 17158144
+      },
+      "repeat": 3
+    },
+    {
+      "schema_version": 1,
+      "recorded_at": "2026-10-03T03:10:44Z",
+      "implementation": "native",
+      "scenario": "get_small",
+      "workload": "rack_request",
+      "runtime": "ruby 4.0.7 (2026-09-15 revision 229531a6cf) +YJIT +PRISM [x86_64-linux-musl]",
+      "rack": "3.2.7",
+      "yjit_enabled": true,
+      "zjit_enabled": false,
+      "environment": {
+        "kernel": {
+          "sysname": "Linux",
+          "nodename": "7afd43632226",
+          "release": "7.0.0-34-generic",
+          "version": "#34~24.04.1-Ubuntu SMP PREEMPT_DYNAMIC Fri Sep  4 15:38:29 UTC 2",
+          "machine": "x86_64"
+        },
+        "cpu_model": "AMD Ryzen 5 5600X 6-Core Processor"
+      },
+      "configuration": {
+        "iterations": 50000,
+        "warmup": 1000,
+        "profile_iterations": 1000,
+        "concurrency": 1,
+        "transport": "in_process",
+        "fresh_input_wrappers": true,
+        "input_bytes": [
+          3,
+          7
+        ],
+        "output_bytes": 26,
+        "checksum_per_get": 336,
+        "checksum_per_head": 310,
+        "latency_timing": "every request; includes input preparation and response consumption",
+        "compiler_manifest": {
+          "schema_version": 1,
+          "ruby": "ruby 4.0.7 (2026-09-15 revision 229531a6cf) +PRISM [x86_64-linux-musl]",
+          "prism": "1.8.1",
+          "clang": "Alpine clang version 22.1.3",
+          "llvm": "LLVM version 22.1.3",
+          "source": "/tumbler/experiments/request_kernels.rb",
+          "source_sha256": "88562464f8d3aaa6a2caf8556d4ff0336011ba5111ff2998c3f2734c117f65e0",
+          "build_image": "sha256:408645ac3822092e36ba439c12e8cda34a8b8a447ebc4f8b69fb39410ede0d7e",
+          "methods": [
+            "response_page",
+            "response_length",
+            "response_cost"
+          ],
+          "integer_fast_paths": [],
+          "string_concat_paths": [],
+          "string_literals": 4,
+          "literal_metadata_cache": true,
+          "scalar_string_paths": [
+            {
+              "name": "response_length",
+              "queries": 1,
+              "virtual_constructions": 3,
+              "integer_arguments": [],
+              "integer_mask": 0,
+              "result_type": "integer"
+            },
+            {
+              "name": "response_cost",
+              "queries": 1,
+              "virtual_constructions": 3,
+              "integer_arguments": [],
+              "integer_mask": 37,
+              "result_type": "integer"
+            }
+          ],
+          "deferred_string_paths": [
+            {
+              "name": "response_page",
+              "parts": 6,
+              "consumer": "string",
+              "virtual_constructions": 3,
+              "checked_atoms": 6
+            }
+          ],
+          "conservative_root_slots": {
+            "response_page": 8,
+            "response_length": 10,
+            "response_cost": 11
+          },
+          "fast_path_loop_budget": 1024,
+          "limitation": "Separate native entry points; no transparent method replacement or tracing/refinement support"
+        }
+      },
+      "checksum": 16800000,
+      "metrics": {
+        "wall_ns": 97351563,
+        "cpu_ns": 97354756,
+        "gc_time_ns": 16598935,
+        "gc_count": 55,
+        "allocated_objects": 600019,
+        "profiled_string_objects": 5000,
+        "profiled_string_storage_bytes": 240000,
+        "latency_p50_ns": 1150,
+        "latency_p95_ns": 2800,
+        "latency_p99_ns": 6270,
+        "rss_before_bytes": 16932864,
+        "rss_after_bytes": 17227776,
+        "peak_rss_bytes": 17264640,
+        "rss_after_gc_bytes": 17141760
+      },
+      "repeat": 3
+    },
+    {
+      "schema_version": 1,
+      "recorded_at": "2026-10-03T03:10:44Z",
+      "implementation": "ruby",
+      "scenario": "get_medium",
+      "workload": "rack_request",
+      "runtime": "ruby 4.0.7 (2026-09-15 revision 229531a6cf) +YJIT +PRISM [x86_64-linux-musl]",
+      "rack": "3.2.7",
+      "yjit_enabled": true,
+      "zjit_enabled": false,
+      "environment": {
+        "kernel": {
+          "sysname": "Linux",
+          "nodename": "e3ef2ed8841d",
+          "release": "7.0.0-34-generic",
+          "version": "#34~24.04.1-Ubuntu SMP PREEMPT_DYNAMIC Fri Sep  4 15:38:29 UTC 2",
+          "machine": "x86_64"
+        },
+        "cpu_model": "AMD Ryzen 5 5600X 6-Core Processor"
+      },
+      "configuration": {
+        "iterations": 50000,
+        "warmup": 1000,
+        "profile_iterations": 1000,
+        "concurrency": 1,
+        "transport": "in_process",
+        "fresh_input_wrappers": true,
+        "input_bytes": [
+          128,
+          1024
+        ],
+        "output_bytes": 1168,
+        "checksum_per_get": 4904,
+        "checksum_per_head": 3736,
+        "latency_timing": "every request; includes input preparation and response consumption",
+        "compiler_manifest": {
+          "schema_version": 1,
+          "ruby": "ruby 4.0.7 (2026-09-15 revision 229531a6cf) +PRISM [x86_64-linux-musl]",
+          "prism": "1.8.1",
+          "clang": "Alpine clang version 22.1.3",
+          "llvm": "LLVM version 22.1.3",
+          "source": "/tumbler/experiments/request_kernels.rb",
+          "source_sha256": "88562464f8d3aaa6a2caf8556d4ff0336011ba5111ff2998c3f2734c117f65e0",
+          "build_image": "sha256:408645ac3822092e36ba439c12e8cda34a8b8a447ebc4f8b69fb39410ede0d7e",
+          "methods": [
+            "response_page",
+            "response_length",
+            "response_cost"
+          ],
+          "integer_fast_paths": [],
+          "string_concat_paths": [],
+          "string_literals": 4,
+          "literal_metadata_cache": true,
+          "scalar_string_paths": [
+            {
+              "name": "response_length",
+              "queries": 1,
+              "virtual_constructions": 3,
+              "integer_arguments": [],
+              "integer_mask": 0,
+              "result_type": "integer"
+            },
+            {
+              "name": "response_cost",
+              "queries": 1,
+              "virtual_constructions": 3,
+              "integer_arguments": [],
+              "integer_mask": 37,
+              "result_type": "integer"
+            }
+          ],
+          "deferred_string_paths": [
+            {
+              "name": "response_page",
+              "parts": 6,
+              "consumer": "string",
+              "virtual_constructions": 3,
+              "checked_atoms": 6
+            }
+          ],
+          "conservative_root_slots": {
+            "response_page": 8,
+            "response_length": 10,
+            "response_cost": 11
+          },
+          "fast_path_loop_budget": 1024,
+          "limitation": "Separate native entry points; no transparent method replacement or tracing/refinement support"
+        }
+      },
+      "checksum": 245200000,
+      "metrics": {
+        "wall_ns": 258610173,
+        "cpu_ns": 258464000,
+        "gc_time_ns": 65043557,
+        "gc_count": 53,
+        "allocated_objects": 850019,
+        "profiled_string_objects": 10000,
+        "profiled_string_storage_bytes": 5484000,
+        "latency_p50_ns": 3340,
+        "latency_p95_ns": 8170,
+        "latency_p99_ns": 12470,
+        "rss_before_bytes": 17186816,
+        "rss_after_bytes": 22093824,
+        "peak_rss_bytes": 22671360,
+        "rss_after_gc_bytes": 17784832
+      },
+      "repeat": 1
+    },
+    {
+      "schema_version": 1,
+      "recorded_at": "2026-10-03T03:10:45Z",
+      "implementation": "native",
+      "scenario": "get_medium",
+      "workload": "rack_request",
+      "runtime": "ruby 4.0.7 (2026-09-15 revision 229531a6cf) +YJIT +PRISM [x86_64-linux-musl]",
+      "rack": "3.2.7",
+      "yjit_enabled": true,
+      "zjit_enabled": false,
+      "environment": {
+        "kernel": {
+          "sysname": "Linux",
+          "nodename": "aba92b396205",
+          "release": "7.0.0-34-generic",
+          "version": "#34~24.04.1-Ubuntu SMP PREEMPT_DYNAMIC Fri Sep  4 15:38:29 UTC 2",
+          "machine": "x86_64"
+        },
+        "cpu_model": "AMD Ryzen 5 5600X 6-Core Processor"
+      },
+      "configuration": {
+        "iterations": 50000,
+        "warmup": 1000,
+        "profile_iterations": 1000,
+        "concurrency": 1,
+        "transport": "in_process",
+        "fresh_input_wrappers": true,
+        "input_bytes": [
+          128,
+          1024
+        ],
+        "output_bytes": 1168,
+        "checksum_per_get": 4904,
+        "checksum_per_head": 3736,
+        "latency_timing": "every request; includes input preparation and response consumption",
+        "compiler_manifest": {
+          "schema_version": 1,
+          "ruby": "ruby 4.0.7 (2026-09-15 revision 229531a6cf) +PRISM [x86_64-linux-musl]",
+          "prism": "1.8.1",
+          "clang": "Alpine clang version 22.1.3",
+          "llvm": "LLVM version 22.1.3",
+          "source": "/tumbler/experiments/request_kernels.rb",
+          "source_sha256": "88562464f8d3aaa6a2caf8556d4ff0336011ba5111ff2998c3f2734c117f65e0",
+          "build_image": "sha256:408645ac3822092e36ba439c12e8cda34a8b8a447ebc4f8b69fb39410ede0d7e",
+          "methods": [
+            "response_page",
+            "response_length",
+            "response_cost"
+          ],
+          "integer_fast_paths": [],
+          "string_concat_paths": [],
+          "string_literals": 4,
+          "literal_metadata_cache": true,
+          "scalar_string_paths": [
+            {
+              "name": "response_length",
+              "queries": 1,
+              "virtual_constructions": 3,
+              "integer_arguments": [],
+              "integer_mask": 0,
+              "result_type": "integer"
+            },
+            {
+              "name": "response_cost",
+              "queries": 1,
+              "virtual_constructions": 3,
+              "integer_arguments": [],
+              "integer_mask": 37,
+              "result_type": "integer"
+            }
+          ],
+          "deferred_string_paths": [
+            {
+              "name": "response_page",
+              "parts": 6,
+              "consumer": "string",
+              "virtual_constructions": 3,
+              "checked_atoms": 6
+            }
+          ],
+          "conservative_root_slots": {
+            "response_page": 8,
+            "response_length": 10,
+            "response_cost": 11
+          },
+          "fast_path_loop_budget": 1024,
+          "limitation": "Separate native entry points; no transparent method replacement or tracing/refinement support"
+        }
+      },
+      "checksum": 245200000,
+      "metrics": {
+        "wall_ns": 127551036,
+        "cpu_ns": 127485485,
+        "gc_time_ns": 25582650,
+        "gc_count": 92,
+        "allocated_objects": 600019,
+        "profiled_string_objects": 5000,
+        "profiled_string_storage_bytes": 1489000,
+        "latency_p50_ns": 1290,
+        "latency_p95_ns": 4730,
+        "latency_p99_ns": 7780,
+        "rss_before_bytes": 17006592,
+        "rss_after_bytes": 17612800,
+        "peak_rss_bytes": 17698816,
+        "rss_after_gc_bytes": 17018880
+      },
+      "repeat": 1
+    },
+    {
+      "schema_version": 1,
+      "recorded_at": "2026-10-03T03:10:45Z",
+      "implementation": "manual",
+      "scenario": "get_medium",
+      "workload": "rack_request",
+      "runtime": "ruby 4.0.7 (2026-09-15 revision 229531a6cf) +YJIT +PRISM [x86_64-linux-musl]",
+      "rack": "3.2.7",
+      "yjit_enabled": true,
+      "zjit_enabled": false,
+      "environment": {
+        "kernel": {
+          "sysname": "Linux",
+          "nodename": "8cff5d2c7891",
+          "release": "7.0.0-34-generic",
+          "version": "#34~24.04.1-Ubuntu SMP PREEMPT_DYNAMIC Fri Sep  4 15:38:29 UTC 2",
+          "machine": "x86_64"
+        },
+        "cpu_model": "AMD Ryzen 5 5600X 6-Core Processor"
+      },
+      "configuration": {
+        "iterations": 50000,
+        "warmup": 1000,
+        "profile_iterations": 1000,
+        "concurrency": 1,
+        "transport": "in_process",
+        "fresh_input_wrappers": true,
+        "input_bytes": [
+          128,
+          1024
+        ],
+        "output_bytes": 1168,
+        "checksum_per_get": 4904,
+        "checksum_per_head": 3736,
+        "latency_timing": "every request; includes input preparation and response consumption",
+        "compiler_manifest": {
+          "schema_version": 1,
+          "ruby": "ruby 4.0.7 (2026-09-15 revision 229531a6cf) +PRISM [x86_64-linux-musl]",
+          "prism": "1.8.1",
+          "clang": "Alpine clang version 22.1.3",
+          "llvm": "LLVM version 22.1.3",
+          "source": "/tumbler/experiments/request_kernels.rb",
+          "source_sha256": "88562464f8d3aaa6a2caf8556d4ff0336011ba5111ff2998c3f2734c117f65e0",
+          "build_image": "sha256:408645ac3822092e36ba439c12e8cda34a8b8a447ebc4f8b69fb39410ede0d7e",
+          "methods": [
+            "response_page",
+            "response_length",
+            "response_cost"
+          ],
+          "integer_fast_paths": [],
+          "string_concat_paths": [],
+          "string_literals": 4,
+          "literal_metadata_cache": true,
+          "scalar_string_paths": [
+            {
+              "name": "response_length",
+              "queries": 1,
+              "virtual_constructions": 3,
+              "integer_arguments": [],
+              "integer_mask": 0,
+              "result_type": "integer"
+            },
+            {
+              "name": "response_cost",
+              "queries": 1,
+              "virtual_constructions": 3,
+              "integer_arguments": [],
+              "integer_mask": 37,
+              "result_type": "integer"
+            }
+          ],
+          "deferred_string_paths": [
+            {
+              "name": "response_page",
+              "parts": 6,
+              "consumer": "string",
+              "virtual_constructions": 3,
+              "checked_atoms": 6
+            }
+          ],
+          "conservative_root_slots": {
+            "response_page": 8,
+            "response_length": 10,
+            "response_cost": 11
+          },
+          "fast_path_loop_budget": 1024,
+          "limitation": "Separate native entry points; no transparent method replacement or tracing/refinement support"
+        }
+      },
+      "checksum": 245200000,
+      "metrics": {
+        "wall_ns": 119711889,
+        "cpu_ns": 119714313,
+        "gc_time_ns": 26549298,
+        "gc_count": 69,
+        "allocated_objects": 600019,
+        "profiled_string_objects": 5000,
+        "profiled_string_storage_bytes": 1490000,
+        "latency_p50_ns": 1090,
+        "latency_p95_ns": 4700,
+        "latency_p99_ns": 7310,
+        "rss_before_bytes": 17285120,
+        "rss_after_bytes": 17903616,
+        "peak_rss_bytes": 18419712,
+        "rss_after_gc_bytes": 17285120
+      },
+      "repeat": 1
+    },
+    {
+      "schema_version": 1,
+      "recorded_at": "2026-10-03T03:10:45Z",
+      "implementation": "native",
+      "scenario": "get_medium",
+      "workload": "rack_request",
+      "runtime": "ruby 4.0.7 (2026-09-15 revision 229531a6cf) +YJIT +PRISM [x86_64-linux-musl]",
+      "rack": "3.2.7",
+      "yjit_enabled": true,
+      "zjit_enabled": false,
+      "environment": {
+        "kernel": {
+          "sysname": "Linux",
+          "nodename": "5bc73d96138f",
+          "release": "7.0.0-34-generic",
+          "version": "#34~24.04.1-Ubuntu SMP PREEMPT_DYNAMIC Fri Sep  4 15:38:29 UTC 2",
+          "machine": "x86_64"
+        },
+        "cpu_model": "AMD Ryzen 5 5600X 6-Core Processor"
+      },
+      "configuration": {
+        "iterations": 50000,
+        "warmup": 1000,
+        "profile_iterations": 1000,
+        "concurrency": 1,
+        "transport": "in_process",
+        "fresh_input_wrappers": true,
+        "input_bytes": [
+          128,
+          1024
+        ],
+        "output_bytes": 1168,
+        "checksum_per_get": 4904,
+        "checksum_per_head": 3736,
+        "latency_timing": "every request; includes input preparation and response consumption",
+        "compiler_manifest": {
+          "schema_version": 1,
+          "ruby": "ruby 4.0.7 (2026-09-15 revision 229531a6cf) +PRISM [x86_64-linux-musl]",
+          "prism": "1.8.1",
+          "clang": "Alpine clang version 22.1.3",
+          "llvm": "LLVM version 22.1.3",
+          "source": "/tumbler/experiments/request_kernels.rb",
+          "source_sha256": "88562464f8d3aaa6a2caf8556d4ff0336011ba5111ff2998c3f2734c117f65e0",
+          "build_image": "sha256:408645ac3822092e36ba439c12e8cda34a8b8a447ebc4f8b69fb39410ede0d7e",
+          "methods": [
+            "response_page",
+            "response_length",
+            "response_cost"
+          ],
+          "integer_fast_paths": [],
+          "string_concat_paths": [],
+          "string_literals": 4,
+          "literal_metadata_cache": true,
+          "scalar_string_paths": [
+            {
+              "name": "response_length",
+              "queries": 1,
+              "virtual_constructions": 3,
+              "integer_arguments": [],
+              "integer_mask": 0,
+              "result_type": "integer"
+            },
+            {
+              "name": "response_cost",
+              "queries": 1,
+              "virtual_constructions": 3,
+              "integer_arguments": [],
+              "integer_mask": 37,
+              "result_type": "integer"
+            }
+          ],
+          "deferred_string_paths": [
+            {
+              "name": "response_page",
+              "parts": 6,
+              "consumer": "string",
+              "virtual_constructions": 3,
+              "checked_atoms": 6
+            }
+          ],
+          "conservative_root_slots": {
+            "response_page": 8,
+            "response_length": 10,
+            "response_cost": 11
+          },
+          "fast_path_loop_budget": 1024,
+          "limitation": "Separate native entry points; no transparent method replacement or tracing/refinement support"
+        }
+      },
+      "checksum": 245200000,
+      "metrics": {
+        "wall_ns": 120676282,
+        "cpu_ns": 120639273,
+        "gc_time_ns": 23634387,
+        "gc_count": 92,
+        "allocated_objects": 600019,
+        "profiled_string_objects": 5000,
+        "profiled_string_storage_bytes": 1489000,
+        "latency_p50_ns": 1260,
+        "latency_p95_ns": 4520,
+        "latency_p99_ns": 7210,
+        "rss_before_bytes": 16957440,
+        "rss_after_bytes": 17563648,
+        "peak_rss_bytes": 17563648,
+        "rss_after_gc_bytes": 16969728
+      },
+      "repeat": 2
+    },
+    {
+      "schema_version": 1,
+      "recorded_at": "2026-10-03T03:10:46Z",
+      "implementation": "manual",
+      "scenario": "get_medium",
+      "workload": "rack_request",
+      "runtime": "ruby 4.0.7 (2026-09-15 revision 229531a6cf) +YJIT +PRISM [x86_64-linux-musl]",
+      "rack": "3.2.7",
+      "yjit_enabled": true,
+      "zjit_enabled": false,
+      "environment": {
+        "kernel": {
+          "sysname": "Linux",
+          "nodename": "f91a672d8f31",
+          "release": "7.0.0-34-generic",
+          "version": "#34~24.04.1-Ubuntu SMP PREEMPT_DYNAMIC Fri Sep  4 15:38:29 UTC 2",
+          "machine": "x86_64"
+        },
+        "cpu_model": "AMD Ryzen 5 5600X 6-Core Processor"
+      },
+      "configuration": {
+        "iterations": 50000,
+        "warmup": 1000,
+        "profile_iterations": 1000,
+        "concurrency": 1,
+        "transport": "in_process",
+        "fresh_input_wrappers": true,
+        "input_bytes": [
+          128,
+          1024
+        ],
+        "output_bytes": 1168,
+        "checksum_per_get": 4904,
+        "checksum_per_head": 3736,
+        "latency_timing": "every request; includes input preparation and response consumption",
+        "compiler_manifest": {
+          "schema_version": 1,
+          "ruby": "ruby 4.0.7 (2026-09-15 revision 229531a6cf) +PRISM [x86_64-linux-musl]",
+          "prism": "1.8.1",
+          "clang": "Alpine clang version 22.1.3",
+          "llvm": "LLVM version 22.1.3",
+          "source": "/tumbler/experiments/request_kernels.rb",
+          "source_sha256": "88562464f8d3aaa6a2caf8556d4ff0336011ba5111ff2998c3f2734c117f65e0",
+          "build_image": "sha256:408645ac3822092e36ba439c12e8cda34a8b8a447ebc4f8b69fb39410ede0d7e",
+          "methods": [
+            "response_page",
+            "response_length",
+            "response_cost"
+          ],
+          "integer_fast_paths": [],
+          "string_concat_paths": [],
+          "string_literals": 4,
+          "literal_metadata_cache": true,
+          "scalar_string_paths": [
+            {
+              "name": "response_length",
+              "queries": 1,
+              "virtual_constructions": 3,
+              "integer_arguments": [],
+              "integer_mask": 0,
+              "result_type": "integer"
+            },
+            {
+              "name": "response_cost",
+              "queries": 1,
+              "virtual_constructions": 3,
+              "integer_arguments": [],
+              "integer_mask": 37,
+              "result_type": "integer"
+            }
+          ],
+          "deferred_string_paths": [
+            {
+              "name": "response_page",
+              "parts": 6,
+              "consumer": "string",
+              "virtual_constructions": 3,
+              "checked_atoms": 6
+            }
+          ],
+          "conservative_root_slots": {
+            "response_page": 8,
+            "response_length": 10,
+            "response_cost": 11
+          },
+          "fast_path_loop_budget": 1024,
+          "limitation": "Separate native entry points; no transparent method replacement or tracing/refinement support"
+        }
+      },
+      "checksum": 245200000,
+      "metrics": {
+        "wall_ns": 125462014,
+        "cpu_ns": 125444584,
+        "gc_time_ns": 27034269,
+        "gc_count": 69,
+        "allocated_objects": 600019,
+        "profiled_string_objects": 5000,
+        "profiled_string_storage_bytes": 1490000,
+        "latency_p50_ns": 1120,
+        "latency_p95_ns": 4760,
+        "latency_p99_ns": 7710,
+        "rss_before_bytes": 17113088,
+        "rss_after_bytes": 17731584,
+        "peak_rss_bytes": 18395136,
+        "rss_after_gc_bytes": 17113088
+      },
+      "repeat": 2
+    },
+    {
+      "schema_version": 1,
+      "recorded_at": "2026-10-03T03:10:46Z",
+      "implementation": "ruby",
+      "scenario": "get_medium",
+      "workload": "rack_request",
+      "runtime": "ruby 4.0.7 (2026-09-15 revision 229531a6cf) +YJIT +PRISM [x86_64-linux-musl]",
+      "rack": "3.2.7",
+      "yjit_enabled": true,
+      "zjit_enabled": false,
+      "environment": {
+        "kernel": {
+          "sysname": "Linux",
+          "nodename": "63cb8f6fa830",
+          "release": "7.0.0-34-generic",
+          "version": "#34~24.04.1-Ubuntu SMP PREEMPT_DYNAMIC Fri Sep  4 15:38:29 UTC 2",
+          "machine": "x86_64"
+        },
+        "cpu_model": "AMD Ryzen 5 5600X 6-Core Processor"
+      },
+      "configuration": {
+        "iterations": 50000,
+        "warmup": 1000,
+        "profile_iterations": 1000,
+        "concurrency": 1,
+        "transport": "in_process",
+        "fresh_input_wrappers": true,
+        "input_bytes": [
+          128,
+          1024
+        ],
+        "output_bytes": 1168,
+        "checksum_per_get": 4904,
+        "checksum_per_head": 3736,
+        "latency_timing": "every request; includes input preparation and response consumption",
+        "compiler_manifest": {
+          "schema_version": 1,
+          "ruby": "ruby 4.0.7 (2026-09-15 revision 229531a6cf) +PRISM [x86_64-linux-musl]",
+          "prism": "1.8.1",
+          "clang": "Alpine clang version 22.1.3",
+          "llvm": "LLVM version 22.1.3",
+          "source": "/tumbler/experiments/request_kernels.rb",
+          "source_sha256": "88562464f8d3aaa6a2caf8556d4ff0336011ba5111ff2998c3f2734c117f65e0",
+          "build_image": "sha256:408645ac3822092e36ba439c12e8cda34a8b8a447ebc4f8b69fb39410ede0d7e",
+          "methods": [
+            "response_page",
+            "response_length",
+            "response_cost"
+          ],
+          "integer_fast_paths": [],
+          "string_concat_paths": [],
+          "string_literals": 4,
+          "literal_metadata_cache": true,
+          "scalar_string_paths": [
+            {
+              "name": "response_length",
+              "queries": 1,
+              "virtual_constructions": 3,
+              "integer_arguments": [],
+              "integer_mask": 0,
+              "result_type": "integer"
+            },
+            {
+              "name": "response_cost",
+              "queries": 1,
+              "virtual_constructions": 3,
+              "integer_arguments": [],
+              "integer_mask": 37,
+              "result_type": "integer"
+            }
+          ],
+          "deferred_string_paths": [
+            {
+              "name": "response_page",
+              "parts": 6,
+              "consumer": "string",
+              "virtual_constructions": 3,
+              "checked_atoms": 6
+            }
+          ],
+          "conservative_root_slots": {
+            "response_page": 8,
+            "response_length": 10,
+            "response_cost": 11
+          },
+          "fast_path_loop_budget": 1024,
+          "limitation": "Separate native entry points; no transparent method replacement or tracing/refinement support"
+        }
+      },
+      "checksum": 245200000,
+      "metrics": {
+        "wall_ns": 239437652,
+        "cpu_ns": 239440375,
+        "gc_time_ns": 56278052,
+        "gc_count": 53,
+        "allocated_objects": 850019,
+        "profiled_string_objects": 10000,
+        "profiled_string_storage_bytes": 5484000,
+        "latency_p50_ns": 3240,
+        "latency_p95_ns": 7650,
+        "latency_p99_ns": 11210,
+        "rss_before_bytes": 17317888,
+        "rss_after_bytes": 22224896,
+        "peak_rss_bytes": 22810624,
+        "rss_after_gc_bytes": 17915904
+      },
+      "repeat": 2
+    },
+    {
+      "schema_version": 1,
+      "recorded_at": "2026-10-03T03:10:47Z",
+      "implementation": "manual",
+      "scenario": "get_medium",
+      "workload": "rack_request",
+      "runtime": "ruby 4.0.7 (2026-09-15 revision 229531a6cf) +YJIT +PRISM [x86_64-linux-musl]",
+      "rack": "3.2.7",
+      "yjit_enabled": true,
+      "zjit_enabled": false,
+      "environment": {
+        "kernel": {
+          "sysname": "Linux",
+          "nodename": "648def9965d6",
+          "release": "7.0.0-34-generic",
+          "version": "#34~24.04.1-Ubuntu SMP PREEMPT_DYNAMIC Fri Sep  4 15:38:29 UTC 2",
+          "machine": "x86_64"
+        },
+        "cpu_model": "AMD Ryzen 5 5600X 6-Core Processor"
+      },
+      "configuration": {
+        "iterations": 50000,
+        "warmup": 1000,
+        "profile_iterations": 1000,
+        "concurrency": 1,
+        "transport": "in_process",
+        "fresh_input_wrappers": true,
+        "input_bytes": [
+          128,
+          1024
+        ],
+        "output_bytes": 1168,
+        "checksum_per_get": 4904,
+        "checksum_per_head": 3736,
+        "latency_timing": "every request; includes input preparation and response consumption",
+        "compiler_manifest": {
+          "schema_version": 1,
+          "ruby": "ruby 4.0.7 (2026-09-15 revision 229531a6cf) +PRISM [x86_64-linux-musl]",
+          "prism": "1.8.1",
+          "clang": "Alpine clang version 22.1.3",
+          "llvm": "LLVM version 22.1.3",
+          "source": "/tumbler/experiments/request_kernels.rb",
+          "source_sha256": "88562464f8d3aaa6a2caf8556d4ff0336011ba5111ff2998c3f2734c117f65e0",
+          "build_image": "sha256:408645ac3822092e36ba439c12e8cda34a8b8a447ebc4f8b69fb39410ede0d7e",
+          "methods": [
+            "response_page",
+            "response_length",
+            "response_cost"
+          ],
+          "integer_fast_paths": [],
+          "string_concat_paths": [],
+          "string_literals": 4,
+          "literal_metadata_cache": true,
+          "scalar_string_paths": [
+            {
+              "name": "response_length",
+              "queries": 1,
+              "virtual_constructions": 3,
+              "integer_arguments": [],
+              "integer_mask": 0,
+              "result_type": "integer"
+            },
+            {
+              "name": "response_cost",
+              "queries": 1,
+              "virtual_constructions": 3,
+              "integer_arguments": [],
+              "integer_mask": 37,
+              "result_type": "integer"
+            }
+          ],
+          "deferred_string_paths": [
+            {
+              "name": "response_page",
+              "parts": 6,
+              "consumer": "string",
+              "virtual_constructions": 3,
+              "checked_atoms": 6
+            }
+          ],
+          "conservative_root_slots": {
+            "response_page": 8,
+            "response_length": 10,
+            "response_cost": 11
+          },
+          "fast_path_loop_budget": 1024,
+          "limitation": "Separate native entry points; no transparent method replacement or tracing/refinement support"
+        }
+      },
+      "checksum": 245200000,
+      "metrics": {
+        "wall_ns": 117652889,
+        "cpu_ns": 117655582,
+        "gc_time_ns": 25372966,
+        "gc_count": 69,
+        "allocated_objects": 600019,
+        "profiled_string_objects": 5000,
+        "profiled_string_storage_bytes": 1490000,
+        "latency_p50_ns": 1080,
+        "latency_p95_ns": 4580,
+        "latency_p99_ns": 6931,
+        "rss_before_bytes": 17166336,
+        "rss_after_bytes": 17813504,
+        "peak_rss_bytes": 18124800,
+        "rss_after_gc_bytes": 17166336
+      },
+      "repeat": 3
+    },
+    {
+      "schema_version": 1,
+      "recorded_at": "2026-10-03T03:10:47Z",
+      "implementation": "ruby",
+      "scenario": "get_medium",
+      "workload": "rack_request",
+      "runtime": "ruby 4.0.7 (2026-09-15 revision 229531a6cf) +YJIT +PRISM [x86_64-linux-musl]",
+      "rack": "3.2.7",
+      "yjit_enabled": true,
+      "zjit_enabled": false,
+      "environment": {
+        "kernel": {
+          "sysname": "Linux",
+          "nodename": "d8302976da3e",
+          "release": "7.0.0-34-generic",
+          "version": "#34~24.04.1-Ubuntu SMP PREEMPT_DYNAMIC Fri Sep  4 15:38:29 UTC 2",
+          "machine": "x86_64"
+        },
+        "cpu_model": "AMD Ryzen 5 5600X 6-Core Processor"
+      },
+      "configuration": {
+        "iterations": 50000,
+        "warmup": 1000,
+        "profile_iterations": 1000,
+        "concurrency": 1,
+        "transport": "in_process",
+        "fresh_input_wrappers": true,
+        "input_bytes": [
+          128,
+          1024
+        ],
+        "output_bytes": 1168,
+        "checksum_per_get": 4904,
+        "checksum_per_head": 3736,
+        "latency_timing": "every request; includes input preparation and response consumption",
+        "compiler_manifest": {
+          "schema_version": 1,
+          "ruby": "ruby 4.0.7 (2026-09-15 revision 229531a6cf) +PRISM [x86_64-linux-musl]",
+          "prism": "1.8.1",
+          "clang": "Alpine clang version 22.1.3",
+          "llvm": "LLVM version 22.1.3",
+          "source": "/tumbler/experiments/request_kernels.rb",
+          "source_sha256": "88562464f8d3aaa6a2caf8556d4ff0336011ba5111ff2998c3f2734c117f65e0",
+          "build_image": "sha256:408645ac3822092e36ba439c12e8cda34a8b8a447ebc4f8b69fb39410ede0d7e",
+          "methods": [
+            "response_page",
+            "response_length",
+            "response_cost"
+          ],
+          "integer_fast_paths": [],
+          "string_concat_paths": [],
+          "string_literals": 4,
+          "literal_metadata_cache": true,
+          "scalar_string_paths": [
+            {
+              "name": "response_length",
+              "queries": 1,
+              "virtual_constructions": 3,
+              "integer_arguments": [],
+              "integer_mask": 0,
+              "result_type": "integer"
+            },
+            {
+              "name": "response_cost",
+              "queries": 1,
+              "virtual_constructions": 3,
+              "integer_arguments": [],
+              "integer_mask": 37,
+              "result_type": "integer"
+            }
+          ],
+          "deferred_string_paths": [
+            {
+              "name": "response_page",
+              "parts": 6,
+              "consumer": "string",
+              "virtual_constructions": 3,
+              "checked_atoms": 6
+            }
+          ],
+          "conservative_root_slots": {
+            "response_page": 8,
+            "response_length": 10,
+            "response_cost": 11
+          },
+          "fast_path_loop_budget": 1024,
+          "limitation": "Separate native entry points; no transparent method replacement or tracing/refinement support"
+        }
+      },
+      "checksum": 245200000,
+      "metrics": {
+        "wall_ns": 246037166,
+        "cpu_ns": 245930756,
+        "gc_time_ns": 58824745,
+        "gc_count": 53,
+        "allocated_objects": 850019,
+        "profiled_string_objects": 10000,
+        "profiled_string_storage_bytes": 5484000,
+        "latency_p50_ns": 3230,
+        "latency_p95_ns": 7980,
+        "latency_p99_ns": 12150,
+        "rss_before_bytes": 17321984,
+        "rss_after_bytes": 22224896,
+        "peak_rss_bytes": 22831104,
+        "rss_after_gc_bytes": 17920000
+      },
+      "repeat": 3
+    },
+    {
+      "schema_version": 1,
+      "recorded_at": "2026-10-03T03:10:47Z",
+      "implementation": "native",
+      "scenario": "get_medium",
+      "workload": "rack_request",
+      "runtime": "ruby 4.0.7 (2026-09-15 revision 229531a6cf) +YJIT +PRISM [x86_64-linux-musl]",
+      "rack": "3.2.7",
+      "yjit_enabled": true,
+      "zjit_enabled": false,
+      "environment": {
+        "kernel": {
+          "sysname": "Linux",
+          "nodename": "538702fe8b2c",
+          "release": "7.0.0-34-generic",
+          "version": "#34~24.04.1-Ubuntu SMP PREEMPT_DYNAMIC Fri Sep  4 15:38:29 UTC 2",
+          "machine": "x86_64"
+        },
+        "cpu_model": "AMD Ryzen 5 5600X 6-Core Processor"
+      },
+      "configuration": {
+        "iterations": 50000,
+        "warmup": 1000,
+        "profile_iterations": 1000,
+        "concurrency": 1,
+        "transport": "in_process",
+        "fresh_input_wrappers": true,
+        "input_bytes": [
+          128,
+          1024
+        ],
+        "output_bytes": 1168,
+        "checksum_per_get": 4904,
+        "checksum_per_head": 3736,
+        "latency_timing": "every request; includes input preparation and response consumption",
+        "compiler_manifest": {
+          "schema_version": 1,
+          "ruby": "ruby 4.0.7 (2026-09-15 revision 229531a6cf) +PRISM [x86_64-linux-musl]",
+          "prism": "1.8.1",
+          "clang": "Alpine clang version 22.1.3",
+          "llvm": "LLVM version 22.1.3",
+          "source": "/tumbler/experiments/request_kernels.rb",
+          "source_sha256": "88562464f8d3aaa6a2caf8556d4ff0336011ba5111ff2998c3f2734c117f65e0",
+          "build_image": "sha256:408645ac3822092e36ba439c12e8cda34a8b8a447ebc4f8b69fb39410ede0d7e",
+          "methods": [
+            "response_page",
+            "response_length",
+            "response_cost"
+          ],
+          "integer_fast_paths": [],
+          "string_concat_paths": [],
+          "string_literals": 4,
+          "literal_metadata_cache": true,
+          "scalar_string_paths": [
+            {
+              "name": "response_length",
+              "queries": 1,
+              "virtual_constructions": 3,
+              "integer_arguments": [],
+              "integer_mask": 0,
+              "result_type": "integer"
+            },
+            {
+              "name": "response_cost",
+              "queries": 1,
+              "virtual_constructions": 3,
+              "integer_arguments": [],
+              "integer_mask": 37,
+              "result_type": "integer"
+            }
+          ],
+          "deferred_string_paths": [
+            {
+              "name": "response_page",
+              "parts": 6,
+              "consumer": "string",
+              "virtual_constructions": 3,
+              "checked_atoms": 6
+            }
+          ],
+          "conservative_root_slots": {
+            "response_page": 8,
+            "response_length": 10,
+            "response_cost": 11
+          },
+          "fast_path_loop_budget": 1024,
+          "limitation": "Separate native entry points; no transparent method replacement or tracing/refinement support"
+        }
+      },
+      "checksum": 245200000,
+      "metrics": {
+        "wall_ns": 124605487,
+        "cpu_ns": 124608444,
+        "gc_time_ns": 24016098,
+        "gc_count": 92,
+        "allocated_objects": 600019,
+        "profiled_string_objects": 5000,
+        "profiled_string_storage_bytes": 1489000,
+        "latency_p50_ns": 1300,
+        "latency_p95_ns": 4680,
+        "latency_p99_ns": 7180,
+        "rss_before_bytes": 17039360,
+        "rss_after_bytes": 17633280,
+        "peak_rss_bytes": 17747968,
+        "rss_after_gc_bytes": 17039360
+      },
+      "repeat": 3
+    },
+    {
+      "schema_version": 1,
+      "recorded_at": "2026-10-03T03:10:48Z",
+      "implementation": "ruby",
+      "scenario": "head_small",
+      "workload": "rack_request",
+      "runtime": "ruby 4.0.7 (2026-09-15 revision 229531a6cf) +YJIT +PRISM [x86_64-linux-musl]",
+      "rack": "3.2.7",
+      "yjit_enabled": true,
+      "zjit_enabled": false,
+      "environment": {
+        "kernel": {
+          "sysname": "Linux",
+          "nodename": "e9010a74258b",
+          "release": "7.0.0-34-generic",
+          "version": "#34~24.04.1-Ubuntu SMP PREEMPT_DYNAMIC Fri Sep  4 15:38:29 UTC 2",
+          "machine": "x86_64"
+        },
+        "cpu_model": "AMD Ryzen 5 5600X 6-Core Processor"
+      },
+      "configuration": {
+        "iterations": 50000,
+        "warmup": 1000,
+        "profile_iterations": 1000,
+        "concurrency": 1,
+        "transport": "in_process",
+        "fresh_input_wrappers": true,
+        "input_bytes": [
+          3,
+          7
+        ],
+        "output_bytes": 26,
+        "checksum_per_get": 336,
+        "checksum_per_head": 310,
+        "latency_timing": "every request; includes input preparation and response consumption",
+        "compiler_manifest": {
+          "schema_version": 1,
+          "ruby": "ruby 4.0.7 (2026-09-15 revision 229531a6cf) +PRISM [x86_64-linux-musl]",
+          "prism": "1.8.1",
+          "clang": "Alpine clang version 22.1.3",
+          "llvm": "LLVM version 22.1.3",
+          "source": "/tumbler/experiments/request_kernels.rb",
+          "source_sha256": "88562464f8d3aaa6a2caf8556d4ff0336011ba5111ff2998c3f2734c117f65e0",
+          "build_image": "sha256:408645ac3822092e36ba439c12e8cda34a8b8a447ebc4f8b69fb39410ede0d7e",
+          "methods": [
+            "response_page",
+            "response_length",
+            "response_cost"
+          ],
+          "integer_fast_paths": [],
+          "string_concat_paths": [],
+          "string_literals": 4,
+          "literal_metadata_cache": true,
+          "scalar_string_paths": [
+            {
+              "name": "response_length",
+              "queries": 1,
+              "virtual_constructions": 3,
+              "integer_arguments": [],
+              "integer_mask": 0,
+              "result_type": "integer"
+            },
+            {
+              "name": "response_cost",
+              "queries": 1,
+              "virtual_constructions": 3,
+              "integer_arguments": [],
+              "integer_mask": 37,
+              "result_type": "integer"
+            }
+          ],
+          "deferred_string_paths": [
+            {
+              "name": "response_page",
+              "parts": 6,
+              "consumer": "string",
+              "virtual_constructions": 3,
+              "checked_atoms": 6
+            }
+          ],
+          "conservative_root_slots": {
+            "response_page": 8,
+            "response_length": 10,
+            "response_cost": 11
+          },
+          "fast_path_loop_budget": 1024,
+          "limitation": "Separate native entry points; no transparent method replacement or tracing/refinement support"
+        }
+      },
+      "checksum": 15500000,
+      "metrics": {
+        "wall_ns": 98916737,
+        "cpu_ns": 98919217,
+        "gc_time_ns": 17579694,
+        "gc_count": 50,
+        "allocated_objects": 850019,
+        "profiled_string_objects": 10000,
+        "profiled_string_storage_bytes": 480000,
+        "latency_p50_ns": 1260,
+        "latency_p95_ns": 2880,
+        "latency_p99_ns": 5340,
+        "rss_before_bytes": 17092608,
+        "rss_after_bytes": 17678336,
+        "peak_rss_bytes": 17678336,
+        "rss_after_gc_bytes": 17416192
+      },
+      "repeat": 1
+    },
+    {
+      "schema_version": 1,
+      "recorded_at": "2026-10-03T03:10:48Z",
+      "implementation": "native",
+      "scenario": "head_small",
+      "workload": "rack_request",
+      "runtime": "ruby 4.0.7 (2026-09-15 revision 229531a6cf) +YJIT +PRISM [x86_64-linux-musl]",
+      "rack": "3.2.7",
+      "yjit_enabled": true,
+      "zjit_enabled": false,
+      "environment": {
+        "kernel": {
+          "sysname": "Linux",
+          "nodename": "dd87df3d0386",
+          "release": "7.0.0-34-generic",
+          "version": "#34~24.04.1-Ubuntu SMP PREEMPT_DYNAMIC Fri Sep  4 15:38:29 UTC 2",
+          "machine": "x86_64"
+        },
+        "cpu_model": "AMD Ryzen 5 5600X 6-Core Processor"
+      },
+      "configuration": {
+        "iterations": 50000,
+        "warmup": 1000,
+        "profile_iterations": 1000,
+        "concurrency": 1,
+        "transport": "in_process",
+        "fresh_input_wrappers": true,
+        "input_bytes": [
+          3,
+          7
+        ],
+        "output_bytes": 26,
+        "checksum_per_get": 336,
+        "checksum_per_head": 310,
+        "latency_timing": "every request; includes input preparation and response consumption",
+        "compiler_manifest": {
+          "schema_version": 1,
+          "ruby": "ruby 4.0.7 (2026-09-15 revision 229531a6cf) +PRISM [x86_64-linux-musl]",
+          "prism": "1.8.1",
+          "clang": "Alpine clang version 22.1.3",
+          "llvm": "LLVM version 22.1.3",
+          "source": "/tumbler/experiments/request_kernels.rb",
+          "source_sha256": "88562464f8d3aaa6a2caf8556d4ff0336011ba5111ff2998c3f2734c117f65e0",
+          "build_image": "sha256:408645ac3822092e36ba439c12e8cda34a8b8a447ebc4f8b69fb39410ede0d7e",
+          "methods": [
+            "response_page",
+            "response_length",
+            "response_cost"
+          ],
+          "integer_fast_paths": [],
+          "string_concat_paths": [],
+          "string_literals": 4,
+          "literal_metadata_cache": true,
+          "scalar_string_paths": [
+            {
+              "name": "response_length",
+              "queries": 1,
+              "virtual_constructions": 3,
+              "integer_arguments": [],
+              "integer_mask": 0,
+              "result_type": "integer"
+            },
+            {
+              "name": "response_cost",
+              "queries": 1,
+              "virtual_constructions": 3,
+              "integer_arguments": [],
+              "integer_mask": 37,
+              "result_type": "integer"
+            }
+          ],
+          "deferred_string_paths": [
+            {
+              "name": "response_page",
+              "parts": 6,
+              "consumer": "string",
+              "virtual_constructions": 3,
+              "checked_atoms": 6
+            }
+          ],
+          "conservative_root_slots": {
+            "response_page": 8,
+            "response_length": 10,
+            "response_cost": 11
+          },
+          "fast_path_loop_budget": 1024,
+          "limitation": "Separate native entry points; no transparent method replacement or tracing/refinement support"
+        }
+      },
+      "checksum": 15500000,
+      "metrics": {
+        "wall_ns": 95911289,
+        "cpu_ns": 95853536,
+        "gc_time_ns": 16734495,
+        "gc_count": 55,
+        "allocated_objects": 550019,
+        "profiled_string_objects": 4000,
+        "profiled_string_storage_bytes": 160000,
+        "latency_p50_ns": 1090,
+        "latency_p95_ns": 2800,
+        "latency_p99_ns": 6240,
+        "rss_before_bytes": 16965632,
+        "rss_after_bytes": 17268736,
+        "peak_rss_bytes": 17268736,
+        "rss_after_gc_bytes": 17174528
+      },
+      "repeat": 1
+    },
+    {
+      "schema_version": 1,
+      "recorded_at": "2026-10-03T03:10:48Z",
+      "implementation": "manual",
+      "scenario": "head_small",
+      "workload": "rack_request",
+      "runtime": "ruby 4.0.7 (2026-09-15 revision 229531a6cf) +YJIT +PRISM [x86_64-linux-musl]",
+      "rack": "3.2.7",
+      "yjit_enabled": true,
+      "zjit_enabled": false,
+      "environment": {
+        "kernel": {
+          "sysname": "Linux",
+          "nodename": "ee59ffd283f2",
+          "release": "7.0.0-34-generic",
+          "version": "#34~24.04.1-Ubuntu SMP PREEMPT_DYNAMIC Fri Sep  4 15:38:29 UTC 2",
+          "machine": "x86_64"
+        },
+        "cpu_model": "AMD Ryzen 5 5600X 6-Core Processor"
+      },
+      "configuration": {
+        "iterations": 50000,
+        "warmup": 1000,
+        "profile_iterations": 1000,
+        "concurrency": 1,
+        "transport": "in_process",
+        "fresh_input_wrappers": true,
+        "input_bytes": [
+          3,
+          7
+        ],
+        "output_bytes": 26,
+        "checksum_per_get": 336,
+        "checksum_per_head": 310,
+        "latency_timing": "every request; includes input preparation and response consumption",
+        "compiler_manifest": {
+          "schema_version": 1,
+          "ruby": "ruby 4.0.7 (2026-09-15 revision 229531a6cf) +PRISM [x86_64-linux-musl]",
+          "prism": "1.8.1",
+          "clang": "Alpine clang version 22.1.3",
+          "llvm": "LLVM version 22.1.3",
+          "source": "/tumbler/experiments/request_kernels.rb",
+          "source_sha256": "88562464f8d3aaa6a2caf8556d4ff0336011ba5111ff2998c3f2734c117f65e0",
+          "build_image": "sha256:408645ac3822092e36ba439c12e8cda34a8b8a447ebc4f8b69fb39410ede0d7e",
+          "methods": [
+            "response_page",
+            "response_length",
+            "response_cost"
+          ],
+          "integer_fast_paths": [],
+          "string_concat_paths": [],
+          "string_literals": 4,
+          "literal_metadata_cache": true,
+          "scalar_string_paths": [
+            {
+              "name": "response_length",
+              "queries": 1,
+              "virtual_constructions": 3,
+              "integer_arguments": [],
+              "integer_mask": 0,
+              "result_type": "integer"
+            },
+            {
+              "name": "response_cost",
+              "queries": 1,
+              "virtual_constructions": 3,
+              "integer_arguments": [],
+              "integer_mask": 37,
+              "result_type": "integer"
+            }
+          ],
+          "deferred_string_paths": [
+            {
+              "name": "response_page",
+              "parts": 6,
+              "consumer": "string",
+              "virtual_constructions": 3,
+              "checked_atoms": 6
+            }
+          ],
+          "conservative_root_slots": {
+            "response_page": 8,
+            "response_length": 10,
+            "response_cost": 11
+          },
+          "fast_path_loop_budget": 1024,
+          "limitation": "Separate native entry points; no transparent method replacement or tracing/refinement support"
+        }
+      },
+      "checksum": 15500000,
+      "metrics": {
+        "wall_ns": 80658372,
+        "cpu_ns": 80641392,
+        "gc_time_ns": 15759936,
+        "gc_count": 46,
+        "allocated_objects": 550019,
+        "profiled_string_objects": 4000,
+        "profiled_string_storage_bytes": 160000,
+        "latency_p50_ns": 890,
+        "latency_p95_ns": 2560,
+        "latency_p99_ns": 5240,
+        "rss_before_bytes": 17084416,
+        "rss_after_bytes": 17346560,
+        "peak_rss_bytes": 17395712,
+        "rss_after_gc_bytes": 17293312
+      },
+      "repeat": 1
+    },
+    {
+      "schema_version": 1,
+      "recorded_at": "2026-10-03T03:10:49Z",
+      "implementation": "native",
+      "scenario": "head_small",
+      "workload": "rack_request",
+      "runtime": "ruby 4.0.7 (2026-09-15 revision 229531a6cf) +YJIT +PRISM [x86_64-linux-musl]",
+      "rack": "3.2.7",
+      "yjit_enabled": true,
+      "zjit_enabled": false,
+      "environment": {
+        "kernel": {
+          "sysname": "Linux",
+          "nodename": "3c16f7554ab5",
+          "release": "7.0.0-34-generic",
+          "version": "#34~24.04.1-Ubuntu SMP PREEMPT_DYNAMIC Fri Sep  4 15:38:29 UTC 2",
+          "machine": "x86_64"
+        },
+        "cpu_model": "AMD Ryzen 5 5600X 6-Core Processor"
+      },
+      "configuration": {
+        "iterations": 50000,
+        "warmup": 1000,
+        "profile_iterations": 1000,
+        "concurrency": 1,
+        "transport": "in_process",
+        "fresh_input_wrappers": true,
+        "input_bytes": [
+          3,
+          7
+        ],
+        "output_bytes": 26,
+        "checksum_per_get": 336,
+        "checksum_per_head": 310,
+        "latency_timing": "every request; includes input preparation and response consumption",
+        "compiler_manifest": {
+          "schema_version": 1,
+          "ruby": "ruby 4.0.7 (2026-09-15 revision 229531a6cf) +PRISM [x86_64-linux-musl]",
+          "prism": "1.8.1",
+          "clang": "Alpine clang version 22.1.3",
+          "llvm": "LLVM version 22.1.3",
+          "source": "/tumbler/experiments/request_kernels.rb",
+          "source_sha256": "88562464f8d3aaa6a2caf8556d4ff0336011ba5111ff2998c3f2734c117f65e0",
+          "build_image": "sha256:408645ac3822092e36ba439c12e8cda34a8b8a447ebc4f8b69fb39410ede0d7e",
+          "methods": [
+            "response_page",
+            "response_length",
+            "response_cost"
+          ],
+          "integer_fast_paths": [],
+          "string_concat_paths": [],
+          "string_literals": 4,
+          "literal_metadata_cache": true,
+          "scalar_string_paths": [
+            {
+              "name": "response_length",
+              "queries": 1,
+              "virtual_constructions": 3,
+              "integer_arguments": [],
+              "integer_mask": 0,
+              "result_type": "integer"
+            },
+            {
+              "name": "response_cost",
+              "queries": 1,
+              "virtual_constructions": 3,
+              "integer_arguments": [],
+              "integer_mask": 37,
+              "result_type": "integer"
+            }
+          ],
+          "deferred_string_paths": [
+            {
+              "name": "response_page",
+              "parts": 6,
+              "consumer": "string",
+              "virtual_constructions": 3,
+              "checked_atoms": 6
+            }
+          ],
+          "conservative_root_slots": {
+            "response_page": 8,
+            "response_length": 10,
+            "response_cost": 11
+          },
+          "fast_path_loop_budget": 1024,
+          "limitation": "Separate native entry points; no transparent method replacement or tracing/refinement support"
+        }
+      },
+      "checksum": 15500000,
+      "metrics": {
+        "wall_ns": 93226088,
+        "cpu_ns": 93198335,
+        "gc_time_ns": 15876806,
+        "gc_count": 55,
+        "allocated_objects": 550019,
+        "profiled_string_objects": 4000,
+        "profiled_string_storage_bytes": 160000,
+        "latency_p50_ns": 1130,
+        "latency_p95_ns": 2770,
+        "latency_p99_ns": 5710,
+        "rss_before_bytes": 16879616,
+        "rss_after_bytes": 17182720,
+        "peak_rss_bytes": 17182720,
+        "rss_after_gc_bytes": 17088512
+      },
+      "repeat": 2
+    },
+    {
+      "schema_version": 1,
+      "recorded_at": "2026-10-03T03:10:49Z",
+      "implementation": "manual",
+      "scenario": "head_small",
+      "workload": "rack_request",
+      "runtime": "ruby 4.0.7 (2026-09-15 revision 229531a6cf) +YJIT +PRISM [x86_64-linux-musl]",
+      "rack": "3.2.7",
+      "yjit_enabled": true,
+      "zjit_enabled": false,
+      "environment": {
+        "kernel": {
+          "sysname": "Linux",
+          "nodename": "92f348a15e1f",
+          "release": "7.0.0-34-generic",
+          "version": "#34~24.04.1-Ubuntu SMP PREEMPT_DYNAMIC Fri Sep  4 15:38:29 UTC 2",
+          "machine": "x86_64"
+        },
+        "cpu_model": "AMD Ryzen 5 5600X 6-Core Processor"
+      },
+      "configuration": {
+        "iterations": 50000,
+        "warmup": 1000,
+        "profile_iterations": 1000,
+        "concurrency": 1,
+        "transport": "in_process",
+        "fresh_input_wrappers": true,
+        "input_bytes": [
+          3,
+          7
+        ],
+        "output_bytes": 26,
+        "checksum_per_get": 336,
+        "checksum_per_head": 310,
+        "latency_timing": "every request; includes input preparation and response consumption",
+        "compiler_manifest": {
+          "schema_version": 1,
+          "ruby": "ruby 4.0.7 (2026-09-15 revision 229531a6cf) +PRISM [x86_64-linux-musl]",
+          "prism": "1.8.1",
+          "clang": "Alpine clang version 22.1.3",
+          "llvm": "LLVM version 22.1.3",
+          "source": "/tumbler/experiments/request_kernels.rb",
+          "source_sha256": "88562464f8d3aaa6a2caf8556d4ff0336011ba5111ff2998c3f2734c117f65e0",
+          "build_image": "sha256:408645ac3822092e36ba439c12e8cda34a8b8a447ebc4f8b69fb39410ede0d7e",
+          "methods": [
+            "response_page",
+            "response_length",
+            "response_cost"
+          ],
+          "integer_fast_paths": [],
+          "string_concat_paths": [],
+          "string_literals": 4,
+          "literal_metadata_cache": true,
+          "scalar_string_paths": [
+            {
+              "name": "response_length",
+              "queries": 1,
+              "virtual_constructions": 3,
+              "integer_arguments": [],
+              "integer_mask": 0,
+              "result_type": "integer"
+            },
+            {
+              "name": "response_cost",
+              "queries": 1,
+              "virtual_constructions": 3,
+              "integer_arguments": [],
+              "integer_mask": 37,
+              "result_type": "integer"
+            }
+          ],
+          "deferred_string_paths": [
+            {
+              "name": "response_page",
+              "parts": 6,
+              "consumer": "string",
+              "virtual_constructions": 3,
+              "checked_atoms": 6
+            }
+          ],
+          "conservative_root_slots": {
+            "response_page": 8,
+            "response_length": 10,
+            "response_cost": 11
+          },
+          "fast_path_loop_budget": 1024,
+          "limitation": "Separate native entry points; no transparent method replacement or tracing/refinement support"
+        }
+      },
+      "checksum": 15500000,
+      "metrics": {
+        "wall_ns": 82372715,
+        "cpu_ns": 82333142,
+        "gc_time_ns": 15984572,
+        "gc_count": 46,
+        "allocated_objects": 550019,
+        "profiled_string_objects": 4000,
+        "profiled_string_storage_bytes": 160000,
+        "latency_p50_ns": 900,
+        "latency_p95_ns": 2550,
+        "latency_p99_ns": 5250,
+        "rss_before_bytes": 17031168,
+        "rss_after_bytes": 17272832,
+        "peak_rss_bytes": 17473536,
+        "rss_after_gc_bytes": 17240064
+      },
+      "repeat": 2
+    },
+    {
+      "schema_version": 1,
+      "recorded_at": "2026-10-03T03:10:49Z",
+      "implementation": "ruby",
+      "scenario": "head_small",
+      "workload": "rack_request",
+      "runtime": "ruby 4.0.7 (2026-09-15 revision 229531a6cf) +YJIT +PRISM [x86_64-linux-musl]",
+      "rack": "3.2.7",
+      "yjit_enabled": true,
+      "zjit_enabled": false,
+      "environment": {
+        "kernel": {
+          "sysname": "Linux",
+          "nodename": "0aed3477885c",
+          "release": "7.0.0-34-generic",
+          "version": "#34~24.04.1-Ubuntu SMP PREEMPT_DYNAMIC Fri Sep  4 15:38:29 UTC 2",
+          "machine": "x86_64"
+        },
+        "cpu_model": "AMD Ryzen 5 5600X 6-Core Processor"
+      },
+      "configuration": {
+        "iterations": 50000,
+        "warmup": 1000,
+        "profile_iterations": 1000,
+        "concurrency": 1,
+        "transport": "in_process",
+        "fresh_input_wrappers": true,
+        "input_bytes": [
+          3,
+          7
+        ],
+        "output_bytes": 26,
+        "checksum_per_get": 336,
+        "checksum_per_head": 310,
+        "latency_timing": "every request; includes input preparation and response consumption",
+        "compiler_manifest": {
+          "schema_version": 1,
+          "ruby": "ruby 4.0.7 (2026-09-15 revision 229531a6cf) +PRISM [x86_64-linux-musl]",
+          "prism": "1.8.1",
+          "clang": "Alpine clang version 22.1.3",
+          "llvm": "LLVM version 22.1.3",
+          "source": "/tumbler/experiments/request_kernels.rb",
+          "source_sha256": "88562464f8d3aaa6a2caf8556d4ff0336011ba5111ff2998c3f2734c117f65e0",
+          "build_image": "sha256:408645ac3822092e36ba439c12e8cda34a8b8a447ebc4f8b69fb39410ede0d7e",
+          "methods": [
+            "response_page",
+            "response_length",
+            "response_cost"
+          ],
+          "integer_fast_paths": [],
+          "string_concat_paths": [],
+          "string_literals": 4,
+          "literal_metadata_cache": true,
+          "scalar_string_paths": [
+            {
+              "name": "response_length",
+              "queries": 1,
+              "virtual_constructions": 3,
+              "integer_arguments": [],
+              "integer_mask": 0,
+              "result_type": "integer"
+            },
+            {
+              "name": "response_cost",
+              "queries": 1,
+              "virtual_constructions": 3,
+              "integer_arguments": [],
+              "integer_mask": 37,
+              "result_type": "integer"
+            }
+          ],
+          "deferred_string_paths": [
+            {
+              "name": "response_page",
+              "parts": 6,
+              "consumer": "string",
+              "virtual_constructions": 3,
+              "checked_atoms": 6
+            }
+          ],
+          "conservative_root_slots": {
+            "response_page": 8,
+            "response_length": 10,
+            "response_cost": 11
+          },
+          "fast_path_loop_budget": 1024,
+          "limitation": "Separate native entry points; no transparent method replacement or tracing/refinement support"
+        }
+      },
+      "checksum": 15500000,
+      "metrics": {
+        "wall_ns": 101352553,
+        "cpu_ns": 101225687,
+        "gc_time_ns": 18466245,
+        "gc_count": 66,
+        "allocated_objects": 850019,
+        "profiled_string_objects": 10000,
+        "profiled_string_storage_bytes": 480000,
+        "latency_p50_ns": 1240,
+        "latency_p95_ns": 2870,
+        "latency_p99_ns": 5920,
+        "rss_before_bytes": 16908288,
+        "rss_after_bytes": 17215488,
+        "peak_rss_bytes": 17231872,
+        "rss_after_gc_bytes": 17100800
+      },
+      "repeat": 2
+    },
+    {
+      "schema_version": 1,
+      "recorded_at": "2026-10-03T03:10:50Z",
+      "implementation": "manual",
+      "scenario": "head_small",
+      "workload": "rack_request",
+      "runtime": "ruby 4.0.7 (2026-09-15 revision 229531a6cf) +YJIT +PRISM [x86_64-linux-musl]",
+      "rack": "3.2.7",
+      "yjit_enabled": true,
+      "zjit_enabled": false,
+      "environment": {
+        "kernel": {
+          "sysname": "Linux",
+          "nodename": "65888963aabf",
+          "release": "7.0.0-34-generic",
+          "version": "#34~24.04.1-Ubuntu SMP PREEMPT_DYNAMIC Fri Sep  4 15:38:29 UTC 2",
+          "machine": "x86_64"
+        },
+        "cpu_model": "AMD Ryzen 5 5600X 6-Core Processor"
+      },
+      "configuration": {
+        "iterations": 50000,
+        "warmup": 1000,
+        "profile_iterations": 1000,
+        "concurrency": 1,
+        "transport": "in_process",
+        "fresh_input_wrappers": true,
+        "input_bytes": [
+          3,
+          7
+        ],
+        "output_bytes": 26,
+        "checksum_per_get": 336,
+        "checksum_per_head": 310,
+        "latency_timing": "every request; includes input preparation and response consumption",
+        "compiler_manifest": {
+          "schema_version": 1,
+          "ruby": "ruby 4.0.7 (2026-09-15 revision 229531a6cf) +PRISM [x86_64-linux-musl]",
+          "prism": "1.8.1",
+          "clang": "Alpine clang version 22.1.3",
+          "llvm": "LLVM version 22.1.3",
+          "source": "/tumbler/experiments/request_kernels.rb",
+          "source_sha256": "88562464f8d3aaa6a2caf8556d4ff0336011ba5111ff2998c3f2734c117f65e0",
+          "build_image": "sha256:408645ac3822092e36ba439c12e8cda34a8b8a447ebc4f8b69fb39410ede0d7e",
+          "methods": [
+            "response_page",
+            "response_length",
+            "response_cost"
+          ],
+          "integer_fast_paths": [],
+          "string_concat_paths": [],
+          "string_literals": 4,
+          "literal_metadata_cache": true,
+          "scalar_string_paths": [
+            {
+              "name": "response_length",
+              "queries": 1,
+              "virtual_constructions": 3,
+              "integer_arguments": [],
+              "integer_mask": 0,
+              "result_type": "integer"
+            },
+            {
+              "name": "response_cost",
+              "queries": 1,
+              "virtual_constructions": 3,
+              "integer_arguments": [],
+              "integer_mask": 37,
+              "result_type": "integer"
+            }
+          ],
+          "deferred_string_paths": [
+            {
+              "name": "response_page",
+              "parts": 6,
+              "consumer": "string",
+              "virtual_constructions": 3,
+              "checked_atoms": 6
+            }
+          ],
+          "conservative_root_slots": {
+            "response_page": 8,
+            "response_length": 10,
+            "response_cost": 11
+          },
+          "fast_path_loop_budget": 1024,
+          "limitation": "Separate native entry points; no transparent method replacement or tracing/refinement support"
+        }
+      },
+      "checksum": 15500000,
+      "metrics": {
+        "wall_ns": 80002796,
+        "cpu_ns": 80005222,
+        "gc_time_ns": 15819243,
+        "gc_count": 46,
+        "allocated_objects": 550019,
+        "profiled_string_objects": 4000,
+        "profiled_string_storage_bytes": 160000,
+        "latency_p50_ns": 880,
+        "latency_p95_ns": 2500,
+        "latency_p99_ns": 5130,
+        "rss_before_bytes": 17088512,
+        "rss_after_bytes": 17338368,
+        "peak_rss_bytes": 17338368,
+        "rss_after_gc_bytes": 17297408
+      },
+      "repeat": 3
+    },
+    {
+      "schema_version": 1,
+      "recorded_at": "2026-10-03T03:10:50Z",
+      "implementation": "ruby",
+      "scenario": "head_small",
+      "workload": "rack_request",
+      "runtime": "ruby 4.0.7 (2026-09-15 revision 229531a6cf) +YJIT +PRISM [x86_64-linux-musl]",
+      "rack": "3.2.7",
+      "yjit_enabled": true,
+      "zjit_enabled": false,
+      "environment": {
+        "kernel": {
+          "sysname": "Linux",
+          "nodename": "fd5f8d8a3ce5",
+          "release": "7.0.0-34-generic",
+          "version": "#34~24.04.1-Ubuntu SMP PREEMPT_DYNAMIC Fri Sep  4 15:38:29 UTC 2",
+          "machine": "x86_64"
+        },
+        "cpu_model": "AMD Ryzen 5 5600X 6-Core Processor"
+      },
+      "configuration": {
+        "iterations": 50000,
+        "warmup": 1000,
+        "profile_iterations": 1000,
+        "concurrency": 1,
+        "transport": "in_process",
+        "fresh_input_wrappers": true,
+        "input_bytes": [
+          3,
+          7
+        ],
+        "output_bytes": 26,
+        "checksum_per_get": 336,
+        "checksum_per_head": 310,
+        "latency_timing": "every request; includes input preparation and response consumption",
+        "compiler_manifest": {
+          "schema_version": 1,
+          "ruby": "ruby 4.0.7 (2026-09-15 revision 229531a6cf) +PRISM [x86_64-linux-musl]",
+          "prism": "1.8.1",
+          "clang": "Alpine clang version 22.1.3",
+          "llvm": "LLVM version 22.1.3",
+          "source": "/tumbler/experiments/request_kernels.rb",
+          "source_sha256": "88562464f8d3aaa6a2caf8556d4ff0336011ba5111ff2998c3f2734c117f65e0",
+          "build_image": "sha256:408645ac3822092e36ba439c12e8cda34a8b8a447ebc4f8b69fb39410ede0d7e",
+          "methods": [
+            "response_page",
+            "response_length",
+            "response_cost"
+          ],
+          "integer_fast_paths": [],
+          "string_concat_paths": [],
+          "string_literals": 4,
+          "literal_metadata_cache": true,
+          "scalar_string_paths": [
+            {
+              "name": "response_length",
+              "queries": 1,
+              "virtual_constructions": 3,
+              "integer_arguments": [],
+              "integer_mask": 0,
+              "result_type": "integer"
+            },
+            {
+              "name": "response_cost",
+              "queries": 1,
+              "virtual_constructions": 3,
+              "integer_arguments": [],
+              "integer_mask": 37,
+              "result_type": "integer"
+            }
+          ],
+          "deferred_string_paths": [
+            {
+              "name": "response_page",
+              "parts": 6,
+              "consumer": "string",
+              "virtual_constructions": 3,
+              "checked_atoms": 6
+            }
+          ],
+          "conservative_root_slots": {
+            "response_page": 8,
+            "response_length": 10,
+            "response_cost": 11
+          },
+          "fast_path_loop_budget": 1024,
+          "limitation": "Separate native entry points; no transparent method replacement or tracing/refinement support"
+        }
+      },
+      "checksum": 15500000,
+      "metrics": {
+        "wall_ns": 103754677,
+        "cpu_ns": 103757238,
+        "gc_time_ns": 18883608,
+        "gc_count": 66,
+        "allocated_objects": 850019,
+        "profiled_string_objects": 10000,
+        "profiled_string_storage_bytes": 480000,
+        "latency_p50_ns": 1300,
+        "latency_p95_ns": 2930,
+        "latency_p99_ns": 5950,
+        "rss_before_bytes": 17010688,
+        "rss_after_bytes": 17309696,
+        "peak_rss_bytes": 17367040,
+        "rss_after_gc_bytes": 17203200
+      },
+      "repeat": 3
+    },
+    {
+      "schema_version": 1,
+      "recorded_at": "2026-10-03T03:10:50Z",
+      "implementation": "native",
+      "scenario": "head_small",
+      "workload": "rack_request",
+      "runtime": "ruby 4.0.7 (2026-09-15 revision 229531a6cf) +YJIT +PRISM [x86_64-linux-musl]",
+      "rack": "3.2.7",
+      "yjit_enabled": true,
+      "zjit_enabled": false,
+      "environment": {
+        "kernel": {
+          "sysname": "Linux",
+          "nodename": "165e5819a834",
+          "release": "7.0.0-34-generic",
+          "version": "#34~24.04.1-Ubuntu SMP PREEMPT_DYNAMIC Fri Sep  4 15:38:29 UTC 2",
+          "machine": "x86_64"
+        },
+        "cpu_model": "AMD Ryzen 5 5600X 6-Core Processor"
+      },
+      "configuration": {
+        "iterations": 50000,
+        "warmup": 1000,
+        "profile_iterations": 1000,
+        "concurrency": 1,
+        "transport": "in_process",
+        "fresh_input_wrappers": true,
+        "input_bytes": [
+          3,
+          7
+        ],
+        "output_bytes": 26,
+        "checksum_per_get": 336,
+        "checksum_per_head": 310,
+        "latency_timing": "every request; includes input preparation and response consumption",
+        "compiler_manifest": {
+          "schema_version": 1,
+          "ruby": "ruby 4.0.7 (2026-09-15 revision 229531a6cf) +PRISM [x86_64-linux-musl]",
+          "prism": "1.8.1",
+          "clang": "Alpine clang version 22.1.3",
+          "llvm": "LLVM version 22.1.3",
+          "source": "/tumbler/experiments/request_kernels.rb",
+          "source_sha256": "88562464f8d3aaa6a2caf8556d4ff0336011ba5111ff2998c3f2734c117f65e0",
+          "build_image": "sha256:408645ac3822092e36ba439c12e8cda34a8b8a447ebc4f8b69fb39410ede0d7e",
+          "methods": [
+            "response_page",
+            "response_length",
+            "response_cost"
+          ],
+          "integer_fast_paths": [],
+          "string_concat_paths": [],
+          "string_literals": 4,
+          "literal_metadata_cache": true,
+          "scalar_string_paths": [
+            {
+              "name": "response_length",
+              "queries": 1,
+              "virtual_constructions": 3,
+              "integer_arguments": [],
+              "integer_mask": 0,
+              "result_type": "integer"
+            },
+            {
+              "name": "response_cost",
+              "queries": 1,
+              "virtual_constructions": 3,
+              "integer_arguments": [],
+              "integer_mask": 37,
+              "result_type": "integer"
+            }
+          ],
+          "deferred_string_paths": [
+            {
+              "name": "response_page",
+              "parts": 6,
+              "consumer": "string",
+              "virtual_constructions": 3,
+              "checked_atoms": 6
+            }
+          ],
+          "conservative_root_slots": {
+            "response_page": 8,
+            "response_length": 10,
+            "response_cost": 11
+          },
+          "fast_path_loop_budget": 1024,
+          "limitation": "Separate native entry points; no transparent method replacement or tracing/refinement support"
+        }
+      },
+      "checksum": 15500000,
+      "metrics": {
+        "wall_ns": 90248147,
+        "cpu_ns": 90244565,
+        "gc_time_ns": 15757823,
+        "gc_count": 55,
+        "allocated_objects": 550019,
+        "profiled_string_objects": 4000,
+        "profiled_string_storage_bytes": 160000,
+        "latency_p50_ns": 1090,
+        "latency_p95_ns": 2700,
+        "latency_p99_ns": 5250,
+        "rss_before_bytes": 16969728,
+        "rss_after_bytes": 17272832,
+        "peak_rss_bytes": 17293312,
+        "rss_after_gc_bytes": 17178624
+      },
+      "repeat": 3
+    },
+    {
+      "schema_version": 1,
+      "recorded_at": "2026-10-03T03:10:51Z",
+      "implementation": "ruby",
+      "scenario": "head_medium",
+      "workload": "rack_request",
+      "runtime": "ruby 4.0.7 (2026-09-15 revision 229531a6cf) +YJIT +PRISM [x86_64-linux-musl]",
+      "rack": "3.2.7",
+      "yjit_enabled": true,
+      "zjit_enabled": false,
+      "environment": {
+        "kernel": {
+          "sysname": "Linux",
+          "nodename": "91016e0a4ea4",
+          "release": "7.0.0-34-generic",
+          "version": "#34~24.04.1-Ubuntu SMP PREEMPT_DYNAMIC Fri Sep  4 15:38:29 UTC 2",
+          "machine": "x86_64"
+        },
+        "cpu_model": "AMD Ryzen 5 5600X 6-Core Processor"
+      },
+      "configuration": {
+        "iterations": 50000,
+        "warmup": 1000,
+        "profile_iterations": 1000,
+        "concurrency": 1,
+        "transport": "in_process",
+        "fresh_input_wrappers": true,
+        "input_bytes": [
+          128,
+          1024
+        ],
+        "output_bytes": 1168,
+        "checksum_per_get": 4904,
+        "checksum_per_head": 3736,
+        "latency_timing": "every request; includes input preparation and response consumption",
+        "compiler_manifest": {
+          "schema_version": 1,
+          "ruby": "ruby 4.0.7 (2026-09-15 revision 229531a6cf) +PRISM [x86_64-linux-musl]",
+          "prism": "1.8.1",
+          "clang": "Alpine clang version 22.1.3",
+          "llvm": "LLVM version 22.1.3",
+          "source": "/tumbler/experiments/request_kernels.rb",
+          "source_sha256": "88562464f8d3aaa6a2caf8556d4ff0336011ba5111ff2998c3f2734c117f65e0",
+          "build_image": "sha256:408645ac3822092e36ba439c12e8cda34a8b8a447ebc4f8b69fb39410ede0d7e",
+          "methods": [
+            "response_page",
+            "response_length",
+            "response_cost"
+          ],
+          "integer_fast_paths": [],
+          "string_concat_paths": [],
+          "string_literals": 4,
+          "literal_metadata_cache": true,
+          "scalar_string_paths": [
+            {
+              "name": "response_length",
+              "queries": 1,
+              "virtual_constructions": 3,
+              "integer_arguments": [],
+              "integer_mask": 0,
+              "result_type": "integer"
+            },
+            {
+              "name": "response_cost",
+              "queries": 1,
+              "virtual_constructions": 3,
+              "integer_arguments": [],
+              "integer_mask": 37,
+              "result_type": "integer"
+            }
+          ],
+          "deferred_string_paths": [
+            {
+              "name": "response_page",
+              "parts": 6,
+              "consumer": "string",
+              "virtual_constructions": 3,
+              "checked_atoms": 6
+            }
+          ],
+          "conservative_root_slots": {
+            "response_page": 8,
+            "response_length": 10,
+            "response_cost": 11
+          },
+          "fast_path_loop_budget": 1024,
+          "limitation": "Separate native entry points; no transparent method replacement or tracing/refinement support"
+        }
+      },
+      "checksum": 186800000,
+      "metrics": {
+        "wall_ns": 251795029,
+        "cpu_ns": 251634138,
+        "gc_time_ns": 61016065,
+        "gc_count": 53,
+        "allocated_objects": 850019,
+        "profiled_string_objects": 10000,
+        "profiled_string_storage_bytes": 5484000,
+        "latency_p50_ns": 3280,
+        "latency_p95_ns": 8040,
+        "latency_p99_ns": 12150,
+        "rss_before_bytes": 17444864,
+        "rss_after_bytes": 22282240,
+        "peak_rss_bytes": 22884352,
+        "rss_after_gc_bytes": 18042880
+      },
+      "repeat": 1
+    },
+    {
+      "schema_version": 1,
+      "recorded_at": "2026-10-03T03:10:51Z",
+      "implementation": "native",
+      "scenario": "head_medium",
+      "workload": "rack_request",
+      "runtime": "ruby 4.0.7 (2026-09-15 revision 229531a6cf) +YJIT +PRISM [x86_64-linux-musl]",
+      "rack": "3.2.7",
+      "yjit_enabled": true,
+      "zjit_enabled": false,
+      "environment": {
+        "kernel": {
+          "sysname": "Linux",
+          "nodename": "54e8f273fc1a",
+          "release": "7.0.0-34-generic",
+          "version": "#34~24.04.1-Ubuntu SMP PREEMPT_DYNAMIC Fri Sep  4 15:38:29 UTC 2",
+          "machine": "x86_64"
+        },
+        "cpu_model": "AMD Ryzen 5 5600X 6-Core Processor"
+      },
+      "configuration": {
+        "iterations": 50000,
+        "warmup": 1000,
+        "profile_iterations": 1000,
+        "concurrency": 1,
+        "transport": "in_process",
+        "fresh_input_wrappers": true,
+        "input_bytes": [
+          128,
+          1024
+        ],
+        "output_bytes": 1168,
+        "checksum_per_get": 4904,
+        "checksum_per_head": 3736,
+        "latency_timing": "every request; includes input preparation and response consumption",
+        "compiler_manifest": {
+          "schema_version": 1,
+          "ruby": "ruby 4.0.7 (2026-09-15 revision 229531a6cf) +PRISM [x86_64-linux-musl]",
+          "prism": "1.8.1",
+          "clang": "Alpine clang version 22.1.3",
+          "llvm": "LLVM version 22.1.3",
+          "source": "/tumbler/experiments/request_kernels.rb",
+          "source_sha256": "88562464f8d3aaa6a2caf8556d4ff0336011ba5111ff2998c3f2734c117f65e0",
+          "build_image": "sha256:408645ac3822092e36ba439c12e8cda34a8b8a447ebc4f8b69fb39410ede0d7e",
+          "methods": [
+            "response_page",
+            "response_length",
+            "response_cost"
+          ],
+          "integer_fast_paths": [],
+          "string_concat_paths": [],
+          "string_literals": 4,
+          "literal_metadata_cache": true,
+          "scalar_string_paths": [
+            {
+              "name": "response_length",
+              "queries": 1,
+              "virtual_constructions": 3,
+              "integer_arguments": [],
+              "integer_mask": 0,
+              "result_type": "integer"
+            },
+            {
+              "name": "response_cost",
+              "queries": 1,
+              "virtual_constructions": 3,
+              "integer_arguments": [],
+              "integer_mask": 37,
+              "result_type": "integer"
+            }
+          ],
+          "deferred_string_paths": [
+            {
+              "name": "response_page",
+              "parts": 6,
+              "consumer": "string",
+              "virtual_constructions": 3,
+              "checked_atoms": 6
+            }
+          ],
+          "conservative_root_slots": {
+            "response_page": 8,
+            "response_length": 10,
+            "response_cost": 11
+          },
+          "fast_path_loop_budget": 1024,
+          "limitation": "Separate native entry points; no transparent method replacement or tracing/refinement support"
+        }
+      },
+      "checksum": 186800000,
+      "metrics": {
+        "wall_ns": 95288950,
+        "cpu_ns": 95291846,
+        "gc_time_ns": 16627144,
+        "gc_count": 61,
+        "allocated_objects": 550019,
+        "profiled_string_objects": 4000,
+        "profiled_string_storage_bytes": 280000,
+        "latency_p50_ns": 1110,
+        "latency_p95_ns": 2750,
+        "latency_p99_ns": 6610,
+        "rss_before_bytes": 17084416,
+        "rss_after_bytes": 17276928,
+        "peak_rss_bytes": 17371136,
+        "rss_after_gc_bytes": 17162240
+      },
+      "repeat": 1
+    },
+    {
+      "schema_version": 1,
+      "recorded_at": "2026-10-03T03:10:52Z",
+      "implementation": "manual",
+      "scenario": "head_medium",
+      "workload": "rack_request",
+      "runtime": "ruby 4.0.7 (2026-09-15 revision 229531a6cf) +YJIT +PRISM [x86_64-linux-musl]",
+      "rack": "3.2.7",
+      "yjit_enabled": true,
+      "zjit_enabled": false,
+      "environment": {
+        "kernel": {
+          "sysname": "Linux",
+          "nodename": "b049d2c30798",
+          "release": "7.0.0-34-generic",
+          "version": "#34~24.04.1-Ubuntu SMP PREEMPT_DYNAMIC Fri Sep  4 15:38:29 UTC 2",
+          "machine": "x86_64"
+        },
+        "cpu_model": "AMD Ryzen 5 5600X 6-Core Processor"
+      },
+      "configuration": {
+        "iterations": 50000,
+        "warmup": 1000,
+        "profile_iterations": 1000,
+        "concurrency": 1,
+        "transport": "in_process",
+        "fresh_input_wrappers": true,
+        "input_bytes": [
+          128,
+          1024
+        ],
+        "output_bytes": 1168,
+        "checksum_per_get": 4904,
+        "checksum_per_head": 3736,
+        "latency_timing": "every request; includes input preparation and response consumption",
+        "compiler_manifest": {
+          "schema_version": 1,
+          "ruby": "ruby 4.0.7 (2026-09-15 revision 229531a6cf) +PRISM [x86_64-linux-musl]",
+          "prism": "1.8.1",
+          "clang": "Alpine clang version 22.1.3",
+          "llvm": "LLVM version 22.1.3",
+          "source": "/tumbler/experiments/request_kernels.rb",
+          "source_sha256": "88562464f8d3aaa6a2caf8556d4ff0336011ba5111ff2998c3f2734c117f65e0",
+          "build_image": "sha256:408645ac3822092e36ba439c12e8cda34a8b8a447ebc4f8b69fb39410ede0d7e",
+          "methods": [
+            "response_page",
+            "response_length",
+            "response_cost"
+          ],
+          "integer_fast_paths": [],
+          "string_concat_paths": [],
+          "string_literals": 4,
+          "literal_metadata_cache": true,
+          "scalar_string_paths": [
+            {
+              "name": "response_length",
+              "queries": 1,
+              "virtual_constructions": 3,
+              "integer_arguments": [],
+              "integer_mask": 0,
+              "result_type": "integer"
+            },
+            {
+              "name": "response_cost",
+              "queries": 1,
+              "virtual_constructions": 3,
+              "integer_arguments": [],
+              "integer_mask": 37,
+              "result_type": "integer"
+            }
+          ],
+          "deferred_string_paths": [
+            {
+              "name": "response_page",
+              "parts": 6,
+              "consumer": "string",
+              "virtual_constructions": 3,
+              "checked_atoms": 6
+            }
+          ],
+          "conservative_root_slots": {
+            "response_page": 8,
+            "response_length": 10,
+            "response_cost": 11
+          },
+          "fast_path_loop_budget": 1024,
+          "limitation": "Separate native entry points; no transparent method replacement or tracing/refinement support"
+        }
+      },
+      "checksum": 186800000,
+      "metrics": {
+        "wall_ns": 77900557,
+        "cpu_ns": 77903071,
+        "gc_time_ns": 14870233,
+        "gc_count": 61,
+        "allocated_objects": 550019,
+        "profiled_string_objects": 4000,
+        "profiled_string_storage_bytes": 280000,
+        "latency_p50_ns": 900,
+        "latency_p95_ns": 2470,
+        "latency_p99_ns": 5060,
+        "rss_before_bytes": 17215488,
+        "rss_after_bytes": 17469440,
+        "peak_rss_bytes": 17469440,
+        "rss_after_gc_bytes": 17293312
+      },
+      "repeat": 1
+    },
+    {
+      "schema_version": 1,
+      "recorded_at": "2026-10-03T03:10:52Z",
+      "implementation": "native",
+      "scenario": "head_medium",
+      "workload": "rack_request",
+      "runtime": "ruby 4.0.7 (2026-09-15 revision 229531a6cf) +YJIT +PRISM [x86_64-linux-musl]",
+      "rack": "3.2.7",
+      "yjit_enabled": true,
+      "zjit_enabled": false,
+      "environment": {
+        "kernel": {
+          "sysname": "Linux",
+          "nodename": "4caabbfe6fd2",
+          "release": "7.0.0-34-generic",
+          "version": "#34~24.04.1-Ubuntu SMP PREEMPT_DYNAMIC Fri Sep  4 15:38:29 UTC 2",
+          "machine": "x86_64"
+        },
+        "cpu_model": "AMD Ryzen 5 5600X 6-Core Processor"
+      },
+      "configuration": {
+        "iterations": 50000,
+        "warmup": 1000,
+        "profile_iterations": 1000,
+        "concurrency": 1,
+        "transport": "in_process",
+        "fresh_input_wrappers": true,
+        "input_bytes": [
+          128,
+          1024
+        ],
+        "output_bytes": 1168,
+        "checksum_per_get": 4904,
+        "checksum_per_head": 3736,
+        "latency_timing": "every request; includes input preparation and response consumption",
+        "compiler_manifest": {
+          "schema_version": 1,
+          "ruby": "ruby 4.0.7 (2026-09-15 revision 229531a6cf) +PRISM [x86_64-linux-musl]",
+          "prism": "1.8.1",
+          "clang": "Alpine clang version 22.1.3",
+          "llvm": "LLVM version 22.1.3",
+          "source": "/tumbler/experiments/request_kernels.rb",
+          "source_sha256": "88562464f8d3aaa6a2caf8556d4ff0336011ba5111ff2998c3f2734c117f65e0",
+          "build_image": "sha256:408645ac3822092e36ba439c12e8cda34a8b8a447ebc4f8b69fb39410ede0d7e",
+          "methods": [
+            "response_page",
+            "response_length",
+            "response_cost"
+          ],
+          "integer_fast_paths": [],
+          "string_concat_paths": [],
+          "string_literals": 4,
+          "literal_metadata_cache": true,
+          "scalar_string_paths": [
+            {
+              "name": "response_length",
+              "queries": 1,
+              "virtual_constructions": 3,
+              "integer_arguments": [],
+              "integer_mask": 0,
+              "result_type": "integer"
+            },
+            {
+              "name": "response_cost",
+              "queries": 1,
+              "virtual_constructions": 3,
+              "integer_arguments": [],
+              "integer_mask": 37,
+              "result_type": "integer"
+            }
+          ],
+          "deferred_string_paths": [
+            {
+              "name": "response_page",
+              "parts": 6,
+              "consumer": "string",
+              "virtual_constructions": 3,
+              "checked_atoms": 6
+            }
+          ],
+          "conservative_root_slots": {
+            "response_page": 8,
+            "response_length": 10,
+            "response_cost": 11
+          },
+          "fast_path_loop_budget": 1024,
+          "limitation": "Separate native entry points; no transparent method replacement or tracing/refinement support"
+        }
+      },
+      "checksum": 186800000,
+      "metrics": {
+        "wall_ns": 88689988,
+        "cpu_ns": 88693464,
+        "gc_time_ns": 14863131,
+        "gc_count": 61,
+        "allocated_objects": 550019,
+        "profiled_string_objects": 4000,
+        "profiled_string_storage_bytes": 280000,
+        "latency_p50_ns": 1110,
+        "latency_p95_ns": 2740,
+        "latency_p99_ns": 5280,
+        "rss_before_bytes": 17096704,
+        "rss_after_bytes": 17260544,
+        "peak_rss_bytes": 17264640,
+        "rss_after_gc_bytes": 17162240
+      },
+      "repeat": 2
+    },
+    {
+      "schema_version": 1,
+      "recorded_at": "2026-10-03T03:10:52Z",
+      "implementation": "manual",
+      "scenario": "head_medium",
+      "workload": "rack_request",
+      "runtime": "ruby 4.0.7 (2026-09-15 revision 229531a6cf) +YJIT +PRISM [x86_64-linux-musl]",
+      "rack": "3.2.7",
+      "yjit_enabled": true,
+      "zjit_enabled": false,
+      "environment": {
+        "kernel": {
+          "sysname": "Linux",
+          "nodename": "663d91f59f0d",
+          "release": "7.0.0-34-generic",
+          "version": "#34~24.04.1-Ubuntu SMP PREEMPT_DYNAMIC Fri Sep  4 15:38:29 UTC 2",
+          "machine": "x86_64"
+        },
+        "cpu_model": "AMD Ryzen 5 5600X 6-Core Processor"
+      },
+      "configuration": {
+        "iterations": 50000,
+        "warmup": 1000,
+        "profile_iterations": 1000,
+        "concurrency": 1,
+        "transport": "in_process",
+        "fresh_input_wrappers": true,
+        "input_bytes": [
+          128,
+          1024
+        ],
+        "output_bytes": 1168,
+        "checksum_per_get": 4904,
+        "checksum_per_head": 3736,
+        "latency_timing": "every request; includes input preparation and response consumption",
+        "compiler_manifest": {
+          "schema_version": 1,
+          "ruby": "ruby 4.0.7 (2026-09-15 revision 229531a6cf) +PRISM [x86_64-linux-musl]",
+          "prism": "1.8.1",
+          "clang": "Alpine clang version 22.1.3",
+          "llvm": "LLVM version 22.1.3",
+          "source": "/tumbler/experiments/request_kernels.rb",
+          "source_sha256": "88562464f8d3aaa6a2caf8556d4ff0336011ba5111ff2998c3f2734c117f65e0",
+          "build_image": "sha256:408645ac3822092e36ba439c12e8cda34a8b8a447ebc4f8b69fb39410ede0d7e",
+          "methods": [
+            "response_page",
+            "response_length",
+            "response_cost"
+          ],
+          "integer_fast_paths": [],
+          "string_concat_paths": [],
+          "string_literals": 4,
+          "literal_metadata_cache": true,
+          "scalar_string_paths": [
+            {
+              "name": "response_length",
+              "queries": 1,
+              "virtual_constructions": 3,
+              "integer_arguments": [],
+              "integer_mask": 0,
+              "result_type": "integer"
+            },
+            {
+              "name": "response_cost",
+              "queries": 1,
+              "virtual_constructions": 3,
+              "integer_arguments": [],
+              "integer_mask": 37,
+              "result_type": "integer"
+            }
+          ],
+          "deferred_string_paths": [
+            {
+              "name": "response_page",
+              "parts": 6,
+              "consumer": "string",
+              "virtual_constructions": 3,
+              "checked_atoms": 6
+            }
+          ],
+          "conservative_root_slots": {
+            "response_page": 8,
+            "response_length": 10,
+            "response_cost": 11
+          },
+          "fast_path_loop_budget": 1024,
+          "limitation": "Separate native entry points; no transparent method replacement or tracing/refinement support"
+        }
+      },
+      "checksum": 186800000,
+      "metrics": {
+        "wall_ns": 78400407,
+        "cpu_ns": 78403242,
+        "gc_time_ns": 15010984,
+        "gc_count": 61,
+        "allocated_objects": 550019,
+        "profiled_string_objects": 4000,
+        "profiled_string_storage_bytes": 280000,
+        "latency_p50_ns": 910,
+        "latency_p95_ns": 2490,
+        "latency_p99_ns": 5090,
+        "rss_before_bytes": 17223680,
+        "rss_after_bytes": 17465344,
+        "peak_rss_bytes": 17465344,
+        "rss_after_gc_bytes": 17301504
+      },
+      "repeat": 2
+    },
+    {
+      "schema_version": 1,
+      "recorded_at": "2026-10-03T03:10:53Z",
+      "implementation": "ruby",
+      "scenario": "head_medium",
+      "workload": "rack_request",
+      "runtime": "ruby 4.0.7 (2026-09-15 revision 229531a6cf) +YJIT +PRISM [x86_64-linux-musl]",
+      "rack": "3.2.7",
+      "yjit_enabled": true,
+      "zjit_enabled": false,
+      "environment": {
+        "kernel": {
+          "sysname": "Linux",
+          "nodename": "573023d51b3d",
+          "release": "7.0.0-34-generic",
+          "version": "#34~24.04.1-Ubuntu SMP PREEMPT_DYNAMIC Fri Sep  4 15:38:29 UTC 2",
+          "machine": "x86_64"
+        },
+        "cpu_model": "AMD Ryzen 5 5600X 6-Core Processor"
+      },
+      "configuration": {
+        "iterations": 50000,
+        "warmup": 1000,
+        "profile_iterations": 1000,
+        "concurrency": 1,
+        "transport": "in_process",
+        "fresh_input_wrappers": true,
+        "input_bytes": [
+          128,
+          1024
+        ],
+        "output_bytes": 1168,
+        "checksum_per_get": 4904,
+        "checksum_per_head": 3736,
+        "latency_timing": "every request; includes input preparation and response consumption",
+        "compiler_manifest": {
+          "schema_version": 1,
+          "ruby": "ruby 4.0.7 (2026-09-15 revision 229531a6cf) +PRISM [x86_64-linux-musl]",
+          "prism": "1.8.1",
+          "clang": "Alpine clang version 22.1.3",
+          "llvm": "LLVM version 22.1.3",
+          "source": "/tumbler/experiments/request_kernels.rb",
+          "source_sha256": "88562464f8d3aaa6a2caf8556d4ff0336011ba5111ff2998c3f2734c117f65e0",
+          "build_image": "sha256:408645ac3822092e36ba439c12e8cda34a8b8a447ebc4f8b69fb39410ede0d7e",
+          "methods": [
+            "response_page",
+            "response_length",
+            "response_cost"
+          ],
+          "integer_fast_paths": [],
+          "string_concat_paths": [],
+          "string_literals": 4,
+          "literal_metadata_cache": true,
+          "scalar_string_paths": [
+            {
+              "name": "response_length",
+              "queries": 1,
+              "virtual_constructions": 3,
+              "integer_arguments": [],
+              "integer_mask": 0,
+              "result_type": "integer"
+            },
+            {
+              "name": "response_cost",
+              "queries": 1,
+              "virtual_constructions": 3,
+              "integer_arguments": [],
+              "integer_mask": 37,
+              "result_type": "integer"
+            }
+          ],
+          "deferred_string_paths": [
+            {
+              "name": "response_page",
+              "parts": 6,
+              "consumer": "string",
+              "virtual_constructions": 3,
+              "checked_atoms": 6
+            }
+          ],
+          "conservative_root_slots": {
+            "response_page": 8,
+            "response_length": 10,
+            "response_cost": 11
+          },
+          "fast_path_loop_budget": 1024,
+          "limitation": "Separate native entry points; no transparent method replacement or tracing/refinement support"
+        }
+      },
+      "checksum": 186800000,
+      "metrics": {
+        "wall_ns": 229081532,
+        "cpu_ns": 229064272,
+        "gc_time_ns": 54155424,
+        "gc_count": 53,
+        "allocated_objects": 850019,
+        "profiled_string_objects": 10000,
+        "profiled_string_storage_bytes": 5484000,
+        "latency_p50_ns": 3160,
+        "latency_p95_ns": 7120,
+        "latency_p99_ns": 9640,
+        "rss_before_bytes": 17289216,
+        "rss_after_bytes": 21929984,
+        "peak_rss_bytes": 22884352,
+        "rss_after_gc_bytes": 17887232
+      },
+      "repeat": 2
+    },
+    {
+      "schema_version": 1,
+      "recorded_at": "2026-10-03T03:10:53Z",
+      "implementation": "manual",
+      "scenario": "head_medium",
+      "workload": "rack_request",
+      "runtime": "ruby 4.0.7 (2026-09-15 revision 229531a6cf) +YJIT +PRISM [x86_64-linux-musl]",
+      "rack": "3.2.7",
+      "yjit_enabled": true,
+      "zjit_enabled": false,
+      "environment": {
+        "kernel": {
+          "sysname": "Linux",
+          "nodename": "020fb8d1d6b1",
+          "release": "7.0.0-34-generic",
+          "version": "#34~24.04.1-Ubuntu SMP PREEMPT_DYNAMIC Fri Sep  4 15:38:29 UTC 2",
+          "machine": "x86_64"
+        },
+        "cpu_model": "AMD Ryzen 5 5600X 6-Core Processor"
+      },
+      "configuration": {
+        "iterations": 50000,
+        "warmup": 1000,
+        "profile_iterations": 1000,
+        "concurrency": 1,
+        "transport": "in_process",
+        "fresh_input_wrappers": true,
+        "input_bytes": [
+          128,
+          1024
+        ],
+        "output_bytes": 1168,
+        "checksum_per_get": 4904,
+        "checksum_per_head": 3736,
+        "latency_timing": "every request; includes input preparation and response consumption",
+        "compiler_manifest": {
+          "schema_version": 1,
+          "ruby": "ruby 4.0.7 (2026-09-15 revision 229531a6cf) +PRISM [x86_64-linux-musl]",
+          "prism": "1.8.1",
+          "clang": "Alpine clang version 22.1.3",
+          "llvm": "LLVM version 22.1.3",
+          "source": "/tumbler/experiments/request_kernels.rb",
+          "source_sha256": "88562464f8d3aaa6a2caf8556d4ff0336011ba5111ff2998c3f2734c117f65e0",
+          "build_image": "sha256:408645ac3822092e36ba439c12e8cda34a8b8a447ebc4f8b69fb39410ede0d7e",
+          "methods": [
+            "response_page",
+            "response_length",
+            "response_cost"
+          ],
+          "integer_fast_paths": [],
+          "string_concat_paths": [],
+          "string_literals": 4,
+          "literal_metadata_cache": true,
+          "scalar_string_paths": [
+            {
+              "name": "response_length",
+              "queries": 1,
+              "virtual_constructions": 3,
+              "integer_arguments": [],
+              "integer_mask": 0,
+              "result_type": "integer"
+            },
+            {
+              "name": "response_cost",
+              "queries": 1,
+              "virtual_constructions": 3,
+              "integer_arguments": [],
+              "integer_mask": 37,
+              "result_type": "integer"
+            }
+          ],
+          "deferred_string_paths": [
+            {
+              "name": "response_page",
+              "parts": 6,
+              "consumer": "string",
+              "virtual_constructions": 3,
+              "checked_atoms": 6
+            }
+          ],
+          "conservative_root_slots": {
+            "response_page": 8,
+            "response_length": 10,
+            "response_cost": 11
+          },
+          "fast_path_loop_budget": 1024,
+          "limitation": "Separate native entry points; no transparent method replacement or tracing/refinement support"
+        }
+      },
+      "checksum": 186800000,
+      "metrics": {
+        "wall_ns": 80596722,
+        "cpu_ns": 80599882,
+        "gc_time_ns": 15093625,
+        "gc_count": 61,
+        "allocated_objects": 550019,
+        "profiled_string_objects": 4000,
+        "profiled_string_storage_bytes": 280000,
+        "latency_p50_ns": 950,
+        "latency_p95_ns": 2530,
+        "latency_p99_ns": 5170,
+        "rss_before_bytes": 17092608,
+        "rss_after_bytes": 17346560,
+        "peak_rss_bytes": 17346560,
+        "rss_after_gc_bytes": 17170432
+      },
+      "repeat": 3
+    },
+    {
+      "schema_version": 1,
+      "recorded_at": "2026-10-03T03:10:54Z",
+      "implementation": "ruby",
+      "scenario": "head_medium",
+      "workload": "rack_request",
+      "runtime": "ruby 4.0.7 (2026-09-15 revision 229531a6cf) +YJIT +PRISM [x86_64-linux-musl]",
+      "rack": "3.2.7",
+      "yjit_enabled": true,
+      "zjit_enabled": false,
+      "environment": {
+        "kernel": {
+          "sysname": "Linux",
+          "nodename": "c90dd39daf78",
+          "release": "7.0.0-34-generic",
+          "version": "#34~24.04.1-Ubuntu SMP PREEMPT_DYNAMIC Fri Sep  4 15:38:29 UTC 2",
+          "machine": "x86_64"
+        },
+        "cpu_model": "AMD Ryzen 5 5600X 6-Core Processor"
+      },
+      "configuration": {
+        "iterations": 50000,
+        "warmup": 1000,
+        "profile_iterations": 1000,
+        "concurrency": 1,
+        "transport": "in_process",
+        "fresh_input_wrappers": true,
+        "input_bytes": [
+          128,
+          1024
+        ],
+        "output_bytes": 1168,
+        "checksum_per_get": 4904,
+        "checksum_per_head": 3736,
+        "latency_timing": "every request; includes input preparation and response consumption",
+        "compiler_manifest": {
+          "schema_version": 1,
+          "ruby": "ruby 4.0.7 (2026-09-15 revision 229531a6cf) +PRISM [x86_64-linux-musl]",
+          "prism": "1.8.1",
+          "clang": "Alpine clang version 22.1.3",
+          "llvm": "LLVM version 22.1.3",
+          "source": "/tumbler/experiments/request_kernels.rb",
+          "source_sha256": "88562464f8d3aaa6a2caf8556d4ff0336011ba5111ff2998c3f2734c117f65e0",
+          "build_image": "sha256:408645ac3822092e36ba439c12e8cda34a8b8a447ebc4f8b69fb39410ede0d7e",
+          "methods": [
+            "response_page",
+            "response_length",
+            "response_cost"
+          ],
+          "integer_fast_paths": [],
+          "string_concat_paths": [],
+          "string_literals": 4,
+          "literal_metadata_cache": true,
+          "scalar_string_paths": [
+            {
+              "name": "response_length",
+              "queries": 1,
+              "virtual_constructions": 3,
+              "integer_arguments": [],
+              "integer_mask": 0,
+              "result_type": "integer"
+            },
+            {
+              "name": "response_cost",
+              "queries": 1,
+              "virtual_constructions": 3,
+              "integer_arguments": [],
+              "integer_mask": 37,
+              "result_type": "integer"
+            }
+          ],
+          "deferred_string_paths": [
+            {
+              "name": "response_page",
+              "parts": 6,
+              "consumer": "string",
+              "virtual_constructions": 3,
+              "checked_atoms": 6
+            }
+          ],
+          "conservative_root_slots": {
+            "response_page": 8,
+            "response_length": 10,
+            "response_cost": 11
+          },
+          "fast_path_loop_budget": 1024,
+          "limitation": "Separate native entry points; no transparent method replacement or tracing/refinement support"
+        }
+      },
+      "checksum": 186800000,
+      "metrics": {
+        "wall_ns": 250810472,
+        "cpu_ns": 250812978,
+        "gc_time_ns": 60322898,
+        "gc_count": 53,
+        "allocated_objects": 850019,
+        "profiled_string_objects": 10000,
+        "profiled_string_storage_bytes": 5484000,
+        "latency_p50_ns": 3270,
+        "latency_p95_ns": 7900,
+        "latency_p99_ns": 11420,
+        "rss_before_bytes": 17293312,
+        "rss_after_bytes": 21897216,
+        "peak_rss_bytes": 22888448,
+        "rss_after_gc_bytes": 17887232
+      },
+      "repeat": 3
+    },
+    {
+      "schema_version": 1,
+      "recorded_at": "2026-10-03T03:10:54Z",
+      "implementation": "native",
+      "scenario": "head_medium",
+      "workload": "rack_request",
+      "runtime": "ruby 4.0.7 (2026-09-15 revision 229531a6cf) +YJIT +PRISM [x86_64-linux-musl]",
+      "rack": "3.2.7",
+      "yjit_enabled": true,
+      "zjit_enabled": false,
+      "environment": {
+        "kernel": {
+          "sysname": "Linux",
+          "nodename": "c836cd47fdc7",
+          "release": "7.0.0-34-generic",
+          "version": "#34~24.04.1-Ubuntu SMP PREEMPT_DYNAMIC Fri Sep  4 15:38:29 UTC 2",
+          "machine": "x86_64"
+        },
+        "cpu_model": "AMD Ryzen 5 5600X 6-Core Processor"
+      },
+      "configuration": {
+        "iterations": 50000,
+        "warmup": 1000,
+        "profile_iterations": 1000,
+        "concurrency": 1,
+        "transport": "in_process",
+        "fresh_input_wrappers": true,
+        "input_bytes": [
+          128,
+          1024
+        ],
+        "output_bytes": 1168,
+        "checksum_per_get": 4904,
+        "checksum_per_head": 3736,
+        "latency_timing": "every request; includes input preparation and response consumption",
+        "compiler_manifest": {
+          "schema_version": 1,
+          "ruby": "ruby 4.0.7 (2026-09-15 revision 229531a6cf) +PRISM [x86_64-linux-musl]",
+          "prism": "1.8.1",
+          "clang": "Alpine clang version 22.1.3",
+          "llvm": "LLVM version 22.1.3",
+          "source": "/tumbler/experiments/request_kernels.rb",
+          "source_sha256": "88562464f8d3aaa6a2caf8556d4ff0336011ba5111ff2998c3f2734c117f65e0",
+          "build_image": "sha256:408645ac3822092e36ba439c12e8cda34a8b8a447ebc4f8b69fb39410ede0d7e",
+          "methods": [
+            "response_page",
+            "response_length",
+            "response_cost"
+          ],
+          "integer_fast_paths": [],
+          "string_concat_paths": [],
+          "string_literals": 4,
+          "literal_metadata_cache": true,
+          "scalar_string_paths": [
+            {
+              "name": "response_length",
+              "queries": 1,
+              "virtual_constructions": 3,
+              "integer_arguments": [],
+              "integer_mask": 0,
+              "result_type": "integer"
+            },
+            {
+              "name": "response_cost",
+              "queries": 1,
+              "virtual_constructions": 3,
+              "integer_arguments": [],
+              "integer_mask": 37,
+              "result_type": "integer"
+            }
+          ],
+          "deferred_string_paths": [
+            {
+              "name": "response_page",
+              "parts": 6,
+              "consumer": "string",
+              "virtual_constructions": 3,
+              "checked_atoms": 6
+            }
+          ],
+          "conservative_root_slots": {
+            "response_page": 8,
+            "response_length": 10,
+            "response_cost": 11
+          },
+          "fast_path_loop_budget": 1024,
+          "limitation": "Separate native entry points; no transparent method replacement or tracing/refinement support"
+        }
+      },
+      "checksum": 186800000,
+      "metrics": {
+        "wall_ns": 94714250,
+        "cpu_ns": 94679766,
+        "gc_time_ns": 16546342,
+        "gc_count": 61,
+        "allocated_objects": 550019,
+        "profiled_string_objects": 4000,
+        "profiled_string_storage_bytes": 280000,
+        "latency_p50_ns": 1120,
+        "latency_p95_ns": 2750,
+        "latency_p99_ns": 6070,
+        "rss_before_bytes": 17096704,
+        "rss_after_bytes": 17272832,
+        "peak_rss_bytes": 17281024,
+        "rss_after_gc_bytes": 17174528
+      },
+      "repeat": 3
+    },
+    {
+      "schema_version": 1,
+      "recorded_at": "2026-10-03T03:10:54Z",
+      "implementation": "ruby",
+      "scenario": "mixed_medium",
+      "workload": "rack_request",
+      "runtime": "ruby 4.0.7 (2026-09-15 revision 229531a6cf) +YJIT +PRISM [x86_64-linux-musl]",
+      "rack": "3.2.7",
+      "yjit_enabled": true,
+      "zjit_enabled": false,
+      "environment": {
+        "kernel": {
+          "sysname": "Linux",
+          "nodename": "b40f2f8f499a",
+          "release": "7.0.0-34-generic",
+          "version": "#34~24.04.1-Ubuntu SMP PREEMPT_DYNAMIC Fri Sep  4 15:38:29 UTC 2",
+          "machine": "x86_64"
+        },
+        "cpu_model": "AMD Ryzen 5 5600X 6-Core Processor"
+      },
+      "configuration": {
+        "iterations": 50000,
+        "warmup": 1000,
+        "profile_iterations": 1000,
+        "concurrency": 1,
+        "transport": "in_process",
+        "fresh_input_wrappers": true,
+        "input_bytes": [
+          128,
+          1024
+        ],
+        "output_bytes": 1168,
+        "checksum_per_get": 4904,
+        "checksum_per_head": 3736,
+        "latency_timing": "every request; includes input preparation and response consumption",
+        "compiler_manifest": {
+          "schema_version": 1,
+          "ruby": "ruby 4.0.7 (2026-09-15 revision 229531a6cf) +PRISM [x86_64-linux-musl]",
+          "prism": "1.8.1",
+          "clang": "Alpine clang version 22.1.3",
+          "llvm": "LLVM version 22.1.3",
+          "source": "/tumbler/experiments/request_kernels.rb",
+          "source_sha256": "88562464f8d3aaa6a2caf8556d4ff0336011ba5111ff2998c3f2734c117f65e0",
+          "build_image": "sha256:408645ac3822092e36ba439c12e8cda34a8b8a447ebc4f8b69fb39410ede0d7e",
+          "methods": [
+            "response_page",
+            "response_length",
+            "response_cost"
+          ],
+          "integer_fast_paths": [],
+          "string_concat_paths": [],
+          "string_literals": 4,
+          "literal_metadata_cache": true,
+          "scalar_string_paths": [
+            {
+              "name": "response_length",
+              "queries": 1,
+              "virtual_constructions": 3,
+              "integer_arguments": [],
+              "integer_mask": 0,
+              "result_type": "integer"
+            },
+            {
+              "name": "response_cost",
+              "queries": 1,
+              "virtual_constructions": 3,
+              "integer_arguments": [],
+              "integer_mask": 37,
+              "result_type": "integer"
+            }
+          ],
+          "deferred_string_paths": [
+            {
+              "name": "response_page",
+              "parts": 6,
+              "consumer": "string",
+              "virtual_constructions": 3,
+              "checked_atoms": 6
+            }
+          ],
+          "conservative_root_slots": {
+            "response_page": 8,
+            "response_length": 10,
+            "response_cost": 11
+          },
+          "fast_path_loop_budget": 1024,
+          "limitation": "Separate native entry points; no transparent method replacement or tracing/refinement support"
+        }
+      },
+      "checksum": 216000000,
+      "metrics": {
+        "wall_ns": 268918178,
+        "cpu_ns": 268908453,
+        "gc_time_ns": 63899506,
+        "gc_count": 53,
+        "allocated_objects": 850019,
+        "profiled_string_objects": 10000,
+        "profiled_string_storage_bytes": 5484000,
+        "latency_p50_ns": 3350,
+        "latency_p95_ns": 8040,
+        "latency_p99_ns": 11440,
+        "rss_before_bytes": 17215488,
+        "rss_after_bytes": 21434368,
+        "peak_rss_bytes": 22728704,
+        "rss_after_gc_bytes": 17850368
+      },
+      "repeat": 1
+    },
+    {
+      "schema_version": 1,
+      "recorded_at": "2026-10-03T03:10:55Z",
+      "implementation": "native",
+      "scenario": "mixed_medium",
+      "workload": "rack_request",
+      "runtime": "ruby 4.0.7 (2026-09-15 revision 229531a6cf) +YJIT +PRISM [x86_64-linux-musl]",
+      "rack": "3.2.7",
+      "yjit_enabled": true,
+      "zjit_enabled": false,
+      "environment": {
+        "kernel": {
+          "sysname": "Linux",
+          "nodename": "10d8b16aff56",
+          "release": "7.0.0-34-generic",
+          "version": "#34~24.04.1-Ubuntu SMP PREEMPT_DYNAMIC Fri Sep  4 15:38:29 UTC 2",
+          "machine": "x86_64"
+        },
+        "cpu_model": "AMD Ryzen 5 5600X 6-Core Processor"
+      },
+      "configuration": {
+        "iterations": 50000,
+        "warmup": 1000,
+        "profile_iterations": 1000,
+        "concurrency": 1,
+        "transport": "in_process",
+        "fresh_input_wrappers": true,
+        "input_bytes": [
+          128,
+          1024
+        ],
+        "output_bytes": 1168,
+        "checksum_per_get": 4904,
+        "checksum_per_head": 3736,
+        "latency_timing": "every request; includes input preparation and response consumption",
+        "compiler_manifest": {
+          "schema_version": 1,
+          "ruby": "ruby 4.0.7 (2026-09-15 revision 229531a6cf) +PRISM [x86_64-linux-musl]",
+          "prism": "1.8.1",
+          "clang": "Alpine clang version 22.1.3",
+          "llvm": "LLVM version 22.1.3",
+          "source": "/tumbler/experiments/request_kernels.rb",
+          "source_sha256": "88562464f8d3aaa6a2caf8556d4ff0336011ba5111ff2998c3f2734c117f65e0",
+          "build_image": "sha256:408645ac3822092e36ba439c12e8cda34a8b8a447ebc4f8b69fb39410ede0d7e",
+          "methods": [
+            "response_page",
+            "response_length",
+            "response_cost"
+          ],
+          "integer_fast_paths": [],
+          "string_concat_paths": [],
+          "string_literals": 4,
+          "literal_metadata_cache": true,
+          "scalar_string_paths": [
+            {
+              "name": "response_length",
+              "queries": 1,
+              "virtual_constructions": 3,
+              "integer_arguments": [],
+              "integer_mask": 0,
+              "result_type": "integer"
+            },
+            {
+              "name": "response_cost",
+              "queries": 1,
+              "virtual_constructions": 3,
+              "integer_arguments": [],
+              "integer_mask": 37,
+              "result_type": "integer"
+            }
+          ],
+          "deferred_string_paths": [
+            {
+              "name": "response_page",
+              "parts": 6,
+              "consumer": "string",
+              "virtual_constructions": 3,
+              "checked_atoms": 6
+            }
+          ],
+          "conservative_root_slots": {
+            "response_page": 8,
+            "response_length": 10,
+            "response_cost": 11
+          },
+          "fast_path_loop_budget": 1024,
+          "limitation": "Separate native entry points; no transparent method replacement or tracing/refinement support"
+        }
+      },
+      "checksum": 216000000,
+      "metrics": {
+        "wall_ns": 105701050,
+        "cpu_ns": 105683829,
+        "gc_time_ns": 18717975,
+        "gc_count": 65,
+        "allocated_objects": 575019,
+        "profiled_string_objects": 4500,
+        "profiled_string_storage_bytes": 884500,
+        "latency_p50_ns": 1260,
+        "latency_p95_ns": 4270,
+        "latency_p99_ns": 6760,
+        "rss_before_bytes": 17170432,
+        "rss_after_bytes": 17596416,
+        "peak_rss_bytes": 17817600,
+        "rss_after_gc_bytes": 17244160
+      },
+      "repeat": 1
+    },
+    {
+      "schema_version": 1,
+      "recorded_at": "2026-10-03T03:10:55Z",
+      "implementation": "manual",
+      "scenario": "mixed_medium",
+      "workload": "rack_request",
+      "runtime": "ruby 4.0.7 (2026-09-15 revision 229531a6cf) +YJIT +PRISM [x86_64-linux-musl]",
+      "rack": "3.2.7",
+      "yjit_enabled": true,
+      "zjit_enabled": false,
+      "environment": {
+        "kernel": {
+          "sysname": "Linux",
+          "nodename": "cb2320b74e26",
+          "release": "7.0.0-34-generic",
+          "version": "#34~24.04.1-Ubuntu SMP PREEMPT_DYNAMIC Fri Sep  4 15:38:29 UTC 2",
+          "machine": "x86_64"
+        },
+        "cpu_model": "AMD Ryzen 5 5600X 6-Core Processor"
+      },
+      "configuration": {
+        "iterations": 50000,
+        "warmup": 1000,
+        "profile_iterations": 1000,
+        "concurrency": 1,
+        "transport": "in_process",
+        "fresh_input_wrappers": true,
+        "input_bytes": [
+          128,
+          1024
+        ],
+        "output_bytes": 1168,
+        "checksum_per_get": 4904,
+        "checksum_per_head": 3736,
+        "latency_timing": "every request; includes input preparation and response consumption",
+        "compiler_manifest": {
+          "schema_version": 1,
+          "ruby": "ruby 4.0.7 (2026-09-15 revision 229531a6cf) +PRISM [x86_64-linux-musl]",
+          "prism": "1.8.1",
+          "clang": "Alpine clang version 22.1.3",
+          "llvm": "LLVM version 22.1.3",
+          "source": "/tumbler/experiments/request_kernels.rb",
+          "source_sha256": "88562464f8d3aaa6a2caf8556d4ff0336011ba5111ff2998c3f2734c117f65e0",
+          "build_image": "sha256:408645ac3822092e36ba439c12e8cda34a8b8a447ebc4f8b69fb39410ede0d7e",
+          "methods": [
+            "response_page",
+            "response_length",
+            "response_cost"
+          ],
+          "integer_fast_paths": [],
+          "string_concat_paths": [],
+          "string_literals": 4,
+          "literal_metadata_cache": true,
+          "scalar_string_paths": [
+            {
+              "name": "response_length",
+              "queries": 1,
+              "virtual_constructions": 3,
+              "integer_arguments": [],
+              "integer_mask": 0,
+              "result_type": "integer"
+            },
+            {
+              "name": "response_cost",
+              "queries": 1,
+              "virtual_constructions": 3,
+              "integer_arguments": [],
+              "integer_mask": 37,
+              "result_type": "integer"
+            }
+          ],
+          "deferred_string_paths": [
+            {
+              "name": "response_page",
+              "parts": 6,
+              "consumer": "string",
+              "virtual_constructions": 3,
+              "checked_atoms": 6
+            }
+          ],
+          "conservative_root_slots": {
+            "response_page": 8,
+            "response_length": 10,
+            "response_cost": 11
+          },
+          "fast_path_loop_budget": 1024,
+          "limitation": "Separate native entry points; no transparent method replacement or tracing/refinement support"
+        }
+      },
+      "checksum": 216000000,
+      "metrics": {
+        "wall_ns": 93586925,
+        "cpu_ns": 93580575,
+        "gc_time_ns": 19708255,
+        "gc_count": 65,
+        "allocated_objects": 575019,
+        "profiled_string_objects": 4500,
+        "profiled_string_storage_bytes": 885000,
+        "latency_p50_ns": 1030,
+        "latency_p95_ns": 4020,
+        "latency_p99_ns": 5910,
+        "rss_before_bytes": 16969728,
+        "rss_after_bytes": 17498112,
+        "peak_rss_bytes": 17498112,
+        "rss_after_gc_bytes": 17047552
+      },
+      "repeat": 1
+    },
+    {
+      "schema_version": 1,
+      "recorded_at": "2026-10-03T03:10:55Z",
+      "implementation": "native",
+      "scenario": "mixed_medium",
+      "workload": "rack_request",
+      "runtime": "ruby 4.0.7 (2026-09-15 revision 229531a6cf) +YJIT +PRISM [x86_64-linux-musl]",
+      "rack": "3.2.7",
+      "yjit_enabled": true,
+      "zjit_enabled": false,
+      "environment": {
+        "kernel": {
+          "sysname": "Linux",
+          "nodename": "d81d9adecb48",
+          "release": "7.0.0-34-generic",
+          "version": "#34~24.04.1-Ubuntu SMP PREEMPT_DYNAMIC Fri Sep  4 15:38:29 UTC 2",
+          "machine": "x86_64"
+        },
+        "cpu_model": "AMD Ryzen 5 5600X 6-Core Processor"
+      },
+      "configuration": {
+        "iterations": 50000,
+        "warmup": 1000,
+        "profile_iterations": 1000,
+        "concurrency": 1,
+        "transport": "in_process",
+        "fresh_input_wrappers": true,
+        "input_bytes": [
+          128,
+          1024
+        ],
+        "output_bytes": 1168,
+        "checksum_per_get": 4904,
+        "checksum_per_head": 3736,
+        "latency_timing": "every request; includes input preparation and response consumption",
+        "compiler_manifest": {
+          "schema_version": 1,
+          "ruby": "ruby 4.0.7 (2026-09-15 revision 229531a6cf) +PRISM [x86_64-linux-musl]",
+          "prism": "1.8.1",
+          "clang": "Alpine clang version 22.1.3",
+          "llvm": "LLVM version 22.1.3",
+          "source": "/tumbler/experiments/request_kernels.rb",
+          "source_sha256": "88562464f8d3aaa6a2caf8556d4ff0336011ba5111ff2998c3f2734c117f65e0",
+          "build_image": "sha256:408645ac3822092e36ba439c12e8cda34a8b8a447ebc4f8b69fb39410ede0d7e",
+          "methods": [
+            "response_page",
+            "response_length",
+            "response_cost"
+          ],
+          "integer_fast_paths": [],
+          "string_concat_paths": [],
+          "string_literals": 4,
+          "literal_metadata_cache": true,
+          "scalar_string_paths": [
+            {
+              "name": "response_length",
+              "queries": 1,
+              "virtual_constructions": 3,
+              "integer_arguments": [],
+              "integer_mask": 0,
+              "result_type": "integer"
+            },
+            {
+              "name": "response_cost",
+              "queries": 1,
+              "virtual_constructions": 3,
+              "integer_arguments": [],
+              "integer_mask": 37,
+              "result_type": "integer"
+            }
+          ],
+          "deferred_string_paths": [
+            {
+              "name": "response_page",
+              "parts": 6,
+              "consumer": "string",
+              "virtual_constructions": 3,
+              "checked_atoms": 6
+            }
+          ],
+          "conservative_root_slots": {
+            "response_page": 8,
+            "response_length": 10,
+            "response_cost": 11
+          },
+          "fast_path_loop_budget": 1024,
+          "limitation": "Separate native entry points; no transparent method replacement or tracing/refinement support"
+        }
+      },
+      "checksum": 216000000,
+      "metrics": {
+        "wall_ns": 108652847,
+        "cpu_ns": 108655940,
+        "gc_time_ns": 20744949,
+        "gc_count": 65,
+        "allocated_objects": 575019,
+        "profiled_string_objects": 4500,
+        "profiled_string_storage_bytes": 884500,
+        "latency_p50_ns": 1220,
+        "latency_p95_ns": 4420,
+        "latency_p99_ns": 6700,
+        "rss_before_bytes": 17076224,
+        "rss_after_bytes": 17506304,
+        "peak_rss_bytes": 17829888,
+        "rss_after_gc_bytes": 17149952
+      },
+      "repeat": 2
+    },
+    {
+      "schema_version": 1,
+      "recorded_at": "2026-10-03T03:10:56Z",
+      "implementation": "manual",
+      "scenario": "mixed_medium",
+      "workload": "rack_request",
+      "runtime": "ruby 4.0.7 (2026-09-15 revision 229531a6cf) +YJIT +PRISM [x86_64-linux-musl]",
+      "rack": "3.2.7",
+      "yjit_enabled": true,
+      "zjit_enabled": false,
+      "environment": {
+        "kernel": {
+          "sysname": "Linux",
+          "nodename": "4cf84668eb77",
+          "release": "7.0.0-34-generic",
+          "version": "#34~24.04.1-Ubuntu SMP PREEMPT_DYNAMIC Fri Sep  4 15:38:29 UTC 2",
+          "machine": "x86_64"
+        },
+        "cpu_model": "AMD Ryzen 5 5600X 6-Core Processor"
+      },
+      "configuration": {
+        "iterations": 50000,
+        "warmup": 1000,
+        "profile_iterations": 1000,
+        "concurrency": 1,
+        "transport": "in_process",
+        "fresh_input_wrappers": true,
+        "input_bytes": [
+          128,
+          1024
+        ],
+        "output_bytes": 1168,
+        "checksum_per_get": 4904,
+        "checksum_per_head": 3736,
+        "latency_timing": "every request; includes input preparation and response consumption",
+        "compiler_manifest": {
+          "schema_version": 1,
+          "ruby": "ruby 4.0.7 (2026-09-15 revision 229531a6cf) +PRISM [x86_64-linux-musl]",
+          "prism": "1.8.1",
+          "clang": "Alpine clang version 22.1.3",
+          "llvm": "LLVM version 22.1.3",
+          "source": "/tumbler/experiments/request_kernels.rb",
+          "source_sha256": "88562464f8d3aaa6a2caf8556d4ff0336011ba5111ff2998c3f2734c117f65e0",
+          "build_image": "sha256:408645ac3822092e36ba439c12e8cda34a8b8a447ebc4f8b69fb39410ede0d7e",
+          "methods": [
+            "response_page",
+            "response_length",
+            "response_cost"
+          ],
+          "integer_fast_paths": [],
+          "string_concat_paths": [],
+          "string_literals": 4,
+          "literal_metadata_cache": true,
+          "scalar_string_paths": [
+            {
+              "name": "response_length",
+              "queries": 1,
+              "virtual_constructions": 3,
+              "integer_arguments": [],
+              "integer_mask": 0,
+              "result_type": "integer"
+            },
+            {
+              "name": "response_cost",
+              "queries": 1,
+              "virtual_constructions": 3,
+              "integer_arguments": [],
+              "integer_mask": 37,
+              "result_type": "integer"
+            }
+          ],
+          "deferred_string_paths": [
+            {
+              "name": "response_page",
+              "parts": 6,
+              "consumer": "string",
+              "virtual_constructions": 3,
+              "checked_atoms": 6
+            }
+          ],
+          "conservative_root_slots": {
+            "response_page": 8,
+            "response_length": 10,
+            "response_cost": 11
+          },
+          "fast_path_loop_budget": 1024,
+          "limitation": "Separate native entry points; no transparent method replacement or tracing/refinement support"
+        }
+      },
+      "checksum": 216000000,
+      "metrics": {
+        "wall_ns": 99661050,
+        "cpu_ns": 99658287,
+        "gc_time_ns": 20868075,
+        "gc_count": 65,
+        "allocated_objects": 575019,
+        "profiled_string_objects": 4500,
+        "profiled_string_storage_bytes": 885000,
+        "latency_p50_ns": 1030,
+        "latency_p95_ns": 4180,
+        "latency_p99_ns": 6920,
+        "rss_before_bytes": 17059840,
+        "rss_after_bytes": 17588224,
+        "peak_rss_bytes": 17776640,
+        "rss_after_gc_bytes": 17137664
+      },
+      "repeat": 2
+    },
+    {
+      "schema_version": 1,
+      "recorded_at": "2026-10-03T03:10:56Z",
+      "implementation": "ruby",
+      "scenario": "mixed_medium",
+      "workload": "rack_request",
+      "runtime": "ruby 4.0.7 (2026-09-15 revision 229531a6cf) +YJIT +PRISM [x86_64-linux-musl]",
+      "rack": "3.2.7",
+      "yjit_enabled": true,
+      "zjit_enabled": false,
+      "environment": {
+        "kernel": {
+          "sysname": "Linux",
+          "nodename": "f9bf16450014",
+          "release": "7.0.0-34-generic",
+          "version": "#34~24.04.1-Ubuntu SMP PREEMPT_DYNAMIC Fri Sep  4 15:38:29 UTC 2",
+          "machine": "x86_64"
+        },
+        "cpu_model": "AMD Ryzen 5 5600X 6-Core Processor"
+      },
+      "configuration": {
+        "iterations": 50000,
+        "warmup": 1000,
+        "profile_iterations": 1000,
+        "concurrency": 1,
+        "transport": "in_process",
+        "fresh_input_wrappers": true,
+        "input_bytes": [
+          128,
+          1024
+        ],
+        "output_bytes": 1168,
+        "checksum_per_get": 4904,
+        "checksum_per_head": 3736,
+        "latency_timing": "every request; includes input preparation and response consumption",
+        "compiler_manifest": {
+          "schema_version": 1,
+          "ruby": "ruby 4.0.7 (2026-09-15 revision 229531a6cf) +PRISM [x86_64-linux-musl]",
+          "prism": "1.8.1",
+          "clang": "Alpine clang version 22.1.3",
+          "llvm": "LLVM version 22.1.3",
+          "source": "/tumbler/experiments/request_kernels.rb",
+          "source_sha256": "88562464f8d3aaa6a2caf8556d4ff0336011ba5111ff2998c3f2734c117f65e0",
+          "build_image": "sha256:408645ac3822092e36ba439c12e8cda34a8b8a447ebc4f8b69fb39410ede0d7e",
+          "methods": [
+            "response_page",
+            "response_length",
+            "response_cost"
+          ],
+          "integer_fast_paths": [],
+          "string_concat_paths": [],
+          "string_literals": 4,
+          "literal_metadata_cache": true,
+          "scalar_string_paths": [
+            {
+              "name": "response_length",
+              "queries": 1,
+              "virtual_constructions": 3,
+              "integer_arguments": [],
+              "integer_mask": 0,
+              "result_type": "integer"
+            },
+            {
+              "name": "response_cost",
+              "queries": 1,
+              "virtual_constructions": 3,
+              "integer_arguments": [],
+              "integer_mask": 37,
+              "result_type": "integer"
+            }
+          ],
+          "deferred_string_paths": [
+            {
+              "name": "response_page",
+              "parts": 6,
+              "consumer": "string",
+              "virtual_constructions": 3,
+              "checked_atoms": 6
+            }
+          ],
+          "conservative_root_slots": {
+            "response_page": 8,
+            "response_length": 10,
+            "response_cost": 11
+          },
+          "fast_path_loop_budget": 1024,
+          "limitation": "Separate native entry points; no transparent method replacement or tracing/refinement support"
+        }
+      },
+      "checksum": 216000000,
+      "metrics": {
+        "wall_ns": 289472053,
+        "cpu_ns": 289335349,
+        "gc_time_ns": 69618506,
+        "gc_count": 53,
+        "allocated_objects": 850019,
+        "profiled_string_objects": 10000,
+        "profiled_string_storage_bytes": 5484000,
+        "latency_p50_ns": 3460,
+        "latency_p95_ns": 8730,
+        "latency_p99_ns": 13231,
+        "rss_before_bytes": 17457152,
+        "rss_after_bytes": 21905408,
+        "peak_rss_bytes": 23089152,
+        "rss_after_gc_bytes": 18092032
+      },
+      "repeat": 2
+    },
+    {
+      "schema_version": 1,
+      "recorded_at": "2026-10-03T03:10:57Z",
+      "implementation": "manual",
+      "scenario": "mixed_medium",
+      "workload": "rack_request",
+      "runtime": "ruby 4.0.7 (2026-09-15 revision 229531a6cf) +YJIT +PRISM [x86_64-linux-musl]",
+      "rack": "3.2.7",
+      "yjit_enabled": true,
+      "zjit_enabled": false,
+      "environment": {
+        "kernel": {
+          "sysname": "Linux",
+          "nodename": "79afa34bf448",
+          "release": "7.0.0-34-generic",
+          "version": "#34~24.04.1-Ubuntu SMP PREEMPT_DYNAMIC Fri Sep  4 15:38:29 UTC 2",
+          "machine": "x86_64"
+        },
+        "cpu_model": "AMD Ryzen 5 5600X 6-Core Processor"
+      },
+      "configuration": {
+        "iterations": 50000,
+        "warmup": 1000,
+        "profile_iterations": 1000,
+        "concurrency": 1,
+        "transport": "in_process",
+        "fresh_input_wrappers": true,
+        "input_bytes": [
+          128,
+          1024
+        ],
+        "output_bytes": 1168,
+        "checksum_per_get": 4904,
+        "checksum_per_head": 3736,
+        "latency_timing": "every request; includes input preparation and response consumption",
+        "compiler_manifest": {
+          "schema_version": 1,
+          "ruby": "ruby 4.0.7 (2026-09-15 revision 229531a6cf) +PRISM [x86_64-linux-musl]",
+          "prism": "1.8.1",
+          "clang": "Alpine clang version 22.1.3",
+          "llvm": "LLVM version 22.1.3",
+          "source": "/tumbler/experiments/request_kernels.rb",
+          "source_sha256": "88562464f8d3aaa6a2caf8556d4ff0336011ba5111ff2998c3f2734c117f65e0",
+          "build_image": "sha256:408645ac3822092e36ba439c12e8cda34a8b8a447ebc4f8b69fb39410ede0d7e",
+          "methods": [
+            "response_page",
+            "response_length",
+            "response_cost"
+          ],
+          "integer_fast_paths": [],
+          "string_concat_paths": [],
+          "string_literals": 4,
+          "literal_metadata_cache": true,
+          "scalar_string_paths": [
+            {
+              "name": "response_length",
+              "queries": 1,
+              "virtual_constructions": 3,
+              "integer_arguments": [],
+              "integer_mask": 0,
+              "result_type": "integer"
+            },
+            {
+              "name": "response_cost",
+              "queries": 1,
+              "virtual_constructions": 3,
+              "integer_arguments": [],
+              "integer_mask": 37,
+              "result_type": "integer"
+            }
+          ],
+          "deferred_string_paths": [
+            {
+              "name": "response_page",
+              "parts": 6,
+              "consumer": "string",
+              "virtual_constructions": 3,
+              "checked_atoms": 6
+            }
+          ],
+          "conservative_root_slots": {
+            "response_page": 8,
+            "response_length": 10,
+            "response_cost": 11
+          },
+          "fast_path_loop_budget": 1024,
+          "limitation": "Separate native entry points; no transparent method replacement or tracing/refinement support"
+        }
+      },
+      "checksum": 216000000,
+      "metrics": {
+        "wall_ns": 97920792,
+        "cpu_ns": 97919317,
+        "gc_time_ns": 20070736,
+        "gc_count": 65,
+        "allocated_objects": 575019,
+        "profiled_string_objects": 4500,
+        "profiled_string_storage_bytes": 885000,
+        "latency_p50_ns": 1080,
+        "latency_p95_ns": 4060,
+        "latency_p99_ns": 6380,
+        "rss_before_bytes": 17088512,
+        "rss_after_bytes": 17616896,
+        "peak_rss_bytes": 17616896,
+        "rss_after_gc_bytes": 17166336
+      },
+      "repeat": 3
+    },
+    {
+      "schema_version": 1,
+      "recorded_at": "2026-10-03T03:10:57Z",
+      "implementation": "ruby",
+      "scenario": "mixed_medium",
+      "workload": "rack_request",
+      "runtime": "ruby 4.0.7 (2026-09-15 revision 229531a6cf) +YJIT +PRISM [x86_64-linux-musl]",
+      "rack": "3.2.7",
+      "yjit_enabled": true,
+      "zjit_enabled": false,
+      "environment": {
+        "kernel": {
+          "sysname": "Linux",
+          "nodename": "af8e438f9aa0",
+          "release": "7.0.0-34-generic",
+          "version": "#34~24.04.1-Ubuntu SMP PREEMPT_DYNAMIC Fri Sep  4 15:38:29 UTC 2",
+          "machine": "x86_64"
+        },
+        "cpu_model": "AMD Ryzen 5 5600X 6-Core Processor"
+      },
+      "configuration": {
+        "iterations": 50000,
+        "warmup": 1000,
+        "profile_iterations": 1000,
+        "concurrency": 1,
+        "transport": "in_process",
+        "fresh_input_wrappers": true,
+        "input_bytes": [
+          128,
+          1024
+        ],
+        "output_bytes": 1168,
+        "checksum_per_get": 4904,
+        "checksum_per_head": 3736,
+        "latency_timing": "every request; includes input preparation and response consumption",
+        "compiler_manifest": {
+          "schema_version": 1,
+          "ruby": "ruby 4.0.7 (2026-09-15 revision 229531a6cf) +PRISM [x86_64-linux-musl]",
+          "prism": "1.8.1",
+          "clang": "Alpine clang version 22.1.3",
+          "llvm": "LLVM version 22.1.3",
+          "source": "/tumbler/experiments/request_kernels.rb",
+          "source_sha256": "88562464f8d3aaa6a2caf8556d4ff0336011ba5111ff2998c3f2734c117f65e0",
+          "build_image": "sha256:408645ac3822092e36ba439c12e8cda34a8b8a447ebc4f8b69fb39410ede0d7e",
+          "methods": [
+            "response_page",
+            "response_length",
+            "response_cost"
+          ],
+          "integer_fast_paths": [],
+          "string_concat_paths": [],
+          "string_literals": 4,
+          "literal_metadata_cache": true,
+          "scalar_string_paths": [
+            {
+              "name": "response_length",
+              "queries": 1,
+              "virtual_constructions": 3,
+              "integer_arguments": [],
+              "integer_mask": 0,
+              "result_type": "integer"
+            },
+            {
+              "name": "response_cost",
+              "queries": 1,
+              "virtual_constructions": 3,
+              "integer_arguments": [],
+              "integer_mask": 37,
+              "result_type": "integer"
+            }
+          ],
+          "deferred_string_paths": [
+            {
+              "name": "response_page",
+              "parts": 6,
+              "consumer": "string",
+              "virtual_constructions": 3,
+              "checked_atoms": 6
+            }
+          ],
+          "conservative_root_slots": {
+            "response_page": 8,
+            "response_length": 10,
+            "response_cost": 11
+          },
+          "fast_path_loop_budget": 1024,
+          "limitation": "Separate native entry points; no transparent method replacement or tracing/refinement support"
+        }
+      },
+      "checksum": 216000000,
+      "metrics": {
+        "wall_ns": 260766575,
+        "cpu_ns": 260768740,
+        "gc_time_ns": 61493484,
+        "gc_count": 53,
+        "allocated_objects": 850019,
+        "profiled_string_objects": 10000,
+        "profiled_string_storage_bytes": 5484000,
+        "latency_p50_ns": 3290,
+        "latency_p95_ns": 7580,
+        "latency_p99_ns": 10860,
+        "rss_before_bytes": 17465344,
+        "rss_after_bytes": 21913600,
+        "peak_rss_bytes": 22839296,
+        "rss_after_gc_bytes": 18100224
+      },
+      "repeat": 3
+    },
+    {
+      "schema_version": 1,
+      "recorded_at": "2026-10-03T03:10:58Z",
+      "implementation": "native",
+      "scenario": "mixed_medium",
+      "workload": "rack_request",
+      "runtime": "ruby 4.0.7 (2026-09-15 revision 229531a6cf) +YJIT +PRISM [x86_64-linux-musl]",
+      "rack": "3.2.7",
+      "yjit_enabled": true,
+      "zjit_enabled": false,
+      "environment": {
+        "kernel": {
+          "sysname": "Linux",
+          "nodename": "c8e5cfce263f",
+          "release": "7.0.0-34-generic",
+          "version": "#34~24.04.1-Ubuntu SMP PREEMPT_DYNAMIC Fri Sep  4 15:38:29 UTC 2",
+          "machine": "x86_64"
+        },
+        "cpu_model": "AMD Ryzen 5 5600X 6-Core Processor"
+      },
+      "configuration": {
+        "iterations": 50000,
+        "warmup": 1000,
+        "profile_iterations": 1000,
+        "concurrency": 1,
+        "transport": "in_process",
+        "fresh_input_wrappers": true,
+        "input_bytes": [
+          128,
+          1024
+        ],
+        "output_bytes": 1168,
+        "checksum_per_get": 4904,
+        "checksum_per_head": 3736,
+        "latency_timing": "every request; includes input preparation and response consumption",
+        "compiler_manifest": {
+          "schema_version": 1,
+          "ruby": "ruby 4.0.7 (2026-09-15 revision 229531a6cf) +PRISM [x86_64-linux-musl]",
+          "prism": "1.8.1",
+          "clang": "Alpine clang version 22.1.3",
+          "llvm": "LLVM version 22.1.3",
+          "source": "/tumbler/experiments/request_kernels.rb",
+          "source_sha256": "88562464f8d3aaa6a2caf8556d4ff0336011ba5111ff2998c3f2734c117f65e0",
+          "build_image": "sha256:408645ac3822092e36ba439c12e8cda34a8b8a447ebc4f8b69fb39410ede0d7e",
+          "methods": [
+            "response_page",
+            "response_length",
+            "response_cost"
+          ],
+          "integer_fast_paths": [],
+          "string_concat_paths": [],
+          "string_literals": 4,
+          "literal_metadata_cache": true,
+          "scalar_string_paths": [
+            {
+              "name": "response_length",
+              "queries": 1,
+              "virtual_constructions": 3,
+              "integer_arguments": [],
+              "integer_mask": 0,
+              "result_type": "integer"
+            },
+            {
+              "name": "response_cost",
+              "queries": 1,
+              "virtual_constructions": 3,
+              "integer_arguments": [],
+              "integer_mask": 37,
+              "result_type": "integer"
+            }
+          ],
+          "deferred_string_paths": [
+            {
+              "name": "response_page",
+              "parts": 6,
+              "consumer": "string",
+              "virtual_constructions": 3,
+              "checked_atoms": 6
+            }
+          ],
+          "conservative_root_slots": {
+            "response_page": 8,
+            "response_length": 10,
+            "response_cost": 11
+          },
+          "fast_path_loop_budget": 1024,
+          "limitation": "Separate native entry points; no transparent method replacement or tracing/refinement support"
+        }
+      },
+      "checksum": 216000000,
+      "metrics": {
+        "wall_ns": 105647972,
+        "cpu_ns": 105650498,
+        "gc_time_ns": 19810403,
+        "gc_count": 65,
+        "allocated_objects": 575019,
+        "profiled_string_objects": 4500,
+        "profiled_string_storage_bytes": 884500,
+        "latency_p50_ns": 1220,
+        "latency_p95_ns": 4350,
+        "latency_p99_ns": 6630,
+        "rss_before_bytes": 17113088,
+        "rss_after_bytes": 17543168,
+        "peak_rss_bytes": 17833984,
+        "rss_after_gc_bytes": 17186816
+      },
+      "repeat": 3
+    }
+  ],
+  "medians": {
+    "get_small/ruby": {
+      "wall_ns": 103673570,
+      "cpu_ns": 103677219,
+      "gc_time_ns": 19611687,
+      "gc_count": 66,
+      "allocated_objects": 850019,
+      "profiled_string_objects": 10000,
+      "profiled_string_storage_bytes": 480000,
+      "latency_p50_ns": 1260,
+      "latency_p95_ns": 2900,
+      "latency_p99_ns": 5900,
+      "rss_before_bytes": 17096704,
+      "rss_after_bytes": 17403904,
+      "peak_rss_bytes": 17567744,
+      "rss_after_gc_bytes": 17289216
+    },
+    "get_small/native": {
+      "wall_ns": 95752453,
+      "cpu_ns": 95755136,
+      "gc_time_ns": 15783664,
+      "gc_count": 55,
+      "allocated_objects": 600019,
+      "profiled_string_objects": 5000,
+      "profiled_string_storage_bytes": 240000,
+      "latency_p50_ns": 1150,
+      "latency_p95_ns": 2800,
+      "latency_p99_ns": 5970,
+      "rss_before_bytes": 16932864,
+      "rss_after_bytes": 17227776,
+      "peak_rss_bytes": 17264640,
+      "rss_after_gc_bytes": 17141760
+    },
+    "get_small/manual": {
+      "wall_ns": 86300641,
+      "cpu_ns": 86304004,
+      "gc_time_ns": 15931327,
+      "gc_count": 46,
+      "allocated_objects": 600019,
+      "profiled_string_objects": 5000,
+      "profiled_string_storage_bytes": 240000,
+      "latency_p50_ns": 1010,
+      "latency_p95_ns": 2640,
+      "latency_p99_ns": 5290,
+      "rss_before_bytes": 17018880,
+      "rss_after_bytes": 17256448,
+      "peak_rss_bytes": 17313792,
+      "rss_after_gc_bytes": 17215488
+    },
+    "get_medium/ruby": {
+      "wall_ns": 246037166,
+      "cpu_ns": 245930756,
+      "gc_time_ns": 58824745,
+      "gc_count": 53,
+      "allocated_objects": 850019,
+      "profiled_string_objects": 10000,
+      "profiled_string_storage_bytes": 5484000,
+      "latency_p50_ns": 3240,
+      "latency_p95_ns": 7980,
+      "latency_p99_ns": 12150,
+      "rss_before_bytes": 17317888,
+      "rss_after_bytes": 22224896,
+      "peak_rss_bytes": 22810624,
+      "rss_after_gc_bytes": 17915904
+    },
+    "get_medium/native": {
+      "wall_ns": 124605487,
+      "cpu_ns": 124608444,
+      "gc_time_ns": 24016098,
+      "gc_count": 92,
+      "allocated_objects": 600019,
+      "profiled_string_objects": 5000,
+      "profiled_string_storage_bytes": 1489000,
+      "latency_p50_ns": 1290,
+      "latency_p95_ns": 4680,
+      "latency_p99_ns": 7210,
+      "rss_before_bytes": 17006592,
+      "rss_after_bytes": 17612800,
+      "peak_rss_bytes": 17698816,
+      "rss_after_gc_bytes": 17018880
+    },
+    "get_medium/manual": {
+      "wall_ns": 119711889,
+      "cpu_ns": 119714313,
+      "gc_time_ns": 26549298,
+      "gc_count": 69,
+      "allocated_objects": 600019,
+      "profiled_string_objects": 5000,
+      "profiled_string_storage_bytes": 1490000,
+      "latency_p50_ns": 1090,
+      "latency_p95_ns": 4700,
+      "latency_p99_ns": 7310,
+      "rss_before_bytes": 17166336,
+      "rss_after_bytes": 17813504,
+      "peak_rss_bytes": 18395136,
+      "rss_after_gc_bytes": 17166336
+    },
+    "head_small/ruby": {
+      "wall_ns": 101352553,
+      "cpu_ns": 101225687,
+      "gc_time_ns": 18466245,
+      "gc_count": 66,
+      "allocated_objects": 850019,
+      "profiled_string_objects": 10000,
+      "profiled_string_storage_bytes": 480000,
+      "latency_p50_ns": 1260,
+      "latency_p95_ns": 2880,
+      "latency_p99_ns": 5920,
+      "rss_before_bytes": 17010688,
+      "rss_after_bytes": 17309696,
+      "peak_rss_bytes": 17367040,
+      "rss_after_gc_bytes": 17203200
+    },
+    "head_small/native": {
+      "wall_ns": 93226088,
+      "cpu_ns": 93198335,
+      "gc_time_ns": 15876806,
+      "gc_count": 55,
+      "allocated_objects": 550019,
+      "profiled_string_objects": 4000,
+      "profiled_string_storage_bytes": 160000,
+      "latency_p50_ns": 1090,
+      "latency_p95_ns": 2770,
+      "latency_p99_ns": 5710,
+      "rss_before_bytes": 16965632,
+      "rss_after_bytes": 17268736,
+      "peak_rss_bytes": 17268736,
+      "rss_after_gc_bytes": 17174528
+    },
+    "head_small/manual": {
+      "wall_ns": 80658372,
+      "cpu_ns": 80641392,
+      "gc_time_ns": 15819243,
+      "gc_count": 46,
+      "allocated_objects": 550019,
+      "profiled_string_objects": 4000,
+      "profiled_string_storage_bytes": 160000,
+      "latency_p50_ns": 890,
+      "latency_p95_ns": 2550,
+      "latency_p99_ns": 5240,
+      "rss_before_bytes": 17084416,
+      "rss_after_bytes": 17338368,
+      "peak_rss_bytes": 17395712,
+      "rss_after_gc_bytes": 17293312
+    },
+    "head_medium/ruby": {
+      "wall_ns": 250810472,
+      "cpu_ns": 250812978,
+      "gc_time_ns": 60322898,
+      "gc_count": 53,
+      "allocated_objects": 850019,
+      "profiled_string_objects": 10000,
+      "profiled_string_storage_bytes": 5484000,
+      "latency_p50_ns": 3270,
+      "latency_p95_ns": 7900,
+      "latency_p99_ns": 11420,
+      "rss_before_bytes": 17293312,
+      "rss_after_bytes": 21929984,
+      "peak_rss_bytes": 22884352,
+      "rss_after_gc_bytes": 17887232
+    },
+    "head_medium/native": {
+      "wall_ns": 94714250,
+      "cpu_ns": 94679766,
+      "gc_time_ns": 16546342,
+      "gc_count": 61,
+      "allocated_objects": 550019,
+      "profiled_string_objects": 4000,
+      "profiled_string_storage_bytes": 280000,
+      "latency_p50_ns": 1110,
+      "latency_p95_ns": 2750,
+      "latency_p99_ns": 6070,
+      "rss_before_bytes": 17096704,
+      "rss_after_bytes": 17272832,
+      "peak_rss_bytes": 17281024,
+      "rss_after_gc_bytes": 17162240
+    },
+    "head_medium/manual": {
+      "wall_ns": 78400407,
+      "cpu_ns": 78403242,
+      "gc_time_ns": 15010984,
+      "gc_count": 61,
+      "allocated_objects": 550019,
+      "profiled_string_objects": 4000,
+      "profiled_string_storage_bytes": 280000,
+      "latency_p50_ns": 910,
+      "latency_p95_ns": 2490,
+      "latency_p99_ns": 5090,
+      "rss_before_bytes": 17215488,
+      "rss_after_bytes": 17465344,
+      "peak_rss_bytes": 17465344,
+      "rss_after_gc_bytes": 17293312
+    },
+    "mixed_medium/ruby": {
+      "wall_ns": 268918178,
+      "cpu_ns": 268908453,
+      "gc_time_ns": 63899506,
+      "gc_count": 53,
+      "allocated_objects": 850019,
+      "profiled_string_objects": 10000,
+      "profiled_string_storage_bytes": 5484000,
+      "latency_p50_ns": 3350,
+      "latency_p95_ns": 8040,
+      "latency_p99_ns": 11440,
+      "rss_before_bytes": 17457152,
+      "rss_after_bytes": 21905408,
+      "peak_rss_bytes": 22839296,
+      "rss_after_gc_bytes": 18092032
+    },
+    "mixed_medium/native": {
+      "wall_ns": 105701050,
+      "cpu_ns": 105683829,
+      "gc_time_ns": 19810403,
+      "gc_count": 65,
+      "allocated_objects": 575019,
+      "profiled_string_objects": 4500,
+      "profiled_string_storage_bytes": 884500,
+      "latency_p50_ns": 1220,
+      "latency_p95_ns": 4350,
+      "latency_p99_ns": 6700,
+      "rss_before_bytes": 17113088,
+      "rss_after_bytes": 17543168,
+      "peak_rss_bytes": 17829888,
+      "rss_after_gc_bytes": 17186816
+    },
+    "mixed_medium/manual": {
+      "wall_ns": 97920792,
+      "cpu_ns": 97919317,
+      "gc_time_ns": 20070736,
+      "gc_count": 65,
+      "allocated_objects": 575019,
+      "profiled_string_objects": 4500,
+      "profiled_string_storage_bytes": 885000,
+      "latency_p50_ns": 1030,
+      "latency_p95_ns": 4060,
+      "latency_p99_ns": 6380,
+      "rss_before_bytes": 17059840,
+      "rss_after_bytes": 17588224,
+      "peak_rss_bytes": 17616896,
+      "rss_after_gc_bytes": 17137664
+    }
+  }
+}

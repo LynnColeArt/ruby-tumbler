@@ -70,7 +70,7 @@ RSS does not establish a consistent reduction. For example, YJIT small-case peak
 
 ## Next consumer
 
-The subsequent [byte-length consumer](bytesize-consumer.md) implements a checked length from virtual pieces without a final String allocation, guarding String#bytesize and preserving original construction failures. More general consumers, scalar length propagation, branch/loop liveness, snapshot buffers across callbacks, and continuation state after observable effects remain later work. Streaming requires its own failure/visibility contract before any response bytes can be emitted early.
+The subsequent [byte-length consumer](bytesize-consumer.md) implements a checked length from virtual pieces without a final String allocation, guarding String#bytesize and preserving original construction failures. [Scalar propagation and Rack integration](scalar-and-rack.md) now extend virtual lengths through assignments, arithmetic, comparisons, and bounded scalar branches. More general consumers, path-specific String state, branch/loop liveness, snapshot buffers across callbacks, and continuation state after observable effects remain later work. Streaming requires its own failure/visibility contract before any response bytes can be emitted early.
 
 Reproduce:
 

@@ -5,8 +5,10 @@ require "objspace"
 require "time"
 require "etc"
 workload = ARGV.fetch(4)
-abort "unknown workload" unless %w[strings rendering materialization bytesize].include?(workload)
-if %w[materialization bytesize].include?(workload)
+abort "unknown workload" unless %w[strings rendering materialization bytesize literal_guards].include?(workload)
+if workload == 'literal_guards'
+  require_relative '../experiments/request_kernels'
+elsif %w[materialization bytesize].include?(workload)
   require_relative "../experiments/#{workload}"
 else
   require_relative "../examples/#{workload}"
@@ -17,16 +19,18 @@ implementation = ARGV.fetch(1)
 scenario = ARGV.fetch(2)
 iterations = Integer(ARGV.fetch(3, "50000"))
 profile_iterations = 1000
-size = scenario.delete_prefix("interpolate_").delete_prefix("flat_").delete_prefix("materialize_")
+size = workload == 'literal_guards' ? 'medium' : scenario.delete_prefix("interpolate_").delete_prefix("flat_").delete_prefix("materialize_")
 parts = case size
 when "small" then ["pre", "payload", "tail"]
 when "medium" then ["p" * 128, "v" * 1024, "s" * 64]
 when "large" then ["p" * 8192, "v" * 65536, "s" * 64]
 else abort "unknown scenario"
 end
-parts = parts.take(2) if %w[materialization bytesize].include?(workload)
-length_result = workload == "bytesize" && !scenario.start_with?("materialize_")
-name = if workload == "bytesize"
+parts = parts.take(2) if %w[materialization bytesize literal_guards].include?(workload)
+length_result = workload == 'literal_guards' || (workload == "bytesize" && !scenario.start_with?("materialize_"))
+name = if workload == 'literal_guards'
+         scenario == 'cost' ? :response_cost : :response_length
+       elsif workload == "bytesize"
          if scenario.start_with?("materialize_") then :bytesize_materialized_page
          elsif scenario.start_with?("flat_") then :flat_bytesize
          else :staged_bytesize end
@@ -38,12 +42,17 @@ name = if workload == "bytesize"
 operation = implementation == "ruby" ? method(name) : TumblerNative.method(name)
 expected = if workload == "strings"
   parts.join
-elsif %w[materialization bytesize].include?(workload)
+elsif %w[materialization bytesize literal_guards].include?(workload)
   "<h1>#{parts[0]}</h1><p>#{parts[1]}</p>"
 else
   '<article class="card"><h2>' + parts[0] + '</h2><div class="body">' + parts[1] + '</div><footer>' + parts[2] + '</footer></article>'
 end
-abort "unexpected result" unless operation.call(*parts) == (length_result ? expected.bytesize : expected)
+numeric_result = expected.bytesize
+if workload == 'literal_guards' && scenario == 'cost'
+  budget = numeric_result * 2
+  numeric_result = budget > 4096 ? budget + 128 : budget + 32
+end
+abort "unexpected result" unless operation.call(*parts) == (length_result ? numeric_result : expected)
 
 def memory
   status = File.read("/proc/self/status")
@@ -70,7 +79,7 @@ elapsed_cpu = Process.clock_gettime(Process::CLOCK_PROCESS_CPUTIME_ID, :nanoseco
 elapsed_gc = GC.total_time - gc_time
 stats_after = GC.stat
 rss_after = memory
-abort "checksum changed" unless checksum == expected.bytesize * iterations
+abort "checksum changed" unless checksum == numeric_result * iterations
 GC.start
 rss_after_gc = memory
 
@@ -102,6 +111,7 @@ puts JSON.generate({
   configuration: { iterations: iterations, warmup: 1000, profile_iterations: profile_iterations,
                    input_bytes: parts.map(&:bytesize), output_bytes: expected.bytesize,
                    result_kind: length_result ? "Integer" : "String",
+                   expected_numeric_result: numeric_result,
                    compiler_manifest: JSON.parse(File.read(File.join(ARGV.fetch(0), "manifest.json"))) },
   checksum: checksum,
   metrics: { wall_ns: elapsed, cpu_ns: elapsed_cpu, gc_time_ns: elapsed_gc,

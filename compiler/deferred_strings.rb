@@ -121,14 +121,19 @@ module Tumbler
     def prune_atoms
       # Raw local reads/aliases cannot raise or invoke Ruby. Inputs used only
       # there need no String guard. Every actual construction remains checked.
-      used = (@constructions.flat_map { |node| node[:pieces] } + @parts).uniq.sort
+      remap = prune_atom_table(@parts)
+      @parts = @parts.map { |index| remap.fetch(index) }.freeze
+      @result = Plan.new(id: @result.id, pieces: @parts, fresh: true)
+    end
+
+    def prune_atom_table(extra_pieces)
+      used = (@constructions.flat_map { |node| node[:pieces] } + extra_pieces).uniq.sort
       remap = used.each_with_index.to_h
       @atoms = used.map { |index| @atoms[index] }
       @constructions = @constructions.map do |node|
         node.merge(pieces: node[:pieces].map { |index| remap.fetch(index) }.freeze)
       end
-      @parts = @parts.map { |index| remap.fetch(index) }.freeze
-      @result = Plan.new(id: @result.id, pieces: @parts, fresh: true)
+      remap
     end
 
     def report
@@ -137,6 +142,14 @@ module Tumbler
         consumer: @consumer,
         constructions: @constructions, return_value: @result.id,
         output_pieces: @parts, uses_plus: @uses_plus }
+    end
+
+    def literal_indices
+      return Array.new(@atoms.length, -1) if ENV['TUMBLER_DISABLE_LITERAL_CACHE'] == '1'
+      @atoms.map do |expression|
+        match = /\Aliteral_values\[(\d+)\]\z/.match(expression)
+        match ? match[1].to_i : -1
+      end
     end
 
     def entry
@@ -148,9 +161,10 @@ module Tumbler
         VALUE deferred_atoms[] = {#{@atoms.join(', ')}};
         static const struct tumbler_string_check deferred_checks[] = {#{checks}};
         static const unsigned char deferred_output[] = {#{@parts.join(', ')}};
+        static const int deferred_literals[] = {#{literal_indices.join(', ')}};
         VALUE materialized = tumbler_materialize_strings(#{@atoms.length}, deferred_atoms,
           #{@constructions.length}, deferred_checks, #{@parts.length}, deferred_output,
-          #{@uses_plus ? 1 : 0}, #{@consumer == 'bytesize' ? 1 : 0});
+          deferred_literals, #{@uses_plus ? 1 : 0}, #{@consumer == 'bytesize' ? 1 : 0});
         if (materialized != Qundef) return materialized;
       C
     end
