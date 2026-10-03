@@ -113,6 +113,66 @@ VALUE tumbler_concat_parts(int count, const VALUE *parts, int uses_plus) {
     return output;
 }
 
+/* Compiler-only descriptions of original construction points. These are static
+ * data, not allocated Ruby objects. Even discarded constructions need guards. */
+struct tumbler_string_check {
+    unsigned char count;
+    unsigned char reserve;
+    unsigned char pieces[16];
+};
+
+VALUE tumbler_materialize_strings(int atom_count, const VALUE *atoms,
+        int check_count, const struct tumbler_string_check *checks,
+        int output_count, const unsigned char *output_pieces, int uses_plus) {
+    volatile VALUE pinned[64];
+    long lengths[64];
+    int ranges[64];
+    for (int i = 0; i < atom_count; ++i) pinned[i] = atoms[i];
+    if (uses_plus && (!rb_method_basic_definition_p(rb_cString, operators[0]) ||
+        !rb_method_boundp(rb_cString, operators[0], 3))) return Qundef;
+    rb_encoding *encoding = NULL;
+    for (int i = 0; i < atom_count; ++i) {
+        VALUE part = pinned[i];
+        if (!RB_TYPE_P(part, T_STRING) || CLASS_OF(part) != rb_cString) return Qundef;
+        rb_encoding *current = rb_enc_get(part);
+        if (rb_enc_dummy_p(current) || (encoding && encoding != current)) return Qundef;
+        encoding = current;
+        ranges[i] = rb_enc_str_coderange(part);
+        if (ranges[i] != RUBY_ENC_CODERANGE_7BIT && ranges[i] != RUBY_ENC_CODERANGE_VALID)
+            return Qundef;
+        lengths[i] = RSTRING_LEN(part);
+    }
+    /* A failing original intermediate must not disappear just because its
+     * result is dead. Bail out BEFORE effects; the generic body raises in order. */
+    for (int i = 0; i < check_count; ++i) {
+        long total = checks[i].reserve;
+        for (int j = 0; j < checks[i].count; ++j) {
+            long length = lengths[checks[i].pieces[j]];
+            if (length > LONG_MAX - total) return Qundef;
+            total += length;
+        }
+    }
+    long total = 0;
+    enum ruby_coderange_type coderange = RUBY_ENC_CODERANGE_7BIT;
+    for (int i = 0; i < output_count; ++i) {
+        int atom = output_pieces[i];
+        if (lengths[atom] > LONG_MAX - total) return Qundef;
+        total += lengths[atom];
+        coderange = RB_ENC_CODERANGE_AND(coderange, ranges[atom]);
+    }
+    VALUE output = rb_enc_str_new(NULL, total, encoding);
+    char *destination = RSTRING_PTR(output);
+    for (int i = 0; i < output_count; ++i) {
+        int atom = output_pieces[i];
+        memcpy(destination, RSTRING_PTR(pinned[atom]), (size_t)lengths[atom]);
+        destination += lengths[atom];
+    }
+    RB_ENC_CODERANGE_SET(output, coderange);
+    for (int i = 0; i < atom_count; ++i) RB_GC_GUARD(pinned[i]);
+    RB_GC_GUARD(output);
+    return output;
+}
+
 VALUE tumbler_send(VALUE receiver, VALUE argument, int operator) {
     /* Recheck on every operation: Ruby callbacks/interrupts can change methods. */
     if (RB_FIXNUM_P(receiver) && RB_FIXNUM_P(argument) &&

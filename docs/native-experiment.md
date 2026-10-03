@@ -89,7 +89,7 @@ The deliberately simple loop is about 171 times faster than plain CRuby in this 
 
 A separate [YJIT-enabled run](results/native-integer-fast-path-yjit.json) compares both implementations within the same YJIT process. The arithmetic-loop medians were 2.241 ms for the Ruby method and 0.105 ms for the native method, about a 21.4x difference. Single-addition medians were 0.059 ms and 0.088 ms respectively, so native entry was about 49% slower there. Warmup is unchanged; this remains a narrow microbenchmark, not evidence of Rails speedups. The launcher also accepts `--jit zjit`; no ZJIT result has been recorded for this experiment.
 
-Compilation throughput is secondary to executable CPU and memory costs. The next optimization targets are native entry overhead, precise root liveness for heap paths, and safely retaining native state across safepoints. Heap allocation removal remains the next relevant experiment for the memory objective.
+Compilation throughput is secondary to executable CPU and memory costs. Subsequent String experiments now remove heap allocations, including [across bounded local assignments](deferred-string-pass.md). Remaining targets include metadata-only consumers, native entry overhead, precise local root liveness for heap paths, and safely retaining native state across safepoints.
 
 The later [string allocation experiment](string-allocation.md) implements a guarded String chain variant and temporary-root liveness. The arithmetic measurements above remain the recorded results of the earlier revisions.
 

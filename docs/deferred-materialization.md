@@ -1,6 +1,6 @@
 # Deferred materialization: virtual Ruby objects
 
-Explored October 2, 2026. This study adds executable semantic probes and measurements, not a new cross-assignment compiler pass. The existing compiler can execute a staged template conservatively and optimize a hand-written flat candidate; it does not yet transform the former into the latter.
+Explored October 2, 2026. This historical study added executable semantic probes and measurements before a cross-assignment compiler pass existed. At that point the compiler executed a staged template conservatively and optimized a hand-written flat candidate. The subsequent [deferred String pass](deferred-string-pass.md) implements the bounded transformation and records new measurements separately; the original study data below remain unchanged.
 
 The proposed optimization keeps a logical Ruby object in compiler state while avoiding its heap allocation where behavior allows. The crucial distinction is between delaying the object and delaying the moment it captures its data. Ruby can require a byte snapshot before it requires a heap String wrapper.
 
@@ -88,7 +88,7 @@ The manual Ruby rewrite is 1.55–1.77x faster in these runs. Staged code alloca
 
 The current conservative native staged path is slower than Ruby and removes no allocations. The existing native flat path is comparable to flat Ruby and is about 8% slower on the YJIT medium median. Thus the result supports developing a transformation that gives unchanged staged source the efficiency of the candidate. It does not establish a native advantage over already efficient Ruby, Rails throughput, or lower sustained application RAM. RSS and other raw metrics are retained in the reports.
 
-## Bounded next implementation
+## Bounded implementation proposed by this study
 
 Start with straight-line local assignments, aliases, literals, interpolation, and String concatenation. Track local versions and logical allocation IDs. Select a fast region only when every relevant input is an exact String, all encodings/code ranges are safe, method dependencies are intact, and no callback/observable mutation or intermediate escape occurs. Include discarded constructions in the proof so their possible errors are preserved. These restrictions permit an entry fallback before effects and avoid requiring continuations in the first pass.
 

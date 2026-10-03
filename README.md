@@ -4,7 +4,7 @@ An experimental ahead-of-time Ruby application compiler, aimed at running existi
 
 The proposed output is a native executable containing application code, its required runtime and resources, and an embedded HTTP server. Ruby remains Ruby: no new type annotations, ownership syntax, or silent changes to language behavior.
 
-**Current status:** a bounded compiler experiment can parse plain Ruby methods, produce Ruby-aware IR and LLVM IR, and build a native CRuby extension. Proven integer regions execute unboxed; string literals and interpolation preserve tested encoding/conversion behavior; guarded String templates allocate one output instead of intermediate strings. The string experiment reduces allocated objects and storage and runs faster on its tested cases, including with YJIT enabled. Differential tests cover arithmetic, overflow, encodings, aliases, operator changes, exceptions, and GC. There is no Rails compiler or application executable yet, and no application RAM-savings claim.
+**Current status:** a bounded compiler experiment can parse plain Ruby methods, produce Ruby-aware IR and LLVM IR, and build a native CRuby extension. Proven integer regions execute unboxed; string literals and interpolation preserve tested encoding/conversion behavior; guarded String templates allocate one output instead of intermediate strings, including across straight-line local assignments. The unchanged staged template now allocates one String instead of three, uses 50–54% less allocated String storage, and runs 1.2–1.6x faster with YJIT in the measured cases. Differential tests cover arithmetic, overflow, encodings, aliases, operator changes, exceptions, and GC. There is no Rails compiler or application executable yet, and no application RAM-savings claim.
 
 ## Start here
 
@@ -16,6 +16,7 @@ The proposed output is a native executable containing application code, its requ
 - [String allocation experiment](docs/string-allocation.md): guarded concatenation, root liveness, and memory/CPU results.
 - [Rendering experiment](docs/rendering.md): literal templates, interpolation semantics, and comparisons with CRuby/YJIT.
 - [Deferred materialization study](docs/deferred-materialization.md): virtual objects, snapshot barriers, retention costs, and a staged-template opportunity.
+- [Deferred String pass](docs/deferred-string-pass.md): implemented fusion across local assignments, guards/fallback, verification, and matched benchmarks.
 
 Build and verify the native experiment with Docker:
 

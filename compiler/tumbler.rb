@@ -8,6 +8,7 @@ require "open3"
 require "digest"
 require_relative "integer_fast_path"
 require_relative "string_concat"
+require_relative "deferred_strings"
 
 module Tumbler
   class Unsupported < StandardError; end
@@ -332,9 +333,12 @@ module Tumbler
       generators = methods.each_with_index.map { |method, index| LLVM.new(method, index) }
       fast_paths = methods.each_with_index.map { |method, index| IntegerFastPath.new(method, index) }
       string_paths = methods.map { |method| StringConcat.new(method) }
+      deferred_paths = methods.map { |method| DeferredStrings.new(method) }
       llvm = DECLARATIONS + generators.map(&:compile).join("\n") + fast_paths.map(&:compile).join("\n")
       File.write(File.join(out, "methods.ll"), llvm)
-      File.write(File.join(out, "ruby-ir.json"), JSON.pretty_generate({ schema_version: 1, literals: frontend.literals, methods: methods }) + "\n")
+      File.write(File.join(out, "ruby-ir.json"), JSON.pretty_generate({ schema_version: 1,
+        literals: frontend.literals, methods: methods,
+        deferred_strings: deferred_paths.filter_map(&:report) }) + "\n")
       wrappers = methods.each_with_index.map do |method, index|
         param_slots = method[:parameters].map { |name| method[:locals].index(name) }
         fast_entry = if fast_paths[index].eligible?
@@ -356,6 +360,7 @@ module Tumbler
             rb_check_arity(argc, #{method[:parameters].length}, #{method[:parameters].length});
             #{string_paths[index].entry}
             #{fast_entry}
+            #{deferred_paths[index].entry}
             VALUE slots[#{[generators[index].slot_count, 1].max}];
             static const size_t param_slots[] = {#{param_slots.empty? ? '0' : param_slots.join(', ')}};
             struct tumbler_frame frame = {slots, #{generators[index].slot_count}, 0,
@@ -405,6 +410,12 @@ module Tumbler
           { name: method[:name], parts: string_paths[index].parts.length, kind: string_paths[index].kind } if string_paths[index].eligible?
         end,
         string_literals: frontend.literals.length,
+        deferred_string_paths: methods.each_with_index.filter_map do |method, index|
+          report = deferred_paths[index].report
+          { name: method[:name], parts: deferred_paths[index].parts.length,
+            virtual_constructions: report[:constructions].length,
+            checked_atoms: report[:atoms].length } if report
+        end,
         conservative_root_slots: methods.each_with_index.to_h { |method, index| [method[:name], generators[index].slot_count] },
         fast_path_loop_budget: IntegerFastPath::LOOP_BUDGET,
         limitation: "Separate native entry points; no transparent method replacement or tracing/refinement support"

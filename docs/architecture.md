@@ -57,7 +57,7 @@ Optimize the work before replacing the collector:
 5. Stream serialization into output buffers and bound buffer growth.
 6. Keep unknown or escaping objects on a tracing heap initially.
 
-The [deferred materialization study](deferred-materialization.md) explores virtual String state across local assignments. It separates delaying a Ruby object allocation from preserving the original byte-snapshot point, and demonstrates a retained-input cost that allocation counters miss. This remains a proposed pass, not implemented cross-assignment fusion.
+The [deferred materialization study](deferred-materialization.md) separates delaying a Ruby object allocation from preserving the original byte-snapshot point, and demonstrates a retained-input cost that allocation counters miss. A [bounded pass](deferred-string-pass.md) now tracks virtual String constructions across straight-line local assignments and materializes one returned String. Exact-input, encoding, operator, and original-construction checks select a pure region; otherwise execution enters the conservative body before effects. Snapshot buffers across callbacks, metadata-only consumers, control-flow-sensitive escapes, and continuations remain proposed work.
 
 Object identity, reflection, finalizers, mutable aliases, and native extensions can make an otherwise attractive representation change invalid. Ruby integers also require overflow paths to preserve arbitrary-precision behavior. Strings carry encoding and mutation semantics.
 

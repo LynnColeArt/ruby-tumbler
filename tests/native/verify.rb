@@ -10,6 +10,8 @@ source = File.join(output, "input.rb")
 File.write(source, "# frozen_string_literal: true\n" + File.read(File.join(ROOT, "examples/arithmetic.rb")) +
                    "\n" + File.read(File.join(ROOT, "examples/strings.rb")) +
                    "\n" + File.read(File.join(ROOT, "examples/rendering.rb")) +
+                   "\n" + File.read(File.join(ROOT, "experiments/materialization.rb")) +
+                   "\n" + File.read(File.join(__dir__, "deferred-fixtures.rb")) +
                    "\n" + File.read(File.join(__dir__, "rendering-fixtures.rb")) +
                    "\n" + File.read(File.join(__dir__, "fixtures.rb")))
 Tumbler::Build.new.compile(source, output)
@@ -216,9 +218,12 @@ assert(!manifest["integer_fast_paths"].include?("maybe_assigned"), "possibly uni
 assert(!manifest["integer_fast_paths"].include?("change_type"), "changing local type excludes native variant")
 require_relative "strings"
 require_relative "rendering"
+require_relative "deferred"
 # Allocation checks precede global String method changes, which permanently
 # disable CRuby's basic-operator optimization flag even after restoration.
 mutable_original = verify_rendering(original)
+verify_deferred(original)
 verify_strings(original)
 verify_rendering_operators(original, mutable_original)
+verify_deferred_operators(original)
 puts "PASS: #{$checks.length} differential and boundary checks"

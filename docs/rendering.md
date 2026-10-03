@@ -18,7 +18,7 @@ def interpolate_card(title_html, body_html, footer_html)
 end
 ```
 
-The compiler analyzes each unchanged method. Fusion requires a whole expression made only of literal text and read-only parameter references, with no escaping intermediate result. For `+`, only left-associated chains qualify. Assignments and arbitrary expressions remain conservative. Fusion supports 3–16 pieces and proves these inputs have no evaluation-time effects; it does not yet perform general effects/escape analysis across assignments.
+The original template pass analyzes each unchanged method. Its fusion requires a whole expression made only of literal text and read-only parameter references, with no escaping intermediate result. For `+`, only left-associated chains qualify. It supports 3–16 pieces and proves these inputs have no evaluation-time effects. A subsequent [deferred String pass](deferred-string-pass.md) handles bounded straight-line local assignments; arbitrary effects and general escape analysis remain conservative.
 
 Runtime guards require exact String inputs, no singleton classes, the same non-dummy encoding, and valid code ranges. A `+` template also requires the public built-in String operator. Interpolation is independent of that operator and may bypass conversion after the String guards, matching Ruby's treatment of String inputs. A failed guard returns to the original expression order and dispatch without having converted any input. The fused path computes total length, allocates a fresh mutable output, and copies every piece once. These example inputs have already been HTML-escaped by the caller; the compiler has not implemented escaping or validated HTML safety.
 
@@ -82,7 +82,7 @@ The result demonstrates compiler removal of intermediate Strings from ordinary c
 
 ## Next experiment
 
-Track effects and escapes through local assignments, allowing private staged fragments to be fused while retaining snapshots when conversions can mutate earlier inputs. Measure that staged workload against both its unchanged Ruby source and an allocation-efficient Ruby implementation. Follow with a minimal Rack request path to measure sustained allocation pressure, latency, CPU, and memory before claiming application-level benefits.
+The subsequent [deferred String pass](deferred-string-pass.md) implements private staged-fragment fusion across bounded local assignments and measures both the unchanged Ruby source and an allocation-efficient Ruby control. Snapshot-sensitive conversions use entry fallback. Future work includes metadata-only consumers, richer effect/escape analysis, and a minimal Rack request path to measure sustained allocation pressure, latency, CPU, and memory before claiming application-level benefits.
 
 ## Implementation references
 

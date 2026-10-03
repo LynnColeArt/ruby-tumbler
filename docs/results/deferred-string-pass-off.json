@@ -1,0 +1,2112 @@
+{
+  "schema_version": 1,
+  "configuration": {
+    "fresh_process_per_sample": true,
+    "order": "alternating",
+    "jit": "off",
+    "container_memory_limit_bytes": 1073741824,
+    "pids_limit": 128,
+    "network": "none",
+    "image": "sha256:5f9fcfbd6bc4e38213b772aaf38e3f1b4265e366254f4f70f98f2c9f5fd4b47c"
+  },
+  "samples": [
+    {
+      "schema_version": 1,
+      "recorded_at": "2026-10-03T01:34:29Z",
+      "implementation": "ruby",
+      "scenario": "small",
+      "workload": "materialization",
+      "method": "staged_page",
+      "runtime": "ruby 4.0.7 (2026-09-15 revision 229531a6cf) +PRISM [x86_64-linux-musl]",
+      "yjit_enabled": false,
+      "zjit_enabled": false,
+      "environment": {
+        "kernel": {
+          "sysname": "Linux",
+          "nodename": "16401ec5ae75",
+          "release": "7.0.0-34-generic",
+          "version": "#34~24.04.1-Ubuntu SMP PREEMPT_DYNAMIC Fri Sep  4 15:38:29 UTC 2",
+          "machine": "x86_64"
+        },
+        "cpu_model": "AMD Ryzen 5 5600X 6-Core Processor"
+      },
+      "configuration": {
+        "iterations": 50000,
+        "warmup": 1000,
+        "profile_iterations": 1000,
+        "input_bytes": [
+          3,
+          7
+        ],
+        "output_bytes": 26,
+        "compiler_manifest": {
+          "schema_version": 1,
+          "ruby": "ruby 4.0.7 (2026-09-15 revision 229531a6cf) +PRISM [x86_64-linux-musl]",
+          "prism": "1.8.1",
+          "clang": "Alpine clang version 22.1.3",
+          "llvm": "LLVM version 22.1.3",
+          "source": "/tumbler/experiments/materialization.rb",
+          "source_sha256": "68887ba0165999c5f573c5de52adee36fae18816f6841738b6e0821e264e1ac4",
+          "build_image": "sha256:5f9fcfbd6bc4e38213b772aaf38e3f1b4265e366254f4f70f98f2c9f5fd4b47c",
+          "methods": [
+            "staged_page",
+            "flat_page"
+          ],
+          "integer_fast_paths": [],
+          "string_concat_paths": [
+            {
+              "name": "flat_page",
+              "parts": 5,
+              "kind": "interpolation"
+            }
+          ],
+          "string_literals": 5,
+          "deferred_string_paths": [
+            {
+              "name": "staged_page",
+              "parts": 6,
+              "virtual_constructions": 3,
+              "checked_atoms": 6
+            }
+          ],
+          "conservative_root_slots": {
+            "staged_page": 8,
+            "flat_page": 8
+          },
+          "fast_path_loop_budget": 1024,
+          "limitation": "Separate native entry points; no transparent method replacement or tracing/refinement support"
+        }
+      },
+      "checksum": 1300000,
+      "metrics": {
+        "wall_ns": 16253666,
+        "cpu_ns": 16255134,
+        "gc_time_ns": 2266670,
+        "gc_count": 19,
+        "allocated_objects": 150016,
+        "profiled_string_objects": 3000,
+        "profiled_string_storage_bytes": 160000,
+        "rss_before_bytes": 16044032,
+        "rss_after_bytes": 16039936,
+        "peak_rss_bytes": 16265216,
+        "rss_after_gc_bytes": 16039936
+      },
+      "repeat": 1
+    },
+    {
+      "schema_version": 1,
+      "recorded_at": "2026-10-03T01:34:29Z",
+      "implementation": "native",
+      "scenario": "small",
+      "workload": "materialization",
+      "method": "staged_page",
+      "runtime": "ruby 4.0.7 (2026-09-15 revision 229531a6cf) +PRISM [x86_64-linux-musl]",
+      "yjit_enabled": false,
+      "zjit_enabled": false,
+      "environment": {
+        "kernel": {
+          "sysname": "Linux",
+          "nodename": "26a9e56f200a",
+          "release": "7.0.0-34-generic",
+          "version": "#34~24.04.1-Ubuntu SMP PREEMPT_DYNAMIC Fri Sep  4 15:38:29 UTC 2",
+          "machine": "x86_64"
+        },
+        "cpu_model": "AMD Ryzen 5 5600X 6-Core Processor"
+      },
+      "configuration": {
+        "iterations": 50000,
+        "warmup": 1000,
+        "profile_iterations": 1000,
+        "input_bytes": [
+          3,
+          7
+        ],
+        "output_bytes": 26,
+        "compiler_manifest": {
+          "schema_version": 1,
+          "ruby": "ruby 4.0.7 (2026-09-15 revision 229531a6cf) +PRISM [x86_64-linux-musl]",
+          "prism": "1.8.1",
+          "clang": "Alpine clang version 22.1.3",
+          "llvm": "LLVM version 22.1.3",
+          "source": "/tumbler/experiments/materialization.rb",
+          "source_sha256": "68887ba0165999c5f573c5de52adee36fae18816f6841738b6e0821e264e1ac4",
+          "build_image": "sha256:5f9fcfbd6bc4e38213b772aaf38e3f1b4265e366254f4f70f98f2c9f5fd4b47c",
+          "methods": [
+            "staged_page",
+            "flat_page"
+          ],
+          "integer_fast_paths": [],
+          "string_concat_paths": [
+            {
+              "name": "flat_page",
+              "parts": 5,
+              "kind": "interpolation"
+            }
+          ],
+          "string_literals": 5,
+          "deferred_string_paths": [
+            {
+              "name": "staged_page",
+              "parts": 6,
+              "virtual_constructions": 3,
+              "checked_atoms": 6
+            }
+          ],
+          "conservative_root_slots": {
+            "staged_page": 8,
+            "flat_page": 8
+          },
+          "fast_path_loop_budget": 1024,
+          "limitation": "Separate native entry points; no transparent method replacement or tracing/refinement support"
+        }
+      },
+      "checksum": 1300000,
+      "metrics": {
+        "wall_ns": 11488571,
+        "cpu_ns": 11490983,
+        "gc_time_ns": 1092060,
+        "gc_count": 8,
+        "allocated_objects": 50016,
+        "profiled_string_objects": 1000,
+        "profiled_string_storage_bytes": 80000,
+        "rss_before_bytes": 15773696,
+        "rss_after_bytes": 15966208,
+        "peak_rss_bytes": 15966208,
+        "rss_after_gc_bytes": 15966208
+      },
+      "repeat": 1
+    },
+    {
+      "schema_version": 1,
+      "recorded_at": "2026-10-03T01:34:29Z",
+      "implementation": "native",
+      "scenario": "small",
+      "workload": "materialization",
+      "method": "staged_page",
+      "runtime": "ruby 4.0.7 (2026-09-15 revision 229531a6cf) +PRISM [x86_64-linux-musl]",
+      "yjit_enabled": false,
+      "zjit_enabled": false,
+      "environment": {
+        "kernel": {
+          "sysname": "Linux",
+          "nodename": "88650315e220",
+          "release": "7.0.0-34-generic",
+          "version": "#34~24.04.1-Ubuntu SMP PREEMPT_DYNAMIC Fri Sep  4 15:38:29 UTC 2",
+          "machine": "x86_64"
+        },
+        "cpu_model": "AMD Ryzen 5 5600X 6-Core Processor"
+      },
+      "configuration": {
+        "iterations": 50000,
+        "warmup": 1000,
+        "profile_iterations": 1000,
+        "input_bytes": [
+          3,
+          7
+        ],
+        "output_bytes": 26,
+        "compiler_manifest": {
+          "schema_version": 1,
+          "ruby": "ruby 4.0.7 (2026-09-15 revision 229531a6cf) +PRISM [x86_64-linux-musl]",
+          "prism": "1.8.1",
+          "clang": "Alpine clang version 22.1.3",
+          "llvm": "LLVM version 22.1.3",
+          "source": "/tumbler/experiments/materialization.rb",
+          "source_sha256": "68887ba0165999c5f573c5de52adee36fae18816f6841738b6e0821e264e1ac4",
+          "build_image": "sha256:5f9fcfbd6bc4e38213b772aaf38e3f1b4265e366254f4f70f98f2c9f5fd4b47c",
+          "methods": [
+            "staged_page",
+            "flat_page"
+          ],
+          "integer_fast_paths": [],
+          "string_concat_paths": [
+            {
+              "name": "flat_page",
+              "parts": 5,
+              "kind": "interpolation"
+            }
+          ],
+          "string_literals": 5,
+          "deferred_string_paths": [
+            {
+              "name": "staged_page",
+              "parts": 6,
+              "virtual_constructions": 3,
+              "checked_atoms": 6
+            }
+          ],
+          "conservative_root_slots": {
+            "staged_page": 8,
+            "flat_page": 8
+          },
+          "fast_path_loop_budget": 1024,
+          "limitation": "Separate native entry points; no transparent method replacement or tracing/refinement support"
+        }
+      },
+      "checksum": 1300000,
+      "metrics": {
+        "wall_ns": 12209053,
+        "cpu_ns": 12185083,
+        "gc_time_ns": 1304830,
+        "gc_count": 8,
+        "allocated_objects": 50016,
+        "profiled_string_objects": 1000,
+        "profiled_string_storage_bytes": 80000,
+        "rss_before_bytes": 16179200,
+        "rss_after_bytes": 16371712,
+        "peak_rss_bytes": 16371712,
+        "rss_after_gc_bytes": 16371712
+      },
+      "repeat": 2
+    },
+    {
+      "schema_version": 1,
+      "recorded_at": "2026-10-03T01:34:29Z",
+      "implementation": "ruby",
+      "scenario": "small",
+      "workload": "materialization",
+      "method": "staged_page",
+      "runtime": "ruby 4.0.7 (2026-09-15 revision 229531a6cf) +PRISM [x86_64-linux-musl]",
+      "yjit_enabled": false,
+      "zjit_enabled": false,
+      "environment": {
+        "kernel": {
+          "sysname": "Linux",
+          "nodename": "fd44624bb762",
+          "release": "7.0.0-34-generic",
+          "version": "#34~24.04.1-Ubuntu SMP PREEMPT_DYNAMIC Fri Sep  4 15:38:29 UTC 2",
+          "machine": "x86_64"
+        },
+        "cpu_model": "AMD Ryzen 5 5600X 6-Core Processor"
+      },
+      "configuration": {
+        "iterations": 50000,
+        "warmup": 1000,
+        "profile_iterations": 1000,
+        "input_bytes": [
+          3,
+          7
+        ],
+        "output_bytes": 26,
+        "compiler_manifest": {
+          "schema_version": 1,
+          "ruby": "ruby 4.0.7 (2026-09-15 revision 229531a6cf) +PRISM [x86_64-linux-musl]",
+          "prism": "1.8.1",
+          "clang": "Alpine clang version 22.1.3",
+          "llvm": "LLVM version 22.1.3",
+          "source": "/tumbler/experiments/materialization.rb",
+          "source_sha256": "68887ba0165999c5f573c5de52adee36fae18816f6841738b6e0821e264e1ac4",
+          "build_image": "sha256:5f9fcfbd6bc4e38213b772aaf38e3f1b4265e366254f4f70f98f2c9f5fd4b47c",
+          "methods": [
+            "staged_page",
+            "flat_page"
+          ],
+          "integer_fast_paths": [],
+          "string_concat_paths": [
+            {
+              "name": "flat_page",
+              "parts": 5,
+              "kind": "interpolation"
+            }
+          ],
+          "string_literals": 5,
+          "deferred_string_paths": [
+            {
+              "name": "staged_page",
+              "parts": 6,
+              "virtual_constructions": 3,
+              "checked_atoms": 6
+            }
+          ],
+          "conservative_root_slots": {
+            "staged_page": 8,
+            "flat_page": 8
+          },
+          "fast_path_loop_budget": 1024,
+          "limitation": "Separate native entry points; no transparent method replacement or tracing/refinement support"
+        }
+      },
+      "checksum": 1300000,
+      "metrics": {
+        "wall_ns": 17380880,
+        "cpu_ns": 17375555,
+        "gc_time_ns": 2323510,
+        "gc_count": 19,
+        "allocated_objects": 150016,
+        "profiled_string_objects": 3000,
+        "profiled_string_storage_bytes": 160000,
+        "rss_before_bytes": 16044032,
+        "rss_after_bytes": 16039936,
+        "peak_rss_bytes": 16039936,
+        "rss_after_gc_bytes": 16039936
+      },
+      "repeat": 2
+    },
+    {
+      "schema_version": 1,
+      "recorded_at": "2026-10-03T01:34:29Z",
+      "implementation": "ruby",
+      "scenario": "small",
+      "workload": "materialization",
+      "method": "staged_page",
+      "runtime": "ruby 4.0.7 (2026-09-15 revision 229531a6cf) +PRISM [x86_64-linux-musl]",
+      "yjit_enabled": false,
+      "zjit_enabled": false,
+      "environment": {
+        "kernel": {
+          "sysname": "Linux",
+          "nodename": "a48ea9559925",
+          "release": "7.0.0-34-generic",
+          "version": "#34~24.04.1-Ubuntu SMP PREEMPT_DYNAMIC Fri Sep  4 15:38:29 UTC 2",
+          "machine": "x86_64"
+        },
+        "cpu_model": "AMD Ryzen 5 5600X 6-Core Processor"
+      },
+      "configuration": {
+        "iterations": 50000,
+        "warmup": 1000,
+        "profile_iterations": 1000,
+        "input_bytes": [
+          3,
+          7
+        ],
+        "output_bytes": 26,
+        "compiler_manifest": {
+          "schema_version": 1,
+          "ruby": "ruby 4.0.7 (2026-09-15 revision 229531a6cf) +PRISM [x86_64-linux-musl]",
+          "prism": "1.8.1",
+          "clang": "Alpine clang version 22.1.3",
+          "llvm": "LLVM version 22.1.3",
+          "source": "/tumbler/experiments/materialization.rb",
+          "source_sha256": "68887ba0165999c5f573c5de52adee36fae18816f6841738b6e0821e264e1ac4",
+          "build_image": "sha256:5f9fcfbd6bc4e38213b772aaf38e3f1b4265e366254f4f70f98f2c9f5fd4b47c",
+          "methods": [
+            "staged_page",
+            "flat_page"
+          ],
+          "integer_fast_paths": [],
+          "string_concat_paths": [
+            {
+              "name": "flat_page",
+              "parts": 5,
+              "kind": "interpolation"
+            }
+          ],
+          "string_literals": 5,
+          "deferred_string_paths": [
+            {
+              "name": "staged_page",
+              "parts": 6,
+              "virtual_constructions": 3,
+              "checked_atoms": 6
+            }
+          ],
+          "conservative_root_slots": {
+            "staged_page": 8,
+            "flat_page": 8
+          },
+          "fast_path_loop_budget": 1024,
+          "limitation": "Separate native entry points; no transparent method replacement or tracing/refinement support"
+        }
+      },
+      "checksum": 1300000,
+      "metrics": {
+        "wall_ns": 16141208,
+        "cpu_ns": 16142474,
+        "gc_time_ns": 2275942,
+        "gc_count": 19,
+        "allocated_objects": 150016,
+        "profiled_string_objects": 3000,
+        "profiled_string_storage_bytes": 160000,
+        "rss_before_bytes": 16027648,
+        "rss_after_bytes": 16023552,
+        "peak_rss_bytes": 16281600,
+        "rss_after_gc_bytes": 16023552
+      },
+      "repeat": 3
+    },
+    {
+      "schema_version": 1,
+      "recorded_at": "2026-10-03T01:34:29Z",
+      "implementation": "native",
+      "scenario": "small",
+      "workload": "materialization",
+      "method": "staged_page",
+      "runtime": "ruby 4.0.7 (2026-09-15 revision 229531a6cf) +PRISM [x86_64-linux-musl]",
+      "yjit_enabled": false,
+      "zjit_enabled": false,
+      "environment": {
+        "kernel": {
+          "sysname": "Linux",
+          "nodename": "f72bb46234f7",
+          "release": "7.0.0-34-generic",
+          "version": "#34~24.04.1-Ubuntu SMP PREEMPT_DYNAMIC Fri Sep  4 15:38:29 UTC 2",
+          "machine": "x86_64"
+        },
+        "cpu_model": "AMD Ryzen 5 5600X 6-Core Processor"
+      },
+      "configuration": {
+        "iterations": 50000,
+        "warmup": 1000,
+        "profile_iterations": 1000,
+        "input_bytes": [
+          3,
+          7
+        ],
+        "output_bytes": 26,
+        "compiler_manifest": {
+          "schema_version": 1,
+          "ruby": "ruby 4.0.7 (2026-09-15 revision 229531a6cf) +PRISM [x86_64-linux-musl]",
+          "prism": "1.8.1",
+          "clang": "Alpine clang version 22.1.3",
+          "llvm": "LLVM version 22.1.3",
+          "source": "/tumbler/experiments/materialization.rb",
+          "source_sha256": "68887ba0165999c5f573c5de52adee36fae18816f6841738b6e0821e264e1ac4",
+          "build_image": "sha256:5f9fcfbd6bc4e38213b772aaf38e3f1b4265e366254f4f70f98f2c9f5fd4b47c",
+          "methods": [
+            "staged_page",
+            "flat_page"
+          ],
+          "integer_fast_paths": [],
+          "string_concat_paths": [
+            {
+              "name": "flat_page",
+              "parts": 5,
+              "kind": "interpolation"
+            }
+          ],
+          "string_literals": 5,
+          "deferred_string_paths": [
+            {
+              "name": "staged_page",
+              "parts": 6,
+              "virtual_constructions": 3,
+              "checked_atoms": 6
+            }
+          ],
+          "conservative_root_slots": {
+            "staged_page": 8,
+            "flat_page": 8
+          },
+          "fast_path_loop_budget": 1024,
+          "limitation": "Separate native entry points; no transparent method replacement or tracing/refinement support"
+        }
+      },
+      "checksum": 1300000,
+      "metrics": {
+        "wall_ns": 11557695,
+        "cpu_ns": 11559613,
+        "gc_time_ns": 1039840,
+        "gc_count": 8,
+        "allocated_objects": 50016,
+        "profiled_string_objects": 1000,
+        "profiled_string_storage_bytes": 80000,
+        "rss_before_bytes": 15863808,
+        "rss_after_bytes": 16056320,
+        "peak_rss_bytes": 16056320,
+        "rss_after_gc_bytes": 16056320
+      },
+      "repeat": 3
+    },
+    {
+      "schema_version": 1,
+      "recorded_at": "2026-10-03T01:34:30Z",
+      "implementation": "ruby",
+      "scenario": "medium",
+      "workload": "materialization",
+      "method": "staged_page",
+      "runtime": "ruby 4.0.7 (2026-09-15 revision 229531a6cf) +PRISM [x86_64-linux-musl]",
+      "yjit_enabled": false,
+      "zjit_enabled": false,
+      "environment": {
+        "kernel": {
+          "sysname": "Linux",
+          "nodename": "32c1028a47e3",
+          "release": "7.0.0-34-generic",
+          "version": "#34~24.04.1-Ubuntu SMP PREEMPT_DYNAMIC Fri Sep  4 15:38:29 UTC 2",
+          "machine": "x86_64"
+        },
+        "cpu_model": "AMD Ryzen 5 5600X 6-Core Processor"
+      },
+      "configuration": {
+        "iterations": 50000,
+        "warmup": 1000,
+        "profile_iterations": 1000,
+        "input_bytes": [
+          128,
+          1024
+        ],
+        "output_bytes": 1168,
+        "compiler_manifest": {
+          "schema_version": 1,
+          "ruby": "ruby 4.0.7 (2026-09-15 revision 229531a6cf) +PRISM [x86_64-linux-musl]",
+          "prism": "1.8.1",
+          "clang": "Alpine clang version 22.1.3",
+          "llvm": "LLVM version 22.1.3",
+          "source": "/tumbler/experiments/materialization.rb",
+          "source_sha256": "68887ba0165999c5f573c5de52adee36fae18816f6841738b6e0821e264e1ac4",
+          "build_image": "sha256:5f9fcfbd6bc4e38213b772aaf38e3f1b4265e366254f4f70f98f2c9f5fd4b47c",
+          "methods": [
+            "staged_page",
+            "flat_page"
+          ],
+          "integer_fast_paths": [],
+          "string_concat_paths": [
+            {
+              "name": "flat_page",
+              "parts": 5,
+              "kind": "interpolation"
+            }
+          ],
+          "string_literals": 5,
+          "deferred_string_paths": [
+            {
+              "name": "staged_page",
+              "parts": 6,
+              "virtual_constructions": 3,
+              "checked_atoms": 6
+            }
+          ],
+          "conservative_root_slots": {
+            "staged_page": 8,
+            "flat_page": 8
+          },
+          "fast_path_loop_budget": 1024,
+          "limitation": "Separate native entry points; no transparent method replacement or tracing/refinement support"
+        }
+      },
+      "checksum": 58400000,
+      "metrics": {
+        "wall_ns": 93296350,
+        "cpu_ns": 93293676,
+        "gc_time_ns": 23161307,
+        "gc_count": 19,
+        "allocated_objects": 150016,
+        "profiled_string_objects": 3000,
+        "profiled_string_storage_bytes": 2602000,
+        "rss_before_bytes": 16171008,
+        "rss_after_bytes": 20267008,
+        "peak_rss_bytes": 22757376,
+        "rss_after_gc_bytes": 16498688
+      },
+      "repeat": 1
+    },
+    {
+      "schema_version": 1,
+      "recorded_at": "2026-10-03T01:34:30Z",
+      "implementation": "native",
+      "scenario": "medium",
+      "workload": "materialization",
+      "method": "staged_page",
+      "runtime": "ruby 4.0.7 (2026-09-15 revision 229531a6cf) +PRISM [x86_64-linux-musl]",
+      "yjit_enabled": false,
+      "zjit_enabled": false,
+      "environment": {
+        "kernel": {
+          "sysname": "Linux",
+          "nodename": "e06ee833916c",
+          "release": "7.0.0-34-generic",
+          "version": "#34~24.04.1-Ubuntu SMP PREEMPT_DYNAMIC Fri Sep  4 15:38:29 UTC 2",
+          "machine": "x86_64"
+        },
+        "cpu_model": "AMD Ryzen 5 5600X 6-Core Processor"
+      },
+      "configuration": {
+        "iterations": 50000,
+        "warmup": 1000,
+        "profile_iterations": 1000,
+        "input_bytes": [
+          128,
+          1024
+        ],
+        "output_bytes": 1168,
+        "compiler_manifest": {
+          "schema_version": 1,
+          "ruby": "ruby 4.0.7 (2026-09-15 revision 229531a6cf) +PRISM [x86_64-linux-musl]",
+          "prism": "1.8.1",
+          "clang": "Alpine clang version 22.1.3",
+          "llvm": "LLVM version 22.1.3",
+          "source": "/tumbler/experiments/materialization.rb",
+          "source_sha256": "68887ba0165999c5f573c5de52adee36fae18816f6841738b6e0821e264e1ac4",
+          "build_image": "sha256:5f9fcfbd6bc4e38213b772aaf38e3f1b4265e366254f4f70f98f2c9f5fd4b47c",
+          "methods": [
+            "staged_page",
+            "flat_page"
+          ],
+          "integer_fast_paths": [],
+          "string_concat_paths": [
+            {
+              "name": "flat_page",
+              "parts": 5,
+              "kind": "interpolation"
+            }
+          ],
+          "string_literals": 5,
+          "deferred_string_paths": [
+            {
+              "name": "staged_page",
+              "parts": 6,
+              "virtual_constructions": 3,
+              "checked_atoms": 6
+            }
+          ],
+          "conservative_root_slots": {
+            "staged_page": 8,
+            "flat_page": 8
+          },
+          "fast_path_loop_budget": 1024,
+          "limitation": "Separate native entry points; no transparent method replacement or tracing/refinement support"
+        }
+      },
+      "checksum": 58400000,
+      "metrics": {
+        "wall_ns": 56263333,
+        "cpu_ns": 56262795,
+        "gc_time_ns": 12634903,
+        "gc_count": 9,
+        "allocated_objects": 50016,
+        "profiled_string_objects": 1000,
+        "profiled_string_storage_bytes": 1209000,
+        "rss_before_bytes": 16060416,
+        "rss_after_bytes": 20525056,
+        "peak_rss_bytes": 22917120,
+        "rss_after_gc_bytes": 16064512
+      },
+      "repeat": 1
+    },
+    {
+      "schema_version": 1,
+      "recorded_at": "2026-10-03T01:34:30Z",
+      "implementation": "native",
+      "scenario": "medium",
+      "workload": "materialization",
+      "method": "staged_page",
+      "runtime": "ruby 4.0.7 (2026-09-15 revision 229531a6cf) +PRISM [x86_64-linux-musl]",
+      "yjit_enabled": false,
+      "zjit_enabled": false,
+      "environment": {
+        "kernel": {
+          "sysname": "Linux",
+          "nodename": "d9883ccdea28",
+          "release": "7.0.0-34-generic",
+          "version": "#34~24.04.1-Ubuntu SMP PREEMPT_DYNAMIC Fri Sep  4 15:38:29 UTC 2",
+          "machine": "x86_64"
+        },
+        "cpu_model": "AMD Ryzen 5 5600X 6-Core Processor"
+      },
+      "configuration": {
+        "iterations": 50000,
+        "warmup": 1000,
+        "profile_iterations": 1000,
+        "input_bytes": [
+          128,
+          1024
+        ],
+        "output_bytes": 1168,
+        "compiler_manifest": {
+          "schema_version": 1,
+          "ruby": "ruby 4.0.7 (2026-09-15 revision 229531a6cf) +PRISM [x86_64-linux-musl]",
+          "prism": "1.8.1",
+          "clang": "Alpine clang version 22.1.3",
+          "llvm": "LLVM version 22.1.3",
+          "source": "/tumbler/experiments/materialization.rb",
+          "source_sha256": "68887ba0165999c5f573c5de52adee36fae18816f6841738b6e0821e264e1ac4",
+          "build_image": "sha256:5f9fcfbd6bc4e38213b772aaf38e3f1b4265e366254f4f70f98f2c9f5fd4b47c",
+          "methods": [
+            "staged_page",
+            "flat_page"
+          ],
+          "integer_fast_paths": [],
+          "string_concat_paths": [
+            {
+              "name": "flat_page",
+              "parts": 5,
+              "kind": "interpolation"
+            }
+          ],
+          "string_literals": 5,
+          "deferred_string_paths": [
+            {
+              "name": "staged_page",
+              "parts": 6,
+              "virtual_constructions": 3,
+              "checked_atoms": 6
+            }
+          ],
+          "conservative_root_slots": {
+            "staged_page": 8,
+            "flat_page": 8
+          },
+          "fast_path_loop_budget": 1024,
+          "limitation": "Separate native entry points; no transparent method replacement or tracing/refinement support"
+        }
+      },
+      "checksum": 58400000,
+      "metrics": {
+        "wall_ns": 57490253,
+        "cpu_ns": 57481836,
+        "gc_time_ns": 12961285,
+        "gc_count": 9,
+        "allocated_objects": 50016,
+        "profiled_string_objects": 1000,
+        "profiled_string_storage_bytes": 1209000,
+        "rss_before_bytes": 15892480,
+        "rss_after_bytes": 20357120,
+        "peak_rss_bytes": 22642688,
+        "rss_after_gc_bytes": 15896576
+      },
+      "repeat": 2
+    },
+    {
+      "schema_version": 1,
+      "recorded_at": "2026-10-03T01:34:31Z",
+      "implementation": "ruby",
+      "scenario": "medium",
+      "workload": "materialization",
+      "method": "staged_page",
+      "runtime": "ruby 4.0.7 (2026-09-15 revision 229531a6cf) +PRISM [x86_64-linux-musl]",
+      "yjit_enabled": false,
+      "zjit_enabled": false,
+      "environment": {
+        "kernel": {
+          "sysname": "Linux",
+          "nodename": "3e742be82efb",
+          "release": "7.0.0-34-generic",
+          "version": "#34~24.04.1-Ubuntu SMP PREEMPT_DYNAMIC Fri Sep  4 15:38:29 UTC 2",
+          "machine": "x86_64"
+        },
+        "cpu_model": "AMD Ryzen 5 5600X 6-Core Processor"
+      },
+      "configuration": {
+        "iterations": 50000,
+        "warmup": 1000,
+        "profile_iterations": 1000,
+        "input_bytes": [
+          128,
+          1024
+        ],
+        "output_bytes": 1168,
+        "compiler_manifest": {
+          "schema_version": 1,
+          "ruby": "ruby 4.0.7 (2026-09-15 revision 229531a6cf) +PRISM [x86_64-linux-musl]",
+          "prism": "1.8.1",
+          "clang": "Alpine clang version 22.1.3",
+          "llvm": "LLVM version 22.1.3",
+          "source": "/tumbler/experiments/materialization.rb",
+          "source_sha256": "68887ba0165999c5f573c5de52adee36fae18816f6841738b6e0821e264e1ac4",
+          "build_image": "sha256:5f9fcfbd6bc4e38213b772aaf38e3f1b4265e366254f4f70f98f2c9f5fd4b47c",
+          "methods": [
+            "staged_page",
+            "flat_page"
+          ],
+          "integer_fast_paths": [],
+          "string_concat_paths": [
+            {
+              "name": "flat_page",
+              "parts": 5,
+              "kind": "interpolation"
+            }
+          ],
+          "string_literals": 5,
+          "deferred_string_paths": [
+            {
+              "name": "staged_page",
+              "parts": 6,
+              "virtual_constructions": 3,
+              "checked_atoms": 6
+            }
+          ],
+          "conservative_root_slots": {
+            "staged_page": 8,
+            "flat_page": 8
+          },
+          "fast_path_loop_budget": 1024,
+          "limitation": "Separate native entry points; no transparent method replacement or tracing/refinement support"
+        }
+      },
+      "checksum": 58400000,
+      "metrics": {
+        "wall_ns": 95705998,
+        "cpu_ns": 95704166,
+        "gc_time_ns": 23144409,
+        "gc_count": 19,
+        "allocated_objects": 150016,
+        "profiled_string_objects": 3000,
+        "profiled_string_storage_bytes": 2602000,
+        "rss_before_bytes": 16367616,
+        "rss_after_bytes": 20463616,
+        "peak_rss_bytes": 23080960,
+        "rss_after_gc_bytes": 16695296
+      },
+      "repeat": 2
+    },
+    {
+      "schema_version": 1,
+      "recorded_at": "2026-10-03T01:34:31Z",
+      "implementation": "ruby",
+      "scenario": "medium",
+      "workload": "materialization",
+      "method": "staged_page",
+      "runtime": "ruby 4.0.7 (2026-09-15 revision 229531a6cf) +PRISM [x86_64-linux-musl]",
+      "yjit_enabled": false,
+      "zjit_enabled": false,
+      "environment": {
+        "kernel": {
+          "sysname": "Linux",
+          "nodename": "23dac9feeeae",
+          "release": "7.0.0-34-generic",
+          "version": "#34~24.04.1-Ubuntu SMP PREEMPT_DYNAMIC Fri Sep  4 15:38:29 UTC 2",
+          "machine": "x86_64"
+        },
+        "cpu_model": "AMD Ryzen 5 5600X 6-Core Processor"
+      },
+      "configuration": {
+        "iterations": 50000,
+        "warmup": 1000,
+        "profile_iterations": 1000,
+        "input_bytes": [
+          128,
+          1024
+        ],
+        "output_bytes": 1168,
+        "compiler_manifest": {
+          "schema_version": 1,
+          "ruby": "ruby 4.0.7 (2026-09-15 revision 229531a6cf) +PRISM [x86_64-linux-musl]",
+          "prism": "1.8.1",
+          "clang": "Alpine clang version 22.1.3",
+          "llvm": "LLVM version 22.1.3",
+          "source": "/tumbler/experiments/materialization.rb",
+          "source_sha256": "68887ba0165999c5f573c5de52adee36fae18816f6841738b6e0821e264e1ac4",
+          "build_image": "sha256:5f9fcfbd6bc4e38213b772aaf38e3f1b4265e366254f4f70f98f2c9f5fd4b47c",
+          "methods": [
+            "staged_page",
+            "flat_page"
+          ],
+          "integer_fast_paths": [],
+          "string_concat_paths": [
+            {
+              "name": "flat_page",
+              "parts": 5,
+              "kind": "interpolation"
+            }
+          ],
+          "string_literals": 5,
+          "deferred_string_paths": [
+            {
+              "name": "staged_page",
+              "parts": 6,
+              "virtual_constructions": 3,
+              "checked_atoms": 6
+            }
+          ],
+          "conservative_root_slots": {
+            "staged_page": 8,
+            "flat_page": 8
+          },
+          "fast_path_loop_budget": 1024,
+          "limitation": "Separate native entry points; no transparent method replacement or tracing/refinement support"
+        }
+      },
+      "checksum": 58400000,
+      "metrics": {
+        "wall_ns": 102231173,
+        "cpu_ns": 102168978,
+        "gc_time_ns": 25585528,
+        "gc_count": 19,
+        "allocated_objects": 150016,
+        "profiled_string_objects": 3000,
+        "profiled_string_storage_bytes": 2602000,
+        "rss_before_bytes": 16220160,
+        "rss_after_bytes": 20275200,
+        "peak_rss_bytes": 22933504,
+        "rss_after_gc_bytes": 16547840
+      },
+      "repeat": 3
+    },
+    {
+      "schema_version": 1,
+      "recorded_at": "2026-10-03T01:34:31Z",
+      "implementation": "native",
+      "scenario": "medium",
+      "workload": "materialization",
+      "method": "staged_page",
+      "runtime": "ruby 4.0.7 (2026-09-15 revision 229531a6cf) +PRISM [x86_64-linux-musl]",
+      "yjit_enabled": false,
+      "zjit_enabled": false,
+      "environment": {
+        "kernel": {
+          "sysname": "Linux",
+          "nodename": "342a0168fedc",
+          "release": "7.0.0-34-generic",
+          "version": "#34~24.04.1-Ubuntu SMP PREEMPT_DYNAMIC Fri Sep  4 15:38:29 UTC 2",
+          "machine": "x86_64"
+        },
+        "cpu_model": "AMD Ryzen 5 5600X 6-Core Processor"
+      },
+      "configuration": {
+        "iterations": 50000,
+        "warmup": 1000,
+        "profile_iterations": 1000,
+        "input_bytes": [
+          128,
+          1024
+        ],
+        "output_bytes": 1168,
+        "compiler_manifest": {
+          "schema_version": 1,
+          "ruby": "ruby 4.0.7 (2026-09-15 revision 229531a6cf) +PRISM [x86_64-linux-musl]",
+          "prism": "1.8.1",
+          "clang": "Alpine clang version 22.1.3",
+          "llvm": "LLVM version 22.1.3",
+          "source": "/tumbler/experiments/materialization.rb",
+          "source_sha256": "68887ba0165999c5f573c5de52adee36fae18816f6841738b6e0821e264e1ac4",
+          "build_image": "sha256:5f9fcfbd6bc4e38213b772aaf38e3f1b4265e366254f4f70f98f2c9f5fd4b47c",
+          "methods": [
+            "staged_page",
+            "flat_page"
+          ],
+          "integer_fast_paths": [],
+          "string_concat_paths": [
+            {
+              "name": "flat_page",
+              "parts": 5,
+              "kind": "interpolation"
+            }
+          ],
+          "string_literals": 5,
+          "deferred_string_paths": [
+            {
+              "name": "staged_page",
+              "parts": 6,
+              "virtual_constructions": 3,
+              "checked_atoms": 6
+            }
+          ],
+          "conservative_root_slots": {
+            "staged_page": 8,
+            "flat_page": 8
+          },
+          "fast_path_loop_budget": 1024,
+          "limitation": "Separate native entry points; no transparent method replacement or tracing/refinement support"
+        }
+      },
+      "checksum": 58400000,
+      "metrics": {
+        "wall_ns": 57535549,
+        "cpu_ns": 57535806,
+        "gc_time_ns": 12788624,
+        "gc_count": 9,
+        "allocated_objects": 50016,
+        "profiled_string_objects": 1000,
+        "profiled_string_storage_bytes": 1209000,
+        "rss_before_bytes": 15867904,
+        "rss_after_bytes": 20332544,
+        "peak_rss_bytes": 22962176,
+        "rss_after_gc_bytes": 15872000
+      },
+      "repeat": 3
+    },
+    {
+      "schema_version": 1,
+      "recorded_at": "2026-10-03T01:34:31Z",
+      "implementation": "ruby",
+      "scenario": "flat_small",
+      "workload": "materialization",
+      "method": "flat_page",
+      "runtime": "ruby 4.0.7 (2026-09-15 revision 229531a6cf) +PRISM [x86_64-linux-musl]",
+      "yjit_enabled": false,
+      "zjit_enabled": false,
+      "environment": {
+        "kernel": {
+          "sysname": "Linux",
+          "nodename": "610160efa5b4",
+          "release": "7.0.0-34-generic",
+          "version": "#34~24.04.1-Ubuntu SMP PREEMPT_DYNAMIC Fri Sep  4 15:38:29 UTC 2",
+          "machine": "x86_64"
+        },
+        "cpu_model": "AMD Ryzen 5 5600X 6-Core Processor"
+      },
+      "configuration": {
+        "iterations": 50000,
+        "warmup": 1000,
+        "profile_iterations": 1000,
+        "input_bytes": [
+          3,
+          7
+        ],
+        "output_bytes": 26,
+        "compiler_manifest": {
+          "schema_version": 1,
+          "ruby": "ruby 4.0.7 (2026-09-15 revision 229531a6cf) +PRISM [x86_64-linux-musl]",
+          "prism": "1.8.1",
+          "clang": "Alpine clang version 22.1.3",
+          "llvm": "LLVM version 22.1.3",
+          "source": "/tumbler/experiments/materialization.rb",
+          "source_sha256": "68887ba0165999c5f573c5de52adee36fae18816f6841738b6e0821e264e1ac4",
+          "build_image": "sha256:5f9fcfbd6bc4e38213b772aaf38e3f1b4265e366254f4f70f98f2c9f5fd4b47c",
+          "methods": [
+            "staged_page",
+            "flat_page"
+          ],
+          "integer_fast_paths": [],
+          "string_concat_paths": [
+            {
+              "name": "flat_page",
+              "parts": 5,
+              "kind": "interpolation"
+            }
+          ],
+          "string_literals": 5,
+          "deferred_string_paths": [
+            {
+              "name": "staged_page",
+              "parts": 6,
+              "virtual_constructions": 3,
+              "checked_atoms": 6
+            }
+          ],
+          "conservative_root_slots": {
+            "staged_page": 8,
+            "flat_page": 8
+          },
+          "fast_path_loop_budget": 1024,
+          "limitation": "Separate native entry points; no transparent method replacement or tracing/refinement support"
+        }
+      },
+      "checksum": 1300000,
+      "metrics": {
+        "wall_ns": 10603348,
+        "cpu_ns": 10604962,
+        "gc_time_ns": 1088030,
+        "gc_count": 8,
+        "allocated_objects": 50016,
+        "profiled_string_objects": 1000,
+        "profiled_string_storage_bytes": 80000,
+        "rss_before_bytes": 16044032,
+        "rss_after_bytes": 16236544,
+        "peak_rss_bytes": 16236544,
+        "rss_after_gc_bytes": 16236544
+      },
+      "repeat": 1
+    },
+    {
+      "schema_version": 1,
+      "recorded_at": "2026-10-03T01:34:31Z",
+      "implementation": "native",
+      "scenario": "flat_small",
+      "workload": "materialization",
+      "method": "flat_page",
+      "runtime": "ruby 4.0.7 (2026-09-15 revision 229531a6cf) +PRISM [x86_64-linux-musl]",
+      "yjit_enabled": false,
+      "zjit_enabled": false,
+      "environment": {
+        "kernel": {
+          "sysname": "Linux",
+          "nodename": "7b41fe157114",
+          "release": "7.0.0-34-generic",
+          "version": "#34~24.04.1-Ubuntu SMP PREEMPT_DYNAMIC Fri Sep  4 15:38:29 UTC 2",
+          "machine": "x86_64"
+        },
+        "cpu_model": "AMD Ryzen 5 5600X 6-Core Processor"
+      },
+      "configuration": {
+        "iterations": 50000,
+        "warmup": 1000,
+        "profile_iterations": 1000,
+        "input_bytes": [
+          3,
+          7
+        ],
+        "output_bytes": 26,
+        "compiler_manifest": {
+          "schema_version": 1,
+          "ruby": "ruby 4.0.7 (2026-09-15 revision 229531a6cf) +PRISM [x86_64-linux-musl]",
+          "prism": "1.8.1",
+          "clang": "Alpine clang version 22.1.3",
+          "llvm": "LLVM version 22.1.3",
+          "source": "/tumbler/experiments/materialization.rb",
+          "source_sha256": "68887ba0165999c5f573c5de52adee36fae18816f6841738b6e0821e264e1ac4",
+          "build_image": "sha256:5f9fcfbd6bc4e38213b772aaf38e3f1b4265e366254f4f70f98f2c9f5fd4b47c",
+          "methods": [
+            "staged_page",
+            "flat_page"
+          ],
+          "integer_fast_paths": [],
+          "string_concat_paths": [
+            {
+              "name": "flat_page",
+              "parts": 5,
+              "kind": "interpolation"
+            }
+          ],
+          "string_literals": 5,
+          "deferred_string_paths": [
+            {
+              "name": "staged_page",
+              "parts": 6,
+              "virtual_constructions": 3,
+              "checked_atoms": 6
+            }
+          ],
+          "conservative_root_slots": {
+            "staged_page": 8,
+            "flat_page": 8
+          },
+          "fast_path_loop_budget": 1024,
+          "limitation": "Separate native entry points; no transparent method replacement or tracing/refinement support"
+        }
+      },
+      "checksum": 1300000,
+      "metrics": {
+        "wall_ns": 8748202,
+        "cpu_ns": 8750053,
+        "gc_time_ns": 1034261,
+        "gc_count": 8,
+        "allocated_objects": 50016,
+        "profiled_string_objects": 1000,
+        "profiled_string_storage_bytes": 80000,
+        "rss_before_bytes": 16056320,
+        "rss_after_bytes": 16248832,
+        "peak_rss_bytes": 16285696,
+        "rss_after_gc_bytes": 16248832
+      },
+      "repeat": 1
+    },
+    {
+      "schema_version": 1,
+      "recorded_at": "2026-10-03T01:34:32Z",
+      "implementation": "native",
+      "scenario": "flat_small",
+      "workload": "materialization",
+      "method": "flat_page",
+      "runtime": "ruby 4.0.7 (2026-09-15 revision 229531a6cf) +PRISM [x86_64-linux-musl]",
+      "yjit_enabled": false,
+      "zjit_enabled": false,
+      "environment": {
+        "kernel": {
+          "sysname": "Linux",
+          "nodename": "008ebda9f010",
+          "release": "7.0.0-34-generic",
+          "version": "#34~24.04.1-Ubuntu SMP PREEMPT_DYNAMIC Fri Sep  4 15:38:29 UTC 2",
+          "machine": "x86_64"
+        },
+        "cpu_model": "AMD Ryzen 5 5600X 6-Core Processor"
+      },
+      "configuration": {
+        "iterations": 50000,
+        "warmup": 1000,
+        "profile_iterations": 1000,
+        "input_bytes": [
+          3,
+          7
+        ],
+        "output_bytes": 26,
+        "compiler_manifest": {
+          "schema_version": 1,
+          "ruby": "ruby 4.0.7 (2026-09-15 revision 229531a6cf) +PRISM [x86_64-linux-musl]",
+          "prism": "1.8.1",
+          "clang": "Alpine clang version 22.1.3",
+          "llvm": "LLVM version 22.1.3",
+          "source": "/tumbler/experiments/materialization.rb",
+          "source_sha256": "68887ba0165999c5f573c5de52adee36fae18816f6841738b6e0821e264e1ac4",
+          "build_image": "sha256:5f9fcfbd6bc4e38213b772aaf38e3f1b4265e366254f4f70f98f2c9f5fd4b47c",
+          "methods": [
+            "staged_page",
+            "flat_page"
+          ],
+          "integer_fast_paths": [],
+          "string_concat_paths": [
+            {
+              "name": "flat_page",
+              "parts": 5,
+              "kind": "interpolation"
+            }
+          ],
+          "string_literals": 5,
+          "deferred_string_paths": [
+            {
+              "name": "staged_page",
+              "parts": 6,
+              "virtual_constructions": 3,
+              "checked_atoms": 6
+            }
+          ],
+          "conservative_root_slots": {
+            "staged_page": 8,
+            "flat_page": 8
+          },
+          "fast_path_loop_budget": 1024,
+          "limitation": "Separate native entry points; no transparent method replacement or tracing/refinement support"
+        }
+      },
+      "checksum": 1300000,
+      "metrics": {
+        "wall_ns": 8892939,
+        "cpu_ns": 8894692,
+        "gc_time_ns": 994081,
+        "gc_count": 8,
+        "allocated_objects": 50016,
+        "profiled_string_objects": 1000,
+        "profiled_string_storage_bytes": 80000,
+        "rss_before_bytes": 16146432,
+        "rss_after_bytes": 16338944,
+        "peak_rss_bytes": 16338944,
+        "rss_after_gc_bytes": 16338944
+      },
+      "repeat": 2
+    },
+    {
+      "schema_version": 1,
+      "recorded_at": "2026-10-03T01:34:32Z",
+      "implementation": "ruby",
+      "scenario": "flat_small",
+      "workload": "materialization",
+      "method": "flat_page",
+      "runtime": "ruby 4.0.7 (2026-09-15 revision 229531a6cf) +PRISM [x86_64-linux-musl]",
+      "yjit_enabled": false,
+      "zjit_enabled": false,
+      "environment": {
+        "kernel": {
+          "sysname": "Linux",
+          "nodename": "85c1300352a7",
+          "release": "7.0.0-34-generic",
+          "version": "#34~24.04.1-Ubuntu SMP PREEMPT_DYNAMIC Fri Sep  4 15:38:29 UTC 2",
+          "machine": "x86_64"
+        },
+        "cpu_model": "AMD Ryzen 5 5600X 6-Core Processor"
+      },
+      "configuration": {
+        "iterations": 50000,
+        "warmup": 1000,
+        "profile_iterations": 1000,
+        "input_bytes": [
+          3,
+          7
+        ],
+        "output_bytes": 26,
+        "compiler_manifest": {
+          "schema_version": 1,
+          "ruby": "ruby 4.0.7 (2026-09-15 revision 229531a6cf) +PRISM [x86_64-linux-musl]",
+          "prism": "1.8.1",
+          "clang": "Alpine clang version 22.1.3",
+          "llvm": "LLVM version 22.1.3",
+          "source": "/tumbler/experiments/materialization.rb",
+          "source_sha256": "68887ba0165999c5f573c5de52adee36fae18816f6841738b6e0821e264e1ac4",
+          "build_image": "sha256:5f9fcfbd6bc4e38213b772aaf38e3f1b4265e366254f4f70f98f2c9f5fd4b47c",
+          "methods": [
+            "staged_page",
+            "flat_page"
+          ],
+          "integer_fast_paths": [],
+          "string_concat_paths": [
+            {
+              "name": "flat_page",
+              "parts": 5,
+              "kind": "interpolation"
+            }
+          ],
+          "string_literals": 5,
+          "deferred_string_paths": [
+            {
+              "name": "staged_page",
+              "parts": 6,
+              "virtual_constructions": 3,
+              "checked_atoms": 6
+            }
+          ],
+          "conservative_root_slots": {
+            "staged_page": 8,
+            "flat_page": 8
+          },
+          "fast_path_loop_budget": 1024,
+          "limitation": "Separate native entry points; no transparent method replacement or tracing/refinement support"
+        }
+      },
+      "checksum": 1300000,
+      "metrics": {
+        "wall_ns": 10514932,
+        "cpu_ns": 10516713,
+        "gc_time_ns": 1015241,
+        "gc_count": 8,
+        "allocated_objects": 50016,
+        "profiled_string_objects": 1000,
+        "profiled_string_storage_bytes": 80000,
+        "rss_before_bytes": 16179200,
+        "rss_after_bytes": 16371712,
+        "peak_rss_bytes": 16371712,
+        "rss_after_gc_bytes": 16371712
+      },
+      "repeat": 2
+    },
+    {
+      "schema_version": 1,
+      "recorded_at": "2026-10-03T01:34:32Z",
+      "implementation": "ruby",
+      "scenario": "flat_small",
+      "workload": "materialization",
+      "method": "flat_page",
+      "runtime": "ruby 4.0.7 (2026-09-15 revision 229531a6cf) +PRISM [x86_64-linux-musl]",
+      "yjit_enabled": false,
+      "zjit_enabled": false,
+      "environment": {
+        "kernel": {
+          "sysname": "Linux",
+          "nodename": "a973e5a841e2",
+          "release": "7.0.0-34-generic",
+          "version": "#34~24.04.1-Ubuntu SMP PREEMPT_DYNAMIC Fri Sep  4 15:38:29 UTC 2",
+          "machine": "x86_64"
+        },
+        "cpu_model": "AMD Ryzen 5 5600X 6-Core Processor"
+      },
+      "configuration": {
+        "iterations": 50000,
+        "warmup": 1000,
+        "profile_iterations": 1000,
+        "input_bytes": [
+          3,
+          7
+        ],
+        "output_bytes": 26,
+        "compiler_manifest": {
+          "schema_version": 1,
+          "ruby": "ruby 4.0.7 (2026-09-15 revision 229531a6cf) +PRISM [x86_64-linux-musl]",
+          "prism": "1.8.1",
+          "clang": "Alpine clang version 22.1.3",
+          "llvm": "LLVM version 22.1.3",
+          "source": "/tumbler/experiments/materialization.rb",
+          "source_sha256": "68887ba0165999c5f573c5de52adee36fae18816f6841738b6e0821e264e1ac4",
+          "build_image": "sha256:5f9fcfbd6bc4e38213b772aaf38e3f1b4265e366254f4f70f98f2c9f5fd4b47c",
+          "methods": [
+            "staged_page",
+            "flat_page"
+          ],
+          "integer_fast_paths": [],
+          "string_concat_paths": [
+            {
+              "name": "flat_page",
+              "parts": 5,
+              "kind": "interpolation"
+            }
+          ],
+          "string_literals": 5,
+          "deferred_string_paths": [
+            {
+              "name": "staged_page",
+              "parts": 6,
+              "virtual_constructions": 3,
+              "checked_atoms": 6
+            }
+          ],
+          "conservative_root_slots": {
+            "staged_page": 8,
+            "flat_page": 8
+          },
+          "fast_path_loop_budget": 1024,
+          "limitation": "Separate native entry points; no transparent method replacement or tracing/refinement support"
+        }
+      },
+      "checksum": 1300000,
+      "metrics": {
+        "wall_ns": 10513062,
+        "cpu_ns": 10514513,
+        "gc_time_ns": 1005691,
+        "gc_count": 8,
+        "allocated_objects": 50016,
+        "profiled_string_objects": 1000,
+        "profiled_string_storage_bytes": 80000,
+        "rss_before_bytes": 15773696,
+        "rss_after_bytes": 15966208,
+        "peak_rss_bytes": 15986688,
+        "rss_after_gc_bytes": 15966208
+      },
+      "repeat": 3
+    },
+    {
+      "schema_version": 1,
+      "recorded_at": "2026-10-03T01:34:32Z",
+      "implementation": "native",
+      "scenario": "flat_small",
+      "workload": "materialization",
+      "method": "flat_page",
+      "runtime": "ruby 4.0.7 (2026-09-15 revision 229531a6cf) +PRISM [x86_64-linux-musl]",
+      "yjit_enabled": false,
+      "zjit_enabled": false,
+      "environment": {
+        "kernel": {
+          "sysname": "Linux",
+          "nodename": "611ebe471057",
+          "release": "7.0.0-34-generic",
+          "version": "#34~24.04.1-Ubuntu SMP PREEMPT_DYNAMIC Fri Sep  4 15:38:29 UTC 2",
+          "machine": "x86_64"
+        },
+        "cpu_model": "AMD Ryzen 5 5600X 6-Core Processor"
+      },
+      "configuration": {
+        "iterations": 50000,
+        "warmup": 1000,
+        "profile_iterations": 1000,
+        "input_bytes": [
+          3,
+          7
+        ],
+        "output_bytes": 26,
+        "compiler_manifest": {
+          "schema_version": 1,
+          "ruby": "ruby 4.0.7 (2026-09-15 revision 229531a6cf) +PRISM [x86_64-linux-musl]",
+          "prism": "1.8.1",
+          "clang": "Alpine clang version 22.1.3",
+          "llvm": "LLVM version 22.1.3",
+          "source": "/tumbler/experiments/materialization.rb",
+          "source_sha256": "68887ba0165999c5f573c5de52adee36fae18816f6841738b6e0821e264e1ac4",
+          "build_image": "sha256:5f9fcfbd6bc4e38213b772aaf38e3f1b4265e366254f4f70f98f2c9f5fd4b47c",
+          "methods": [
+            "staged_page",
+            "flat_page"
+          ],
+          "integer_fast_paths": [],
+          "string_concat_paths": [
+            {
+              "name": "flat_page",
+              "parts": 5,
+              "kind": "interpolation"
+            }
+          ],
+          "string_literals": 5,
+          "deferred_string_paths": [
+            {
+              "name": "staged_page",
+              "parts": 6,
+              "virtual_constructions": 3,
+              "checked_atoms": 6
+            }
+          ],
+          "conservative_root_slots": {
+            "staged_page": 8,
+            "flat_page": 8
+          },
+          "fast_path_loop_budget": 1024,
+          "limitation": "Separate native entry points; no transparent method replacement or tracing/refinement support"
+        }
+      },
+      "checksum": 1300000,
+      "metrics": {
+        "wall_ns": 8829525,
+        "cpu_ns": 8831453,
+        "gc_time_ns": 1034980,
+        "gc_count": 8,
+        "allocated_objects": 50016,
+        "profiled_string_objects": 1000,
+        "profiled_string_storage_bytes": 80000,
+        "rss_before_bytes": 15867904,
+        "rss_after_bytes": 16060416,
+        "peak_rss_bytes": 16060416,
+        "rss_after_gc_bytes": 16060416
+      },
+      "repeat": 3
+    },
+    {
+      "schema_version": 1,
+      "recorded_at": "2026-10-03T01:34:32Z",
+      "implementation": "ruby",
+      "scenario": "flat_medium",
+      "workload": "materialization",
+      "method": "flat_page",
+      "runtime": "ruby 4.0.7 (2026-09-15 revision 229531a6cf) +PRISM [x86_64-linux-musl]",
+      "yjit_enabled": false,
+      "zjit_enabled": false,
+      "environment": {
+        "kernel": {
+          "sysname": "Linux",
+          "nodename": "53d657ac91f3",
+          "release": "7.0.0-34-generic",
+          "version": "#34~24.04.1-Ubuntu SMP PREEMPT_DYNAMIC Fri Sep  4 15:38:29 UTC 2",
+          "machine": "x86_64"
+        },
+        "cpu_model": "AMD Ryzen 5 5600X 6-Core Processor"
+      },
+      "configuration": {
+        "iterations": 50000,
+        "warmup": 1000,
+        "profile_iterations": 1000,
+        "input_bytes": [
+          128,
+          1024
+        ],
+        "output_bytes": 1168,
+        "compiler_manifest": {
+          "schema_version": 1,
+          "ruby": "ruby 4.0.7 (2026-09-15 revision 229531a6cf) +PRISM [x86_64-linux-musl]",
+          "prism": "1.8.1",
+          "clang": "Alpine clang version 22.1.3",
+          "llvm": "LLVM version 22.1.3",
+          "source": "/tumbler/experiments/materialization.rb",
+          "source_sha256": "68887ba0165999c5f573c5de52adee36fae18816f6841738b6e0821e264e1ac4",
+          "build_image": "sha256:5f9fcfbd6bc4e38213b772aaf38e3f1b4265e366254f4f70f98f2c9f5fd4b47c",
+          "methods": [
+            "staged_page",
+            "flat_page"
+          ],
+          "integer_fast_paths": [],
+          "string_concat_paths": [
+            {
+              "name": "flat_page",
+              "parts": 5,
+              "kind": "interpolation"
+            }
+          ],
+          "string_literals": 5,
+          "deferred_string_paths": [
+            {
+              "name": "staged_page",
+              "parts": 6,
+              "virtual_constructions": 3,
+              "checked_atoms": 6
+            }
+          ],
+          "conservative_root_slots": {
+            "staged_page": 8,
+            "flat_page": 8
+          },
+          "fast_path_loop_budget": 1024,
+          "limitation": "Separate native entry points; no transparent method replacement or tracing/refinement support"
+        }
+      },
+      "checksum": 58400000,
+      "metrics": {
+        "wall_ns": 54130149,
+        "cpu_ns": 54129815,
+        "gc_time_ns": 12513922,
+        "gc_count": 9,
+        "allocated_objects": 50016,
+        "profiled_string_objects": 1000,
+        "profiled_string_storage_bytes": 1210000,
+        "rss_before_bytes": 16158720,
+        "rss_after_bytes": 20586496,
+        "peak_rss_bytes": 23101440,
+        "rss_after_gc_bytes": 16162816
+      },
+      "repeat": 1
+    },
+    {
+      "schema_version": 1,
+      "recorded_at": "2026-10-03T01:34:33Z",
+      "implementation": "native",
+      "scenario": "flat_medium",
+      "workload": "materialization",
+      "method": "flat_page",
+      "runtime": "ruby 4.0.7 (2026-09-15 revision 229531a6cf) +PRISM [x86_64-linux-musl]",
+      "yjit_enabled": false,
+      "zjit_enabled": false,
+      "environment": {
+        "kernel": {
+          "sysname": "Linux",
+          "nodename": "7a672d485e7f",
+          "release": "7.0.0-34-generic",
+          "version": "#34~24.04.1-Ubuntu SMP PREEMPT_DYNAMIC Fri Sep  4 15:38:29 UTC 2",
+          "machine": "x86_64"
+        },
+        "cpu_model": "AMD Ryzen 5 5600X 6-Core Processor"
+      },
+      "configuration": {
+        "iterations": 50000,
+        "warmup": 1000,
+        "profile_iterations": 1000,
+        "input_bytes": [
+          128,
+          1024
+        ],
+        "output_bytes": 1168,
+        "compiler_manifest": {
+          "schema_version": 1,
+          "ruby": "ruby 4.0.7 (2026-09-15 revision 229531a6cf) +PRISM [x86_64-linux-musl]",
+          "prism": "1.8.1",
+          "clang": "Alpine clang version 22.1.3",
+          "llvm": "LLVM version 22.1.3",
+          "source": "/tumbler/experiments/materialization.rb",
+          "source_sha256": "68887ba0165999c5f573c5de52adee36fae18816f6841738b6e0821e264e1ac4",
+          "build_image": "sha256:5f9fcfbd6bc4e38213b772aaf38e3f1b4265e366254f4f70f98f2c9f5fd4b47c",
+          "methods": [
+            "staged_page",
+            "flat_page"
+          ],
+          "integer_fast_paths": [],
+          "string_concat_paths": [
+            {
+              "name": "flat_page",
+              "parts": 5,
+              "kind": "interpolation"
+            }
+          ],
+          "string_literals": 5,
+          "deferred_string_paths": [
+            {
+              "name": "staged_page",
+              "parts": 6,
+              "virtual_constructions": 3,
+              "checked_atoms": 6
+            }
+          ],
+          "conservative_root_slots": {
+            "staged_page": 8,
+            "flat_page": 8
+          },
+          "fast_path_loop_budget": 1024,
+          "limitation": "Separate native entry points; no transparent method replacement or tracing/refinement support"
+        }
+      },
+      "checksum": 58400000,
+      "metrics": {
+        "wall_ns": 55467520,
+        "cpu_ns": 55453675,
+        "gc_time_ns": 12734303,
+        "gc_count": 9,
+        "allocated_objects": 50016,
+        "profiled_string_objects": 1000,
+        "profiled_string_storage_bytes": 1209000,
+        "rss_before_bytes": 15998976,
+        "rss_after_bytes": 20426752,
+        "peak_rss_bytes": 22966272,
+        "rss_after_gc_bytes": 16003072
+      },
+      "repeat": 1
+    },
+    {
+      "schema_version": 1,
+      "recorded_at": "2026-10-03T01:34:33Z",
+      "implementation": "native",
+      "scenario": "flat_medium",
+      "workload": "materialization",
+      "method": "flat_page",
+      "runtime": "ruby 4.0.7 (2026-09-15 revision 229531a6cf) +PRISM [x86_64-linux-musl]",
+      "yjit_enabled": false,
+      "zjit_enabled": false,
+      "environment": {
+        "kernel": {
+          "sysname": "Linux",
+          "nodename": "6531374049b7",
+          "release": "7.0.0-34-generic",
+          "version": "#34~24.04.1-Ubuntu SMP PREEMPT_DYNAMIC Fri Sep  4 15:38:29 UTC 2",
+          "machine": "x86_64"
+        },
+        "cpu_model": "AMD Ryzen 5 5600X 6-Core Processor"
+      },
+      "configuration": {
+        "iterations": 50000,
+        "warmup": 1000,
+        "profile_iterations": 1000,
+        "input_bytes": [
+          128,
+          1024
+        ],
+        "output_bytes": 1168,
+        "compiler_manifest": {
+          "schema_version": 1,
+          "ruby": "ruby 4.0.7 (2026-09-15 revision 229531a6cf) +PRISM [x86_64-linux-musl]",
+          "prism": "1.8.1",
+          "clang": "Alpine clang version 22.1.3",
+          "llvm": "LLVM version 22.1.3",
+          "source": "/tumbler/experiments/materialization.rb",
+          "source_sha256": "68887ba0165999c5f573c5de52adee36fae18816f6841738b6e0821e264e1ac4",
+          "build_image": "sha256:5f9fcfbd6bc4e38213b772aaf38e3f1b4265e366254f4f70f98f2c9f5fd4b47c",
+          "methods": [
+            "staged_page",
+            "flat_page"
+          ],
+          "integer_fast_paths": [],
+          "string_concat_paths": [
+            {
+              "name": "flat_page",
+              "parts": 5,
+              "kind": "interpolation"
+            }
+          ],
+          "string_literals": 5,
+          "deferred_string_paths": [
+            {
+              "name": "staged_page",
+              "parts": 6,
+              "virtual_constructions": 3,
+              "checked_atoms": 6
+            }
+          ],
+          "conservative_root_slots": {
+            "staged_page": 8,
+            "flat_page": 8
+          },
+          "fast_path_loop_budget": 1024,
+          "limitation": "Separate native entry points; no transparent method replacement or tracing/refinement support"
+        }
+      },
+      "checksum": 58400000,
+      "metrics": {
+        "wall_ns": 61847935,
+        "cpu_ns": 61828177,
+        "gc_time_ns": 15250425,
+        "gc_count": 9,
+        "allocated_objects": 50016,
+        "profiled_string_objects": 1000,
+        "profiled_string_storage_bytes": 1209000,
+        "rss_before_bytes": 15990784,
+        "rss_after_bytes": 20467712,
+        "peak_rss_bytes": 22908928,
+        "rss_after_gc_bytes": 15994880
+      },
+      "repeat": 2
+    },
+    {
+      "schema_version": 1,
+      "recorded_at": "2026-10-03T01:34:33Z",
+      "implementation": "ruby",
+      "scenario": "flat_medium",
+      "workload": "materialization",
+      "method": "flat_page",
+      "runtime": "ruby 4.0.7 (2026-09-15 revision 229531a6cf) +PRISM [x86_64-linux-musl]",
+      "yjit_enabled": false,
+      "zjit_enabled": false,
+      "environment": {
+        "kernel": {
+          "sysname": "Linux",
+          "nodename": "c5b8c27ddc25",
+          "release": "7.0.0-34-generic",
+          "version": "#34~24.04.1-Ubuntu SMP PREEMPT_DYNAMIC Fri Sep  4 15:38:29 UTC 2",
+          "machine": "x86_64"
+        },
+        "cpu_model": "AMD Ryzen 5 5600X 6-Core Processor"
+      },
+      "configuration": {
+        "iterations": 50000,
+        "warmup": 1000,
+        "profile_iterations": 1000,
+        "input_bytes": [
+          128,
+          1024
+        ],
+        "output_bytes": 1168,
+        "compiler_manifest": {
+          "schema_version": 1,
+          "ruby": "ruby 4.0.7 (2026-09-15 revision 229531a6cf) +PRISM [x86_64-linux-musl]",
+          "prism": "1.8.1",
+          "clang": "Alpine clang version 22.1.3",
+          "llvm": "LLVM version 22.1.3",
+          "source": "/tumbler/experiments/materialization.rb",
+          "source_sha256": "68887ba0165999c5f573c5de52adee36fae18816f6841738b6e0821e264e1ac4",
+          "build_image": "sha256:5f9fcfbd6bc4e38213b772aaf38e3f1b4265e366254f4f70f98f2c9f5fd4b47c",
+          "methods": [
+            "staged_page",
+            "flat_page"
+          ],
+          "integer_fast_paths": [],
+          "string_concat_paths": [
+            {
+              "name": "flat_page",
+              "parts": 5,
+              "kind": "interpolation"
+            }
+          ],
+          "string_literals": 5,
+          "deferred_string_paths": [
+            {
+              "name": "staged_page",
+              "parts": 6,
+              "virtual_constructions": 3,
+              "checked_atoms": 6
+            }
+          ],
+          "conservative_root_slots": {
+            "staged_page": 8,
+            "flat_page": 8
+          },
+          "fast_path_loop_budget": 1024,
+          "limitation": "Separate native entry points; no transparent method replacement or tracing/refinement support"
+        }
+      },
+      "checksum": 58400000,
+      "metrics": {
+        "wall_ns": 55765327,
+        "cpu_ns": 55765405,
+        "gc_time_ns": 13272465,
+        "gc_count": 9,
+        "allocated_objects": 50016,
+        "profiled_string_objects": 1000,
+        "profiled_string_storage_bytes": 1210000,
+        "rss_before_bytes": 16052224,
+        "rss_after_bytes": 20480000,
+        "peak_rss_bytes": 23068672,
+        "rss_after_gc_bytes": 16056320
+      },
+      "repeat": 2
+    },
+    {
+      "schema_version": 1,
+      "recorded_at": "2026-10-03T01:34:33Z",
+      "implementation": "ruby",
+      "scenario": "flat_medium",
+      "workload": "materialization",
+      "method": "flat_page",
+      "runtime": "ruby 4.0.7 (2026-09-15 revision 229531a6cf) +PRISM [x86_64-linux-musl]",
+      "yjit_enabled": false,
+      "zjit_enabled": false,
+      "environment": {
+        "kernel": {
+          "sysname": "Linux",
+          "nodename": "3b9393d66795",
+          "release": "7.0.0-34-generic",
+          "version": "#34~24.04.1-Ubuntu SMP PREEMPT_DYNAMIC Fri Sep  4 15:38:29 UTC 2",
+          "machine": "x86_64"
+        },
+        "cpu_model": "AMD Ryzen 5 5600X 6-Core Processor"
+      },
+      "configuration": {
+        "iterations": 50000,
+        "warmup": 1000,
+        "profile_iterations": 1000,
+        "input_bytes": [
+          128,
+          1024
+        ],
+        "output_bytes": 1168,
+        "compiler_manifest": {
+          "schema_version": 1,
+          "ruby": "ruby 4.0.7 (2026-09-15 revision 229531a6cf) +PRISM [x86_64-linux-musl]",
+          "prism": "1.8.1",
+          "clang": "Alpine clang version 22.1.3",
+          "llvm": "LLVM version 22.1.3",
+          "source": "/tumbler/experiments/materialization.rb",
+          "source_sha256": "68887ba0165999c5f573c5de52adee36fae18816f6841738b6e0821e264e1ac4",
+          "build_image": "sha256:5f9fcfbd6bc4e38213b772aaf38e3f1b4265e366254f4f70f98f2c9f5fd4b47c",
+          "methods": [
+            "staged_page",
+            "flat_page"
+          ],
+          "integer_fast_paths": [],
+          "string_concat_paths": [
+            {
+              "name": "flat_page",
+              "parts": 5,
+              "kind": "interpolation"
+            }
+          ],
+          "string_literals": 5,
+          "deferred_string_paths": [
+            {
+              "name": "staged_page",
+              "parts": 6,
+              "virtual_constructions": 3,
+              "checked_atoms": 6
+            }
+          ],
+          "conservative_root_slots": {
+            "staged_page": 8,
+            "flat_page": 8
+          },
+          "fast_path_loop_budget": 1024,
+          "limitation": "Separate native entry points; no transparent method replacement or tracing/refinement support"
+        }
+      },
+      "checksum": 58400000,
+      "metrics": {
+        "wall_ns": 58909407,
+        "cpu_ns": 58909336,
+        "gc_time_ns": 14088463,
+        "gc_count": 9,
+        "allocated_objects": 50016,
+        "profiled_string_objects": 1000,
+        "profiled_string_storage_bytes": 1210000,
+        "rss_before_bytes": 15876096,
+        "rss_after_bytes": 20279296,
+        "peak_rss_bytes": 22892544,
+        "rss_after_gc_bytes": 15880192
+      },
+      "repeat": 3
+    },
+    {
+      "schema_version": 1,
+      "recorded_at": "2026-10-03T01:34:34Z",
+      "implementation": "native",
+      "scenario": "flat_medium",
+      "workload": "materialization",
+      "method": "flat_page",
+      "runtime": "ruby 4.0.7 (2026-09-15 revision 229531a6cf) +PRISM [x86_64-linux-musl]",
+      "yjit_enabled": false,
+      "zjit_enabled": false,
+      "environment": {
+        "kernel": {
+          "sysname": "Linux",
+          "nodename": "df6444d7d284",
+          "release": "7.0.0-34-generic",
+          "version": "#34~24.04.1-Ubuntu SMP PREEMPT_DYNAMIC Fri Sep  4 15:38:29 UTC 2",
+          "machine": "x86_64"
+        },
+        "cpu_model": "AMD Ryzen 5 5600X 6-Core Processor"
+      },
+      "configuration": {
+        "iterations": 50000,
+        "warmup": 1000,
+        "profile_iterations": 1000,
+        "input_bytes": [
+          128,
+          1024
+        ],
+        "output_bytes": 1168,
+        "compiler_manifest": {
+          "schema_version": 1,
+          "ruby": "ruby 4.0.7 (2026-09-15 revision 229531a6cf) +PRISM [x86_64-linux-musl]",
+          "prism": "1.8.1",
+          "clang": "Alpine clang version 22.1.3",
+          "llvm": "LLVM version 22.1.3",
+          "source": "/tumbler/experiments/materialization.rb",
+          "source_sha256": "68887ba0165999c5f573c5de52adee36fae18816f6841738b6e0821e264e1ac4",
+          "build_image": "sha256:5f9fcfbd6bc4e38213b772aaf38e3f1b4265e366254f4f70f98f2c9f5fd4b47c",
+          "methods": [
+            "staged_page",
+            "flat_page"
+          ],
+          "integer_fast_paths": [],
+          "string_concat_paths": [
+            {
+              "name": "flat_page",
+              "parts": 5,
+              "kind": "interpolation"
+            }
+          ],
+          "string_literals": 5,
+          "deferred_string_paths": [
+            {
+              "name": "staged_page",
+              "parts": 6,
+              "virtual_constructions": 3,
+              "checked_atoms": 6
+            }
+          ],
+          "conservative_root_slots": {
+            "staged_page": 8,
+            "flat_page": 8
+          },
+          "fast_path_loop_budget": 1024,
+          "limitation": "Separate native entry points; no transparent method replacement or tracing/refinement support"
+        }
+      },
+      "checksum": 58400000,
+      "metrics": {
+        "wall_ns": 55728739,
+        "cpu_ns": 55728725,
+        "gc_time_ns": 13147303,
+        "gc_count": 9,
+        "allocated_objects": 50016,
+        "profiled_string_objects": 1000,
+        "profiled_string_storage_bytes": 1209000,
+        "rss_before_bytes": 15937536,
+        "rss_after_bytes": 20389888,
+        "peak_rss_bytes": 22953984,
+        "rss_after_gc_bytes": 15941632
+      },
+      "repeat": 3
+    }
+  ],
+  "medians": {
+    "small/ruby": {
+      "wall_ns": 16253666,
+      "cpu_ns": 16255134,
+      "gc_time_ns": 2275942,
+      "gc_count": 19,
+      "allocated_objects": 150016,
+      "profiled_string_objects": 3000,
+      "profiled_string_storage_bytes": 160000,
+      "rss_before_bytes": 16044032,
+      "rss_after_bytes": 16039936,
+      "peak_rss_bytes": 16265216,
+      "rss_after_gc_bytes": 16039936
+    },
+    "small/native": {
+      "wall_ns": 11557695,
+      "cpu_ns": 11559613,
+      "gc_time_ns": 1092060,
+      "gc_count": 8,
+      "allocated_objects": 50016,
+      "profiled_string_objects": 1000,
+      "profiled_string_storage_bytes": 80000,
+      "rss_before_bytes": 15863808,
+      "rss_after_bytes": 16056320,
+      "peak_rss_bytes": 16056320,
+      "rss_after_gc_bytes": 16056320
+    },
+    "medium/ruby": {
+      "wall_ns": 95705998,
+      "cpu_ns": 95704166,
+      "gc_time_ns": 23161307,
+      "gc_count": 19,
+      "allocated_objects": 150016,
+      "profiled_string_objects": 3000,
+      "profiled_string_storage_bytes": 2602000,
+      "rss_before_bytes": 16220160,
+      "rss_after_bytes": 20275200,
+      "peak_rss_bytes": 22933504,
+      "rss_after_gc_bytes": 16547840
+    },
+    "medium/native": {
+      "wall_ns": 57490253,
+      "cpu_ns": 57481836,
+      "gc_time_ns": 12788624,
+      "gc_count": 9,
+      "allocated_objects": 50016,
+      "profiled_string_objects": 1000,
+      "profiled_string_storage_bytes": 1209000,
+      "rss_before_bytes": 15892480,
+      "rss_after_bytes": 20357120,
+      "peak_rss_bytes": 22917120,
+      "rss_after_gc_bytes": 15896576
+    },
+    "flat_small/ruby": {
+      "wall_ns": 10514932,
+      "cpu_ns": 10516713,
+      "gc_time_ns": 1015241,
+      "gc_count": 8,
+      "allocated_objects": 50016,
+      "profiled_string_objects": 1000,
+      "profiled_string_storage_bytes": 80000,
+      "rss_before_bytes": 16044032,
+      "rss_after_bytes": 16236544,
+      "peak_rss_bytes": 16236544,
+      "rss_after_gc_bytes": 16236544
+    },
+    "flat_small/native": {
+      "wall_ns": 8829525,
+      "cpu_ns": 8831453,
+      "gc_time_ns": 1034261,
+      "gc_count": 8,
+      "allocated_objects": 50016,
+      "profiled_string_objects": 1000,
+      "profiled_string_storage_bytes": 80000,
+      "rss_before_bytes": 16056320,
+      "rss_after_bytes": 16248832,
+      "peak_rss_bytes": 16285696,
+      "rss_after_gc_bytes": 16248832
+    },
+    "flat_medium/ruby": {
+      "wall_ns": 55765327,
+      "cpu_ns": 55765405,
+      "gc_time_ns": 13272465,
+      "gc_count": 9,
+      "allocated_objects": 50016,
+      "profiled_string_objects": 1000,
+      "profiled_string_storage_bytes": 1210000,
+      "rss_before_bytes": 16052224,
+      "rss_after_bytes": 20480000,
+      "peak_rss_bytes": 23068672,
+      "rss_after_gc_bytes": 16056320
+    },
+    "flat_medium/native": {
+      "wall_ns": 55728739,
+      "cpu_ns": 55728725,
+      "gc_time_ns": 13147303,
+      "gc_count": 9,
+      "allocated_objects": 50016,
+      "profiled_string_objects": 1000,
+      "profiled_string_storage_bytes": 1209000,
+      "rss_before_bytes": 15990784,
+      "rss_after_bytes": 20426752,
+      "peak_rss_bytes": 22953984,
+      "rss_after_gc_bytes": 15994880
+    }
+  }
+}
