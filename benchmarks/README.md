@@ -135,3 +135,20 @@ python3 tools/native.py view-layout --output build/view-comparison --jit yjit
 `view-kernels` uses 16,384 calls over 64 KiB windows to avoid drawing SIMD conclusions from tiny timing intervals: 32 samples per JIT setting compare scalar, forced materialization, native, and manual controls. `view-retention` compares actual retained object storage after frames end and GC compacts, using mutable/frozen 8 MiB sources; this metric is not RSS. `view-layout` re-emits identical optimized IR with a backend alignment flag and makes 16 balanced fresh-process comparisons. It is a diagnostic; compiler defaults remain unchanged.
 
 The forced-materialization control creates each window after pure computation using CRuby's substring policy. It does not recreate eager allocation timing. Scalar control disables vectorization and interleaving, while other optimization remains active. A detailed [report](../docs/derived-byte-views.md) separates allocation elimination, SIMD, repeated-scan elimination, code placement, and escape costs. Selected measurements live under `docs/results/`; new runs remain ignored under `benchmarks/results/`.
+
+
+## Inferred signatures and unboxed calls
+
+```sh
+python3 tools/native.py typed-verify --output build/typed-tests
+python3 tools/native.py typed --output build/typed-comparison
+python3 tools/native.py typed --output build/typed-comparison --jit yjit
+python3 tools/native.py typed-kernels --output build/typed-comparison
+python3 tools/native.py typed-kernels --output build/typed-comparison --jit yjit
+```
+
+Both benchmark actions build identical source into generic/typed-noinline/typed-native artifacts. The generic flag disables only the new call pass, leaving local integer fast paths active. The noinline flag prevents callee inlining while other optimization remains active. Manually flattened Ruby/native controls distinguish specialization from the algorithmic advantage of removing source-level helper calls.
+
+The main matrix has four cases, six implementations, six rotating fresh-process repetitions: 144 samples per JIT setting. Chain/branch batches have 1,000,000 calls, while folds have 20,000/4,000 calls with 32/512 iterations. A longer native-only comparison has 200,000 calls at 512 iterations, three implementations, six repetitions, and 18 samples per JIT setting. Each sample warms 1,000 calls; all interfaces use `Method#call` and reused arguments. Timing excludes compilation/container startup/reporting. There is no HTTP or application load.
+
+Reports record checksums, CPU/GC/object counters, process RSS/peak/after-GC, extension bytes, manifests, runtime flags, and environments. All tested kernels already use immediate Ruby values and allocate no heap objects; their timed intervals include 15 fixed instrumentation objects. The [typed-call report](../docs/typed-calls.md) explains the positive loop result, slower tiny callers, code-size increase, and runtime-adapter limits. Selected measurements live under `docs/results/`; reruns remain ignored under `benchmarks/results/`.

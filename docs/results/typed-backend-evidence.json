@@ -1,0 +1,89 @@
+{
+  "source_sha256": "35280e600c85cc3949b0817294b3ba2925cb8d9c66095091e895f56bc1db626a",
+  "controls": [
+    {
+      "mode": "native",
+      "checks": 342,
+      "passed": true
+    },
+    {
+      "mode": "noinline",
+      "checks": 342,
+      "passed": true
+    },
+    {
+      "mode": "generic",
+      "checks": 342,
+      "passed": true
+    }
+  ],
+  "artifacts": {
+    "native": {
+      "artifact_bytes": 37176,
+      "optimized_ir_sha256": "566c9621e5f822d63dbb9ae077c64703aeb8a00cf2cfaf4edb43f9d978bb0784",
+      "typed_definition_count": 4,
+      "typed_definitions": [
+        "define hidden range(i32 0, 2) i32 @tumbler_typed_1_root(ptr readonly captures(none) %arguments, ptr writeonly captures(none) %result, ptr captures(none) %budget) local_unnamed_addr #15 {",
+        "define hidden range(i32 0, 2) i32 @tumbler_typed_5_root(ptr readonly captures(none) %arguments, ptr writeonly captures(none) %result, ptr captures(none) %budget) local_unnamed_addr #15 {",
+        "define hidden range(i32 0, 2) i32 @tumbler_typed_8_root(ptr readonly captures(none) %arguments, ptr writeonly captures(none) %result, ptr captures(none) %budget) local_unnamed_addr #16 {",
+        "define hidden range(i32 0, 2) i32 @tumbler_typed_11_root(ptr readonly captures(none) %arguments, ptr writeonly captures(none) %result, ptr captures(none) %budget) local_unnamed_addr #15 {"
+      ],
+      "typed_call_instruction_count": 1,
+      "typed_variant_call_count": 0,
+      "typed_call_instructions": [
+        "%104 = call i32 @tumbler_typed_5_root(ptr noundef nonnull %4, ptr noundef nonnull %5, ptr noundef nonnull %6) #14"
+      ],
+      "typed_bodies_contain_ruby_dispatch": false,
+      "typed_bodies_contain_boxing": false
+    },
+    "noinline": {
+      "artifact_bytes": 38096,
+      "optimized_ir_sha256": "d75e649031121215751b6f267d81e738c917f6daa5c339061399c4bc80a364be",
+      "typed_definition_count": 10,
+      "typed_definitions": [
+        "define hidden range(i32 0, 2) i32 @tumbler_typed_1_root(ptr readonly captures(none) %arguments, ptr writeonly captures(none) %result, ptr captures(none) %budget) local_unnamed_addr #15 {",
+        "define internal fastcc range(i32 0, 2) i32 @tumbler_typed_1_variant1(i64 %arguments.0.val, ptr nonnull writeonly captures(none) %result) unnamed_addr #17 {",
+        "define hidden range(i32 0, 2) i32 @tumbler_typed_5_root(ptr readonly captures(none) %arguments, ptr writeonly captures(none) %result, ptr captures(none) %budget) local_unnamed_addr #15 {",
+        "define internal fastcc void @tumbler_typed_5_variant1(i64 %arguments.0.val, ptr nonnull writeonly captures(none) initializes((0, 8)) %result) unnamed_addr #17 {",
+        "define internal fastcc range(i32 0, 2) i32 @tumbler_typed_5_variant2(i64 %arguments.0.val, i64 %arguments.8.val, ptr nonnull writeonly captures(none) %result) unnamed_addr #17 {",
+        "define hidden range(i32 0, 2) i32 @tumbler_typed_8_root(ptr readonly captures(none) %arguments, ptr writeonly captures(none) %result, ptr captures(none) %budget) local_unnamed_addr #16 {",
+        "define internal fastcc range(i32 0, 2) i32 @tumbler_typed_8_variant1(i64 %arguments.0.val, i64 %arguments.8.val, ptr nonnull writeonly captures(none) %result) unnamed_addr #17 {",
+        "define hidden range(i32 0, 2) i32 @tumbler_typed_11_root(ptr readonly captures(none) %arguments, ptr writeonly captures(none) %result, ptr captures(none) %budget) local_unnamed_addr #15 {",
+        "define internal fastcc void @tumbler_typed_11_variant1(i64 %arguments.0.val, ptr nonnull writeonly captures(none) initializes((0, 8)) %result) unnamed_addr #17 {",
+        "define internal fastcc void @tumbler_typed_11_variant2(i64 %arguments.0.val, ptr nonnull writeonly captures(none) initializes((0, 8)) %result) unnamed_addr #17 {"
+      ],
+      "typed_call_instruction_count": 15,
+      "typed_variant_call_count": 14,
+      "typed_call_instructions": [
+        "%f16.i = call fastcc i32 @tumbler_typed_1_variant1(i64 %66, ptr %f5.i)",
+        "%f26.i = call fastcc i32 @tumbler_typed_1_variant1(i64 %f19.i, ptr %f7.i)",
+        "%104 = call i32 @tumbler_typed_5_root(ptr noundef nonnull %4, ptr noundef nonnull %5, ptr noundef nonnull %6) #14",
+        "%f31.peel.i = call fastcc i32 @tumbler_typed_8_variant1(i64 %.sroa.0.0.vec.extract, i64 17, ptr %f6.i)",
+        "%f31.i = call fastcc i32 @tumbler_typed_8_variant1(i64 %f3.011.i, i64 17, ptr %f6.i)",
+        "call fastcc void @tumbler_typed_11_variant1(i64 %69, ptr %f6.i)",
+        "call fastcc void @tumbler_typed_11_variant2(i64 %f14.lobit.i, ptr %f8.i)",
+        "%f16 = call fastcc i32 @tumbler_typed_1_variant1(i64 %f9, ptr %f5)",
+        "%f26 = call fastcc i32 @tumbler_typed_1_variant1(i64 %f19, ptr %f7)",
+        "call fastcc void @tumbler_typed_5_variant1(i64 %f7, ptr %f5)",
+        "%f25 = call fastcc i32 @tumbler_typed_5_variant2(i64 %f17, i64 %f7, ptr %f3)",
+        "%f31.peel = call fastcc i32 @tumbler_typed_8_variant1(i64 %f3.011.peel, i64 17, ptr %f6)",
+        "%f31 = call fastcc i32 @tumbler_typed_8_variant1(i64 %f3.011, i64 17, ptr %f6)",
+        "call fastcc void @tumbler_typed_11_variant1(i64 %f14, ptr %f6)",
+        "call fastcc void @tumbler_typed_11_variant2(i64 %f14.lobit, ptr %f8)"
+      ],
+      "typed_bodies_contain_ruby_dispatch": false,
+      "typed_bodies_contain_boxing": false
+    },
+    "generic": {
+      "artifact_bytes": 30152,
+      "optimized_ir_sha256": "bde77a73c85990843530409fdc7bb976cde0c7e23ef0a3d60f0115140ed8bd90",
+      "typed_definition_count": 0,
+      "typed_definitions": [],
+      "typed_call_instruction_count": 0,
+      "typed_variant_call_count": 0,
+      "typed_call_instructions": [],
+      "typed_bodies_contain_ruby_dispatch": false,
+      "typed_bodies_contain_boxing": false
+    }
+  }
+}

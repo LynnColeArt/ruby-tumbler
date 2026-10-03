@@ -4,12 +4,15 @@ An experimental ahead-of-time Ruby application compiler, aimed at running existi
 
 The proposed output is a native executable containing application code, its required runtime and resources, and an embedded HTTP server. Ruby remains Ruby: no new type annotations, ownership syntax, or silent changes to language behavior.
 
-**Current status:** the bounded Ruby/Prism compiler produces Ruby-aware IR, LLVM IR, and native CRuby extensions. Derived byte views now eliminate intermediate slice Strings, recognize bounded checksum loops, and prove a 32-bit accumulator safe enough for SIMD. The longer checksum kernel is 3.90–3.96x faster than the same compiled loop with vectorization disabled, with no Ruby allocations in its selected region. Escaping String cases did not improve; a backend layout experiment helped one method and hurt another. This milestone passes 23,502 checks. See the [derived-view report](docs/derived-byte-views.md) for controls and limits.
+**Current status:** the bounded Ruby/Prism compiler produces native CRuby extensions. Inferred primitive signatures now propagate across guarded calls, keeping Integer/boolean/nil values unboxed between methods. The loop fixture is 3.47x faster than its original Ruby with YJIT; a longer native comparison shows 1.43–1.44x from callee inlining and performance close to manually flattened native code. Tiny callers remain slower than Ruby/YJIT, allocation counts do not improve, and the extension grows about 23% in this unit. This milestone passes 22,697 checks. See the [typed-call report](docs/typed-calls.md).
+
+[Derived byte views](docs/derived-byte-views.md) eliminate intermediate slice Strings and prove a narrow checksum accumulator safe enough for SIMD. The longer checksum kernel is 3.90–3.96x faster than the scalar compiled control, with no Ruby allocations in its selected region. Escaping String cases did not improve.
 
 Earlier [guarded call fusion](docs/call-fusion.md) shares virtual String facts across methods and materializes nested response graphs at the boundary. It improves the generic compiled caller by 1.35–1.47x with YJIT; complete requests remain close to the earlier native fixture, and the manual Ruby control remains faster. That method adapter is pinned to a tested Linux CRuby library. Derived byte views use public C APIs. There is no Rails compiler or application executable yet.
 
 ## Start here
 
+- [Inferred signatures and unboxed calls](docs/typed-calls.md): specialize primitive callees, propagate return types, preserve guards/fallback, and measure CPU/code-size tradeoffs.
 - [Derived byte views](docs/derived-byte-views.md): allocation-free byte windows, whole-loop range proofs, SIMD, shared reductions, and backend layout/retention controls.
 - [Architecture](docs/architecture.md): compilation boundaries, dynamic Ruby, memory, and deployment.
 - [Crystal study](docs/crystal-study.md): useful implementation ideas and compatibility differences.
@@ -92,6 +95,16 @@ python3 tools/native.py view-layout --output build/view-comparison --jit yjit
 ```
 
 The first two benchmark actions build generic, scalar, forced-materialization, and native artifacts automatically. Retention uses that matrix; the layout action changes only backend emission of the native optimized IR.
+
+Verify and measure inferred primitive signatures across calls:
+
+```sh
+python3 tools/native.py typed-verify --output build/typed-tests
+python3 tools/native.py typed --output build/typed-comparison --jit yjit
+python3 tools/native.py typed-kernels --output build/typed-comparison --jit yjit
+```
+
+The benchmark actions automatically build generic, typed noinline, and typed native artifacts, and compare against manually flattened controls.
 
 Run the baseline with a local Ruby installation:
 

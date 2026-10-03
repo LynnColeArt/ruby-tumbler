@@ -16,12 +16,12 @@ RACK_IMAGE = "tumbler-rack-dev:local"
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("action", choices=("image", "rack-image", "compile", "verify", "calls-verify", "views-verify", "view-retention", "calls-build", "rack-calls-verify", "rack-verify", "benchmark", "strings", "rendering", "materialization", "bytesize", "request", "request-fusion", "views", "view-kernels", "view-layout", "literal-guards", "materialization-check"))
+    parser.add_argument("action", choices=("image", "rack-image", "compile", "verify", "calls-verify", "views-verify", "typed-verify", "view-retention", "calls-build", "rack-calls-verify", "rack-verify", "benchmark", "strings", "rendering", "materialization", "bytesize", "request", "request-fusion", "views", "view-kernels", "view-layout", "typed", "typed-kernels", "literal-guards", "materialization-check"))
     parser.add_argument("--source", default="examples/arithmetic.rb", help="source within project")
     parser.add_argument("--output", default="build/native", help="output directory within project")
     parser.add_argument("--jit", choices=("off", "yjit", "zjit"), default="off", help="benchmark runtime JIT")
     args = parser.parse_args()
-    if args.jit != "off" and args.action not in ("benchmark", "strings", "rendering", "materialization", "bytesize", "request", "request-fusion", "views", "view-kernels", "view-layout", "literal-guards"):
+    if args.jit != "off" and args.action not in ("benchmark", "strings", "rendering", "materialization", "bytesize", "request", "request-fusion", "views", "view-kernels", "view-layout", "typed", "typed-kernels", "literal-guards"):
         parser.error("--jit applies only to benchmarks")
     if args.action in ("image", "rack-image"):
         filename, image = ("Dockerfile.native", IMAGE) if args.action == "image" else ("Dockerfile.rack", RACK_IMAGE)
@@ -39,6 +39,8 @@ def main():
         command = ["ruby", "compiler/tumbler.rb", source, output]
     elif args.action == "verify":
         command = ["ruby", "tests/native/verify.rb"]
+    elif args.action == 'typed-verify':
+        command = ['ruby', 'tests/typed/verify.rb', output]
     elif args.action == 'views-verify':
         command = ['ruby', 'tests/views/verify.rb', output]
     elif args.action == 'calls-verify':
@@ -81,10 +83,16 @@ def main():
         path.write_text(json.dumps(report, indent=2) + '\n')
         print(json.dumps(report, indent=2))
         return
-    if args.action not in ("strings", "rendering", "materialization", "bytesize", "request", "request-fusion", "views", "view-kernels", "view-layout", "literal-guards"):
+    if args.action not in ("strings", "rendering", "materialization", "bytesize", "request", "request-fusion", "views", "view-kernels", "view-layout", "typed", "typed-kernels", "literal-guards"):
         subprocess.run([*container, *command], check=True)
         return
     flags = [] if args.jit == "off" else [f"--{args.jit}"]
+    if args.action in ('typed', 'typed-kernels'):
+        for mode in ('native', 'noinline', 'generic'):
+            options = ['--env', f'TUMBLER_DISABLE_TYPED_CALLS={int(mode == "generic")}',
+                       '--env', f'TUMBLER_TYPED_NOINLINE={int(mode == "noinline")}']
+            subprocess.run([*container[:-1], *options, container[-1], 'ruby', 'compiler/tumbler.rb',
+                            'experiments/typed_calls.rb', f'{output}/{mode}'], check=True)
     if args.action == 'view-layout':
         subprocess.run([*container, 'ruby', 'experiments/view_layout.rb', output], check=True)
     if args.action in ('views', 'view-kernels'):
@@ -116,24 +124,28 @@ def main():
         "views": ("length_small", "length_backing", "sum_small", "sum_medium", "sum_large", "repeated_medium", "escape_backing", "escape_large"),
         "view-kernels": ("kernel_large", "kernel_repeated"),
         "view-layout": ("kernel_large", "kernel_repeated"),
+        "typed": ("chain", "branch", "fold_small", "fold_medium"),
+        "typed-kernels": ("kernel_medium",),
         "literal-guards": ("length", "cost"),
     }[args.action]
-    implementations = (("native", "aligned") if args.action == "view-layout" else
+    implementations = (("noinline", "native", "flat_native") if args.action == "typed-kernels" else
+                       ("ruby", "generic", "noinline", "native", "flat_ruby", "flat_native") if args.action == "typed" else
+                       ("native", "aligned") if args.action == "view-layout" else
                        ("ruby", "generic", "scalar", "materialized", "native", "manual") if args.action == 'views' else
                        ("scalar", "materialized", "native", "manual") if args.action == 'view-kernels' else
                        ("ruby", "native", "manual", "ruby_graph", "native_generic_graph", "native_graph") if args.action == 'request-fusion' else
                        ("ruby", "native", "manual") if args.action == "request" else
                        ("cached", "dynamic") if args.action == "literal-guards" else ("ruby", "native"))
     for scenario in scenarios:
-        repeats = 4 if args.action == 'view-layout' else len(implementations) if args.action in ('request-fusion', 'views', 'view-kernels') else 3
+        repeats = 6 if args.action == 'typed-kernels' else 4 if args.action == 'view-layout' else len(implementations) if args.action in ('request-fusion', 'views', 'view-kernels', 'typed') else 3
         for repeat in range(repeats):
-            if args.action in ('request', 'request-fusion', 'views', 'view-kernels', 'view-layout'):
+            if args.action in ('request', 'request-fusion', 'views', 'view-kernels', 'view-layout', 'typed', 'typed-kernels'):
                 position = repeat % len(implementations)
                 order = implementations[position:] + implementations[:position]
             else:
                 order = implementations if repeat % 2 == 0 else tuple(reversed(implementations))
             for implementation in order:
-                result = subprocess.run([*container, "ruby", *flags, f"benchmarks/{'views' if args.action in ('view-kernels', 'view-layout') else args.action}.rb",
+                result = subprocess.run([*container, "ruby", *flags, f"benchmarks/{'views' if args.action in ('view-kernels', 'view-layout') else 'typed' if args.action == 'typed-kernels' else args.action}.rb",
                                          output, implementation, scenario],
                                         capture_output=True, text=True, check=True, timeout=120)
                 sample = json.loads(result.stdout)
@@ -154,7 +166,7 @@ def main():
     report_path.write_text(json.dumps({
         "schema_version": 1,
         "configuration": {"fresh_process_per_sample": True,
-                          "order": "rotating" if args.action in ('request', 'request-fusion', 'views', 'view-kernels', 'view-layout') else "alternating",
+                          "order": "rotating" if args.action in ('request', 'request-fusion', 'views', 'view-kernels', 'view-layout', 'typed', 'typed-kernels') else "alternating",
                           "jit": args.jit, "container_memory_limit_bytes": 1024**3,
                           "pids_limit": 128, "network": "none", "image": image_id},
         "samples": samples, "medians": medians,

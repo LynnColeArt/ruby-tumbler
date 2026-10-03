@@ -9,10 +9,10 @@ module Tumbler
     LOOP_BUDGET = 1024
     attr_reader :mask
 
-    def initialize(method, index)
+    def initialize(method, index, parameter_types: nil)
       @method = Marshal.load(Marshal.dump(method))
       @index, @mask = index, 0
-      @types = @method[:parameters].to_h { |name| [name, :integer] }
+      @types = @method[:parameters].zip(parameter_types || Array.new(@method[:parameters].length, :integer)).to_h
       @serial, @lines = 0, []
       begin
         analyze(@method[:body], @types.dup)
@@ -196,19 +196,27 @@ module Tumbler
       end
     end
 
-    def compile
-      return "" unless eligible?
+    def prepare_locals(shared_budget: false)
       block("entry")
       @locals = @types.to_h { |name, _type| [name, temp] }
       @results = {}
       find_branches(@method[:body])
-      (@locals.values + @results.values + ["%budget"]).each { |pointer| emit "#{pointer} = alloca i64, align 8" }
-      store("%budget", LOOP_BUDGET.to_s)
+      (@locals.values + @results.values + (shared_budget ? [] : ["%budget"])).each { |pointer| emit "#{pointer} = alloca i64, align 8" }
+      store("%budget", LOOP_BUDGET.to_s) unless shared_budget
       @method[:parameters].each_with_index do |name, index|
         pointer = temp
         emit "#{pointer} = getelementptr i64, ptr %arguments, i64 #{index}"
         store(@locals.fetch(name), load(pointer))
       end
+    end
+
+    def result_type
+      @method[:body][:native_type]
+    end
+
+    def compile
+      return "" unless eligible?
+      prepare_locals
       result = expression(@method[:body])
       kind = { integer: 0, nil: 1, boolean: 2 }.fetch(@method[:body][:native_type])
       boxed = temp
