@@ -1,0 +1,3108 @@
+{
+  "schema_version": 1,
+  "configuration": {
+    "fresh_process_per_sample": true,
+    "order": "rotating",
+    "jit": "yjit",
+    "container_memory_limit_bytes": 1073741824,
+    "pids_limit": 128,
+    "network": "none",
+    "image": "sha256:5f9fcfbd6bc4e38213b772aaf38e3f1b4265e366254f4f70f98f2c9f5fd4b47c"
+  },
+  "samples": [
+    {
+      "schema_version": 1,
+      "recorded_at": "2026-10-03T10:23:11Z",
+      "implementation": "native",
+      "scenario": "kernel_large",
+      "method": "window_sum",
+      "workload": "derived_byte_views",
+      "runtime": "ruby 4.0.7 (2026-09-15 revision 229531a6cf) +YJIT +PRISM [x86_64-linux-musl]",
+      "yjit_enabled": true,
+      "zjit_enabled": false,
+      "environment": {
+        "kernel": {
+          "sysname": "Linux",
+          "nodename": "6f8e49312112",
+          "release": "7.0.0-34-generic",
+          "version": "#34~24.04.1-Ubuntu SMP PREEMPT_DYNAMIC Fri Sep  4 15:38:29 UTC 2",
+          "machine": "x86_64"
+        },
+        "cpu_model": "AMD Ryzen 5 5600X 6-Core Processor"
+      },
+      "configuration": {
+        "iterations": 16384,
+        "warmup": 100,
+        "profile_iterations": 1000,
+        "input_bytes": 131072,
+        "view_offset": 16,
+        "view_bytes": 65536,
+        "expected_result": 8355840,
+        "concurrency": 1,
+        "reused_inputs": true,
+        "transport": "kernel_call",
+        "compiler_manifest": {
+          "schema_version": 1,
+          "ruby": "ruby 4.0.7 (2026-09-15 revision 229531a6cf) +PRISM [x86_64-linux-musl]",
+          "prism": "1.8.1",
+          "clang": "Alpine clang version 22.1.3",
+          "llvm": "LLVM version 22.1.3",
+          "source": "/tumbler/experiments/byte_views.rb",
+          "source_sha256": "713c741d7324c7c83b150e8e6942bb14e5846338086c43f30a1c2c700098a21c",
+          "build_image": "sha256:5f9fcfbd6bc4e38213b772aaf38e3f1b4265e366254f4f70f98f2c9f5fd4b47c",
+          "methods": [
+            "window_length",
+            "window_sum",
+            "window_nested_length",
+            "window_alias",
+            "window_copy",
+            "window_repeated_sum"
+          ],
+          "integer_fast_paths": [],
+          "string_concat_paths": [],
+          "string_literals": 0,
+          "literal_metadata_cache": true,
+          "native_lookup_bridge": {
+            "available": false,
+            "reason": "no fused methods"
+          },
+          "byte_view_paths": [
+            {
+              "name": "window_length",
+              "views": 1,
+              "scalar_nodes": 3,
+              "string_dependencies": [
+                "byteslice",
+                "bytesize"
+              ],
+              "integer_mask": 0,
+              "original_scans": 0,
+              "distinct_scans": 0,
+              "max_scan_bytes": 65536,
+              "result_type": "Number",
+              "forced_materialization": false,
+              "vectorization_enabled": true
+            },
+            {
+              "name": "window_sum",
+              "views": 1,
+              "scalar_nodes": 6,
+              "string_dependencies": [
+                "byteslice",
+                "bytesize",
+                "getbyte"
+              ],
+              "integer_mask": 9,
+              "original_scans": 1,
+              "distinct_scans": 1,
+              "max_scan_bytes": 65536,
+              "result_type": "Number",
+              "forced_materialization": false,
+              "vectorization_enabled": true
+            },
+            {
+              "name": "window_nested_length",
+              "views": 2,
+              "scalar_nodes": 5,
+              "string_dependencies": [
+                "byteslice",
+                "bytesize"
+              ],
+              "integer_mask": 0,
+              "original_scans": 0,
+              "distinct_scans": 0,
+              "max_scan_bytes": 65536,
+              "result_type": "Number",
+              "forced_materialization": false,
+              "vectorization_enabled": true
+            },
+            {
+              "name": "window_alias",
+              "views": 1,
+              "scalar_nodes": 3,
+              "string_dependencies": [
+                "byteslice",
+                "bytesize"
+              ],
+              "integer_mask": 0,
+              "original_scans": 0,
+              "distinct_scans": 0,
+              "max_scan_bytes": 65536,
+              "result_type": "Aggregate",
+              "forced_materialization": false,
+              "vectorization_enabled": true
+            },
+            {
+              "name": "window_copy",
+              "views": 1,
+              "scalar_nodes": 2,
+              "string_dependencies": [
+                "byteslice"
+              ],
+              "integer_mask": 0,
+              "original_scans": 0,
+              "distinct_scans": 0,
+              "max_scan_bytes": 65536,
+              "result_type": "Window",
+              "forced_materialization": false,
+              "vectorization_enabled": true
+            },
+            {
+              "name": "window_repeated_sum",
+              "views": 1,
+              "scalar_nodes": 8,
+              "string_dependencies": [
+                "byteslice",
+                "bytesize",
+                "getbyte"
+              ],
+              "integer_mask": 9,
+              "original_scans": 2,
+              "distinct_scans": 1,
+              "max_scan_bytes": 65536,
+              "result_type": "Number",
+              "forced_materialization": false,
+              "vectorization_enabled": true
+            }
+          ],
+          "call_fusion_paths": [],
+          "scalar_string_paths": [],
+          "deferred_string_paths": [],
+          "conservative_root_slots": {
+            "window_length": 8,
+            "window_sum": 11,
+            "window_nested_length": 9,
+            "window_alias": 10,
+            "window_copy": 8,
+            "window_repeated_sum": 12
+          },
+          "fast_path_loop_budget": 1024,
+          "limitation": "Separate native entry points; no transparent method replacement or tracing/refinement support"
+        }
+      },
+      "checksum": 136902082560,
+      "metrics": {
+        "wall_ns": 63238313,
+        "cpu_ns": 63242467,
+        "gc_time_ns": 0,
+        "gc_count": 0,
+        "allocated_objects": 15,
+        "profiled_string_objects": 0,
+        "profiled_string_storage_bytes": 0,
+        "rss_before_bytes": 16814080,
+        "rss_after_bytes": 16814080,
+        "peak_rss_bytes": 16936960,
+        "rss_after_gc_bytes": 16801792
+      },
+      "repeat": 1
+    },
+    {
+      "schema_version": 1,
+      "recorded_at": "2026-10-03T10:23:12Z",
+      "implementation": "aligned",
+      "scenario": "kernel_large",
+      "method": "window_sum",
+      "workload": "derived_byte_views",
+      "runtime": "ruby 4.0.7 (2026-09-15 revision 229531a6cf) +YJIT +PRISM [x86_64-linux-musl]",
+      "yjit_enabled": true,
+      "zjit_enabled": false,
+      "environment": {
+        "kernel": {
+          "sysname": "Linux",
+          "nodename": "2a311cc01993",
+          "release": "7.0.0-34-generic",
+          "version": "#34~24.04.1-Ubuntu SMP PREEMPT_DYNAMIC Fri Sep  4 15:38:29 UTC 2",
+          "machine": "x86_64"
+        },
+        "cpu_model": "AMD Ryzen 5 5600X 6-Core Processor"
+      },
+      "configuration": {
+        "iterations": 16384,
+        "warmup": 100,
+        "profile_iterations": 1000,
+        "input_bytes": 131072,
+        "view_offset": 16,
+        "view_bytes": 65536,
+        "expected_result": 8355840,
+        "concurrency": 1,
+        "reused_inputs": true,
+        "transport": "kernel_call",
+        "compiler_manifest": {
+          "schema_version": 1,
+          "ruby": "ruby 4.0.7 (2026-09-15 revision 229531a6cf) +PRISM [x86_64-linux-musl]",
+          "prism": "1.8.1",
+          "clang": "Alpine clang version 22.1.3",
+          "llvm": "LLVM version 22.1.3",
+          "source": "/tumbler/experiments/byte_views.rb",
+          "source_sha256": "713c741d7324c7c83b150e8e6942bb14e5846338086c43f30a1c2c700098a21c",
+          "build_image": "sha256:5f9fcfbd6bc4e38213b772aaf38e3f1b4265e366254f4f70f98f2c9f5fd4b47c",
+          "methods": [
+            "window_length",
+            "window_sum",
+            "window_nested_length",
+            "window_alias",
+            "window_copy",
+            "window_repeated_sum"
+          ],
+          "integer_fast_paths": [],
+          "string_concat_paths": [],
+          "string_literals": 0,
+          "literal_metadata_cache": true,
+          "native_lookup_bridge": {
+            "available": false,
+            "reason": "no fused methods"
+          },
+          "byte_view_paths": [
+            {
+              "name": "window_length",
+              "views": 1,
+              "scalar_nodes": 3,
+              "string_dependencies": [
+                "byteslice",
+                "bytesize"
+              ],
+              "integer_mask": 0,
+              "original_scans": 0,
+              "distinct_scans": 0,
+              "max_scan_bytes": 65536,
+              "result_type": "Number",
+              "forced_materialization": false,
+              "vectorization_enabled": true
+            },
+            {
+              "name": "window_sum",
+              "views": 1,
+              "scalar_nodes": 6,
+              "string_dependencies": [
+                "byteslice",
+                "bytesize",
+                "getbyte"
+              ],
+              "integer_mask": 9,
+              "original_scans": 1,
+              "distinct_scans": 1,
+              "max_scan_bytes": 65536,
+              "result_type": "Number",
+              "forced_materialization": false,
+              "vectorization_enabled": true
+            },
+            {
+              "name": "window_nested_length",
+              "views": 2,
+              "scalar_nodes": 5,
+              "string_dependencies": [
+                "byteslice",
+                "bytesize"
+              ],
+              "integer_mask": 0,
+              "original_scans": 0,
+              "distinct_scans": 0,
+              "max_scan_bytes": 65536,
+              "result_type": "Number",
+              "forced_materialization": false,
+              "vectorization_enabled": true
+            },
+            {
+              "name": "window_alias",
+              "views": 1,
+              "scalar_nodes": 3,
+              "string_dependencies": [
+                "byteslice",
+                "bytesize"
+              ],
+              "integer_mask": 0,
+              "original_scans": 0,
+              "distinct_scans": 0,
+              "max_scan_bytes": 65536,
+              "result_type": "Aggregate",
+              "forced_materialization": false,
+              "vectorization_enabled": true
+            },
+            {
+              "name": "window_copy",
+              "views": 1,
+              "scalar_nodes": 2,
+              "string_dependencies": [
+                "byteslice"
+              ],
+              "integer_mask": 0,
+              "original_scans": 0,
+              "distinct_scans": 0,
+              "max_scan_bytes": 65536,
+              "result_type": "Window",
+              "forced_materialization": false,
+              "vectorization_enabled": true
+            },
+            {
+              "name": "window_repeated_sum",
+              "views": 1,
+              "scalar_nodes": 8,
+              "string_dependencies": [
+                "byteslice",
+                "bytesize",
+                "getbyte"
+              ],
+              "integer_mask": 9,
+              "original_scans": 2,
+              "distinct_scans": 1,
+              "max_scan_bytes": 65536,
+              "result_type": "Number",
+              "forced_materialization": false,
+              "vectorization_enabled": true
+            }
+          ],
+          "call_fusion_paths": [],
+          "scalar_string_paths": [],
+          "deferred_string_paths": [],
+          "conservative_root_slots": {
+            "window_length": 8,
+            "window_sum": 11,
+            "window_nested_length": 9,
+            "window_alias": 10,
+            "window_copy": 8,
+            "window_repeated_sum": 12
+          },
+          "fast_path_loop_budget": 1024,
+          "limitation": "Separate native entry points; no transparent method replacement or tracing/refinement support",
+          "native_backend_flags": [
+            "-O3",
+            "-fPIC",
+            "-falign-loops=32",
+            "-fuse-ld=lld",
+            "-shared"
+          ],
+          "optimized_ir_sha256": "afeb2d444de72b8b0227d69617672624cd0a903d86f875b501dc1f51df2e45f9"
+        }
+      },
+      "checksum": 136902082560,
+      "metrics": {
+        "wall_ns": 120781968,
+        "cpu_ns": 120774812,
+        "gc_time_ns": 0,
+        "gc_count": 0,
+        "allocated_objects": 15,
+        "profiled_string_objects": 0,
+        "profiled_string_storage_bytes": 0,
+        "rss_before_bytes": 16711680,
+        "rss_after_bytes": 16711680,
+        "peak_rss_bytes": 17006592,
+        "rss_after_gc_bytes": 16699392
+      },
+      "repeat": 1
+    },
+    {
+      "schema_version": 1,
+      "recorded_at": "2026-10-03T10:23:12Z",
+      "implementation": "aligned",
+      "scenario": "kernel_large",
+      "method": "window_sum",
+      "workload": "derived_byte_views",
+      "runtime": "ruby 4.0.7 (2026-09-15 revision 229531a6cf) +YJIT +PRISM [x86_64-linux-musl]",
+      "yjit_enabled": true,
+      "zjit_enabled": false,
+      "environment": {
+        "kernel": {
+          "sysname": "Linux",
+          "nodename": "c770b84a9fe0",
+          "release": "7.0.0-34-generic",
+          "version": "#34~24.04.1-Ubuntu SMP PREEMPT_DYNAMIC Fri Sep  4 15:38:29 UTC 2",
+          "machine": "x86_64"
+        },
+        "cpu_model": "AMD Ryzen 5 5600X 6-Core Processor"
+      },
+      "configuration": {
+        "iterations": 16384,
+        "warmup": 100,
+        "profile_iterations": 1000,
+        "input_bytes": 131072,
+        "view_offset": 16,
+        "view_bytes": 65536,
+        "expected_result": 8355840,
+        "concurrency": 1,
+        "reused_inputs": true,
+        "transport": "kernel_call",
+        "compiler_manifest": {
+          "schema_version": 1,
+          "ruby": "ruby 4.0.7 (2026-09-15 revision 229531a6cf) +PRISM [x86_64-linux-musl]",
+          "prism": "1.8.1",
+          "clang": "Alpine clang version 22.1.3",
+          "llvm": "LLVM version 22.1.3",
+          "source": "/tumbler/experiments/byte_views.rb",
+          "source_sha256": "713c741d7324c7c83b150e8e6942bb14e5846338086c43f30a1c2c700098a21c",
+          "build_image": "sha256:5f9fcfbd6bc4e38213b772aaf38e3f1b4265e366254f4f70f98f2c9f5fd4b47c",
+          "methods": [
+            "window_length",
+            "window_sum",
+            "window_nested_length",
+            "window_alias",
+            "window_copy",
+            "window_repeated_sum"
+          ],
+          "integer_fast_paths": [],
+          "string_concat_paths": [],
+          "string_literals": 0,
+          "literal_metadata_cache": true,
+          "native_lookup_bridge": {
+            "available": false,
+            "reason": "no fused methods"
+          },
+          "byte_view_paths": [
+            {
+              "name": "window_length",
+              "views": 1,
+              "scalar_nodes": 3,
+              "string_dependencies": [
+                "byteslice",
+                "bytesize"
+              ],
+              "integer_mask": 0,
+              "original_scans": 0,
+              "distinct_scans": 0,
+              "max_scan_bytes": 65536,
+              "result_type": "Number",
+              "forced_materialization": false,
+              "vectorization_enabled": true
+            },
+            {
+              "name": "window_sum",
+              "views": 1,
+              "scalar_nodes": 6,
+              "string_dependencies": [
+                "byteslice",
+                "bytesize",
+                "getbyte"
+              ],
+              "integer_mask": 9,
+              "original_scans": 1,
+              "distinct_scans": 1,
+              "max_scan_bytes": 65536,
+              "result_type": "Number",
+              "forced_materialization": false,
+              "vectorization_enabled": true
+            },
+            {
+              "name": "window_nested_length",
+              "views": 2,
+              "scalar_nodes": 5,
+              "string_dependencies": [
+                "byteslice",
+                "bytesize"
+              ],
+              "integer_mask": 0,
+              "original_scans": 0,
+              "distinct_scans": 0,
+              "max_scan_bytes": 65536,
+              "result_type": "Number",
+              "forced_materialization": false,
+              "vectorization_enabled": true
+            },
+            {
+              "name": "window_alias",
+              "views": 1,
+              "scalar_nodes": 3,
+              "string_dependencies": [
+                "byteslice",
+                "bytesize"
+              ],
+              "integer_mask": 0,
+              "original_scans": 0,
+              "distinct_scans": 0,
+              "max_scan_bytes": 65536,
+              "result_type": "Aggregate",
+              "forced_materialization": false,
+              "vectorization_enabled": true
+            },
+            {
+              "name": "window_copy",
+              "views": 1,
+              "scalar_nodes": 2,
+              "string_dependencies": [
+                "byteslice"
+              ],
+              "integer_mask": 0,
+              "original_scans": 0,
+              "distinct_scans": 0,
+              "max_scan_bytes": 65536,
+              "result_type": "Window",
+              "forced_materialization": false,
+              "vectorization_enabled": true
+            },
+            {
+              "name": "window_repeated_sum",
+              "views": 1,
+              "scalar_nodes": 8,
+              "string_dependencies": [
+                "byteslice",
+                "bytesize",
+                "getbyte"
+              ],
+              "integer_mask": 9,
+              "original_scans": 2,
+              "distinct_scans": 1,
+              "max_scan_bytes": 65536,
+              "result_type": "Number",
+              "forced_materialization": false,
+              "vectorization_enabled": true
+            }
+          ],
+          "call_fusion_paths": [],
+          "scalar_string_paths": [],
+          "deferred_string_paths": [],
+          "conservative_root_slots": {
+            "window_length": 8,
+            "window_sum": 11,
+            "window_nested_length": 9,
+            "window_alias": 10,
+            "window_copy": 8,
+            "window_repeated_sum": 12
+          },
+          "fast_path_loop_budget": 1024,
+          "limitation": "Separate native entry points; no transparent method replacement or tracing/refinement support",
+          "native_backend_flags": [
+            "-O3",
+            "-fPIC",
+            "-falign-loops=32",
+            "-fuse-ld=lld",
+            "-shared"
+          ],
+          "optimized_ir_sha256": "afeb2d444de72b8b0227d69617672624cd0a903d86f875b501dc1f51df2e45f9"
+        }
+      },
+      "checksum": 136902082560,
+      "metrics": {
+        "wall_ns": 123336789,
+        "cpu_ns": 123342354,
+        "gc_time_ns": 0,
+        "gc_count": 0,
+        "allocated_objects": 15,
+        "profiled_string_objects": 0,
+        "profiled_string_storage_bytes": 0,
+        "rss_before_bytes": 16613376,
+        "rss_after_bytes": 16613376,
+        "peak_rss_bytes": 16818176,
+        "rss_after_gc_bytes": 16601088
+      },
+      "repeat": 2
+    },
+    {
+      "schema_version": 1,
+      "recorded_at": "2026-10-03T10:23:12Z",
+      "implementation": "native",
+      "scenario": "kernel_large",
+      "method": "window_sum",
+      "workload": "derived_byte_views",
+      "runtime": "ruby 4.0.7 (2026-09-15 revision 229531a6cf) +YJIT +PRISM [x86_64-linux-musl]",
+      "yjit_enabled": true,
+      "zjit_enabled": false,
+      "environment": {
+        "kernel": {
+          "sysname": "Linux",
+          "nodename": "41fa89992c90",
+          "release": "7.0.0-34-generic",
+          "version": "#34~24.04.1-Ubuntu SMP PREEMPT_DYNAMIC Fri Sep  4 15:38:29 UTC 2",
+          "machine": "x86_64"
+        },
+        "cpu_model": "AMD Ryzen 5 5600X 6-Core Processor"
+      },
+      "configuration": {
+        "iterations": 16384,
+        "warmup": 100,
+        "profile_iterations": 1000,
+        "input_bytes": 131072,
+        "view_offset": 16,
+        "view_bytes": 65536,
+        "expected_result": 8355840,
+        "concurrency": 1,
+        "reused_inputs": true,
+        "transport": "kernel_call",
+        "compiler_manifest": {
+          "schema_version": 1,
+          "ruby": "ruby 4.0.7 (2026-09-15 revision 229531a6cf) +PRISM [x86_64-linux-musl]",
+          "prism": "1.8.1",
+          "clang": "Alpine clang version 22.1.3",
+          "llvm": "LLVM version 22.1.3",
+          "source": "/tumbler/experiments/byte_views.rb",
+          "source_sha256": "713c741d7324c7c83b150e8e6942bb14e5846338086c43f30a1c2c700098a21c",
+          "build_image": "sha256:5f9fcfbd6bc4e38213b772aaf38e3f1b4265e366254f4f70f98f2c9f5fd4b47c",
+          "methods": [
+            "window_length",
+            "window_sum",
+            "window_nested_length",
+            "window_alias",
+            "window_copy",
+            "window_repeated_sum"
+          ],
+          "integer_fast_paths": [],
+          "string_concat_paths": [],
+          "string_literals": 0,
+          "literal_metadata_cache": true,
+          "native_lookup_bridge": {
+            "available": false,
+            "reason": "no fused methods"
+          },
+          "byte_view_paths": [
+            {
+              "name": "window_length",
+              "views": 1,
+              "scalar_nodes": 3,
+              "string_dependencies": [
+                "byteslice",
+                "bytesize"
+              ],
+              "integer_mask": 0,
+              "original_scans": 0,
+              "distinct_scans": 0,
+              "max_scan_bytes": 65536,
+              "result_type": "Number",
+              "forced_materialization": false,
+              "vectorization_enabled": true
+            },
+            {
+              "name": "window_sum",
+              "views": 1,
+              "scalar_nodes": 6,
+              "string_dependencies": [
+                "byteslice",
+                "bytesize",
+                "getbyte"
+              ],
+              "integer_mask": 9,
+              "original_scans": 1,
+              "distinct_scans": 1,
+              "max_scan_bytes": 65536,
+              "result_type": "Number",
+              "forced_materialization": false,
+              "vectorization_enabled": true
+            },
+            {
+              "name": "window_nested_length",
+              "views": 2,
+              "scalar_nodes": 5,
+              "string_dependencies": [
+                "byteslice",
+                "bytesize"
+              ],
+              "integer_mask": 0,
+              "original_scans": 0,
+              "distinct_scans": 0,
+              "max_scan_bytes": 65536,
+              "result_type": "Number",
+              "forced_materialization": false,
+              "vectorization_enabled": true
+            },
+            {
+              "name": "window_alias",
+              "views": 1,
+              "scalar_nodes": 3,
+              "string_dependencies": [
+                "byteslice",
+                "bytesize"
+              ],
+              "integer_mask": 0,
+              "original_scans": 0,
+              "distinct_scans": 0,
+              "max_scan_bytes": 65536,
+              "result_type": "Aggregate",
+              "forced_materialization": false,
+              "vectorization_enabled": true
+            },
+            {
+              "name": "window_copy",
+              "views": 1,
+              "scalar_nodes": 2,
+              "string_dependencies": [
+                "byteslice"
+              ],
+              "integer_mask": 0,
+              "original_scans": 0,
+              "distinct_scans": 0,
+              "max_scan_bytes": 65536,
+              "result_type": "Window",
+              "forced_materialization": false,
+              "vectorization_enabled": true
+            },
+            {
+              "name": "window_repeated_sum",
+              "views": 1,
+              "scalar_nodes": 8,
+              "string_dependencies": [
+                "byteslice",
+                "bytesize",
+                "getbyte"
+              ],
+              "integer_mask": 9,
+              "original_scans": 2,
+              "distinct_scans": 1,
+              "max_scan_bytes": 65536,
+              "result_type": "Number",
+              "forced_materialization": false,
+              "vectorization_enabled": true
+            }
+          ],
+          "call_fusion_paths": [],
+          "scalar_string_paths": [],
+          "deferred_string_paths": [],
+          "conservative_root_slots": {
+            "window_length": 8,
+            "window_sum": 11,
+            "window_nested_length": 9,
+            "window_alias": 10,
+            "window_copy": 8,
+            "window_repeated_sum": 12
+          },
+          "fast_path_loop_budget": 1024,
+          "limitation": "Separate native entry points; no transparent method replacement or tracing/refinement support"
+        }
+      },
+      "checksum": 136902082560,
+      "metrics": {
+        "wall_ns": 62864496,
+        "cpu_ns": 62862387,
+        "gc_time_ns": 0,
+        "gc_count": 0,
+        "allocated_objects": 15,
+        "profiled_string_objects": 0,
+        "profiled_string_storage_bytes": 0,
+        "rss_before_bytes": 16601088,
+        "rss_after_bytes": 16601088,
+        "peak_rss_bytes": 16601088,
+        "rss_after_gc_bytes": 16588800
+      },
+      "repeat": 2
+    },
+    {
+      "schema_version": 1,
+      "recorded_at": "2026-10-03T10:23:12Z",
+      "implementation": "native",
+      "scenario": "kernel_large",
+      "method": "window_sum",
+      "workload": "derived_byte_views",
+      "runtime": "ruby 4.0.7 (2026-09-15 revision 229531a6cf) +YJIT +PRISM [x86_64-linux-musl]",
+      "yjit_enabled": true,
+      "zjit_enabled": false,
+      "environment": {
+        "kernel": {
+          "sysname": "Linux",
+          "nodename": "3d4f67efc97a",
+          "release": "7.0.0-34-generic",
+          "version": "#34~24.04.1-Ubuntu SMP PREEMPT_DYNAMIC Fri Sep  4 15:38:29 UTC 2",
+          "machine": "x86_64"
+        },
+        "cpu_model": "AMD Ryzen 5 5600X 6-Core Processor"
+      },
+      "configuration": {
+        "iterations": 16384,
+        "warmup": 100,
+        "profile_iterations": 1000,
+        "input_bytes": 131072,
+        "view_offset": 16,
+        "view_bytes": 65536,
+        "expected_result": 8355840,
+        "concurrency": 1,
+        "reused_inputs": true,
+        "transport": "kernel_call",
+        "compiler_manifest": {
+          "schema_version": 1,
+          "ruby": "ruby 4.0.7 (2026-09-15 revision 229531a6cf) +PRISM [x86_64-linux-musl]",
+          "prism": "1.8.1",
+          "clang": "Alpine clang version 22.1.3",
+          "llvm": "LLVM version 22.1.3",
+          "source": "/tumbler/experiments/byte_views.rb",
+          "source_sha256": "713c741d7324c7c83b150e8e6942bb14e5846338086c43f30a1c2c700098a21c",
+          "build_image": "sha256:5f9fcfbd6bc4e38213b772aaf38e3f1b4265e366254f4f70f98f2c9f5fd4b47c",
+          "methods": [
+            "window_length",
+            "window_sum",
+            "window_nested_length",
+            "window_alias",
+            "window_copy",
+            "window_repeated_sum"
+          ],
+          "integer_fast_paths": [],
+          "string_concat_paths": [],
+          "string_literals": 0,
+          "literal_metadata_cache": true,
+          "native_lookup_bridge": {
+            "available": false,
+            "reason": "no fused methods"
+          },
+          "byte_view_paths": [
+            {
+              "name": "window_length",
+              "views": 1,
+              "scalar_nodes": 3,
+              "string_dependencies": [
+                "byteslice",
+                "bytesize"
+              ],
+              "integer_mask": 0,
+              "original_scans": 0,
+              "distinct_scans": 0,
+              "max_scan_bytes": 65536,
+              "result_type": "Number",
+              "forced_materialization": false,
+              "vectorization_enabled": true
+            },
+            {
+              "name": "window_sum",
+              "views": 1,
+              "scalar_nodes": 6,
+              "string_dependencies": [
+                "byteslice",
+                "bytesize",
+                "getbyte"
+              ],
+              "integer_mask": 9,
+              "original_scans": 1,
+              "distinct_scans": 1,
+              "max_scan_bytes": 65536,
+              "result_type": "Number",
+              "forced_materialization": false,
+              "vectorization_enabled": true
+            },
+            {
+              "name": "window_nested_length",
+              "views": 2,
+              "scalar_nodes": 5,
+              "string_dependencies": [
+                "byteslice",
+                "bytesize"
+              ],
+              "integer_mask": 0,
+              "original_scans": 0,
+              "distinct_scans": 0,
+              "max_scan_bytes": 65536,
+              "result_type": "Number",
+              "forced_materialization": false,
+              "vectorization_enabled": true
+            },
+            {
+              "name": "window_alias",
+              "views": 1,
+              "scalar_nodes": 3,
+              "string_dependencies": [
+                "byteslice",
+                "bytesize"
+              ],
+              "integer_mask": 0,
+              "original_scans": 0,
+              "distinct_scans": 0,
+              "max_scan_bytes": 65536,
+              "result_type": "Aggregate",
+              "forced_materialization": false,
+              "vectorization_enabled": true
+            },
+            {
+              "name": "window_copy",
+              "views": 1,
+              "scalar_nodes": 2,
+              "string_dependencies": [
+                "byteslice"
+              ],
+              "integer_mask": 0,
+              "original_scans": 0,
+              "distinct_scans": 0,
+              "max_scan_bytes": 65536,
+              "result_type": "Window",
+              "forced_materialization": false,
+              "vectorization_enabled": true
+            },
+            {
+              "name": "window_repeated_sum",
+              "views": 1,
+              "scalar_nodes": 8,
+              "string_dependencies": [
+                "byteslice",
+                "bytesize",
+                "getbyte"
+              ],
+              "integer_mask": 9,
+              "original_scans": 2,
+              "distinct_scans": 1,
+              "max_scan_bytes": 65536,
+              "result_type": "Number",
+              "forced_materialization": false,
+              "vectorization_enabled": true
+            }
+          ],
+          "call_fusion_paths": [],
+          "scalar_string_paths": [],
+          "deferred_string_paths": [],
+          "conservative_root_slots": {
+            "window_length": 8,
+            "window_sum": 11,
+            "window_nested_length": 9,
+            "window_alias": 10,
+            "window_copy": 8,
+            "window_repeated_sum": 12
+          },
+          "fast_path_loop_budget": 1024,
+          "limitation": "Separate native entry points; no transparent method replacement or tracing/refinement support"
+        }
+      },
+      "checksum": 136902082560,
+      "metrics": {
+        "wall_ns": 62909126,
+        "cpu_ns": 62913457,
+        "gc_time_ns": 0,
+        "gc_count": 0,
+        "allocated_objects": 15,
+        "profiled_string_objects": 0,
+        "profiled_string_storage_bytes": 0,
+        "rss_before_bytes": 16650240,
+        "rss_after_bytes": 16650240,
+        "peak_rss_bytes": 16920576,
+        "rss_after_gc_bytes": 16637952
+      },
+      "repeat": 3
+    },
+    {
+      "schema_version": 1,
+      "recorded_at": "2026-10-03T10:23:13Z",
+      "implementation": "aligned",
+      "scenario": "kernel_large",
+      "method": "window_sum",
+      "workload": "derived_byte_views",
+      "runtime": "ruby 4.0.7 (2026-09-15 revision 229531a6cf) +YJIT +PRISM [x86_64-linux-musl]",
+      "yjit_enabled": true,
+      "zjit_enabled": false,
+      "environment": {
+        "kernel": {
+          "sysname": "Linux",
+          "nodename": "794e5b191c78",
+          "release": "7.0.0-34-generic",
+          "version": "#34~24.04.1-Ubuntu SMP PREEMPT_DYNAMIC Fri Sep  4 15:38:29 UTC 2",
+          "machine": "x86_64"
+        },
+        "cpu_model": "AMD Ryzen 5 5600X 6-Core Processor"
+      },
+      "configuration": {
+        "iterations": 16384,
+        "warmup": 100,
+        "profile_iterations": 1000,
+        "input_bytes": 131072,
+        "view_offset": 16,
+        "view_bytes": 65536,
+        "expected_result": 8355840,
+        "concurrency": 1,
+        "reused_inputs": true,
+        "transport": "kernel_call",
+        "compiler_manifest": {
+          "schema_version": 1,
+          "ruby": "ruby 4.0.7 (2026-09-15 revision 229531a6cf) +PRISM [x86_64-linux-musl]",
+          "prism": "1.8.1",
+          "clang": "Alpine clang version 22.1.3",
+          "llvm": "LLVM version 22.1.3",
+          "source": "/tumbler/experiments/byte_views.rb",
+          "source_sha256": "713c741d7324c7c83b150e8e6942bb14e5846338086c43f30a1c2c700098a21c",
+          "build_image": "sha256:5f9fcfbd6bc4e38213b772aaf38e3f1b4265e366254f4f70f98f2c9f5fd4b47c",
+          "methods": [
+            "window_length",
+            "window_sum",
+            "window_nested_length",
+            "window_alias",
+            "window_copy",
+            "window_repeated_sum"
+          ],
+          "integer_fast_paths": [],
+          "string_concat_paths": [],
+          "string_literals": 0,
+          "literal_metadata_cache": true,
+          "native_lookup_bridge": {
+            "available": false,
+            "reason": "no fused methods"
+          },
+          "byte_view_paths": [
+            {
+              "name": "window_length",
+              "views": 1,
+              "scalar_nodes": 3,
+              "string_dependencies": [
+                "byteslice",
+                "bytesize"
+              ],
+              "integer_mask": 0,
+              "original_scans": 0,
+              "distinct_scans": 0,
+              "max_scan_bytes": 65536,
+              "result_type": "Number",
+              "forced_materialization": false,
+              "vectorization_enabled": true
+            },
+            {
+              "name": "window_sum",
+              "views": 1,
+              "scalar_nodes": 6,
+              "string_dependencies": [
+                "byteslice",
+                "bytesize",
+                "getbyte"
+              ],
+              "integer_mask": 9,
+              "original_scans": 1,
+              "distinct_scans": 1,
+              "max_scan_bytes": 65536,
+              "result_type": "Number",
+              "forced_materialization": false,
+              "vectorization_enabled": true
+            },
+            {
+              "name": "window_nested_length",
+              "views": 2,
+              "scalar_nodes": 5,
+              "string_dependencies": [
+                "byteslice",
+                "bytesize"
+              ],
+              "integer_mask": 0,
+              "original_scans": 0,
+              "distinct_scans": 0,
+              "max_scan_bytes": 65536,
+              "result_type": "Number",
+              "forced_materialization": false,
+              "vectorization_enabled": true
+            },
+            {
+              "name": "window_alias",
+              "views": 1,
+              "scalar_nodes": 3,
+              "string_dependencies": [
+                "byteslice",
+                "bytesize"
+              ],
+              "integer_mask": 0,
+              "original_scans": 0,
+              "distinct_scans": 0,
+              "max_scan_bytes": 65536,
+              "result_type": "Aggregate",
+              "forced_materialization": false,
+              "vectorization_enabled": true
+            },
+            {
+              "name": "window_copy",
+              "views": 1,
+              "scalar_nodes": 2,
+              "string_dependencies": [
+                "byteslice"
+              ],
+              "integer_mask": 0,
+              "original_scans": 0,
+              "distinct_scans": 0,
+              "max_scan_bytes": 65536,
+              "result_type": "Window",
+              "forced_materialization": false,
+              "vectorization_enabled": true
+            },
+            {
+              "name": "window_repeated_sum",
+              "views": 1,
+              "scalar_nodes": 8,
+              "string_dependencies": [
+                "byteslice",
+                "bytesize",
+                "getbyte"
+              ],
+              "integer_mask": 9,
+              "original_scans": 2,
+              "distinct_scans": 1,
+              "max_scan_bytes": 65536,
+              "result_type": "Number",
+              "forced_materialization": false,
+              "vectorization_enabled": true
+            }
+          ],
+          "call_fusion_paths": [],
+          "scalar_string_paths": [],
+          "deferred_string_paths": [],
+          "conservative_root_slots": {
+            "window_length": 8,
+            "window_sum": 11,
+            "window_nested_length": 9,
+            "window_alias": 10,
+            "window_copy": 8,
+            "window_repeated_sum": 12
+          },
+          "fast_path_loop_budget": 1024,
+          "limitation": "Separate native entry points; no transparent method replacement or tracing/refinement support",
+          "native_backend_flags": [
+            "-O3",
+            "-fPIC",
+            "-falign-loops=32",
+            "-fuse-ld=lld",
+            "-shared"
+          ],
+          "optimized_ir_sha256": "afeb2d444de72b8b0227d69617672624cd0a903d86f875b501dc1f51df2e45f9"
+        }
+      },
+      "checksum": 136902082560,
+      "metrics": {
+        "wall_ns": 125034167,
+        "cpu_ns": 125002724,
+        "gc_time_ns": 0,
+        "gc_count": 0,
+        "allocated_objects": 15,
+        "profiled_string_objects": 0,
+        "profiled_string_storage_bytes": 0,
+        "rss_before_bytes": 16703488,
+        "rss_after_bytes": 16703488,
+        "peak_rss_bytes": 17010688,
+        "rss_after_gc_bytes": 16691200
+      },
+      "repeat": 3
+    },
+    {
+      "schema_version": 1,
+      "recorded_at": "2026-10-03T10:23:13Z",
+      "implementation": "aligned",
+      "scenario": "kernel_large",
+      "method": "window_sum",
+      "workload": "derived_byte_views",
+      "runtime": "ruby 4.0.7 (2026-09-15 revision 229531a6cf) +YJIT +PRISM [x86_64-linux-musl]",
+      "yjit_enabled": true,
+      "zjit_enabled": false,
+      "environment": {
+        "kernel": {
+          "sysname": "Linux",
+          "nodename": "4a3d15e03e48",
+          "release": "7.0.0-34-generic",
+          "version": "#34~24.04.1-Ubuntu SMP PREEMPT_DYNAMIC Fri Sep  4 15:38:29 UTC 2",
+          "machine": "x86_64"
+        },
+        "cpu_model": "AMD Ryzen 5 5600X 6-Core Processor"
+      },
+      "configuration": {
+        "iterations": 16384,
+        "warmup": 100,
+        "profile_iterations": 1000,
+        "input_bytes": 131072,
+        "view_offset": 16,
+        "view_bytes": 65536,
+        "expected_result": 8355840,
+        "concurrency": 1,
+        "reused_inputs": true,
+        "transport": "kernel_call",
+        "compiler_manifest": {
+          "schema_version": 1,
+          "ruby": "ruby 4.0.7 (2026-09-15 revision 229531a6cf) +PRISM [x86_64-linux-musl]",
+          "prism": "1.8.1",
+          "clang": "Alpine clang version 22.1.3",
+          "llvm": "LLVM version 22.1.3",
+          "source": "/tumbler/experiments/byte_views.rb",
+          "source_sha256": "713c741d7324c7c83b150e8e6942bb14e5846338086c43f30a1c2c700098a21c",
+          "build_image": "sha256:5f9fcfbd6bc4e38213b772aaf38e3f1b4265e366254f4f70f98f2c9f5fd4b47c",
+          "methods": [
+            "window_length",
+            "window_sum",
+            "window_nested_length",
+            "window_alias",
+            "window_copy",
+            "window_repeated_sum"
+          ],
+          "integer_fast_paths": [],
+          "string_concat_paths": [],
+          "string_literals": 0,
+          "literal_metadata_cache": true,
+          "native_lookup_bridge": {
+            "available": false,
+            "reason": "no fused methods"
+          },
+          "byte_view_paths": [
+            {
+              "name": "window_length",
+              "views": 1,
+              "scalar_nodes": 3,
+              "string_dependencies": [
+                "byteslice",
+                "bytesize"
+              ],
+              "integer_mask": 0,
+              "original_scans": 0,
+              "distinct_scans": 0,
+              "max_scan_bytes": 65536,
+              "result_type": "Number",
+              "forced_materialization": false,
+              "vectorization_enabled": true
+            },
+            {
+              "name": "window_sum",
+              "views": 1,
+              "scalar_nodes": 6,
+              "string_dependencies": [
+                "byteslice",
+                "bytesize",
+                "getbyte"
+              ],
+              "integer_mask": 9,
+              "original_scans": 1,
+              "distinct_scans": 1,
+              "max_scan_bytes": 65536,
+              "result_type": "Number",
+              "forced_materialization": false,
+              "vectorization_enabled": true
+            },
+            {
+              "name": "window_nested_length",
+              "views": 2,
+              "scalar_nodes": 5,
+              "string_dependencies": [
+                "byteslice",
+                "bytesize"
+              ],
+              "integer_mask": 0,
+              "original_scans": 0,
+              "distinct_scans": 0,
+              "max_scan_bytes": 65536,
+              "result_type": "Number",
+              "forced_materialization": false,
+              "vectorization_enabled": true
+            },
+            {
+              "name": "window_alias",
+              "views": 1,
+              "scalar_nodes": 3,
+              "string_dependencies": [
+                "byteslice",
+                "bytesize"
+              ],
+              "integer_mask": 0,
+              "original_scans": 0,
+              "distinct_scans": 0,
+              "max_scan_bytes": 65536,
+              "result_type": "Aggregate",
+              "forced_materialization": false,
+              "vectorization_enabled": true
+            },
+            {
+              "name": "window_copy",
+              "views": 1,
+              "scalar_nodes": 2,
+              "string_dependencies": [
+                "byteslice"
+              ],
+              "integer_mask": 0,
+              "original_scans": 0,
+              "distinct_scans": 0,
+              "max_scan_bytes": 65536,
+              "result_type": "Window",
+              "forced_materialization": false,
+              "vectorization_enabled": true
+            },
+            {
+              "name": "window_repeated_sum",
+              "views": 1,
+              "scalar_nodes": 8,
+              "string_dependencies": [
+                "byteslice",
+                "bytesize",
+                "getbyte"
+              ],
+              "integer_mask": 9,
+              "original_scans": 2,
+              "distinct_scans": 1,
+              "max_scan_bytes": 65536,
+              "result_type": "Number",
+              "forced_materialization": false,
+              "vectorization_enabled": true
+            }
+          ],
+          "call_fusion_paths": [],
+          "scalar_string_paths": [],
+          "deferred_string_paths": [],
+          "conservative_root_slots": {
+            "window_length": 8,
+            "window_sum": 11,
+            "window_nested_length": 9,
+            "window_alias": 10,
+            "window_copy": 8,
+            "window_repeated_sum": 12
+          },
+          "fast_path_loop_budget": 1024,
+          "limitation": "Separate native entry points; no transparent method replacement or tracing/refinement support",
+          "native_backend_flags": [
+            "-O3",
+            "-fPIC",
+            "-falign-loops=32",
+            "-fuse-ld=lld",
+            "-shared"
+          ],
+          "optimized_ir_sha256": "afeb2d444de72b8b0227d69617672624cd0a903d86f875b501dc1f51df2e45f9"
+        }
+      },
+      "checksum": 136902082560,
+      "metrics": {
+        "wall_ns": 124206103,
+        "cpu_ns": 124202364,
+        "gc_time_ns": 0,
+        "gc_count": 0,
+        "allocated_objects": 15,
+        "profiled_string_objects": 0,
+        "profiled_string_storage_bytes": 0,
+        "rss_before_bytes": 16654336,
+        "rss_after_bytes": 16654336,
+        "peak_rss_bytes": 16863232,
+        "rss_after_gc_bytes": 16642048
+      },
+      "repeat": 4
+    },
+    {
+      "schema_version": 1,
+      "recorded_at": "2026-10-03T10:23:13Z",
+      "implementation": "native",
+      "scenario": "kernel_large",
+      "method": "window_sum",
+      "workload": "derived_byte_views",
+      "runtime": "ruby 4.0.7 (2026-09-15 revision 229531a6cf) +YJIT +PRISM [x86_64-linux-musl]",
+      "yjit_enabled": true,
+      "zjit_enabled": false,
+      "environment": {
+        "kernel": {
+          "sysname": "Linux",
+          "nodename": "4bab765c77c9",
+          "release": "7.0.0-34-generic",
+          "version": "#34~24.04.1-Ubuntu SMP PREEMPT_DYNAMIC Fri Sep  4 15:38:29 UTC 2",
+          "machine": "x86_64"
+        },
+        "cpu_model": "AMD Ryzen 5 5600X 6-Core Processor"
+      },
+      "configuration": {
+        "iterations": 16384,
+        "warmup": 100,
+        "profile_iterations": 1000,
+        "input_bytes": 131072,
+        "view_offset": 16,
+        "view_bytes": 65536,
+        "expected_result": 8355840,
+        "concurrency": 1,
+        "reused_inputs": true,
+        "transport": "kernel_call",
+        "compiler_manifest": {
+          "schema_version": 1,
+          "ruby": "ruby 4.0.7 (2026-09-15 revision 229531a6cf) +PRISM [x86_64-linux-musl]",
+          "prism": "1.8.1",
+          "clang": "Alpine clang version 22.1.3",
+          "llvm": "LLVM version 22.1.3",
+          "source": "/tumbler/experiments/byte_views.rb",
+          "source_sha256": "713c741d7324c7c83b150e8e6942bb14e5846338086c43f30a1c2c700098a21c",
+          "build_image": "sha256:5f9fcfbd6bc4e38213b772aaf38e3f1b4265e366254f4f70f98f2c9f5fd4b47c",
+          "methods": [
+            "window_length",
+            "window_sum",
+            "window_nested_length",
+            "window_alias",
+            "window_copy",
+            "window_repeated_sum"
+          ],
+          "integer_fast_paths": [],
+          "string_concat_paths": [],
+          "string_literals": 0,
+          "literal_metadata_cache": true,
+          "native_lookup_bridge": {
+            "available": false,
+            "reason": "no fused methods"
+          },
+          "byte_view_paths": [
+            {
+              "name": "window_length",
+              "views": 1,
+              "scalar_nodes": 3,
+              "string_dependencies": [
+                "byteslice",
+                "bytesize"
+              ],
+              "integer_mask": 0,
+              "original_scans": 0,
+              "distinct_scans": 0,
+              "max_scan_bytes": 65536,
+              "result_type": "Number",
+              "forced_materialization": false,
+              "vectorization_enabled": true
+            },
+            {
+              "name": "window_sum",
+              "views": 1,
+              "scalar_nodes": 6,
+              "string_dependencies": [
+                "byteslice",
+                "bytesize",
+                "getbyte"
+              ],
+              "integer_mask": 9,
+              "original_scans": 1,
+              "distinct_scans": 1,
+              "max_scan_bytes": 65536,
+              "result_type": "Number",
+              "forced_materialization": false,
+              "vectorization_enabled": true
+            },
+            {
+              "name": "window_nested_length",
+              "views": 2,
+              "scalar_nodes": 5,
+              "string_dependencies": [
+                "byteslice",
+                "bytesize"
+              ],
+              "integer_mask": 0,
+              "original_scans": 0,
+              "distinct_scans": 0,
+              "max_scan_bytes": 65536,
+              "result_type": "Number",
+              "forced_materialization": false,
+              "vectorization_enabled": true
+            },
+            {
+              "name": "window_alias",
+              "views": 1,
+              "scalar_nodes": 3,
+              "string_dependencies": [
+                "byteslice",
+                "bytesize"
+              ],
+              "integer_mask": 0,
+              "original_scans": 0,
+              "distinct_scans": 0,
+              "max_scan_bytes": 65536,
+              "result_type": "Aggregate",
+              "forced_materialization": false,
+              "vectorization_enabled": true
+            },
+            {
+              "name": "window_copy",
+              "views": 1,
+              "scalar_nodes": 2,
+              "string_dependencies": [
+                "byteslice"
+              ],
+              "integer_mask": 0,
+              "original_scans": 0,
+              "distinct_scans": 0,
+              "max_scan_bytes": 65536,
+              "result_type": "Window",
+              "forced_materialization": false,
+              "vectorization_enabled": true
+            },
+            {
+              "name": "window_repeated_sum",
+              "views": 1,
+              "scalar_nodes": 8,
+              "string_dependencies": [
+                "byteslice",
+                "bytesize",
+                "getbyte"
+              ],
+              "integer_mask": 9,
+              "original_scans": 2,
+              "distinct_scans": 1,
+              "max_scan_bytes": 65536,
+              "result_type": "Number",
+              "forced_materialization": false,
+              "vectorization_enabled": true
+            }
+          ],
+          "call_fusion_paths": [],
+          "scalar_string_paths": [],
+          "deferred_string_paths": [],
+          "conservative_root_slots": {
+            "window_length": 8,
+            "window_sum": 11,
+            "window_nested_length": 9,
+            "window_alias": 10,
+            "window_copy": 8,
+            "window_repeated_sum": 12
+          },
+          "fast_path_loop_budget": 1024,
+          "limitation": "Separate native entry points; no transparent method replacement or tracing/refinement support"
+        }
+      },
+      "checksum": 136902082560,
+      "metrics": {
+        "wall_ns": 64456585,
+        "cpu_ns": 64462218,
+        "gc_time_ns": 0,
+        "gc_count": 0,
+        "allocated_objects": 15,
+        "profiled_string_objects": 0,
+        "profiled_string_storage_bytes": 0,
+        "rss_before_bytes": 16613376,
+        "rss_after_bytes": 16613376,
+        "peak_rss_bytes": 16912384,
+        "rss_after_gc_bytes": 16601088
+      },
+      "repeat": 4
+    },
+    {
+      "schema_version": 1,
+      "recorded_at": "2026-10-03T10:23:14Z",
+      "implementation": "native",
+      "scenario": "kernel_repeated",
+      "method": "window_repeated_sum",
+      "workload": "derived_byte_views",
+      "runtime": "ruby 4.0.7 (2026-09-15 revision 229531a6cf) +YJIT +PRISM [x86_64-linux-musl]",
+      "yjit_enabled": true,
+      "zjit_enabled": false,
+      "environment": {
+        "kernel": {
+          "sysname": "Linux",
+          "nodename": "064e231ea032",
+          "release": "7.0.0-34-generic",
+          "version": "#34~24.04.1-Ubuntu SMP PREEMPT_DYNAMIC Fri Sep  4 15:38:29 UTC 2",
+          "machine": "x86_64"
+        },
+        "cpu_model": "AMD Ryzen 5 5600X 6-Core Processor"
+      },
+      "configuration": {
+        "iterations": 16384,
+        "warmup": 100,
+        "profile_iterations": 1000,
+        "input_bytes": 131072,
+        "view_offset": 16,
+        "view_bytes": 65536,
+        "expected_result": 16711680,
+        "concurrency": 1,
+        "reused_inputs": true,
+        "transport": "kernel_call",
+        "compiler_manifest": {
+          "schema_version": 1,
+          "ruby": "ruby 4.0.7 (2026-09-15 revision 229531a6cf) +PRISM [x86_64-linux-musl]",
+          "prism": "1.8.1",
+          "clang": "Alpine clang version 22.1.3",
+          "llvm": "LLVM version 22.1.3",
+          "source": "/tumbler/experiments/byte_views.rb",
+          "source_sha256": "713c741d7324c7c83b150e8e6942bb14e5846338086c43f30a1c2c700098a21c",
+          "build_image": "sha256:5f9fcfbd6bc4e38213b772aaf38e3f1b4265e366254f4f70f98f2c9f5fd4b47c",
+          "methods": [
+            "window_length",
+            "window_sum",
+            "window_nested_length",
+            "window_alias",
+            "window_copy",
+            "window_repeated_sum"
+          ],
+          "integer_fast_paths": [],
+          "string_concat_paths": [],
+          "string_literals": 0,
+          "literal_metadata_cache": true,
+          "native_lookup_bridge": {
+            "available": false,
+            "reason": "no fused methods"
+          },
+          "byte_view_paths": [
+            {
+              "name": "window_length",
+              "views": 1,
+              "scalar_nodes": 3,
+              "string_dependencies": [
+                "byteslice",
+                "bytesize"
+              ],
+              "integer_mask": 0,
+              "original_scans": 0,
+              "distinct_scans": 0,
+              "max_scan_bytes": 65536,
+              "result_type": "Number",
+              "forced_materialization": false,
+              "vectorization_enabled": true
+            },
+            {
+              "name": "window_sum",
+              "views": 1,
+              "scalar_nodes": 6,
+              "string_dependencies": [
+                "byteslice",
+                "bytesize",
+                "getbyte"
+              ],
+              "integer_mask": 9,
+              "original_scans": 1,
+              "distinct_scans": 1,
+              "max_scan_bytes": 65536,
+              "result_type": "Number",
+              "forced_materialization": false,
+              "vectorization_enabled": true
+            },
+            {
+              "name": "window_nested_length",
+              "views": 2,
+              "scalar_nodes": 5,
+              "string_dependencies": [
+                "byteslice",
+                "bytesize"
+              ],
+              "integer_mask": 0,
+              "original_scans": 0,
+              "distinct_scans": 0,
+              "max_scan_bytes": 65536,
+              "result_type": "Number",
+              "forced_materialization": false,
+              "vectorization_enabled": true
+            },
+            {
+              "name": "window_alias",
+              "views": 1,
+              "scalar_nodes": 3,
+              "string_dependencies": [
+                "byteslice",
+                "bytesize"
+              ],
+              "integer_mask": 0,
+              "original_scans": 0,
+              "distinct_scans": 0,
+              "max_scan_bytes": 65536,
+              "result_type": "Aggregate",
+              "forced_materialization": false,
+              "vectorization_enabled": true
+            },
+            {
+              "name": "window_copy",
+              "views": 1,
+              "scalar_nodes": 2,
+              "string_dependencies": [
+                "byteslice"
+              ],
+              "integer_mask": 0,
+              "original_scans": 0,
+              "distinct_scans": 0,
+              "max_scan_bytes": 65536,
+              "result_type": "Window",
+              "forced_materialization": false,
+              "vectorization_enabled": true
+            },
+            {
+              "name": "window_repeated_sum",
+              "views": 1,
+              "scalar_nodes": 8,
+              "string_dependencies": [
+                "byteslice",
+                "bytesize",
+                "getbyte"
+              ],
+              "integer_mask": 9,
+              "original_scans": 2,
+              "distinct_scans": 1,
+              "max_scan_bytes": 65536,
+              "result_type": "Number",
+              "forced_materialization": false,
+              "vectorization_enabled": true
+            }
+          ],
+          "call_fusion_paths": [],
+          "scalar_string_paths": [],
+          "deferred_string_paths": [],
+          "conservative_root_slots": {
+            "window_length": 8,
+            "window_sum": 11,
+            "window_nested_length": 9,
+            "window_alias": 10,
+            "window_copy": 8,
+            "window_repeated_sum": 12
+          },
+          "fast_path_loop_budget": 1024,
+          "limitation": "Separate native entry points; no transparent method replacement or tracing/refinement support"
+        }
+      },
+      "checksum": 273804165120,
+      "metrics": {
+        "wall_ns": 123445268,
+        "cpu_ns": 123450123,
+        "gc_time_ns": 0,
+        "gc_count": 0,
+        "allocated_objects": 15,
+        "profiled_string_objects": 0,
+        "profiled_string_storage_bytes": 0,
+        "rss_before_bytes": 16613376,
+        "rss_after_bytes": 16613376,
+        "peak_rss_bytes": 16916480,
+        "rss_after_gc_bytes": 16601088
+      },
+      "repeat": 1
+    },
+    {
+      "schema_version": 1,
+      "recorded_at": "2026-10-03T10:23:14Z",
+      "implementation": "aligned",
+      "scenario": "kernel_repeated",
+      "method": "window_repeated_sum",
+      "workload": "derived_byte_views",
+      "runtime": "ruby 4.0.7 (2026-09-15 revision 229531a6cf) +YJIT +PRISM [x86_64-linux-musl]",
+      "yjit_enabled": true,
+      "zjit_enabled": false,
+      "environment": {
+        "kernel": {
+          "sysname": "Linux",
+          "nodename": "9f1fa10bc3ac",
+          "release": "7.0.0-34-generic",
+          "version": "#34~24.04.1-Ubuntu SMP PREEMPT_DYNAMIC Fri Sep  4 15:38:29 UTC 2",
+          "machine": "x86_64"
+        },
+        "cpu_model": "AMD Ryzen 5 5600X 6-Core Processor"
+      },
+      "configuration": {
+        "iterations": 16384,
+        "warmup": 100,
+        "profile_iterations": 1000,
+        "input_bytes": 131072,
+        "view_offset": 16,
+        "view_bytes": 65536,
+        "expected_result": 16711680,
+        "concurrency": 1,
+        "reused_inputs": true,
+        "transport": "kernel_call",
+        "compiler_manifest": {
+          "schema_version": 1,
+          "ruby": "ruby 4.0.7 (2026-09-15 revision 229531a6cf) +PRISM [x86_64-linux-musl]",
+          "prism": "1.8.1",
+          "clang": "Alpine clang version 22.1.3",
+          "llvm": "LLVM version 22.1.3",
+          "source": "/tumbler/experiments/byte_views.rb",
+          "source_sha256": "713c741d7324c7c83b150e8e6942bb14e5846338086c43f30a1c2c700098a21c",
+          "build_image": "sha256:5f9fcfbd6bc4e38213b772aaf38e3f1b4265e366254f4f70f98f2c9f5fd4b47c",
+          "methods": [
+            "window_length",
+            "window_sum",
+            "window_nested_length",
+            "window_alias",
+            "window_copy",
+            "window_repeated_sum"
+          ],
+          "integer_fast_paths": [],
+          "string_concat_paths": [],
+          "string_literals": 0,
+          "literal_metadata_cache": true,
+          "native_lookup_bridge": {
+            "available": false,
+            "reason": "no fused methods"
+          },
+          "byte_view_paths": [
+            {
+              "name": "window_length",
+              "views": 1,
+              "scalar_nodes": 3,
+              "string_dependencies": [
+                "byteslice",
+                "bytesize"
+              ],
+              "integer_mask": 0,
+              "original_scans": 0,
+              "distinct_scans": 0,
+              "max_scan_bytes": 65536,
+              "result_type": "Number",
+              "forced_materialization": false,
+              "vectorization_enabled": true
+            },
+            {
+              "name": "window_sum",
+              "views": 1,
+              "scalar_nodes": 6,
+              "string_dependencies": [
+                "byteslice",
+                "bytesize",
+                "getbyte"
+              ],
+              "integer_mask": 9,
+              "original_scans": 1,
+              "distinct_scans": 1,
+              "max_scan_bytes": 65536,
+              "result_type": "Number",
+              "forced_materialization": false,
+              "vectorization_enabled": true
+            },
+            {
+              "name": "window_nested_length",
+              "views": 2,
+              "scalar_nodes": 5,
+              "string_dependencies": [
+                "byteslice",
+                "bytesize"
+              ],
+              "integer_mask": 0,
+              "original_scans": 0,
+              "distinct_scans": 0,
+              "max_scan_bytes": 65536,
+              "result_type": "Number",
+              "forced_materialization": false,
+              "vectorization_enabled": true
+            },
+            {
+              "name": "window_alias",
+              "views": 1,
+              "scalar_nodes": 3,
+              "string_dependencies": [
+                "byteslice",
+                "bytesize"
+              ],
+              "integer_mask": 0,
+              "original_scans": 0,
+              "distinct_scans": 0,
+              "max_scan_bytes": 65536,
+              "result_type": "Aggregate",
+              "forced_materialization": false,
+              "vectorization_enabled": true
+            },
+            {
+              "name": "window_copy",
+              "views": 1,
+              "scalar_nodes": 2,
+              "string_dependencies": [
+                "byteslice"
+              ],
+              "integer_mask": 0,
+              "original_scans": 0,
+              "distinct_scans": 0,
+              "max_scan_bytes": 65536,
+              "result_type": "Window",
+              "forced_materialization": false,
+              "vectorization_enabled": true
+            },
+            {
+              "name": "window_repeated_sum",
+              "views": 1,
+              "scalar_nodes": 8,
+              "string_dependencies": [
+                "byteslice",
+                "bytesize",
+                "getbyte"
+              ],
+              "integer_mask": 9,
+              "original_scans": 2,
+              "distinct_scans": 1,
+              "max_scan_bytes": 65536,
+              "result_type": "Number",
+              "forced_materialization": false,
+              "vectorization_enabled": true
+            }
+          ],
+          "call_fusion_paths": [],
+          "scalar_string_paths": [],
+          "deferred_string_paths": [],
+          "conservative_root_slots": {
+            "window_length": 8,
+            "window_sum": 11,
+            "window_nested_length": 9,
+            "window_alias": 10,
+            "window_copy": 8,
+            "window_repeated_sum": 12
+          },
+          "fast_path_loop_budget": 1024,
+          "limitation": "Separate native entry points; no transparent method replacement or tracing/refinement support",
+          "native_backend_flags": [
+            "-O3",
+            "-fPIC",
+            "-falign-loops=32",
+            "-fuse-ld=lld",
+            "-shared"
+          ],
+          "optimized_ir_sha256": "afeb2d444de72b8b0227d69617672624cd0a903d86f875b501dc1f51df2e45f9"
+        }
+      },
+      "checksum": 273804165120,
+      "metrics": {
+        "wall_ns": 65243059,
+        "cpu_ns": 65247448,
+        "gc_time_ns": 0,
+        "gc_count": 0,
+        "allocated_objects": 15,
+        "profiled_string_objects": 0,
+        "profiled_string_storage_bytes": 0,
+        "rss_before_bytes": 16707584,
+        "rss_after_bytes": 16707584,
+        "peak_rss_bytes": 17010688,
+        "rss_after_gc_bytes": 16695296
+      },
+      "repeat": 1
+    },
+    {
+      "schema_version": 1,
+      "recorded_at": "2026-10-03T10:23:14Z",
+      "implementation": "aligned",
+      "scenario": "kernel_repeated",
+      "method": "window_repeated_sum",
+      "workload": "derived_byte_views",
+      "runtime": "ruby 4.0.7 (2026-09-15 revision 229531a6cf) +YJIT +PRISM [x86_64-linux-musl]",
+      "yjit_enabled": true,
+      "zjit_enabled": false,
+      "environment": {
+        "kernel": {
+          "sysname": "Linux",
+          "nodename": "91acb27034de",
+          "release": "7.0.0-34-generic",
+          "version": "#34~24.04.1-Ubuntu SMP PREEMPT_DYNAMIC Fri Sep  4 15:38:29 UTC 2",
+          "machine": "x86_64"
+        },
+        "cpu_model": "AMD Ryzen 5 5600X 6-Core Processor"
+      },
+      "configuration": {
+        "iterations": 16384,
+        "warmup": 100,
+        "profile_iterations": 1000,
+        "input_bytes": 131072,
+        "view_offset": 16,
+        "view_bytes": 65536,
+        "expected_result": 16711680,
+        "concurrency": 1,
+        "reused_inputs": true,
+        "transport": "kernel_call",
+        "compiler_manifest": {
+          "schema_version": 1,
+          "ruby": "ruby 4.0.7 (2026-09-15 revision 229531a6cf) +PRISM [x86_64-linux-musl]",
+          "prism": "1.8.1",
+          "clang": "Alpine clang version 22.1.3",
+          "llvm": "LLVM version 22.1.3",
+          "source": "/tumbler/experiments/byte_views.rb",
+          "source_sha256": "713c741d7324c7c83b150e8e6942bb14e5846338086c43f30a1c2c700098a21c",
+          "build_image": "sha256:5f9fcfbd6bc4e38213b772aaf38e3f1b4265e366254f4f70f98f2c9f5fd4b47c",
+          "methods": [
+            "window_length",
+            "window_sum",
+            "window_nested_length",
+            "window_alias",
+            "window_copy",
+            "window_repeated_sum"
+          ],
+          "integer_fast_paths": [],
+          "string_concat_paths": [],
+          "string_literals": 0,
+          "literal_metadata_cache": true,
+          "native_lookup_bridge": {
+            "available": false,
+            "reason": "no fused methods"
+          },
+          "byte_view_paths": [
+            {
+              "name": "window_length",
+              "views": 1,
+              "scalar_nodes": 3,
+              "string_dependencies": [
+                "byteslice",
+                "bytesize"
+              ],
+              "integer_mask": 0,
+              "original_scans": 0,
+              "distinct_scans": 0,
+              "max_scan_bytes": 65536,
+              "result_type": "Number",
+              "forced_materialization": false,
+              "vectorization_enabled": true
+            },
+            {
+              "name": "window_sum",
+              "views": 1,
+              "scalar_nodes": 6,
+              "string_dependencies": [
+                "byteslice",
+                "bytesize",
+                "getbyte"
+              ],
+              "integer_mask": 9,
+              "original_scans": 1,
+              "distinct_scans": 1,
+              "max_scan_bytes": 65536,
+              "result_type": "Number",
+              "forced_materialization": false,
+              "vectorization_enabled": true
+            },
+            {
+              "name": "window_nested_length",
+              "views": 2,
+              "scalar_nodes": 5,
+              "string_dependencies": [
+                "byteslice",
+                "bytesize"
+              ],
+              "integer_mask": 0,
+              "original_scans": 0,
+              "distinct_scans": 0,
+              "max_scan_bytes": 65536,
+              "result_type": "Number",
+              "forced_materialization": false,
+              "vectorization_enabled": true
+            },
+            {
+              "name": "window_alias",
+              "views": 1,
+              "scalar_nodes": 3,
+              "string_dependencies": [
+                "byteslice",
+                "bytesize"
+              ],
+              "integer_mask": 0,
+              "original_scans": 0,
+              "distinct_scans": 0,
+              "max_scan_bytes": 65536,
+              "result_type": "Aggregate",
+              "forced_materialization": false,
+              "vectorization_enabled": true
+            },
+            {
+              "name": "window_copy",
+              "views": 1,
+              "scalar_nodes": 2,
+              "string_dependencies": [
+                "byteslice"
+              ],
+              "integer_mask": 0,
+              "original_scans": 0,
+              "distinct_scans": 0,
+              "max_scan_bytes": 65536,
+              "result_type": "Window",
+              "forced_materialization": false,
+              "vectorization_enabled": true
+            },
+            {
+              "name": "window_repeated_sum",
+              "views": 1,
+              "scalar_nodes": 8,
+              "string_dependencies": [
+                "byteslice",
+                "bytesize",
+                "getbyte"
+              ],
+              "integer_mask": 9,
+              "original_scans": 2,
+              "distinct_scans": 1,
+              "max_scan_bytes": 65536,
+              "result_type": "Number",
+              "forced_materialization": false,
+              "vectorization_enabled": true
+            }
+          ],
+          "call_fusion_paths": [],
+          "scalar_string_paths": [],
+          "deferred_string_paths": [],
+          "conservative_root_slots": {
+            "window_length": 8,
+            "window_sum": 11,
+            "window_nested_length": 9,
+            "window_alias": 10,
+            "window_copy": 8,
+            "window_repeated_sum": 12
+          },
+          "fast_path_loop_budget": 1024,
+          "limitation": "Separate native entry points; no transparent method replacement or tracing/refinement support",
+          "native_backend_flags": [
+            "-O3",
+            "-fPIC",
+            "-falign-loops=32",
+            "-fuse-ld=lld",
+            "-shared"
+          ],
+          "optimized_ir_sha256": "afeb2d444de72b8b0227d69617672624cd0a903d86f875b501dc1f51df2e45f9"
+        }
+      },
+      "checksum": 273804165120,
+      "metrics": {
+        "wall_ns": 65781605,
+        "cpu_ns": 65786148,
+        "gc_time_ns": 0,
+        "gc_count": 0,
+        "allocated_objects": 15,
+        "profiled_string_objects": 0,
+        "profiled_string_storage_bytes": 0,
+        "rss_before_bytes": 16605184,
+        "rss_after_bytes": 16605184,
+        "peak_rss_bytes": 16683008,
+        "rss_after_gc_bytes": 16592896
+      },
+      "repeat": 2
+    },
+    {
+      "schema_version": 1,
+      "recorded_at": "2026-10-03T10:23:14Z",
+      "implementation": "native",
+      "scenario": "kernel_repeated",
+      "method": "window_repeated_sum",
+      "workload": "derived_byte_views",
+      "runtime": "ruby 4.0.7 (2026-09-15 revision 229531a6cf) +YJIT +PRISM [x86_64-linux-musl]",
+      "yjit_enabled": true,
+      "zjit_enabled": false,
+      "environment": {
+        "kernel": {
+          "sysname": "Linux",
+          "nodename": "a54a8eca6103",
+          "release": "7.0.0-34-generic",
+          "version": "#34~24.04.1-Ubuntu SMP PREEMPT_DYNAMIC Fri Sep  4 15:38:29 UTC 2",
+          "machine": "x86_64"
+        },
+        "cpu_model": "AMD Ryzen 5 5600X 6-Core Processor"
+      },
+      "configuration": {
+        "iterations": 16384,
+        "warmup": 100,
+        "profile_iterations": 1000,
+        "input_bytes": 131072,
+        "view_offset": 16,
+        "view_bytes": 65536,
+        "expected_result": 16711680,
+        "concurrency": 1,
+        "reused_inputs": true,
+        "transport": "kernel_call",
+        "compiler_manifest": {
+          "schema_version": 1,
+          "ruby": "ruby 4.0.7 (2026-09-15 revision 229531a6cf) +PRISM [x86_64-linux-musl]",
+          "prism": "1.8.1",
+          "clang": "Alpine clang version 22.1.3",
+          "llvm": "LLVM version 22.1.3",
+          "source": "/tumbler/experiments/byte_views.rb",
+          "source_sha256": "713c741d7324c7c83b150e8e6942bb14e5846338086c43f30a1c2c700098a21c",
+          "build_image": "sha256:5f9fcfbd6bc4e38213b772aaf38e3f1b4265e366254f4f70f98f2c9f5fd4b47c",
+          "methods": [
+            "window_length",
+            "window_sum",
+            "window_nested_length",
+            "window_alias",
+            "window_copy",
+            "window_repeated_sum"
+          ],
+          "integer_fast_paths": [],
+          "string_concat_paths": [],
+          "string_literals": 0,
+          "literal_metadata_cache": true,
+          "native_lookup_bridge": {
+            "available": false,
+            "reason": "no fused methods"
+          },
+          "byte_view_paths": [
+            {
+              "name": "window_length",
+              "views": 1,
+              "scalar_nodes": 3,
+              "string_dependencies": [
+                "byteslice",
+                "bytesize"
+              ],
+              "integer_mask": 0,
+              "original_scans": 0,
+              "distinct_scans": 0,
+              "max_scan_bytes": 65536,
+              "result_type": "Number",
+              "forced_materialization": false,
+              "vectorization_enabled": true
+            },
+            {
+              "name": "window_sum",
+              "views": 1,
+              "scalar_nodes": 6,
+              "string_dependencies": [
+                "byteslice",
+                "bytesize",
+                "getbyte"
+              ],
+              "integer_mask": 9,
+              "original_scans": 1,
+              "distinct_scans": 1,
+              "max_scan_bytes": 65536,
+              "result_type": "Number",
+              "forced_materialization": false,
+              "vectorization_enabled": true
+            },
+            {
+              "name": "window_nested_length",
+              "views": 2,
+              "scalar_nodes": 5,
+              "string_dependencies": [
+                "byteslice",
+                "bytesize"
+              ],
+              "integer_mask": 0,
+              "original_scans": 0,
+              "distinct_scans": 0,
+              "max_scan_bytes": 65536,
+              "result_type": "Number",
+              "forced_materialization": false,
+              "vectorization_enabled": true
+            },
+            {
+              "name": "window_alias",
+              "views": 1,
+              "scalar_nodes": 3,
+              "string_dependencies": [
+                "byteslice",
+                "bytesize"
+              ],
+              "integer_mask": 0,
+              "original_scans": 0,
+              "distinct_scans": 0,
+              "max_scan_bytes": 65536,
+              "result_type": "Aggregate",
+              "forced_materialization": false,
+              "vectorization_enabled": true
+            },
+            {
+              "name": "window_copy",
+              "views": 1,
+              "scalar_nodes": 2,
+              "string_dependencies": [
+                "byteslice"
+              ],
+              "integer_mask": 0,
+              "original_scans": 0,
+              "distinct_scans": 0,
+              "max_scan_bytes": 65536,
+              "result_type": "Window",
+              "forced_materialization": false,
+              "vectorization_enabled": true
+            },
+            {
+              "name": "window_repeated_sum",
+              "views": 1,
+              "scalar_nodes": 8,
+              "string_dependencies": [
+                "byteslice",
+                "bytesize",
+                "getbyte"
+              ],
+              "integer_mask": 9,
+              "original_scans": 2,
+              "distinct_scans": 1,
+              "max_scan_bytes": 65536,
+              "result_type": "Number",
+              "forced_materialization": false,
+              "vectorization_enabled": true
+            }
+          ],
+          "call_fusion_paths": [],
+          "scalar_string_paths": [],
+          "deferred_string_paths": [],
+          "conservative_root_slots": {
+            "window_length": 8,
+            "window_sum": 11,
+            "window_nested_length": 9,
+            "window_alias": 10,
+            "window_copy": 8,
+            "window_repeated_sum": 12
+          },
+          "fast_path_loop_budget": 1024,
+          "limitation": "Separate native entry points; no transparent method replacement or tracing/refinement support"
+        }
+      },
+      "checksum": 273804165120,
+      "metrics": {
+        "wall_ns": 124768379,
+        "cpu_ns": 124773564,
+        "gc_time_ns": 0,
+        "gc_count": 0,
+        "allocated_objects": 15,
+        "profiled_string_objects": 0,
+        "profiled_string_storage_bytes": 0,
+        "rss_before_bytes": 16547840,
+        "rss_after_bytes": 16547840,
+        "peak_rss_bytes": 16814080,
+        "rss_after_gc_bytes": 16535552
+      },
+      "repeat": 2
+    },
+    {
+      "schema_version": 1,
+      "recorded_at": "2026-10-03T10:23:15Z",
+      "implementation": "native",
+      "scenario": "kernel_repeated",
+      "method": "window_repeated_sum",
+      "workload": "derived_byte_views",
+      "runtime": "ruby 4.0.7 (2026-09-15 revision 229531a6cf) +YJIT +PRISM [x86_64-linux-musl]",
+      "yjit_enabled": true,
+      "zjit_enabled": false,
+      "environment": {
+        "kernel": {
+          "sysname": "Linux",
+          "nodename": "0637248e253b",
+          "release": "7.0.0-34-generic",
+          "version": "#34~24.04.1-Ubuntu SMP PREEMPT_DYNAMIC Fri Sep  4 15:38:29 UTC 2",
+          "machine": "x86_64"
+        },
+        "cpu_model": "AMD Ryzen 5 5600X 6-Core Processor"
+      },
+      "configuration": {
+        "iterations": 16384,
+        "warmup": 100,
+        "profile_iterations": 1000,
+        "input_bytes": 131072,
+        "view_offset": 16,
+        "view_bytes": 65536,
+        "expected_result": 16711680,
+        "concurrency": 1,
+        "reused_inputs": true,
+        "transport": "kernel_call",
+        "compiler_manifest": {
+          "schema_version": 1,
+          "ruby": "ruby 4.0.7 (2026-09-15 revision 229531a6cf) +PRISM [x86_64-linux-musl]",
+          "prism": "1.8.1",
+          "clang": "Alpine clang version 22.1.3",
+          "llvm": "LLVM version 22.1.3",
+          "source": "/tumbler/experiments/byte_views.rb",
+          "source_sha256": "713c741d7324c7c83b150e8e6942bb14e5846338086c43f30a1c2c700098a21c",
+          "build_image": "sha256:5f9fcfbd6bc4e38213b772aaf38e3f1b4265e366254f4f70f98f2c9f5fd4b47c",
+          "methods": [
+            "window_length",
+            "window_sum",
+            "window_nested_length",
+            "window_alias",
+            "window_copy",
+            "window_repeated_sum"
+          ],
+          "integer_fast_paths": [],
+          "string_concat_paths": [],
+          "string_literals": 0,
+          "literal_metadata_cache": true,
+          "native_lookup_bridge": {
+            "available": false,
+            "reason": "no fused methods"
+          },
+          "byte_view_paths": [
+            {
+              "name": "window_length",
+              "views": 1,
+              "scalar_nodes": 3,
+              "string_dependencies": [
+                "byteslice",
+                "bytesize"
+              ],
+              "integer_mask": 0,
+              "original_scans": 0,
+              "distinct_scans": 0,
+              "max_scan_bytes": 65536,
+              "result_type": "Number",
+              "forced_materialization": false,
+              "vectorization_enabled": true
+            },
+            {
+              "name": "window_sum",
+              "views": 1,
+              "scalar_nodes": 6,
+              "string_dependencies": [
+                "byteslice",
+                "bytesize",
+                "getbyte"
+              ],
+              "integer_mask": 9,
+              "original_scans": 1,
+              "distinct_scans": 1,
+              "max_scan_bytes": 65536,
+              "result_type": "Number",
+              "forced_materialization": false,
+              "vectorization_enabled": true
+            },
+            {
+              "name": "window_nested_length",
+              "views": 2,
+              "scalar_nodes": 5,
+              "string_dependencies": [
+                "byteslice",
+                "bytesize"
+              ],
+              "integer_mask": 0,
+              "original_scans": 0,
+              "distinct_scans": 0,
+              "max_scan_bytes": 65536,
+              "result_type": "Number",
+              "forced_materialization": false,
+              "vectorization_enabled": true
+            },
+            {
+              "name": "window_alias",
+              "views": 1,
+              "scalar_nodes": 3,
+              "string_dependencies": [
+                "byteslice",
+                "bytesize"
+              ],
+              "integer_mask": 0,
+              "original_scans": 0,
+              "distinct_scans": 0,
+              "max_scan_bytes": 65536,
+              "result_type": "Aggregate",
+              "forced_materialization": false,
+              "vectorization_enabled": true
+            },
+            {
+              "name": "window_copy",
+              "views": 1,
+              "scalar_nodes": 2,
+              "string_dependencies": [
+                "byteslice"
+              ],
+              "integer_mask": 0,
+              "original_scans": 0,
+              "distinct_scans": 0,
+              "max_scan_bytes": 65536,
+              "result_type": "Window",
+              "forced_materialization": false,
+              "vectorization_enabled": true
+            },
+            {
+              "name": "window_repeated_sum",
+              "views": 1,
+              "scalar_nodes": 8,
+              "string_dependencies": [
+                "byteslice",
+                "bytesize",
+                "getbyte"
+              ],
+              "integer_mask": 9,
+              "original_scans": 2,
+              "distinct_scans": 1,
+              "max_scan_bytes": 65536,
+              "result_type": "Number",
+              "forced_materialization": false,
+              "vectorization_enabled": true
+            }
+          ],
+          "call_fusion_paths": [],
+          "scalar_string_paths": [],
+          "deferred_string_paths": [],
+          "conservative_root_slots": {
+            "window_length": 8,
+            "window_sum": 11,
+            "window_nested_length": 9,
+            "window_alias": 10,
+            "window_copy": 8,
+            "window_repeated_sum": 12
+          },
+          "fast_path_loop_budget": 1024,
+          "limitation": "Separate native entry points; no transparent method replacement or tracing/refinement support"
+        }
+      },
+      "checksum": 273804165120,
+      "metrics": {
+        "wall_ns": 123557048,
+        "cpu_ns": 123551984,
+        "gc_time_ns": 0,
+        "gc_count": 0,
+        "allocated_objects": 15,
+        "profiled_string_objects": 0,
+        "profiled_string_storage_bytes": 0,
+        "rss_before_bytes": 16809984,
+        "rss_after_bytes": 16809984,
+        "peak_rss_bytes": 17080320,
+        "rss_after_gc_bytes": 16797696
+      },
+      "repeat": 3
+    },
+    {
+      "schema_version": 1,
+      "recorded_at": "2026-10-03T10:23:15Z",
+      "implementation": "aligned",
+      "scenario": "kernel_repeated",
+      "method": "window_repeated_sum",
+      "workload": "derived_byte_views",
+      "runtime": "ruby 4.0.7 (2026-09-15 revision 229531a6cf) +YJIT +PRISM [x86_64-linux-musl]",
+      "yjit_enabled": true,
+      "zjit_enabled": false,
+      "environment": {
+        "kernel": {
+          "sysname": "Linux",
+          "nodename": "e2651f80edfb",
+          "release": "7.0.0-34-generic",
+          "version": "#34~24.04.1-Ubuntu SMP PREEMPT_DYNAMIC Fri Sep  4 15:38:29 UTC 2",
+          "machine": "x86_64"
+        },
+        "cpu_model": "AMD Ryzen 5 5600X 6-Core Processor"
+      },
+      "configuration": {
+        "iterations": 16384,
+        "warmup": 100,
+        "profile_iterations": 1000,
+        "input_bytes": 131072,
+        "view_offset": 16,
+        "view_bytes": 65536,
+        "expected_result": 16711680,
+        "concurrency": 1,
+        "reused_inputs": true,
+        "transport": "kernel_call",
+        "compiler_manifest": {
+          "schema_version": 1,
+          "ruby": "ruby 4.0.7 (2026-09-15 revision 229531a6cf) +PRISM [x86_64-linux-musl]",
+          "prism": "1.8.1",
+          "clang": "Alpine clang version 22.1.3",
+          "llvm": "LLVM version 22.1.3",
+          "source": "/tumbler/experiments/byte_views.rb",
+          "source_sha256": "713c741d7324c7c83b150e8e6942bb14e5846338086c43f30a1c2c700098a21c",
+          "build_image": "sha256:5f9fcfbd6bc4e38213b772aaf38e3f1b4265e366254f4f70f98f2c9f5fd4b47c",
+          "methods": [
+            "window_length",
+            "window_sum",
+            "window_nested_length",
+            "window_alias",
+            "window_copy",
+            "window_repeated_sum"
+          ],
+          "integer_fast_paths": [],
+          "string_concat_paths": [],
+          "string_literals": 0,
+          "literal_metadata_cache": true,
+          "native_lookup_bridge": {
+            "available": false,
+            "reason": "no fused methods"
+          },
+          "byte_view_paths": [
+            {
+              "name": "window_length",
+              "views": 1,
+              "scalar_nodes": 3,
+              "string_dependencies": [
+                "byteslice",
+                "bytesize"
+              ],
+              "integer_mask": 0,
+              "original_scans": 0,
+              "distinct_scans": 0,
+              "max_scan_bytes": 65536,
+              "result_type": "Number",
+              "forced_materialization": false,
+              "vectorization_enabled": true
+            },
+            {
+              "name": "window_sum",
+              "views": 1,
+              "scalar_nodes": 6,
+              "string_dependencies": [
+                "byteslice",
+                "bytesize",
+                "getbyte"
+              ],
+              "integer_mask": 9,
+              "original_scans": 1,
+              "distinct_scans": 1,
+              "max_scan_bytes": 65536,
+              "result_type": "Number",
+              "forced_materialization": false,
+              "vectorization_enabled": true
+            },
+            {
+              "name": "window_nested_length",
+              "views": 2,
+              "scalar_nodes": 5,
+              "string_dependencies": [
+                "byteslice",
+                "bytesize"
+              ],
+              "integer_mask": 0,
+              "original_scans": 0,
+              "distinct_scans": 0,
+              "max_scan_bytes": 65536,
+              "result_type": "Number",
+              "forced_materialization": false,
+              "vectorization_enabled": true
+            },
+            {
+              "name": "window_alias",
+              "views": 1,
+              "scalar_nodes": 3,
+              "string_dependencies": [
+                "byteslice",
+                "bytesize"
+              ],
+              "integer_mask": 0,
+              "original_scans": 0,
+              "distinct_scans": 0,
+              "max_scan_bytes": 65536,
+              "result_type": "Aggregate",
+              "forced_materialization": false,
+              "vectorization_enabled": true
+            },
+            {
+              "name": "window_copy",
+              "views": 1,
+              "scalar_nodes": 2,
+              "string_dependencies": [
+                "byteslice"
+              ],
+              "integer_mask": 0,
+              "original_scans": 0,
+              "distinct_scans": 0,
+              "max_scan_bytes": 65536,
+              "result_type": "Window",
+              "forced_materialization": false,
+              "vectorization_enabled": true
+            },
+            {
+              "name": "window_repeated_sum",
+              "views": 1,
+              "scalar_nodes": 8,
+              "string_dependencies": [
+                "byteslice",
+                "bytesize",
+                "getbyte"
+              ],
+              "integer_mask": 9,
+              "original_scans": 2,
+              "distinct_scans": 1,
+              "max_scan_bytes": 65536,
+              "result_type": "Number",
+              "forced_materialization": false,
+              "vectorization_enabled": true
+            }
+          ],
+          "call_fusion_paths": [],
+          "scalar_string_paths": [],
+          "deferred_string_paths": [],
+          "conservative_root_slots": {
+            "window_length": 8,
+            "window_sum": 11,
+            "window_nested_length": 9,
+            "window_alias": 10,
+            "window_copy": 8,
+            "window_repeated_sum": 12
+          },
+          "fast_path_loop_budget": 1024,
+          "limitation": "Separate native entry points; no transparent method replacement or tracing/refinement support",
+          "native_backend_flags": [
+            "-O3",
+            "-fPIC",
+            "-falign-loops=32",
+            "-fuse-ld=lld",
+            "-shared"
+          ],
+          "optimized_ir_sha256": "afeb2d444de72b8b0227d69617672624cd0a903d86f875b501dc1f51df2e45f9"
+        }
+      },
+      "checksum": 273804165120,
+      "metrics": {
+        "wall_ns": 62900455,
+        "cpu_ns": 62904567,
+        "gc_time_ns": 0,
+        "gc_count": 0,
+        "allocated_objects": 15,
+        "profiled_string_objects": 0,
+        "profiled_string_storage_bytes": 0,
+        "rss_before_bytes": 16609280,
+        "rss_after_bytes": 16609280,
+        "peak_rss_bytes": 16908288,
+        "rss_after_gc_bytes": 16596992
+      },
+      "repeat": 3
+    },
+    {
+      "schema_version": 1,
+      "recorded_at": "2026-10-03T10:23:15Z",
+      "implementation": "aligned",
+      "scenario": "kernel_repeated",
+      "method": "window_repeated_sum",
+      "workload": "derived_byte_views",
+      "runtime": "ruby 4.0.7 (2026-09-15 revision 229531a6cf) +YJIT +PRISM [x86_64-linux-musl]",
+      "yjit_enabled": true,
+      "zjit_enabled": false,
+      "environment": {
+        "kernel": {
+          "sysname": "Linux",
+          "nodename": "f8a42138eba9",
+          "release": "7.0.0-34-generic",
+          "version": "#34~24.04.1-Ubuntu SMP PREEMPT_DYNAMIC Fri Sep  4 15:38:29 UTC 2",
+          "machine": "x86_64"
+        },
+        "cpu_model": "AMD Ryzen 5 5600X 6-Core Processor"
+      },
+      "configuration": {
+        "iterations": 16384,
+        "warmup": 100,
+        "profile_iterations": 1000,
+        "input_bytes": 131072,
+        "view_offset": 16,
+        "view_bytes": 65536,
+        "expected_result": 16711680,
+        "concurrency": 1,
+        "reused_inputs": true,
+        "transport": "kernel_call",
+        "compiler_manifest": {
+          "schema_version": 1,
+          "ruby": "ruby 4.0.7 (2026-09-15 revision 229531a6cf) +PRISM [x86_64-linux-musl]",
+          "prism": "1.8.1",
+          "clang": "Alpine clang version 22.1.3",
+          "llvm": "LLVM version 22.1.3",
+          "source": "/tumbler/experiments/byte_views.rb",
+          "source_sha256": "713c741d7324c7c83b150e8e6942bb14e5846338086c43f30a1c2c700098a21c",
+          "build_image": "sha256:5f9fcfbd6bc4e38213b772aaf38e3f1b4265e366254f4f70f98f2c9f5fd4b47c",
+          "methods": [
+            "window_length",
+            "window_sum",
+            "window_nested_length",
+            "window_alias",
+            "window_copy",
+            "window_repeated_sum"
+          ],
+          "integer_fast_paths": [],
+          "string_concat_paths": [],
+          "string_literals": 0,
+          "literal_metadata_cache": true,
+          "native_lookup_bridge": {
+            "available": false,
+            "reason": "no fused methods"
+          },
+          "byte_view_paths": [
+            {
+              "name": "window_length",
+              "views": 1,
+              "scalar_nodes": 3,
+              "string_dependencies": [
+                "byteslice",
+                "bytesize"
+              ],
+              "integer_mask": 0,
+              "original_scans": 0,
+              "distinct_scans": 0,
+              "max_scan_bytes": 65536,
+              "result_type": "Number",
+              "forced_materialization": false,
+              "vectorization_enabled": true
+            },
+            {
+              "name": "window_sum",
+              "views": 1,
+              "scalar_nodes": 6,
+              "string_dependencies": [
+                "byteslice",
+                "bytesize",
+                "getbyte"
+              ],
+              "integer_mask": 9,
+              "original_scans": 1,
+              "distinct_scans": 1,
+              "max_scan_bytes": 65536,
+              "result_type": "Number",
+              "forced_materialization": false,
+              "vectorization_enabled": true
+            },
+            {
+              "name": "window_nested_length",
+              "views": 2,
+              "scalar_nodes": 5,
+              "string_dependencies": [
+                "byteslice",
+                "bytesize"
+              ],
+              "integer_mask": 0,
+              "original_scans": 0,
+              "distinct_scans": 0,
+              "max_scan_bytes": 65536,
+              "result_type": "Number",
+              "forced_materialization": false,
+              "vectorization_enabled": true
+            },
+            {
+              "name": "window_alias",
+              "views": 1,
+              "scalar_nodes": 3,
+              "string_dependencies": [
+                "byteslice",
+                "bytesize"
+              ],
+              "integer_mask": 0,
+              "original_scans": 0,
+              "distinct_scans": 0,
+              "max_scan_bytes": 65536,
+              "result_type": "Aggregate",
+              "forced_materialization": false,
+              "vectorization_enabled": true
+            },
+            {
+              "name": "window_copy",
+              "views": 1,
+              "scalar_nodes": 2,
+              "string_dependencies": [
+                "byteslice"
+              ],
+              "integer_mask": 0,
+              "original_scans": 0,
+              "distinct_scans": 0,
+              "max_scan_bytes": 65536,
+              "result_type": "Window",
+              "forced_materialization": false,
+              "vectorization_enabled": true
+            },
+            {
+              "name": "window_repeated_sum",
+              "views": 1,
+              "scalar_nodes": 8,
+              "string_dependencies": [
+                "byteslice",
+                "bytesize",
+                "getbyte"
+              ],
+              "integer_mask": 9,
+              "original_scans": 2,
+              "distinct_scans": 1,
+              "max_scan_bytes": 65536,
+              "result_type": "Number",
+              "forced_materialization": false,
+              "vectorization_enabled": true
+            }
+          ],
+          "call_fusion_paths": [],
+          "scalar_string_paths": [],
+          "deferred_string_paths": [],
+          "conservative_root_slots": {
+            "window_length": 8,
+            "window_sum": 11,
+            "window_nested_length": 9,
+            "window_alias": 10,
+            "window_copy": 8,
+            "window_repeated_sum": 12
+          },
+          "fast_path_loop_budget": 1024,
+          "limitation": "Separate native entry points; no transparent method replacement or tracing/refinement support",
+          "native_backend_flags": [
+            "-O3",
+            "-fPIC",
+            "-falign-loops=32",
+            "-fuse-ld=lld",
+            "-shared"
+          ],
+          "optimized_ir_sha256": "afeb2d444de72b8b0227d69617672624cd0a903d86f875b501dc1f51df2e45f9"
+        }
+      },
+      "checksum": 273804165120,
+      "metrics": {
+        "wall_ns": 63175014,
+        "cpu_ns": 63178757,
+        "gc_time_ns": 0,
+        "gc_count": 0,
+        "allocated_objects": 15,
+        "profiled_string_objects": 0,
+        "profiled_string_storage_bytes": 0,
+        "rss_before_bytes": 16592896,
+        "rss_after_bytes": 16592896,
+        "peak_rss_bytes": 16793600,
+        "rss_after_gc_bytes": 16580608
+      },
+      "repeat": 4
+    },
+    {
+      "schema_version": 1,
+      "recorded_at": "2026-10-03T10:23:16Z",
+      "implementation": "native",
+      "scenario": "kernel_repeated",
+      "method": "window_repeated_sum",
+      "workload": "derived_byte_views",
+      "runtime": "ruby 4.0.7 (2026-09-15 revision 229531a6cf) +YJIT +PRISM [x86_64-linux-musl]",
+      "yjit_enabled": true,
+      "zjit_enabled": false,
+      "environment": {
+        "kernel": {
+          "sysname": "Linux",
+          "nodename": "d4476ba54c8c",
+          "release": "7.0.0-34-generic",
+          "version": "#34~24.04.1-Ubuntu SMP PREEMPT_DYNAMIC Fri Sep  4 15:38:29 UTC 2",
+          "machine": "x86_64"
+        },
+        "cpu_model": "AMD Ryzen 5 5600X 6-Core Processor"
+      },
+      "configuration": {
+        "iterations": 16384,
+        "warmup": 100,
+        "profile_iterations": 1000,
+        "input_bytes": 131072,
+        "view_offset": 16,
+        "view_bytes": 65536,
+        "expected_result": 16711680,
+        "concurrency": 1,
+        "reused_inputs": true,
+        "transport": "kernel_call",
+        "compiler_manifest": {
+          "schema_version": 1,
+          "ruby": "ruby 4.0.7 (2026-09-15 revision 229531a6cf) +PRISM [x86_64-linux-musl]",
+          "prism": "1.8.1",
+          "clang": "Alpine clang version 22.1.3",
+          "llvm": "LLVM version 22.1.3",
+          "source": "/tumbler/experiments/byte_views.rb",
+          "source_sha256": "713c741d7324c7c83b150e8e6942bb14e5846338086c43f30a1c2c700098a21c",
+          "build_image": "sha256:5f9fcfbd6bc4e38213b772aaf38e3f1b4265e366254f4f70f98f2c9f5fd4b47c",
+          "methods": [
+            "window_length",
+            "window_sum",
+            "window_nested_length",
+            "window_alias",
+            "window_copy",
+            "window_repeated_sum"
+          ],
+          "integer_fast_paths": [],
+          "string_concat_paths": [],
+          "string_literals": 0,
+          "literal_metadata_cache": true,
+          "native_lookup_bridge": {
+            "available": false,
+            "reason": "no fused methods"
+          },
+          "byte_view_paths": [
+            {
+              "name": "window_length",
+              "views": 1,
+              "scalar_nodes": 3,
+              "string_dependencies": [
+                "byteslice",
+                "bytesize"
+              ],
+              "integer_mask": 0,
+              "original_scans": 0,
+              "distinct_scans": 0,
+              "max_scan_bytes": 65536,
+              "result_type": "Number",
+              "forced_materialization": false,
+              "vectorization_enabled": true
+            },
+            {
+              "name": "window_sum",
+              "views": 1,
+              "scalar_nodes": 6,
+              "string_dependencies": [
+                "byteslice",
+                "bytesize",
+                "getbyte"
+              ],
+              "integer_mask": 9,
+              "original_scans": 1,
+              "distinct_scans": 1,
+              "max_scan_bytes": 65536,
+              "result_type": "Number",
+              "forced_materialization": false,
+              "vectorization_enabled": true
+            },
+            {
+              "name": "window_nested_length",
+              "views": 2,
+              "scalar_nodes": 5,
+              "string_dependencies": [
+                "byteslice",
+                "bytesize"
+              ],
+              "integer_mask": 0,
+              "original_scans": 0,
+              "distinct_scans": 0,
+              "max_scan_bytes": 65536,
+              "result_type": "Number",
+              "forced_materialization": false,
+              "vectorization_enabled": true
+            },
+            {
+              "name": "window_alias",
+              "views": 1,
+              "scalar_nodes": 3,
+              "string_dependencies": [
+                "byteslice",
+                "bytesize"
+              ],
+              "integer_mask": 0,
+              "original_scans": 0,
+              "distinct_scans": 0,
+              "max_scan_bytes": 65536,
+              "result_type": "Aggregate",
+              "forced_materialization": false,
+              "vectorization_enabled": true
+            },
+            {
+              "name": "window_copy",
+              "views": 1,
+              "scalar_nodes": 2,
+              "string_dependencies": [
+                "byteslice"
+              ],
+              "integer_mask": 0,
+              "original_scans": 0,
+              "distinct_scans": 0,
+              "max_scan_bytes": 65536,
+              "result_type": "Window",
+              "forced_materialization": false,
+              "vectorization_enabled": true
+            },
+            {
+              "name": "window_repeated_sum",
+              "views": 1,
+              "scalar_nodes": 8,
+              "string_dependencies": [
+                "byteslice",
+                "bytesize",
+                "getbyte"
+              ],
+              "integer_mask": 9,
+              "original_scans": 2,
+              "distinct_scans": 1,
+              "max_scan_bytes": 65536,
+              "result_type": "Number",
+              "forced_materialization": false,
+              "vectorization_enabled": true
+            }
+          ],
+          "call_fusion_paths": [],
+          "scalar_string_paths": [],
+          "deferred_string_paths": [],
+          "conservative_root_slots": {
+            "window_length": 8,
+            "window_sum": 11,
+            "window_nested_length": 9,
+            "window_alias": 10,
+            "window_copy": 8,
+            "window_repeated_sum": 12
+          },
+          "fast_path_loop_budget": 1024,
+          "limitation": "Separate native entry points; no transparent method replacement or tracing/refinement support"
+        }
+      },
+      "checksum": 273804165120,
+      "metrics": {
+        "wall_ns": 121522413,
+        "cpu_ns": 121509633,
+        "gc_time_ns": 0,
+        "gc_count": 0,
+        "allocated_objects": 15,
+        "profiled_string_objects": 0,
+        "profiled_string_storage_bytes": 0,
+        "rss_before_bytes": 16629760,
+        "rss_after_bytes": 16629760,
+        "peak_rss_bytes": 16707584,
+        "rss_after_gc_bytes": 16617472
+      },
+      "repeat": 4
+    }
+  ],
+  "medians": {
+    "kernel_large/native": {
+      "wall_ns": 63073719.5,
+      "cpu_ns": 63077962.0,
+      "gc_time_ns": 0.0,
+      "gc_count": 0.0,
+      "allocated_objects": 15.0,
+      "profiled_string_objects": 0.0,
+      "profiled_string_storage_bytes": 0.0,
+      "rss_before_bytes": 16631808.0,
+      "rss_after_bytes": 16631808.0,
+      "peak_rss_bytes": 16916480.0,
+      "rss_after_gc_bytes": 16619520.0
+    },
+    "kernel_large/aligned": {
+      "wall_ns": 123771446.0,
+      "cpu_ns": 123772359.0,
+      "gc_time_ns": 0.0,
+      "gc_count": 0.0,
+      "allocated_objects": 15.0,
+      "profiled_string_objects": 0.0,
+      "profiled_string_storage_bytes": 0.0,
+      "rss_before_bytes": 16678912.0,
+      "rss_after_bytes": 16678912.0,
+      "peak_rss_bytes": 16934912.0,
+      "rss_after_gc_bytes": 16666624.0
+    },
+    "kernel_repeated/native": {
+      "wall_ns": 123501158.0,
+      "cpu_ns": 123501053.5,
+      "gc_time_ns": 0.0,
+      "gc_count": 0.0,
+      "allocated_objects": 15.0,
+      "profiled_string_objects": 0.0,
+      "profiled_string_storage_bytes": 0.0,
+      "rss_before_bytes": 16621568.0,
+      "rss_after_bytes": 16621568.0,
+      "peak_rss_bytes": 16865280.0,
+      "rss_after_gc_bytes": 16609280.0
+    },
+    "kernel_repeated/aligned": {
+      "wall_ns": 64209036.5,
+      "cpu_ns": 64213102.5,
+      "gc_time_ns": 0.0,
+      "gc_count": 0.0,
+      "allocated_objects": 15.0,
+      "profiled_string_objects": 0.0,
+      "profiled_string_storage_bytes": 0.0,
+      "rss_before_bytes": 16607232.0,
+      "rss_after_bytes": 16607232.0,
+      "peak_rss_bytes": 16850944.0,
+      "rss_after_gc_bytes": 16594944.0
+    }
+  }
+}

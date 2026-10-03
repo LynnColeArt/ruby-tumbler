@@ -116,3 +116,22 @@ The action joins the unchanged kernel/caller source and automatically builds fus
 Five scenarios, six implementations, six fresh-process repetitions, and rotating order produce 180 samples per JIT setting, with every implementation in each position once. Workloads, 50,000 timed requests, 1,000 warmups, fresh wrappers, concurrency one, matched clocks, separate 1,000-operation String profiling, and transport match the earlier request fixture. Checksums cover status, headers, and consumed bytes. Image/runtime/compiler flags and source hashes are recorded. `Rack::Lint` runs during verification rather than timing.
 
 Reports go to `benchmarks/results/request-fusion-{off,yjit}.json`; selected evidence and the intermediate-packet boundary lesson are in [the call-fusion report](../docs/call-fusion.md). Fusion's generic-caller CPU improvement is distinct from older allocation removal: full request counts match the earlier native kernels, and request timings remain close. There is no network or Rails throughput claim.
+
+
+## Derived byte views and whole-loop controls
+
+```sh
+python3 tools/native.py views-verify --output build/view-tests
+python3 tools/native.py views --output build/view-comparison
+python3 tools/native.py views --output build/view-comparison --jit yjit
+python3 tools/native.py view-kernels --output build/view-comparison
+python3 tools/native.py view-kernels --output build/view-comparison --jit yjit
+python3 tools/native.py view-retention --output build/view-comparison
+python3 tools/native.py view-layout --output build/view-comparison --jit yjit
+```
+
+`views` automatically compiles identical source into generic/scalar/forced-materialization/native variants, then compares them with original Ruby and a manual `String#sum` control. Eight cases span 32-byte/1 KiB/64 KiB windows, length queries over small/8 MiB sources, repeated scans, and escaping Strings. Six rotating fresh-process repetitions produce 288 samples per JIT setting. Inputs are reused warmed binary Strings; the timed loop includes neither fresh wrappers nor requests. Values/checksums, CPU/GC, object counts, a separate 1,000-call String profile, RSS/peak/after-GC, flags, and manifests are recorded.
+
+`view-kernels` uses 16,384 calls over 64 KiB windows to avoid drawing SIMD conclusions from tiny timing intervals: 32 samples per JIT setting compare scalar, forced materialization, native, and manual controls. `view-retention` compares actual retained object storage after frames end and GC compacts, using mutable/frozen 8 MiB sources; this metric is not RSS. `view-layout` re-emits identical optimized IR with a backend alignment flag and makes 16 balanced fresh-process comparisons. It is a diagnostic; compiler defaults remain unchanged.
+
+The forced-materialization control creates each window after pure computation using CRuby's substring policy. It does not recreate eager allocation timing. Scalar control disables vectorization and interleaving, while other optimization remains active. A detailed [report](../docs/derived-byte-views.md) separates allocation elimination, SIMD, repeated-scan elimination, code placement, and escape costs. Selected measurements live under `docs/results/`; new runs remain ignored under `benchmarks/results/`.

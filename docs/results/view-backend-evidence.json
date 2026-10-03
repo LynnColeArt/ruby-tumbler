@@ -1,0 +1,203 @@
+{
+  "optimized_ir_sha256": "afeb2d444de72b8b0227d69617672624cd0a903d86f875b501dc1f51df2e45f9",
+  "aligned_manifest": {
+    "schema_version": 1,
+    "ruby": "ruby 4.0.7 (2026-09-15 revision 229531a6cf) +PRISM [x86_64-linux-musl]",
+    "prism": "1.8.1",
+    "clang": "Alpine clang version 22.1.3",
+    "llvm": "LLVM version 22.1.3",
+    "source": "/tumbler/experiments/byte_views.rb",
+    "source_sha256": "713c741d7324c7c83b150e8e6942bb14e5846338086c43f30a1c2c700098a21c",
+    "build_image": "sha256:5f9fcfbd6bc4e38213b772aaf38e3f1b4265e366254f4f70f98f2c9f5fd4b47c",
+    "methods": [
+      "window_length",
+      "window_sum",
+      "window_nested_length",
+      "window_alias",
+      "window_copy",
+      "window_repeated_sum"
+    ],
+    "integer_fast_paths": [],
+    "string_concat_paths": [],
+    "string_literals": 0,
+    "literal_metadata_cache": true,
+    "native_lookup_bridge": {
+      "available": false,
+      "reason": "no fused methods"
+    },
+    "byte_view_paths": [
+      {
+        "name": "window_length",
+        "views": 1,
+        "scalar_nodes": 3,
+        "string_dependencies": [
+          "byteslice",
+          "bytesize"
+        ],
+        "integer_mask": 0,
+        "original_scans": 0,
+        "distinct_scans": 0,
+        "max_scan_bytes": 65536,
+        "result_type": "Number",
+        "forced_materialization": false,
+        "vectorization_enabled": true
+      },
+      {
+        "name": "window_sum",
+        "views": 1,
+        "scalar_nodes": 6,
+        "string_dependencies": [
+          "byteslice",
+          "bytesize",
+          "getbyte"
+        ],
+        "integer_mask": 9,
+        "original_scans": 1,
+        "distinct_scans": 1,
+        "max_scan_bytes": 65536,
+        "result_type": "Number",
+        "forced_materialization": false,
+        "vectorization_enabled": true
+      },
+      {
+        "name": "window_nested_length",
+        "views": 2,
+        "scalar_nodes": 5,
+        "string_dependencies": [
+          "byteslice",
+          "bytesize"
+        ],
+        "integer_mask": 0,
+        "original_scans": 0,
+        "distinct_scans": 0,
+        "max_scan_bytes": 65536,
+        "result_type": "Number",
+        "forced_materialization": false,
+        "vectorization_enabled": true
+      },
+      {
+        "name": "window_alias",
+        "views": 1,
+        "scalar_nodes": 3,
+        "string_dependencies": [
+          "byteslice",
+          "bytesize"
+        ],
+        "integer_mask": 0,
+        "original_scans": 0,
+        "distinct_scans": 0,
+        "max_scan_bytes": 65536,
+        "result_type": "Aggregate",
+        "forced_materialization": false,
+        "vectorization_enabled": true
+      },
+      {
+        "name": "window_copy",
+        "views": 1,
+        "scalar_nodes": 2,
+        "string_dependencies": [
+          "byteslice"
+        ],
+        "integer_mask": 0,
+        "original_scans": 0,
+        "distinct_scans": 0,
+        "max_scan_bytes": 65536,
+        "result_type": "Window",
+        "forced_materialization": false,
+        "vectorization_enabled": true
+      },
+      {
+        "name": "window_repeated_sum",
+        "views": 1,
+        "scalar_nodes": 8,
+        "string_dependencies": [
+          "byteslice",
+          "bytesize",
+          "getbyte"
+        ],
+        "integer_mask": 9,
+        "original_scans": 2,
+        "distinct_scans": 1,
+        "max_scan_bytes": 65536,
+        "result_type": "Number",
+        "forced_materialization": false,
+        "vectorization_enabled": true
+      }
+    ],
+    "call_fusion_paths": [],
+    "scalar_string_paths": [],
+    "deferred_string_paths": [],
+    "conservative_root_slots": {
+      "window_length": 8,
+      "window_sum": 11,
+      "window_nested_length": 9,
+      "window_alias": 10,
+      "window_copy": 8,
+      "window_repeated_sum": 12
+    },
+    "fast_path_loop_budget": 1024,
+    "limitation": "Separate native entry points; no transparent method replacement or tracing/refinement support",
+    "native_backend_flags": [
+      "-O3",
+      "-fPIC",
+      "-falign-loops=32",
+      "-fuse-ld=lld",
+      "-shared"
+    ],
+    "optimized_ir_sha256": "afeb2d444de72b8b0227d69617672624cd0a903d86f875b501dc1f51df2e45f9"
+  },
+  "loops": {
+    "native": [
+      [
+        "    3f0f: 66 0f 6e 14 30               \tmovd\t(%rax,%rsi), %xmm2",
+        "    3f14: 66 0f 60 d0                  \tpunpcklbw\t%xmm0, %xmm2    # xmm2 = xmm2[0],xmm0[0],xmm2[1],xmm0[1],xmm2[2],xmm0[2],xmm2[3],xmm0[3],xmm2[4],xmm0[4],xmm2[5],xmm0[5],xmm2[6],xmm0[6],xmm2[7],xmm0[7]",
+        "    3f18: 66 0f 61 d0                  \tpunpcklwd\t%xmm0, %xmm2    # xmm2 = xmm2[0],xmm0[0],xmm2[1],xmm0[1],xmm2[2],xmm0[2],xmm2[3],xmm0[3]",
+        "    3f1c: 66 0f fe ca                  \tpaddd\t%xmm2, %xmm1",
+        "    3f20: 48 83 c6 04                  \taddq\t$0x4, %rsi",
+        "    3f24: 48 39 f2                     \tcmpq\t%rsi, %rdx",
+        "    3f27: 75 e6                        \tjne\t0x3f0f <entry_1+0x2bf>",
+        "    3f29: 66 0f 70 c1 ee               \tpshufd\t$0xee, %xmm1, %xmm0     # xmm0 = xmm1[2,3,2,3]",
+        "    3f2e: 66 0f fe c1                  \tpaddd\t%xmm1, %xmm0",
+        "    3f32: 66 0f 70 c8 55               \tpshufd\t$0x55, %xmm0, %xmm1     # xmm1 = xmm0[1,1,1,1]"
+      ],
+      [
+        "    4a33: 66 0f 6e 14 30               \tmovd\t(%rax,%rsi), %xmm2",
+        "    4a38: 66 0f 60 d0                  \tpunpcklbw\t%xmm0, %xmm2    # xmm2 = xmm2[0],xmm0[0],xmm2[1],xmm0[1],xmm2[2],xmm0[2],xmm2[3],xmm0[3],xmm2[4],xmm0[4],xmm2[5],xmm0[5],xmm2[6],xmm0[6],xmm2[7],xmm0[7]",
+        "    4a3c: 66 0f 61 d0                  \tpunpcklwd\t%xmm0, %xmm2    # xmm2 = xmm2[0],xmm0[0],xmm2[1],xmm0[1],xmm2[2],xmm0[2],xmm2[3],xmm0[3]",
+        "    4a40: 66 0f fe ca                  \tpaddd\t%xmm2, %xmm1",
+        "    4a44: 48 83 c6 04                  \taddq\t$0x4, %rsi",
+        "    4a48: 48 39 f2                     \tcmpq\t%rsi, %rdx",
+        "    4a4b: 75 e6                        \tjne\t0x4a33 <entry_5+0x263>",
+        "    4a4d: 66 0f 70 c1 ee               \tpshufd\t$0xee, %xmm1, %xmm0     # xmm0 = xmm1[2,3,2,3]",
+        "    4a52: 66 0f fe c1                  \tpaddd\t%xmm1, %xmm0",
+        "    4a56: 66 0f 70 c8 55               \tpshufd\t$0x55, %xmm0, %xmm1     # xmm1 = xmm0[1,1,1,1]"
+      ]
+    ],
+    "aligned": [
+      [
+        "    402f: 66 0f 6e 14 30               \tmovd\t(%rax,%rsi), %xmm2",
+        "    4034: 66 0f 60 d0                  \tpunpcklbw\t%xmm0, %xmm2    # xmm2 = xmm2[0],xmm0[0],xmm2[1],xmm0[1],xmm2[2],xmm0[2],xmm2[3],xmm0[3],xmm2[4],xmm0[4],xmm2[5],xmm0[5],xmm2[6],xmm0[6],xmm2[7],xmm0[7]",
+        "    4038: 66 0f 61 d0                  \tpunpcklwd\t%xmm0, %xmm2    # xmm2 = xmm2[0],xmm0[0],xmm2[1],xmm0[1],xmm2[2],xmm0[2],xmm2[3],xmm0[3]",
+        "    403c: 66 0f fe ca                  \tpaddd\t%xmm2, %xmm1",
+        "    4040: 48 83 c6 04                  \taddq\t$0x4, %rsi",
+        "    4044: 48 39 f2                     \tcmpq\t%rsi, %rdx",
+        "    4047: 75 e6                        \tjne\t0x402f <entry_1+0x2ef>",
+        "    4049: 66 0f 70 c1 ee               \tpshufd\t$0xee, %xmm1, %xmm0     # xmm0 = xmm1[2,3,2,3]",
+        "    404e: 66 0f fe c1                  \tpaddd\t%xmm1, %xmm0",
+        "    4052: 66 0f 70 c8 55               \tpshufd\t$0x55, %xmm0, %xmm1     # xmm1 = xmm0[1,1,1,1]"
+      ],
+      [
+        "    4b93: 66 0f 6e 14 30               \tmovd\t(%rax,%rsi), %xmm2",
+        "    4b98: 66 0f 60 d0                  \tpunpcklbw\t%xmm0, %xmm2    # xmm2 = xmm2[0],xmm0[0],xmm2[1],xmm0[1],xmm2[2],xmm0[2],xmm2[3],xmm0[3],xmm2[4],xmm0[4],xmm2[5],xmm0[5],xmm2[6],xmm0[6],xmm2[7],xmm0[7]",
+        "    4b9c: 66 0f 61 d0                  \tpunpcklwd\t%xmm0, %xmm2    # xmm2 = xmm2[0],xmm0[0],xmm2[1],xmm0[1],xmm2[2],xmm0[2],xmm2[3],xmm0[3]",
+        "    4ba0: 66 0f fe ca                  \tpaddd\t%xmm2, %xmm1",
+        "    4ba4: 48 83 c6 04                  \taddq\t$0x4, %rsi",
+        "    4ba8: 48 39 f2                     \tcmpq\t%rsi, %rdx",
+        "    4bab: 75 e6                        \tjne\t0x4b93 <entry_5+0x283>",
+        "    4bad: 66 0f 70 c1 ee               \tpshufd\t$0xee, %xmm1, %xmm0     # xmm0 = xmm1[2,3,2,3]",
+        "    4bb2: 66 0f fe c1                  \tpaddd\t%xmm1, %xmm0",
+        "    4bb6: 66 0f 70 c8 55               \tpshufd\t$0x55, %xmm0, %xmm1     # xmm1 = xmm0[1,1,1,1]"
+      ]
+    ]
+  }
+}

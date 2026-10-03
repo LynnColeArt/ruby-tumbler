@@ -4,10 +4,13 @@ An experimental ahead-of-time Ruby application compiler, aimed at running existi
 
 The proposed output is a native executable containing application code, its required runtime and resources, and an embedded HTTP server. Ruby remains Ruby: no new type annotations, ownership syntax, or silent changes to language behavior.
 
-**Current status:** the bounded Ruby/Prism compiler produces Ruby-aware IR, LLVM IR, and native CRuby extensions. Guarded call fusion now carries virtual String facts across methods and materializes nested response Arrays/Hashes only at the boundary. A String-returning helper followed by `bytesize` can allocate nothing. Fusion is 1.35–1.47x faster than generic compilation of the same response graph with YJIT; complete requests remain close to our earlier native fixture, and the manual Ruby control remains faster. The mixed medium graph is 2.42x faster than the identical Ruby source, with 32% fewer objects and 84% less allocated String storage. Verification passes 13,450 native, 2,716 call-fusion, and 718 Rack checks. The experimental method adapter is pinned to a tested Linux CRuby library; there is no Rails compiler or application executable yet. See the [call-fusion report](docs/call-fusion.md) for controls and limits.
+**Current status:** the bounded Ruby/Prism compiler produces Ruby-aware IR, LLVM IR, and native CRuby extensions. Derived byte views now eliminate intermediate slice Strings, recognize bounded checksum loops, and prove a 32-bit accumulator safe enough for SIMD. The longer checksum kernel is 3.90–3.96x faster than the same compiled loop with vectorization disabled, with no Ruby allocations in its selected region. Escaping String cases did not improve; a backend layout experiment helped one method and hurt another. This milestone passes 23,502 checks. See the [derived-view report](docs/derived-byte-views.md) for controls and limits.
+
+Earlier [guarded call fusion](docs/call-fusion.md) shares virtual String facts across methods and materializes nested response graphs at the boundary. It improves the generic compiled caller by 1.35–1.47x with YJIT; complete requests remain close to the earlier native fixture, and the manual Ruby control remains faster. That method adapter is pinned to a tested Linux CRuby library. Derived byte views use public C APIs. There is no Rails compiler or application executable yet.
 
 ## Start here
 
+- [Derived byte views](docs/derived-byte-views.md): allocation-free byte windows, whole-loop range proofs, SIMD, shared reductions, and backend layout/retention controls.
 - [Architecture](docs/architecture.md): compilation boundaries, dynamic Ruby, memory, and deployment.
 - [Crystal study](docs/crystal-study.md): useful implementation ideas and compatibility differences.
 - [Roadmap](docs/roadmap.md): the experiments that decide whether to build further.
@@ -77,6 +80,18 @@ python3 tools/native.py request-fusion --output build/request-fusion --jit yjit
 ```
 
 `request-fusion` builds fused/generic variants automatically and measures six controls in rotating order.
+
+Verify and measure derived byte views and loop optimization:
+
+```sh
+python3 tools/native.py views-verify --output build/view-tests
+python3 tools/native.py views --output build/view-comparison --jit yjit
+python3 tools/native.py view-kernels --output build/view-comparison --jit yjit
+python3 tools/native.py view-retention --output build/view-comparison
+python3 tools/native.py view-layout --output build/view-comparison --jit yjit
+```
+
+The first two benchmark actions build generic, scalar, forced-materialization, and native artifacts automatically. Retention uses that matrix; the layout action changes only backend emission of the native optimized IR.
 
 Run the baseline with a local Ruby installation:
 

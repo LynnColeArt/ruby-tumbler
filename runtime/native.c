@@ -8,6 +8,8 @@
 _Static_assert(sizeof(VALUE) == 8 && sizeof(long) == 8, "64-bit Ruby ABI required");
 static ID operators[8];
 static ID string_bytesize;
+static ID string_byteslice;
+static ID string_getbyte;
 static ID integer_to_s;
 static ID tumbler_method_ids[TUMBLER_CALL_COUNT];
 
@@ -24,6 +26,8 @@ static void tumbler_init_operators(void) {
     const char *names[] = {"+", "-", "*", "<", "<=", ">", ">=", "=="};
     for (int i = 0; i < 8; ++i) operators[i] = rb_intern(names[i]);
     string_bytesize = rb_intern("bytesize");
+    string_byteslice = rb_intern("byteslice");
+    string_getbyte = rb_intern("getbyte");
     integer_to_s = rb_intern("to_s");
 }
 
@@ -48,6 +52,19 @@ VALUE tumbler_stringify(VALUE value) {
  * in the generic body. A length shortcut belongs only in a proven region. */
 VALUE tumbler_bytesize(VALUE receiver) {
     VALUE result = rb_funcallv_public(receiver, string_bytesize, 0, NULL);
+    RB_GC_GUARD(receiver);
+    return result;
+}
+
+VALUE tumbler_byteslice(VALUE receiver, VALUE offset, VALUE count) {
+    VALUE arguments[] = {offset, count};
+    VALUE result = rb_funcallv_public(receiver, string_byteslice, 2, arguments);
+    RB_GC_GUARD(receiver);
+    return result;
+}
+
+VALUE tumbler_getbyte(VALUE receiver, VALUE position) {
+    VALUE result = rb_funcallv_public(receiver, string_getbyte, 1, &position);
     RB_GC_GUARD(receiver);
     return result;
 }

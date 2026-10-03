@@ -11,6 +11,7 @@ require_relative "string_concat"
 require_relative "deferred_strings"
 require_relative "scalar_strings"
 require_relative "call_fusion"
+require_relative "byte_views"
 
 module Tumbler
   class Unsupported < StandardError; end
@@ -103,6 +104,8 @@ module Tumbler
           reject(node, 'frame-dependent calls are not supported') if %i[binding eval __method__ __callee__ caller caller_locations local_variables require_relative].include?(node.name)
           reject(node, 'calls are limited to 16 arguments') if arguments.length > 16
           { op: 'call', name: node.name.to_s, arguments: arguments.map { |argument| expression(argument) } }
+        elsif node.receiver && ((node.name == :byteslice && arguments.length == 2) || (node.name == :getbyte && arguments.length == 1))
+          { op: node.name.to_s, receiver: expression(node.receiver), arguments: arguments.map { |argument| expression(argument) } }
         elsif node.name == :bytesize && arguments.empty? && node.receiver
           { op: "bytesize", receiver: expression(node.receiver) }
         elsif node.name == :to_s && arguments.empty? && node.receiver
@@ -310,6 +313,12 @@ module Tumbler
         release(receiver)
         release(argument)
         result
+      when 'byteslice', 'getbyte'
+        receiver = expression(node[:receiver])
+        arguments = node[:arguments].map { |argument| expression(argument) }
+        result = helper("tumbler_#{node[:op]}", "i64 #{load(receiver)}, #{arguments.map { |argument| "i64 #{load(argument)}" }.join(', ')}")
+        ([receiver] + arguments).each { |argument| release(argument) }
+        result
       when "bytesize"
         receiver = expression(node[:receiver])
         result = helper("tumbler_bytesize", "i64 #{load(receiver)}")
@@ -370,6 +379,8 @@ module Tumbler
       declare i32 @tumbler_truthy(i64)
       declare i64 @tumbler_send(i64, i64, i32)
       declare i64 @tumbler_bytesize(i64)
+      declare i64 @tumbler_byteslice(i64, i64, i64)
+      declare i64 @tumbler_getbyte(i64, i64)
       declare i64 @tumbler_call(i64, i32, ptr, i32, ptr)
       declare i64 @tumbler_array(ptr, i32, ptr)
       declare i64 @tumbler_hash(ptr, i32, ptr)
@@ -432,6 +443,7 @@ module Tumbler
       scalar_paths = methods.each_with_index.map do |method, index|
         ScalarStrings.new(method, index) unless deferred_paths[index].eligible?
       end
+      view_paths = methods.each_with_index.map { |method, index| ByteViews.new(method, index) }
       fused_paths = methods.each_with_index.map { |method, index| CallFusion.new(method, index, methods) }
       bridge = native_lookup_bridge(fused_paths.any?(&:eligible?))
       llvm = DECLARATIONS + generators.map(&:compile).join("\n") + fast_paths.map(&:compile).join("\n")
@@ -440,7 +452,7 @@ module Tumbler
         literals: frontend.literals, methods: methods,
         deferred_strings: deferred_paths.filter_map(&:report),
         scalar_strings: scalar_paths.compact.filter_map(&:report),
-        call_fusion: fused_paths.filter_map(&:report) }, max_nesting: false) + "\n")
+        call_fusion: fused_paths.filter_map(&:report), byte_views: view_paths.filter_map(&:report) }, max_nesting: false) + "\n")
       wrappers = methods.each_with_index.map do |method, index|
         param_slots = method[:parameters].map { |name| method[:locals].index(name) }
         fast_entry = if fast_paths[index].eligible?
@@ -456,12 +468,14 @@ module Tumbler
           ""
         end
         <<~C
+          #{view_paths[index].definition}
           #{scalar_paths[index]&.definition}
           #{fused_paths[index].definition}
           extern VALUE tumbler_body_#{index}(VALUE *slots, VALUE self);
           #{fast_paths[index].eligible? ? "extern int tumbler_fast_body_#{index}(long *arguments, VALUE *result);" : ''}
           static VALUE entry_#{index}(int argc, VALUE *argv, VALUE self) {
             rb_check_arity(argc, #{method[:parameters].length}, #{method[:parameters].length});
+            #{view_paths[index].entry}
             #{fused_paths[index].entry}
             #{string_paths[index].entry}
             #{fast_entry}
@@ -492,6 +506,7 @@ module Tumbler
       end.join("\n")
       runtime = File.read(File.expand_path("../runtime/native.c", __dir__))
       runtime += File.read(File.expand_path('../runtime/method_lookup.c', __dir__))
+      runtime += File.read(File.expand_path('../runtime/byte_views.c', __dir__))
       build_id = bridge.fetch(:expected_build_id, '00' * 20).scan(/../).map { |byte| "0x#{byte}" }.join(', ')
       runtime = <<~C + runtime
         #ifndef _GNU_SOURCE
@@ -501,6 +516,8 @@ module Tumbler
         #define TUMBLER_LITERAL_COUNT #{[frontend.literals.length, 1].max}
         #define TUMBLER_METHOD_COUNT #{methods.length}
         #define TUMBLER_CALL_COUNT #{[names.length, 1].max}
+        #define TUMBLER_VIEW_MATERIALIZE #{ENV['TUMBLER_MATERIALIZE_BYTE_VIEWS'] == '1' ? 1 : 0}
+        #define TUMBLER_VIEW_VECTORIZE #{ENV['TUMBLER_DISABLE_VIEW_VECTORIZE'] == '1' ? 0 : 1}
         #define TUMBLER_LOOKUP_ENABLED #{bridge[:available] ? 1 : 0}
         #define TUMBLER_LOOKUP_OFFSET #{bridge.dig(:offsets, 'rb_method_entry') || 0}UL
         #define TUMBLER_LOOKUP_ANCHOR #{bridge.dig(:offsets, 'rb_method_boundp') || 0}UL
@@ -541,6 +558,7 @@ module Tumbler
         string_literals: frontend.literals.length,
         literal_metadata_cache: ENV['TUMBLER_DISABLE_LITERAL_CACHE'] != '1',
         native_lookup_bridge: bridge,
+        byte_view_paths: view_paths.filter_map(&:report),
         call_fusion_paths: fused_paths.filter_map do |path|
           report = path.report
           { name: report[:name], result_type: report[:result_type], calls: report[:calls].length,
