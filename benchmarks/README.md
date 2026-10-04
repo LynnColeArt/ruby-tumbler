@@ -1,5 +1,12 @@
 # CRuby baseline
 
+The [boundary experiment](../docs/rails-boundary.md) implements two independently
+controlled candidates and measures them through production HTTP. Use
+`python3 tools/rails_boundary.py build`, `semantic-check`, `upstream-test`,
+`verify`, and `benchmark` (five balanced repetitions), followed by a fresh `build`
+and `python3 tools/rails_boundary_audit.py`. See the report for the three matrices,
+source/binary checks, allocation reduction, and limits on CPU interpretation.
+
 The [CRuby internals study](../docs/cruby-internals.md) adds isolated public-API
 timings and untimed counts from existing compiled Rails tags. Run
 `python3 tools/cruby_internals.py source`, `build`, `api --jit yjit`,

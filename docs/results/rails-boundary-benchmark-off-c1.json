@@ -1,0 +1,4343 @@
+{
+  "schema_version": 1,
+  "date": "2026-10-04",
+  "image": "sha256:aeeb70b16a379d119ac15c63aa097e41b3b2c63f1fe27d4235f5470ae53d569e",
+  "samples": [
+    {
+      "ruby": "ruby 4.0.7 (2026-09-15 revision 229531a6cf) +PRISM [x86_64-linux-musl]",
+      "rails": "8.1.2",
+      "puma": "7.1.0",
+      "yjit": false,
+      "mode": "ruby",
+      "installed": [],
+      "production": true,
+      "cpu_seconds": 1.301568075,
+      "allocated_objects": 1339673,
+      "gc_count": 12,
+      "gc_time_ms": 124,
+      "before": {
+        "rss_kib": 117504,
+        "peak_rss_kib": 120604,
+        "live_objects": 287865,
+        "ruby_object_bytes": 19278358
+      },
+      "after_burst": {
+        "rss_kib": 120632,
+        "peak_rss_kib": 121500,
+        "live_objects": 360400,
+        "ruby_object_bytes": 28320872
+      },
+      "after_gc": {
+        "rss_kib": 117676,
+        "peak_rss_kib": 121500,
+        "live_objects": 287760,
+        "ruby_object_bytes": 19262869
+      },
+      "native_before": {},
+      "native_after": {},
+      "test_gems_loaded": [],
+      "yjit_code": null,
+      "checks": 14,
+      "requests": 500,
+      "concurrency": 1,
+      "offered_rps": 250,
+      "wall_seconds": 1.9976603719987907,
+      "latency_ms": {
+        "p50": 3.120319997833576,
+        "p95": 14.994423996540718,
+        "p99": 23.332576995017007
+      },
+      "service_latency_ms": {
+        "p50": 2.951677997771185,
+        "p95": 4.287723000743426,
+        "p99": 8.624355999927502
+      },
+      "dispatch_lateness_ms": {
+        "p50": 0.05824699474032968,
+        "p95": 10.99712399445707,
+        "p99": 19.336836994625628
+      },
+      "content_hashes": {
+        "index": "5bd6e6b84c7c5bb26a8798b9726006f312495521e2e32693e6e50999059506bf",
+        "detail": "9f9e97afaffd3d6683fd48bc8d2f9ea619903998658f596a59d2b3389cfc2bce"
+      },
+      "transport": "HTTP/1.1 keep-alive over container-local TCP, client process separate from server",
+      "repeat": 1,
+      "order_position": 1
+    },
+    {
+      "ruby": "ruby 4.0.7 (2026-09-15 revision 229531a6cf) +PRISM [x86_64-linux-musl]",
+      "rails": "8.1.2",
+      "puma": "7.1.0",
+      "yjit": false,
+      "mode": "boundary-base",
+      "installed": [
+        "ProductsController#index",
+        "ProductsController#show",
+        "ProductsController#new",
+        "ProductsController#create",
+        "ProductsController#edit",
+        "ProductsController#update",
+        "ProductsController#destroy",
+        "ProductsController#set_product",
+        "ProductsController#product_params",
+        "TagBuilder#content_tag_string"
+      ],
+      "production": true,
+      "cpu_seconds": 1.3318753129999998,
+      "allocated_objects": 1314454,
+      "gc_count": 11,
+      "gc_time_ms": 68,
+      "before": {
+        "rss_kib": 118004,
+        "peak_rss_kib": 121460,
+        "live_objects": 288623,
+        "ruby_object_bytes": 19310610
+      },
+      "after_burst": {
+        "rss_kib": 121680,
+        "peak_rss_kib": 122500,
+        "live_objects": 360978,
+        "ruby_object_bytes": 28561923
+      },
+      "after_gc": {
+        "rss_kib": 118496,
+        "peak_rss_kib": 122500,
+        "live_objects": 288587,
+        "ruby_object_bytes": 19320665
+      },
+      "native_before": {
+        "fused": 11173,
+        "fallback": 0,
+        "direct_calls": 44692,
+        "context_calls": 0,
+        "lexical_calls": 22346,
+        "root_entries": 11173,
+        "active_frames": 0,
+        "peak_frames": 1,
+        "ordinary_calls": 0,
+        "keyword_api_calls": 44692,
+        "ancestor_arrays": 11173,
+        "shadow_checks": 0
+      },
+      "native_after": {
+        "fused": 38423,
+        "fallback": 0,
+        "direct_calls": 153692,
+        "context_calls": 0,
+        "lexical_calls": 76846,
+        "root_entries": 38423,
+        "active_frames": 0,
+        "peak_frames": 1,
+        "ordinary_calls": 0,
+        "keyword_api_calls": 153692,
+        "ancestor_arrays": 38423,
+        "shadow_checks": 0
+      },
+      "test_gems_loaded": [],
+      "yjit_code": null,
+      "checks": 14,
+      "requests": 500,
+      "concurrency": 1,
+      "offered_rps": 250,
+      "wall_seconds": 1.998122972996498,
+      "latency_ms": {
+        "p50": 3.078725996601861,
+        "p95": 4.5470789991668426,
+        "p99": 5.34265299938852
+      },
+      "service_latency_ms": {
+        "p50": 2.9137879973859526,
+        "p95": 4.4849620026070625,
+        "p99": 5.284598999423906
+      },
+      "dispatch_lateness_ms": {
+        "p50": 0.05848799628438428,
+        "p95": 0.5508389949682169,
+        "p99": 1.346252996881958
+      },
+      "content_hashes": {
+        "index": "5bd6e6b84c7c5bb26a8798b9726006f312495521e2e32693e6e50999059506bf",
+        "detail": "9f9e97afaffd3d6683fd48bc8d2f9ea619903998658f596a59d2b3389cfc2bce"
+      },
+      "transport": "HTTP/1.1 keep-alive over container-local TCP, client process separate from server",
+      "repeat": 1,
+      "order_position": 2
+    },
+    {
+      "ruby": "ruby 4.0.7 (2026-09-15 revision 229531a6cf) +PRISM [x86_64-linux-musl]",
+      "rails": "8.1.2",
+      "puma": "7.1.0",
+      "yjit": false,
+      "mode": "boundary-shadow",
+      "installed": [
+        "ProductsController#index",
+        "ProductsController#show",
+        "ProductsController#new",
+        "ProductsController#create",
+        "ProductsController#edit",
+        "ProductsController#update",
+        "ProductsController#destroy",
+        "ProductsController#set_product",
+        "ProductsController#product_params",
+        "TagBuilder#content_tag_string"
+      ],
+      "production": true,
+      "cpu_seconds": 1.259572269,
+      "allocated_objects": 1287171,
+      "gc_count": 11,
+      "gc_time_ms": 89,
+      "before": {
+        "rss_kib": 118432,
+        "peak_rss_kib": 121888,
+        "live_objects": 288679,
+        "ruby_object_bytes": 19335394
+      },
+      "after_burst": {
+        "rss_kib": 122448,
+        "peak_rss_kib": 122448,
+        "live_objects": 365222,
+        "ruby_object_bytes": 26186249
+      },
+      "after_gc": {
+        "rss_kib": 118624,
+        "peak_rss_kib": 122076,
+        "live_objects": 288586,
+        "ruby_object_bytes": 19320769
+      },
+      "native_before": {
+        "fused": 11173,
+        "fallback": 0,
+        "direct_calls": 44692,
+        "context_calls": 0,
+        "lexical_calls": 22346,
+        "root_entries": 11173,
+        "active_frames": 0,
+        "peak_frames": 1,
+        "ordinary_calls": 0,
+        "keyword_api_calls": 44692,
+        "ancestor_arrays": 0,
+        "shadow_checks": 11173
+      },
+      "native_after": {
+        "fused": 38423,
+        "fallback": 0,
+        "direct_calls": 153692,
+        "context_calls": 0,
+        "lexical_calls": 76846,
+        "root_entries": 38423,
+        "active_frames": 0,
+        "peak_frames": 1,
+        "ordinary_calls": 0,
+        "keyword_api_calls": 153692,
+        "ancestor_arrays": 0,
+        "shadow_checks": 38423
+      },
+      "test_gems_loaded": [],
+      "yjit_code": null,
+      "checks": 14,
+      "requests": 500,
+      "concurrency": 1,
+      "offered_rps": 250,
+      "wall_seconds": 1.9975738559951424,
+      "latency_ms": {
+        "p50": 2.989376000186894,
+        "p95": 5.583671998465434,
+        "p99": 14.791157998843119
+      },
+      "service_latency_ms": {
+        "p50": 2.8286790038691834,
+        "p95": 3.9306350008700974,
+        "p99": 6.411294998542871
+      },
+      "dispatch_lateness_ms": {
+        "p50": 0.05816599878016859,
+        "p95": 1.5885619941400364,
+        "p99": 10.793667999678291
+      },
+      "content_hashes": {
+        "index": "5bd6e6b84c7c5bb26a8798b9726006f312495521e2e32693e6e50999059506bf",
+        "detail": "9f9e97afaffd3d6683fd48bc8d2f9ea619903998658f596a59d2b3389cfc2bce"
+      },
+      "transport": "HTTP/1.1 keep-alive over container-local TCP, client process separate from server",
+      "repeat": 1,
+      "order_position": 3
+    },
+    {
+      "ruby": "ruby 4.0.7 (2026-09-15 revision 229531a6cf) +PRISM [x86_64-linux-musl]",
+      "rails": "8.1.2",
+      "puma": "7.1.0",
+      "yjit": false,
+      "mode": "boundary-ordinary",
+      "installed": [
+        "ProductsController#index",
+        "ProductsController#show",
+        "ProductsController#new",
+        "ProductsController#create",
+        "ProductsController#edit",
+        "ProductsController#update",
+        "ProductsController#destroy",
+        "ProductsController#set_product",
+        "ProductsController#product_params",
+        "TagBuilder#content_tag_string"
+      ],
+      "production": true,
+      "cpu_seconds": 1.1926432079999998,
+      "allocated_objects": 1314321,
+      "gc_count": 11,
+      "gc_time_ms": 93,
+      "before": {
+        "rss_kib": 118120,
+        "peak_rss_kib": 122320,
+        "live_objects": 288625,
+        "ruby_object_bytes": 19310842
+      },
+      "after_burst": {
+        "rss_kib": 121792,
+        "peak_rss_kib": 122320,
+        "live_objects": 366434,
+        "ruby_object_bytes": 29202756
+      },
+      "after_gc": {
+        "rss_kib": 118420,
+        "peak_rss_kib": 122320,
+        "live_objects": 288532,
+        "ruby_object_bytes": 19296217
+      },
+      "native_before": {
+        "fused": 11173,
+        "fallback": 0,
+        "direct_calls": 44692,
+        "context_calls": 0,
+        "lexical_calls": 22346,
+        "root_entries": 11173,
+        "active_frames": 0,
+        "peak_frames": 1,
+        "ordinary_calls": 44692,
+        "keyword_api_calls": 0,
+        "ancestor_arrays": 11173,
+        "shadow_checks": 0
+      },
+      "native_after": {
+        "fused": 38423,
+        "fallback": 0,
+        "direct_calls": 153692,
+        "context_calls": 0,
+        "lexical_calls": 76846,
+        "root_entries": 38423,
+        "active_frames": 0,
+        "peak_frames": 1,
+        "ordinary_calls": 153692,
+        "keyword_api_calls": 0,
+        "ancestor_arrays": 38423,
+        "shadow_checks": 0
+      },
+      "test_gems_loaded": [],
+      "yjit_code": null,
+      "checks": 14,
+      "requests": 500,
+      "concurrency": 1,
+      "offered_rps": 250,
+      "wall_seconds": 1.9975239999912446,
+      "latency_ms": {
+        "p50": 2.977192991238553,
+        "p95": 4.415945993969217,
+        "p99": 17.23027699335944
+      },
+      "service_latency_ms": {
+        "p50": 2.860658001736738,
+        "p95": 3.7511850023292936,
+        "p99": 4.881681001279503
+      },
+      "dispatch_lateness_ms": {
+        "p50": 0.058039993746206164,
+        "p95": 0.41976599459303543,
+        "p99": 13.231806995463558
+      },
+      "content_hashes": {
+        "index": "5bd6e6b84c7c5bb26a8798b9726006f312495521e2e32693e6e50999059506bf",
+        "detail": "9f9e97afaffd3d6683fd48bc8d2f9ea619903998658f596a59d2b3389cfc2bce"
+      },
+      "transport": "HTTP/1.1 keep-alive over container-local TCP, client process separate from server",
+      "repeat": 1,
+      "order_position": 4
+    },
+    {
+      "ruby": "ruby 4.0.7 (2026-09-15 revision 229531a6cf) +PRISM [x86_64-linux-musl]",
+      "rails": "8.1.2",
+      "puma": "7.1.0",
+      "yjit": false,
+      "mode": "boundary-combined",
+      "installed": [
+        "ProductsController#index",
+        "ProductsController#show",
+        "ProductsController#new",
+        "ProductsController#create",
+        "ProductsController#edit",
+        "ProductsController#update",
+        "ProductsController#destroy",
+        "ProductsController#set_product",
+        "ProductsController#product_params",
+        "TagBuilder#content_tag_string"
+      ],
+      "production": true,
+      "cpu_seconds": 1.2112871290000005,
+      "allocated_objects": 1287080,
+      "gc_count": 11,
+      "gc_time_ms": 118,
+      "before": {
+        "rss_kib": 118572,
+        "peak_rss_kib": 122208,
+        "live_objects": 288868,
+        "ruby_object_bytes": 19365594
+      },
+      "after_burst": {
+        "rss_kib": 122216,
+        "peak_rss_kib": 123036,
+        "live_objects": 370823,
+        "ruby_object_bytes": 29639650
+      },
+      "after_gc": {
+        "rss_kib": 119044,
+        "peak_rss_kib": 123036,
+        "live_objects": 288774,
+        "ruby_object_bytes": 19350929
+      },
+      "native_before": {
+        "fused": 11173,
+        "fallback": 0,
+        "direct_calls": 44692,
+        "context_calls": 0,
+        "lexical_calls": 22346,
+        "root_entries": 11173,
+        "active_frames": 0,
+        "peak_frames": 1,
+        "ordinary_calls": 44692,
+        "keyword_api_calls": 0,
+        "ancestor_arrays": 0,
+        "shadow_checks": 11173
+      },
+      "native_after": {
+        "fused": 38423,
+        "fallback": 0,
+        "direct_calls": 153692,
+        "context_calls": 0,
+        "lexical_calls": 76846,
+        "root_entries": 38423,
+        "active_frames": 0,
+        "peak_frames": 1,
+        "ordinary_calls": 153692,
+        "keyword_api_calls": 0,
+        "ancestor_arrays": 0,
+        "shadow_checks": 38423
+      },
+      "test_gems_loaded": [],
+      "yjit_code": null,
+      "checks": 14,
+      "requests": 500,
+      "concurrency": 1,
+      "offered_rps": 250,
+      "wall_seconds": 1.9974707519941148,
+      "latency_ms": {
+        "p50": 2.9576209926744923,
+        "p95": 9.311822999734432,
+        "p99": 18.6413459960022
+      },
+      "service_latency_ms": {
+        "p50": 2.828058997693006,
+        "p95": 3.799855003308039,
+        "p99": 7.544398999016266
+      },
+      "dispatch_lateness_ms": {
+        "p50": 0.058200996136292815,
+        "p95": 5.313662994012702,
+        "p99": 14.642995993199293
+      },
+      "content_hashes": {
+        "index": "5bd6e6b84c7c5bb26a8798b9726006f312495521e2e32693e6e50999059506bf",
+        "detail": "9f9e97afaffd3d6683fd48bc8d2f9ea619903998658f596a59d2b3389cfc2bce"
+      },
+      "transport": "HTTP/1.1 keep-alive over container-local TCP, client process separate from server",
+      "repeat": 1,
+      "order_position": 5
+    },
+    {
+      "ruby": "ruby 4.0.7 (2026-09-15 revision 229531a6cf) +PRISM [x86_64-linux-musl]",
+      "rails": "8.1.2",
+      "puma": "7.1.0",
+      "yjit": false,
+      "mode": "boundary-base",
+      "installed": [
+        "ProductsController#index",
+        "ProductsController#show",
+        "ProductsController#new",
+        "ProductsController#create",
+        "ProductsController#edit",
+        "ProductsController#update",
+        "ProductsController#destroy",
+        "ProductsController#set_product",
+        "ProductsController#product_params",
+        "TagBuilder#content_tag_string"
+      ],
+      "production": true,
+      "cpu_seconds": 1.2810939959999996,
+      "allocated_objects": 1314388,
+      "gc_count": 11,
+      "gc_time_ms": 96,
+      "before": {
+        "rss_kib": 118360,
+        "peak_rss_kib": 121816,
+        "live_objects": 288679,
+        "ruby_object_bytes": 19335322
+      },
+      "after_burst": {
+        "rss_kib": 121680,
+        "peak_rss_kib": 122492,
+        "live_objects": 352042,
+        "ruby_object_bytes": 27445992
+      },
+      "after_gc": {
+        "rss_kib": 118580,
+        "peak_rss_kib": 122492,
+        "live_objects": 288585,
+        "ruby_object_bytes": 19320657
+      },
+      "native_before": {
+        "fused": 11173,
+        "fallback": 0,
+        "direct_calls": 44692,
+        "context_calls": 0,
+        "lexical_calls": 22346,
+        "root_entries": 11173,
+        "active_frames": 0,
+        "peak_frames": 1,
+        "ordinary_calls": 0,
+        "keyword_api_calls": 44692,
+        "ancestor_arrays": 11173,
+        "shadow_checks": 0
+      },
+      "native_after": {
+        "fused": 38423,
+        "fallback": 0,
+        "direct_calls": 153692,
+        "context_calls": 0,
+        "lexical_calls": 76846,
+        "root_entries": 38423,
+        "active_frames": 0,
+        "peak_frames": 1,
+        "ordinary_calls": 0,
+        "keyword_api_calls": 153692,
+        "ancestor_arrays": 38423,
+        "shadow_checks": 0
+      },
+      "test_gems_loaded": [],
+      "yjit_code": null,
+      "checks": 14,
+      "requests": 500,
+      "concurrency": 1,
+      "offered_rps": 250,
+      "wall_seconds": 1.9977585349988658,
+      "latency_ms": {
+        "p50": 3.097166001680307,
+        "p95": 4.667699999117758,
+        "p99": 19.17546799813863
+      },
+      "service_latency_ms": {
+        "p50": 2.9416580000543036,
+        "p95": 4.097473996807821,
+        "p99": 6.22999500046717
+      },
+      "dispatch_lateness_ms": {
+        "p50": 0.05841899837832898,
+        "p95": 0.6705399937345646,
+        "p99": 15.177207998931408
+      },
+      "content_hashes": {
+        "index": "5bd6e6b84c7c5bb26a8798b9726006f312495521e2e32693e6e50999059506bf",
+        "detail": "9f9e97afaffd3d6683fd48bc8d2f9ea619903998658f596a59d2b3389cfc2bce"
+      },
+      "transport": "HTTP/1.1 keep-alive over container-local TCP, client process separate from server",
+      "repeat": 2,
+      "order_position": 1
+    },
+    {
+      "ruby": "ruby 4.0.7 (2026-09-15 revision 229531a6cf) +PRISM [x86_64-linux-musl]",
+      "rails": "8.1.2",
+      "puma": "7.1.0",
+      "yjit": false,
+      "mode": "boundary-shadow",
+      "installed": [
+        "ProductsController#index",
+        "ProductsController#show",
+        "ProductsController#new",
+        "ProductsController#create",
+        "ProductsController#edit",
+        "ProductsController#update",
+        "ProductsController#destroy",
+        "ProductsController#set_product",
+        "ProductsController#product_params",
+        "TagBuilder#content_tag_string"
+      ],
+      "production": true,
+      "cpu_seconds": 1.371445747,
+      "allocated_objects": 1287205,
+      "gc_count": 11,
+      "gc_time_ms": 127,
+      "before": {
+        "rss_kib": 117812,
+        "peak_rss_kib": 121408,
+        "live_objects": 288476,
+        "ruby_object_bytes": 19288696
+      },
+      "after_burst": {
+        "rss_kib": 122504,
+        "peak_rss_kib": 122504,
+        "live_objects": 380400,
+        "ruby_object_bytes": 31317936
+      },
+      "after_gc": {
+        "rss_kib": 118660,
+        "peak_rss_kib": 122208,
+        "live_objects": 288584,
+        "ruby_object_bytes": 19320721
+      },
+      "native_before": {
+        "fused": 11173,
+        "fallback": 0,
+        "direct_calls": 44692,
+        "context_calls": 0,
+        "lexical_calls": 22346,
+        "root_entries": 11173,
+        "active_frames": 0,
+        "peak_frames": 1,
+        "ordinary_calls": 0,
+        "keyword_api_calls": 44692,
+        "ancestor_arrays": 0,
+        "shadow_checks": 11173
+      },
+      "native_after": {
+        "fused": 38423,
+        "fallback": 0,
+        "direct_calls": 153692,
+        "context_calls": 0,
+        "lexical_calls": 76846,
+        "root_entries": 38423,
+        "active_frames": 0,
+        "peak_frames": 1,
+        "ordinary_calls": 0,
+        "keyword_api_calls": 153692,
+        "ancestor_arrays": 0,
+        "shadow_checks": 38423
+      },
+      "test_gems_loaded": [],
+      "yjit_code": null,
+      "checks": 14,
+      "requests": 500,
+      "concurrency": 1,
+      "offered_rps": 250,
+      "wall_seconds": 1.997566920996178,
+      "latency_ms": {
+        "p50": 3.2239689971902408,
+        "p95": 18.322672993235756,
+        "p99": 25.631858996348456
+      },
+      "service_latency_ms": {
+        "p50": 2.9835479945177212,
+        "p95": 4.88894999580225,
+        "p99": 8.824703996651806
+      },
+      "dispatch_lateness_ms": {
+        "p50": 0.05658400186803192,
+        "p95": 14.324942996609025,
+        "p99": 21.634258999256417
+      },
+      "content_hashes": {
+        "index": "5bd6e6b84c7c5bb26a8798b9726006f312495521e2e32693e6e50999059506bf",
+        "detail": "9f9e97afaffd3d6683fd48bc8d2f9ea619903998658f596a59d2b3389cfc2bce"
+      },
+      "transport": "HTTP/1.1 keep-alive over container-local TCP, client process separate from server",
+      "repeat": 2,
+      "order_position": 2
+    },
+    {
+      "ruby": "ruby 4.0.7 (2026-09-15 revision 229531a6cf) +PRISM [x86_64-linux-musl]",
+      "rails": "8.1.2",
+      "puma": "7.1.0",
+      "yjit": false,
+      "mode": "boundary-ordinary",
+      "installed": [
+        "ProductsController#index",
+        "ProductsController#show",
+        "ProductsController#new",
+        "ProductsController#create",
+        "ProductsController#edit",
+        "ProductsController#update",
+        "ProductsController#destroy",
+        "ProductsController#set_product",
+        "ProductsController#product_params",
+        "TagBuilder#content_tag_string"
+      ],
+      "production": true,
+      "cpu_seconds": 1.2562736859999997,
+      "allocated_objects": 1314422,
+      "gc_count": 12,
+      "gc_time_ms": 124,
+      "before": {
+        "rss_kib": 118100,
+        "peak_rss_kib": 121620,
+        "live_objects": 288640,
+        "ruby_object_bytes": 20360514
+      },
+      "after_burst": {
+        "rss_kib": 122820,
+        "peak_rss_kib": 122820,
+        "live_objects": 363822,
+        "ruby_object_bytes": 22663812
+      },
+      "after_gc": {
+        "rss_kib": 118652,
+        "peak_rss_kib": 122416,
+        "live_objects": 288733,
+        "ruby_object_bytes": 19342803
+      },
+      "native_before": {
+        "fused": 11173,
+        "fallback": 0,
+        "direct_calls": 44692,
+        "context_calls": 0,
+        "lexical_calls": 22346,
+        "root_entries": 11173,
+        "active_frames": 0,
+        "peak_frames": 1,
+        "ordinary_calls": 44692,
+        "keyword_api_calls": 0,
+        "ancestor_arrays": 11173,
+        "shadow_checks": 0
+      },
+      "native_after": {
+        "fused": 38423,
+        "fallback": 0,
+        "direct_calls": 153692,
+        "context_calls": 0,
+        "lexical_calls": 76846,
+        "root_entries": 38423,
+        "active_frames": 0,
+        "peak_frames": 1,
+        "ordinary_calls": 153692,
+        "keyword_api_calls": 0,
+        "ancestor_arrays": 38423,
+        "shadow_checks": 0
+      },
+      "test_gems_loaded": [],
+      "yjit_code": null,
+      "checks": 14,
+      "requests": 500,
+      "concurrency": 1,
+      "offered_rps": 250,
+      "wall_seconds": 1.997757544995693,
+      "latency_ms": {
+        "p50": 3.064837997953873,
+        "p95": 12.025157004245557,
+        "p99": 22.456717997556552
+      },
+      "service_latency_ms": {
+        "p50": 2.907698006310966,
+        "p95": 4.04180300392909,
+        "p99": 7.814898002834525
+      },
+      "dispatch_lateness_ms": {
+        "p50": 0.058236997574567795,
+        "p95": 8.028536998608615,
+        "p99": 18.45845799834933
+      },
+      "content_hashes": {
+        "index": "5bd6e6b84c7c5bb26a8798b9726006f312495521e2e32693e6e50999059506bf",
+        "detail": "9f9e97afaffd3d6683fd48bc8d2f9ea619903998658f596a59d2b3389cfc2bce"
+      },
+      "transport": "HTTP/1.1 keep-alive over container-local TCP, client process separate from server",
+      "repeat": 2,
+      "order_position": 3
+    },
+    {
+      "ruby": "ruby 4.0.7 (2026-09-15 revision 229531a6cf) +PRISM [x86_64-linux-musl]",
+      "rails": "8.1.2",
+      "puma": "7.1.0",
+      "yjit": false,
+      "mode": "boundary-combined",
+      "installed": [
+        "ProductsController#index",
+        "ProductsController#show",
+        "ProductsController#new",
+        "ProductsController#create",
+        "ProductsController#edit",
+        "ProductsController#update",
+        "ProductsController#destroy",
+        "ProductsController#set_product",
+        "ProductsController#product_params",
+        "TagBuilder#content_tag_string"
+      ],
+      "production": true,
+      "cpu_seconds": 1.2419457280000001,
+      "allocated_objects": 1287121,
+      "gc_count": 11,
+      "gc_time_ms": 58,
+      "before": {
+        "rss_kib": 117976,
+        "peak_rss_kib": 121692,
+        "live_objects": 288684,
+        "ruby_object_bytes": 19335530
+      },
+      "after_burst": {
+        "rss_kib": 121224,
+        "peak_rss_kib": 122332,
+        "live_objects": 359577,
+        "ruby_object_bytes": 28260989
+      },
+      "after_gc": {
+        "rss_kib": 118428,
+        "peak_rss_kib": 122332,
+        "live_objects": 288590,
+        "ruby_object_bytes": 19320865
+      },
+      "native_before": {
+        "fused": 11173,
+        "fallback": 0,
+        "direct_calls": 44692,
+        "context_calls": 0,
+        "lexical_calls": 22346,
+        "root_entries": 11173,
+        "active_frames": 0,
+        "peak_frames": 1,
+        "ordinary_calls": 44692,
+        "keyword_api_calls": 0,
+        "ancestor_arrays": 0,
+        "shadow_checks": 11173
+      },
+      "native_after": {
+        "fused": 38423,
+        "fallback": 0,
+        "direct_calls": 153692,
+        "context_calls": 0,
+        "lexical_calls": 76846,
+        "root_entries": 38423,
+        "active_frames": 0,
+        "peak_frames": 1,
+        "ordinary_calls": 153692,
+        "keyword_api_calls": 0,
+        "ancestor_arrays": 0,
+        "shadow_checks": 38423
+      },
+      "test_gems_loaded": [],
+      "yjit_code": null,
+      "checks": 14,
+      "requests": 500,
+      "concurrency": 1,
+      "offered_rps": 250,
+      "wall_seconds": 1.997542060998967,
+      "latency_ms": {
+        "p50": 3.00260500080185,
+        "p95": 4.311331998906098,
+        "p99": 5.485649999172892
+      },
+      "service_latency_ms": {
+        "p50": 2.8945279991603456,
+        "p95": 4.0726630031713285,
+        "p99": 5.178908002562821
+      },
+      "dispatch_lateness_ms": {
+        "p50": 0.05815299664391205,
+        "p95": 0.3150219999952242,
+        "p99": 1.4894299965817481
+      },
+      "content_hashes": {
+        "index": "5bd6e6b84c7c5bb26a8798b9726006f312495521e2e32693e6e50999059506bf",
+        "detail": "9f9e97afaffd3d6683fd48bc8d2f9ea619903998658f596a59d2b3389cfc2bce"
+      },
+      "transport": "HTTP/1.1 keep-alive over container-local TCP, client process separate from server",
+      "repeat": 2,
+      "order_position": 4
+    },
+    {
+      "ruby": "ruby 4.0.7 (2026-09-15 revision 229531a6cf) +PRISM [x86_64-linux-musl]",
+      "rails": "8.1.2",
+      "puma": "7.1.0",
+      "yjit": false,
+      "mode": "ruby",
+      "installed": [],
+      "production": true,
+      "cpu_seconds": 1.387555752,
+      "allocated_objects": 1339647,
+      "gc_count": 12,
+      "gc_time_ms": 140,
+      "before": {
+        "rss_kib": 117848,
+        "peak_rss_kib": 121096,
+        "live_objects": 287865,
+        "ruby_object_bytes": 19278230
+      },
+      "after_burst": {
+        "rss_kib": 122176,
+        "peak_rss_kib": 122224,
+        "live_objects": 367186,
+        "ruby_object_bytes": 23937783
+      },
+      "after_gc": {
+        "rss_kib": 118576,
+        "peak_rss_kib": 122224,
+        "live_objects": 288003,
+        "ruby_object_bytes": 19317493
+      },
+      "native_before": {},
+      "native_after": {},
+      "test_gems_loaded": [],
+      "yjit_code": null,
+      "checks": 14,
+      "requests": 500,
+      "concurrency": 1,
+      "offered_rps": 250,
+      "wall_seconds": 1.9976473059941782,
+      "latency_ms": {
+        "p50": 3.2197839973377995,
+        "p95": 32.845464993442874,
+        "p99": 55.58406399359228
+      },
+      "service_latency_ms": {
+        "p50": 2.8988980047870427,
+        "p95": 4.745220001495909,
+        "p99": 9.53260000096634
+      },
+      "dispatch_lateness_ms": {
+        "p50": 0.059177000366616994,
+        "p95": 28.84841499326285,
+        "p99": 51.585973997134715
+      },
+      "content_hashes": {
+        "index": "5bd6e6b84c7c5bb26a8798b9726006f312495521e2e32693e6e50999059506bf",
+        "detail": "9f9e97afaffd3d6683fd48bc8d2f9ea619903998658f596a59d2b3389cfc2bce"
+      },
+      "transport": "HTTP/1.1 keep-alive over container-local TCP, client process separate from server",
+      "repeat": 2,
+      "order_position": 5
+    },
+    {
+      "ruby": "ruby 4.0.7 (2026-09-15 revision 229531a6cf) +PRISM [x86_64-linux-musl]",
+      "rails": "8.1.2",
+      "puma": "7.1.0",
+      "yjit": false,
+      "mode": "boundary-shadow",
+      "installed": [
+        "ProductsController#index",
+        "ProductsController#show",
+        "ProductsController#new",
+        "ProductsController#create",
+        "ProductsController#edit",
+        "ProductsController#update",
+        "ProductsController#destroy",
+        "ProductsController#set_product",
+        "ProductsController#product_params",
+        "TagBuilder#content_tag_string"
+      ],
+      "production": true,
+      "cpu_seconds": 1.3586382490000002,
+      "allocated_objects": 1287135,
+      "gc_count": 12,
+      "gc_time_ms": 126,
+      "before": {
+        "rss_kib": 118488,
+        "peak_rss_kib": 122120,
+        "live_objects": 288685,
+        "ruby_object_bytes": 19335514
+      },
+      "after_burst": {
+        "rss_kib": 121780,
+        "peak_rss_kib": 122156,
+        "live_objects": 359739,
+        "ruby_object_bytes": 27048537
+      },
+      "after_gc": {
+        "rss_kib": 118572,
+        "peak_rss_kib": 122156,
+        "live_objects": 288735,
+        "ruby_object_bytes": 19342723
+      },
+      "native_before": {
+        "fused": 11173,
+        "fallback": 0,
+        "direct_calls": 44692,
+        "context_calls": 0,
+        "lexical_calls": 22346,
+        "root_entries": 11173,
+        "active_frames": 0,
+        "peak_frames": 1,
+        "ordinary_calls": 0,
+        "keyword_api_calls": 44692,
+        "ancestor_arrays": 0,
+        "shadow_checks": 11173
+      },
+      "native_after": {
+        "fused": 38423,
+        "fallback": 0,
+        "direct_calls": 153692,
+        "context_calls": 0,
+        "lexical_calls": 76846,
+        "root_entries": 38423,
+        "active_frames": 0,
+        "peak_frames": 1,
+        "ordinary_calls": 0,
+        "keyword_api_calls": 153692,
+        "ancestor_arrays": 0,
+        "shadow_checks": 38423
+      },
+      "test_gems_loaded": [],
+      "yjit_code": null,
+      "checks": 14,
+      "requests": 500,
+      "concurrency": 1,
+      "offered_rps": 250,
+      "wall_seconds": 1.9988694369967561,
+      "latency_ms": {
+        "p50": 3.1809399952180684,
+        "p95": 11.71414499549428,
+        "p99": 21.431076995213516
+      },
+      "service_latency_ms": {
+        "p50": 2.9799179974361323,
+        "p95": 4.440641998371575,
+        "p99": 8.523343996785115
+      },
+      "dispatch_lateness_ms": {
+        "p50": 0.06163199577713385,
+        "p95": 7.716184991295449,
+        "p99": 17.432706998079084
+      },
+      "content_hashes": {
+        "index": "5bd6e6b84c7c5bb26a8798b9726006f312495521e2e32693e6e50999059506bf",
+        "detail": "9f9e97afaffd3d6683fd48bc8d2f9ea619903998658f596a59d2b3389cfc2bce"
+      },
+      "transport": "HTTP/1.1 keep-alive over container-local TCP, client process separate from server",
+      "repeat": 3,
+      "order_position": 1
+    },
+    {
+      "ruby": "ruby 4.0.7 (2026-09-15 revision 229531a6cf) +PRISM [x86_64-linux-musl]",
+      "rails": "8.1.2",
+      "puma": "7.1.0",
+      "yjit": false,
+      "mode": "boundary-ordinary",
+      "installed": [
+        "ProductsController#index",
+        "ProductsController#show",
+        "ProductsController#new",
+        "ProductsController#create",
+        "ProductsController#edit",
+        "ProductsController#update",
+        "ProductsController#destroy",
+        "ProductsController#set_product",
+        "ProductsController#product_params",
+        "TagBuilder#content_tag_string"
+      ],
+      "production": true,
+      "cpu_seconds": 1.363334272,
+      "allocated_objects": 1314456,
+      "gc_count": 11,
+      "gc_time_ms": 130,
+      "before": {
+        "rss_kib": 117828,
+        "peak_rss_kib": 121816,
+        "live_objects": 288622,
+        "ruby_object_bytes": 19310610
+      },
+      "after_burst": {
+        "rss_kib": 121952,
+        "peak_rss_kib": 122408,
+        "live_objects": 378538,
+        "ruby_object_bytes": 30751199
+      },
+      "after_gc": {
+        "rss_kib": 118524,
+        "peak_rss_kib": 122408,
+        "live_objects": 288587,
+        "ruby_object_bytes": 19320801
+      },
+      "native_before": {
+        "fused": 11173,
+        "fallback": 0,
+        "direct_calls": 44692,
+        "context_calls": 0,
+        "lexical_calls": 22346,
+        "root_entries": 11173,
+        "active_frames": 0,
+        "peak_frames": 1,
+        "ordinary_calls": 44692,
+        "keyword_api_calls": 0,
+        "ancestor_arrays": 11173,
+        "shadow_checks": 0
+      },
+      "native_after": {
+        "fused": 38423,
+        "fallback": 0,
+        "direct_calls": 153692,
+        "context_calls": 0,
+        "lexical_calls": 76846,
+        "root_entries": 38423,
+        "active_frames": 0,
+        "peak_frames": 1,
+        "ordinary_calls": 153692,
+        "keyword_api_calls": 0,
+        "ancestor_arrays": 38423,
+        "shadow_checks": 0
+      },
+      "test_gems_loaded": [],
+      "yjit_code": null,
+      "checks": 14,
+      "requests": 500,
+      "concurrency": 1,
+      "offered_rps": 250,
+      "wall_seconds": 1.99766374900355,
+      "latency_ms": {
+        "p50": 3.2473370010848157,
+        "p95": 15.529614996921737,
+        "p99": 27.598690998274833
+      },
+      "service_latency_ms": {
+        "p50": 3.008296996995341,
+        "p95": 4.758490002132021,
+        "p99": 8.48648400278762
+      },
+      "dispatch_lateness_ms": {
+        "p50": 0.05854600021848455,
+        "p95": 11.533414995938074,
+        "p99": 23.601570996106602
+      },
+      "content_hashes": {
+        "index": "5bd6e6b84c7c5bb26a8798b9726006f312495521e2e32693e6e50999059506bf",
+        "detail": "9f9e97afaffd3d6683fd48bc8d2f9ea619903998658f596a59d2b3389cfc2bce"
+      },
+      "transport": "HTTP/1.1 keep-alive over container-local TCP, client process separate from server",
+      "repeat": 3,
+      "order_position": 2
+    },
+    {
+      "ruby": "ruby 4.0.7 (2026-09-15 revision 229531a6cf) +PRISM [x86_64-linux-musl]",
+      "rails": "8.1.2",
+      "puma": "7.1.0",
+      "yjit": false,
+      "mode": "boundary-combined",
+      "installed": [
+        "ProductsController#index",
+        "ProductsController#show",
+        "ProductsController#new",
+        "ProductsController#create",
+        "ProductsController#edit",
+        "ProductsController#update",
+        "ProductsController#destroy",
+        "ProductsController#set_product",
+        "ProductsController#product_params",
+        "TagBuilder#content_tag_string"
+      ],
+      "production": true,
+      "cpu_seconds": 1.3397264,
+      "allocated_objects": 1287231,
+      "gc_count": 11,
+      "gc_time_ms": 94,
+      "before": {
+        "rss_kib": 118184,
+        "peak_rss_kib": 122068,
+        "live_objects": 288681,
+        "ruby_object_bytes": 19335426
+      },
+      "after_burst": {
+        "rss_kib": 121288,
+        "peak_rss_kib": 122368,
+        "live_objects": 348434,
+        "ruby_object_bytes": 25732217
+      },
+      "after_gc": {
+        "rss_kib": 118524,
+        "peak_rss_kib": 122368,
+        "live_objects": 288731,
+        "ruby_object_bytes": 19342635
+      },
+      "native_before": {
+        "fused": 11173,
+        "fallback": 0,
+        "direct_calls": 44692,
+        "context_calls": 0,
+        "lexical_calls": 22346,
+        "root_entries": 11173,
+        "active_frames": 0,
+        "peak_frames": 1,
+        "ordinary_calls": 44692,
+        "keyword_api_calls": 0,
+        "ancestor_arrays": 0,
+        "shadow_checks": 11173
+      },
+      "native_after": {
+        "fused": 38423,
+        "fallback": 0,
+        "direct_calls": 153692,
+        "context_calls": 0,
+        "lexical_calls": 76846,
+        "root_entries": 38423,
+        "active_frames": 0,
+        "peak_frames": 1,
+        "ordinary_calls": 153692,
+        "keyword_api_calls": 0,
+        "ancestor_arrays": 0,
+        "shadow_checks": 38423
+      },
+      "test_gems_loaded": [],
+      "yjit_code": null,
+      "checks": 14,
+      "requests": 500,
+      "concurrency": 1,
+      "offered_rps": 250,
+      "wall_seconds": 1.997675544997037,
+      "latency_ms": {
+        "p50": 3.056952999031637,
+        "p95": 5.982438997307327,
+        "p99": 24.298267002450302
+      },
+      "service_latency_ms": {
+        "p50": 2.9515269998228177,
+        "p95": 4.487161000724882,
+        "p99": 6.365982997522224
+      },
+      "dispatch_lateness_ms": {
+        "p50": 0.05873099871678278,
+        "p95": 1.9882389970007353,
+        "p99": 20.30111700150883
+      },
+      "content_hashes": {
+        "index": "5bd6e6b84c7c5bb26a8798b9726006f312495521e2e32693e6e50999059506bf",
+        "detail": "9f9e97afaffd3d6683fd48bc8d2f9ea619903998658f596a59d2b3389cfc2bce"
+      },
+      "transport": "HTTP/1.1 keep-alive over container-local TCP, client process separate from server",
+      "repeat": 3,
+      "order_position": 3
+    },
+    {
+      "ruby": "ruby 4.0.7 (2026-09-15 revision 229531a6cf) +PRISM [x86_64-linux-musl]",
+      "rails": "8.1.2",
+      "puma": "7.1.0",
+      "yjit": false,
+      "mode": "ruby",
+      "installed": [],
+      "production": true,
+      "cpu_seconds": 1.3828725839999998,
+      "allocated_objects": 1339597,
+      "gc_count": 12,
+      "gc_time_ms": 126,
+      "before": {
+        "rss_kib": 117676,
+        "peak_rss_kib": 120912,
+        "live_objects": 288056,
+        "ruby_object_bytes": 19323902
+      },
+      "after_burst": {
+        "rss_kib": 121848,
+        "peak_rss_kib": 121848,
+        "live_objects": 380504,
+        "ruby_object_bytes": 20723334
+      },
+      "after_gc": {
+        "rss_kib": 117924,
+        "peak_rss_kib": 121712,
+        "live_objects": 287964,
+        "ruby_object_bytes": 19309431
+      },
+      "native_before": {},
+      "native_after": {},
+      "test_gems_loaded": [],
+      "yjit_code": null,
+      "checks": 14,
+      "requests": 500,
+      "concurrency": 1,
+      "offered_rps": 250,
+      "wall_seconds": 1.9974016819978715,
+      "latency_ms": {
+        "p50": 3.2024760002968833,
+        "p95": 14.644213006249629,
+        "p99": 23.78831500391243
+      },
+      "service_latency_ms": {
+        "p50": 2.9152370043448173,
+        "p95": 4.557610998745076,
+        "p99": 8.839753005304374
+      },
+      "dispatch_lateness_ms": {
+        "p50": 0.06259899964788929,
+        "p95": 10.645592999935616,
+        "p99": 19.790085003478453
+      },
+      "content_hashes": {
+        "index": "5bd6e6b84c7c5bb26a8798b9726006f312495521e2e32693e6e50999059506bf",
+        "detail": "9f9e97afaffd3d6683fd48bc8d2f9ea619903998658f596a59d2b3389cfc2bce"
+      },
+      "transport": "HTTP/1.1 keep-alive over container-local TCP, client process separate from server",
+      "repeat": 3,
+      "order_position": 4
+    },
+    {
+      "ruby": "ruby 4.0.7 (2026-09-15 revision 229531a6cf) +PRISM [x86_64-linux-musl]",
+      "rails": "8.1.2",
+      "puma": "7.1.0",
+      "yjit": false,
+      "mode": "boundary-base",
+      "installed": [
+        "ProductsController#index",
+        "ProductsController#show",
+        "ProductsController#new",
+        "ProductsController#create",
+        "ProductsController#edit",
+        "ProductsController#update",
+        "ProductsController#destroy",
+        "ProductsController#set_product",
+        "ProductsController#product_params",
+        "TagBuilder#content_tag_string"
+      ],
+      "production": true,
+      "cpu_seconds": 1.2093923800000002,
+      "allocated_objects": 1314566,
+      "gc_count": 11,
+      "gc_time_ms": 63,
+      "before": {
+        "rss_kib": 117908,
+        "peak_rss_kib": 121860,
+        "live_objects": 288929,
+        "ruby_object_bytes": 19299620
+      },
+      "after_burst": {
+        "rss_kib": 122460,
+        "peak_rss_kib": 122460,
+        "live_objects": 364318,
+        "ruby_object_bytes": 23890118
+      },
+      "after_gc": {
+        "rss_kib": 118168,
+        "peak_rss_kib": 122316,
+        "live_objects": 288980,
+        "ruby_object_bytes": 19306869
+      },
+      "native_before": {
+        "fused": 11173,
+        "fallback": 0,
+        "direct_calls": 44692,
+        "context_calls": 0,
+        "lexical_calls": 22346,
+        "root_entries": 11173,
+        "active_frames": 0,
+        "peak_frames": 1,
+        "ordinary_calls": 0,
+        "keyword_api_calls": 44692,
+        "ancestor_arrays": 11173,
+        "shadow_checks": 0
+      },
+      "native_after": {
+        "fused": 38423,
+        "fallback": 0,
+        "direct_calls": 153692,
+        "context_calls": 0,
+        "lexical_calls": 76846,
+        "root_entries": 38423,
+        "active_frames": 0,
+        "peak_frames": 1,
+        "ordinary_calls": 0,
+        "keyword_api_calls": 153692,
+        "ancestor_arrays": 38423,
+        "shadow_checks": 0
+      },
+      "test_gems_loaded": [],
+      "yjit_code": null,
+      "checks": 14,
+      "requests": 500,
+      "concurrency": 1,
+      "offered_rps": 250,
+      "wall_seconds": 1.9977439279973623,
+      "latency_ms": {
+        "p50": 3.0248500042944215,
+        "p95": 4.037311999127269,
+        "p99": 4.609627998434007
+      },
+      "service_latency_ms": {
+        "p50": 2.9243169992696494,
+        "p95": 3.978202999860514,
+        "p99": 4.552790996967815
+      },
+      "dispatch_lateness_ms": {
+        "p50": 0.057662997278384864,
+        "p95": 0.08005199924809858,
+        "p99": 0.612518000707496
+      },
+      "content_hashes": {
+        "index": "5bd6e6b84c7c5bb26a8798b9726006f312495521e2e32693e6e50999059506bf",
+        "detail": "9f9e97afaffd3d6683fd48bc8d2f9ea619903998658f596a59d2b3389cfc2bce"
+      },
+      "transport": "HTTP/1.1 keep-alive over container-local TCP, client process separate from server",
+      "repeat": 3,
+      "order_position": 5
+    },
+    {
+      "ruby": "ruby 4.0.7 (2026-09-15 revision 229531a6cf) +PRISM [x86_64-linux-musl]",
+      "rails": "8.1.2",
+      "puma": "7.1.0",
+      "yjit": false,
+      "mode": "boundary-ordinary",
+      "installed": [
+        "ProductsController#index",
+        "ProductsController#show",
+        "ProductsController#new",
+        "ProductsController#create",
+        "ProductsController#edit",
+        "ProductsController#update",
+        "ProductsController#destroy",
+        "ProductsController#set_product",
+        "ProductsController#product_params",
+        "TagBuilder#content_tag_string"
+      ],
+      "production": true,
+      "cpu_seconds": 1.226124103,
+      "allocated_objects": 1314446,
+      "gc_count": 11,
+      "gc_time_ms": 95,
+      "before": {
+        "rss_kib": 118696,
+        "peak_rss_kib": 122216,
+        "live_objects": 288679,
+        "ruby_object_bytes": 19335554
+      },
+      "after_burst": {
+        "rss_kib": 122020,
+        "peak_rss_kib": 122912,
+        "live_objects": 352671,
+        "ruby_object_bytes": 26044131
+      },
+      "after_gc": {
+        "rss_kib": 119032,
+        "peak_rss_kib": 122912,
+        "live_objects": 288729,
+        "ruby_object_bytes": 19342763
+      },
+      "native_before": {
+        "fused": 11173,
+        "fallback": 0,
+        "direct_calls": 44692,
+        "context_calls": 0,
+        "lexical_calls": 22346,
+        "root_entries": 11173,
+        "active_frames": 0,
+        "peak_frames": 1,
+        "ordinary_calls": 44692,
+        "keyword_api_calls": 0,
+        "ancestor_arrays": 11173,
+        "shadow_checks": 0
+      },
+      "native_after": {
+        "fused": 38423,
+        "fallback": 0,
+        "direct_calls": 153692,
+        "context_calls": 0,
+        "lexical_calls": 76846,
+        "root_entries": 38423,
+        "active_frames": 0,
+        "peak_frames": 1,
+        "ordinary_calls": 153692,
+        "keyword_api_calls": 0,
+        "ancestor_arrays": 38423,
+        "shadow_checks": 0
+      },
+      "test_gems_loaded": [],
+      "yjit_code": null,
+      "checks": 14,
+      "requests": 500,
+      "concurrency": 1,
+      "offered_rps": 250,
+      "wall_seconds": 1.997782136000751,
+      "latency_ms": {
+        "p50": 3.001814999151975,
+        "p95": 4.765115001646336,
+        "p99": 17.897494006319903
+      },
+      "service_latency_ms": {
+        "p50": 2.913158001319971,
+        "p95": 3.9051639978424646,
+        "p99": 5.7221050010412
+      },
+      "dispatch_lateness_ms": {
+        "p50": 0.05815899930894375,
+        "p95": 0.7702250004513189,
+        "p99": 13.900014004320838
+      },
+      "content_hashes": {
+        "index": "5bd6e6b84c7c5bb26a8798b9726006f312495521e2e32693e6e50999059506bf",
+        "detail": "9f9e97afaffd3d6683fd48bc8d2f9ea619903998658f596a59d2b3389cfc2bce"
+      },
+      "transport": "HTTP/1.1 keep-alive over container-local TCP, client process separate from server",
+      "repeat": 4,
+      "order_position": 1
+    },
+    {
+      "ruby": "ruby 4.0.7 (2026-09-15 revision 229531a6cf) +PRISM [x86_64-linux-musl]",
+      "rails": "8.1.2",
+      "puma": "7.1.0",
+      "yjit": false,
+      "mode": "boundary-combined",
+      "installed": [
+        "ProductsController#index",
+        "ProductsController#show",
+        "ProductsController#new",
+        "ProductsController#create",
+        "ProductsController#edit",
+        "ProductsController#update",
+        "ProductsController#destroy",
+        "ProductsController#set_product",
+        "ProductsController#product_params",
+        "TagBuilder#content_tag_string"
+      ],
+      "production": true,
+      "cpu_seconds": 1.200847102,
+      "allocated_objects": 1287102,
+      "gc_count": 11,
+      "gc_time_ms": 87,
+      "before": {
+        "rss_kib": 117820,
+        "peak_rss_kib": 121488,
+        "live_objects": 288619,
+        "ruby_object_bytes": 19310714
+      },
+      "after_burst": {
+        "rss_kib": 121784,
+        "peak_rss_kib": 121996,
+        "live_objects": 371617,
+        "ruby_object_bytes": 29747388
+      },
+      "after_gc": {
+        "rss_kib": 118388,
+        "peak_rss_kib": 121996,
+        "live_objects": 288526,
+        "ruby_object_bytes": 19296089
+      },
+      "native_before": {
+        "fused": 11173,
+        "fallback": 0,
+        "direct_calls": 44692,
+        "context_calls": 0,
+        "lexical_calls": 22346,
+        "root_entries": 11173,
+        "active_frames": 0,
+        "peak_frames": 1,
+        "ordinary_calls": 44692,
+        "keyword_api_calls": 0,
+        "ancestor_arrays": 0,
+        "shadow_checks": 11173
+      },
+      "native_after": {
+        "fused": 38423,
+        "fallback": 0,
+        "direct_calls": 153692,
+        "context_calls": 0,
+        "lexical_calls": 76846,
+        "root_entries": 38423,
+        "active_frames": 0,
+        "peak_frames": 1,
+        "ordinary_calls": 153692,
+        "keyword_api_calls": 0,
+        "ancestor_arrays": 0,
+        "shadow_checks": 38423
+      },
+      "test_gems_loaded": [],
+      "yjit_code": null,
+      "checks": 14,
+      "requests": 500,
+      "concurrency": 1,
+      "offered_rps": 250,
+      "wall_seconds": 1.9977133559950744,
+      "latency_ms": {
+        "p50": 3.006258986715693,
+        "p95": 4.306905990233645,
+        "p99": 17.122758988989517
+      },
+      "service_latency_ms": {
+        "p50": 2.8776969993487,
+        "p95": 3.7351040009525605,
+        "p99": 5.278728000121191
+      },
+      "dispatch_lateness_ms": {
+        "p50": 0.058198995247948915,
+        "p95": 0.31288598984247074,
+        "p99": 13.125978992320597
+      },
+      "content_hashes": {
+        "index": "5bd6e6b84c7c5bb26a8798b9726006f312495521e2e32693e6e50999059506bf",
+        "detail": "9f9e97afaffd3d6683fd48bc8d2f9ea619903998658f596a59d2b3389cfc2bce"
+      },
+      "transport": "HTTP/1.1 keep-alive over container-local TCP, client process separate from server",
+      "repeat": 4,
+      "order_position": 2
+    },
+    {
+      "ruby": "ruby 4.0.7 (2026-09-15 revision 229531a6cf) +PRISM [x86_64-linux-musl]",
+      "rails": "8.1.2",
+      "puma": "7.1.0",
+      "yjit": false,
+      "mode": "ruby",
+      "installed": [],
+      "production": true,
+      "cpu_seconds": 1.2529969049999998,
+      "allocated_objects": 1339617,
+      "gc_count": 11,
+      "gc_time_ms": 87,
+      "before": {
+        "rss_kib": 117736,
+        "peak_rss_kib": 120904,
+        "live_objects": 288314,
+        "ruby_object_bytes": 19289090
+      },
+      "after_burst": {
+        "rss_kib": 120864,
+        "peak_rss_kib": 121816,
+        "live_objects": 350597,
+        "ruby_object_bytes": 27079430
+      },
+      "after_gc": {
+        "rss_kib": 118664,
+        "peak_rss_kib": 121816,
+        "live_objects": 288267,
+        "ruby_object_bytes": 19298321
+      },
+      "native_before": {},
+      "native_after": {},
+      "test_gems_loaded": [],
+      "yjit_code": null,
+      "checks": 14,
+      "requests": 500,
+      "concurrency": 1,
+      "offered_rps": 250,
+      "wall_seconds": 1.9977969639949151,
+      "latency_ms": {
+        "p50": 2.9701669918722473,
+        "p95": 4.701434998423792,
+        "p99": 17.33977298863465
+      },
+      "service_latency_ms": {
+        "p50": 2.842546993633732,
+        "p95": 3.9666719967499375,
+        "p99": 5.5314459968940355
+      },
+      "dispatch_lateness_ms": {
+        "p50": 0.0578279941692017,
+        "p95": 0.7049649939290248,
+        "p99": 13.34184299048502
+      },
+      "content_hashes": {
+        "index": "5bd6e6b84c7c5bb26a8798b9726006f312495521e2e32693e6e50999059506bf",
+        "detail": "9f9e97afaffd3d6683fd48bc8d2f9ea619903998658f596a59d2b3389cfc2bce"
+      },
+      "transport": "HTTP/1.1 keep-alive over container-local TCP, client process separate from server",
+      "repeat": 4,
+      "order_position": 3
+    },
+    {
+      "ruby": "ruby 4.0.7 (2026-09-15 revision 229531a6cf) +PRISM [x86_64-linux-musl]",
+      "rails": "8.1.2",
+      "puma": "7.1.0",
+      "yjit": false,
+      "mode": "boundary-base",
+      "installed": [
+        "ProductsController#index",
+        "ProductsController#show",
+        "ProductsController#new",
+        "ProductsController#create",
+        "ProductsController#edit",
+        "ProductsController#update",
+        "ProductsController#destroy",
+        "ProductsController#set_product",
+        "ProductsController#product_params",
+        "TagBuilder#content_tag_string"
+      ],
+      "production": true,
+      "cpu_seconds": 1.287313251,
+      "allocated_objects": 1314438,
+      "gc_count": 11,
+      "gc_time_ms": 127,
+      "before": {
+        "rss_kib": 118536,
+        "peak_rss_kib": 122636,
+        "live_objects": 289129,
+        "ruby_object_bytes": 19346086
+      },
+      "after_burst": {
+        "rss_kib": 121848,
+        "peak_rss_kib": 122960,
+        "live_objects": 355933,
+        "ruby_object_bytes": 27900104
+      },
+      "after_gc": {
+        "rss_kib": 118836,
+        "peak_rss_kib": 122960,
+        "live_objects": 289035,
+        "ruby_object_bytes": 19331517
+      },
+      "native_before": {
+        "fused": 11173,
+        "fallback": 0,
+        "direct_calls": 44692,
+        "context_calls": 0,
+        "lexical_calls": 22346,
+        "root_entries": 11173,
+        "active_frames": 0,
+        "peak_frames": 1,
+        "ordinary_calls": 0,
+        "keyword_api_calls": 44692,
+        "ancestor_arrays": 11173,
+        "shadow_checks": 0
+      },
+      "native_after": {
+        "fused": 38423,
+        "fallback": 0,
+        "direct_calls": 153692,
+        "context_calls": 0,
+        "lexical_calls": 76846,
+        "root_entries": 38423,
+        "active_frames": 0,
+        "peak_frames": 1,
+        "ordinary_calls": 0,
+        "keyword_api_calls": 153692,
+        "ancestor_arrays": 38423,
+        "shadow_checks": 0
+      },
+      "test_gems_loaded": [],
+      "yjit_code": null,
+      "checks": 14,
+      "requests": 500,
+      "concurrency": 1,
+      "offered_rps": 250,
+      "wall_seconds": 1.997479644996929,
+      "latency_ms": {
+        "p50": 3.115413994237315,
+        "p95": 11.736781998479273,
+        "p99": 20.050469996931497
+      },
+      "service_latency_ms": {
+        "p50": 2.979238000989426,
+        "p95": 4.023772999062203,
+        "p99": 8.082884996838402
+      },
+      "dispatch_lateness_ms": {
+        "p50": 0.058156991144642234,
+        "p95": 7.738482003333047,
+        "p99": 16.05256999755511
+      },
+      "content_hashes": {
+        "index": "5bd6e6b84c7c5bb26a8798b9726006f312495521e2e32693e6e50999059506bf",
+        "detail": "9f9e97afaffd3d6683fd48bc8d2f9ea619903998658f596a59d2b3389cfc2bce"
+      },
+      "transport": "HTTP/1.1 keep-alive over container-local TCP, client process separate from server",
+      "repeat": 4,
+      "order_position": 4
+    },
+    {
+      "ruby": "ruby 4.0.7 (2026-09-15 revision 229531a6cf) +PRISM [x86_64-linux-musl]",
+      "rails": "8.1.2",
+      "puma": "7.1.0",
+      "yjit": false,
+      "mode": "boundary-shadow",
+      "installed": [
+        "ProductsController#index",
+        "ProductsController#show",
+        "ProductsController#new",
+        "ProductsController#create",
+        "ProductsController#edit",
+        "ProductsController#update",
+        "ProductsController#destroy",
+        "ProductsController#set_product",
+        "ProductsController#product_params",
+        "TagBuilder#content_tag_string"
+      ],
+      "production": true,
+      "cpu_seconds": 1.58063187,
+      "allocated_objects": 1287251,
+      "gc_count": 11,
+      "gc_time_ms": 112,
+      "before": {
+        "rss_kib": 118284,
+        "peak_rss_kib": 122648,
+        "live_objects": 288625,
+        "ruby_object_bytes": 19310634
+      },
+      "after_burst": {
+        "rss_kib": 121716,
+        "peak_rss_kib": 122804,
+        "live_objects": 350174,
+        "ruby_object_bytes": 25149933
+      },
+      "after_gc": {
+        "rss_kib": 118824,
+        "peak_rss_kib": 122804,
+        "live_objects": 288589,
+        "ruby_object_bytes": 19320785
+      },
+      "native_before": {
+        "fused": 11173,
+        "fallback": 0,
+        "direct_calls": 44692,
+        "context_calls": 0,
+        "lexical_calls": 22346,
+        "root_entries": 11173,
+        "active_frames": 0,
+        "peak_frames": 1,
+        "ordinary_calls": 0,
+        "keyword_api_calls": 44692,
+        "ancestor_arrays": 0,
+        "shadow_checks": 11173
+      },
+      "native_after": {
+        "fused": 38423,
+        "fallback": 0,
+        "direct_calls": 153692,
+        "context_calls": 0,
+        "lexical_calls": 76846,
+        "root_entries": 38423,
+        "active_frames": 0,
+        "peak_frames": 1,
+        "ordinary_calls": 0,
+        "keyword_api_calls": 153692,
+        "ancestor_arrays": 0,
+        "shadow_checks": 38423
+      },
+      "test_gems_loaded": [],
+      "yjit_code": null,
+      "checks": 14,
+      "requests": 500,
+      "concurrency": 1,
+      "offered_rps": 250,
+      "wall_seconds": 1.9982273310015444,
+      "latency_ms": {
+        "p50": 3.9454429934266955,
+        "p95": 50.86738399404567,
+        "p99": 67.6373279929976
+      },
+      "service_latency_ms": {
+        "p50": 3.216855999198742,
+        "p95": 6.14970299648121,
+        "p99": 8.860110996465664
+      },
+      "dispatch_lateness_ms": {
+        "p50": 0.05930099723627791,
+        "p95": 46.869223995599896,
+        "p99": 63.64545799442567
+      },
+      "content_hashes": {
+        "index": "5bd6e6b84c7c5bb26a8798b9726006f312495521e2e32693e6e50999059506bf",
+        "detail": "9f9e97afaffd3d6683fd48bc8d2f9ea619903998658f596a59d2b3389cfc2bce"
+      },
+      "transport": "HTTP/1.1 keep-alive over container-local TCP, client process separate from server",
+      "repeat": 4,
+      "order_position": 5
+    },
+    {
+      "ruby": "ruby 4.0.7 (2026-09-15 revision 229531a6cf) +PRISM [x86_64-linux-musl]",
+      "rails": "8.1.2",
+      "puma": "7.1.0",
+      "yjit": false,
+      "mode": "boundary-combined",
+      "installed": [
+        "ProductsController#index",
+        "ProductsController#show",
+        "ProductsController#new",
+        "ProductsController#create",
+        "ProductsController#edit",
+        "ProductsController#update",
+        "ProductsController#destroy",
+        "ProductsController#set_product",
+        "ProductsController#product_params",
+        "TagBuilder#content_tag_string"
+      ],
+      "production": true,
+      "cpu_seconds": 1.4110003999999998,
+      "allocated_objects": 1287154,
+      "gc_count": 11,
+      "gc_time_ms": 126,
+      "before": {
+        "rss_kib": 118088,
+        "peak_rss_kib": 121828,
+        "live_objects": 288622,
+        "ruby_object_bytes": 19310842
+      },
+      "after_burst": {
+        "rss_kib": 121904,
+        "peak_rss_kib": 122460,
+        "live_objects": 377001,
+        "ruby_object_bytes": 30407433
+      },
+      "after_gc": {
+        "rss_kib": 118728,
+        "peak_rss_kib": 122460,
+        "live_objects": 288586,
+        "ruby_object_bytes": 19320897
+      },
+      "native_before": {
+        "fused": 11173,
+        "fallback": 0,
+        "direct_calls": 44692,
+        "context_calls": 0,
+        "lexical_calls": 22346,
+        "root_entries": 11173,
+        "active_frames": 0,
+        "peak_frames": 1,
+        "ordinary_calls": 44692,
+        "keyword_api_calls": 0,
+        "ancestor_arrays": 0,
+        "shadow_checks": 11173
+      },
+      "native_after": {
+        "fused": 38423,
+        "fallback": 0,
+        "direct_calls": 153692,
+        "context_calls": 0,
+        "lexical_calls": 76846,
+        "root_entries": 38423,
+        "active_frames": 0,
+        "peak_frames": 1,
+        "ordinary_calls": 153692,
+        "keyword_api_calls": 0,
+        "ancestor_arrays": 0,
+        "shadow_checks": 38423
+      },
+      "test_gems_loaded": [],
+      "yjit_code": null,
+      "checks": 14,
+      "requests": 500,
+      "concurrency": 1,
+      "offered_rps": 250,
+      "wall_seconds": 1.997808112995699,
+      "latency_ms": {
+        "p50": 3.3013499996741302,
+        "p95": 14.499295000860002,
+        "p99": 22.64127999660559
+      },
+      "service_latency_ms": {
+        "p50": 2.961007005069405,
+        "p95": 4.879429005086422,
+        "p99": 8.943759996327572
+      },
+      "dispatch_lateness_ms": {
+        "p50": 0.05914399662287906,
+        "p95": 10.50079499691492,
+        "p99": 18.643319999682717
+      },
+      "content_hashes": {
+        "index": "5bd6e6b84c7c5bb26a8798b9726006f312495521e2e32693e6e50999059506bf",
+        "detail": "9f9e97afaffd3d6683fd48bc8d2f9ea619903998658f596a59d2b3389cfc2bce"
+      },
+      "transport": "HTTP/1.1 keep-alive over container-local TCP, client process separate from server",
+      "repeat": 5,
+      "order_position": 1
+    },
+    {
+      "ruby": "ruby 4.0.7 (2026-09-15 revision 229531a6cf) +PRISM [x86_64-linux-musl]",
+      "rails": "8.1.2",
+      "puma": "7.1.0",
+      "yjit": false,
+      "mode": "ruby",
+      "installed": [],
+      "production": true,
+      "cpu_seconds": 1.739909693,
+      "allocated_objects": 1339798,
+      "gc_count": 12,
+      "gc_time_ms": 116,
+      "before": {
+        "rss_kib": 117716,
+        "peak_rss_kib": 121108,
+        "live_objects": 287726,
+        "ruby_object_bytes": 19256356
+      },
+      "after_burst": {
+        "rss_kib": 122048,
+        "peak_rss_kib": 122048,
+        "live_objects": 364231,
+        "ruby_object_bytes": 22657177
+      },
+      "after_gc": {
+        "rss_kib": 118216,
+        "peak_rss_kib": 121988,
+        "live_objects": 287822,
+        "ruby_object_bytes": 19287517
+      },
+      "native_before": {},
+      "native_after": {},
+      "test_gems_loaded": [],
+      "yjit_code": null,
+      "checks": 14,
+      "requests": 500,
+      "concurrency": 1,
+      "offered_rps": 250,
+      "wall_seconds": 1.9982144389941823,
+      "latency_ms": {
+        "p50": 4.8670859905541874,
+        "p95": 39.96629799803486,
+        "p99": 46.49906699341955
+      },
+      "service_latency_ms": {
+        "p50": 3.4719339964794926,
+        "p95": 6.415962001483422,
+        "p99": 9.06486000167206
+      },
+      "dispatch_lateness_ms": {
+        "p50": 0.9151729973382317,
+        "p95": 35.97372799413279,
+        "p99": 42.507036989263725
+      },
+      "content_hashes": {
+        "index": "5bd6e6b84c7c5bb26a8798b9726006f312495521e2e32693e6e50999059506bf",
+        "detail": "9f9e97afaffd3d6683fd48bc8d2f9ea619903998658f596a59d2b3389cfc2bce"
+      },
+      "transport": "HTTP/1.1 keep-alive over container-local TCP, client process separate from server",
+      "repeat": 5,
+      "order_position": 2
+    },
+    {
+      "ruby": "ruby 4.0.7 (2026-09-15 revision 229531a6cf) +PRISM [x86_64-linux-musl]",
+      "rails": "8.1.2",
+      "puma": "7.1.0",
+      "yjit": false,
+      "mode": "boundary-base",
+      "installed": [
+        "ProductsController#index",
+        "ProductsController#show",
+        "ProductsController#new",
+        "ProductsController#create",
+        "ProductsController#edit",
+        "ProductsController#update",
+        "ProductsController#destroy",
+        "ProductsController#set_product",
+        "ProductsController#product_params",
+        "TagBuilder#content_tag_string"
+      ],
+      "production": true,
+      "cpu_seconds": 2.135702496,
+      "allocated_objects": 1314069,
+      "gc_count": 11,
+      "gc_time_ms": 181,
+      "before": {
+        "rss_kib": 118092,
+        "peak_rss_kib": 121820,
+        "live_objects": 288538,
+        "ruby_object_bytes": 19313448
+      },
+      "after_burst": {
+        "rss_kib": 122516,
+        "peak_rss_kib": 122516,
+        "live_objects": 379761,
+        "ruby_object_bytes": 31207273
+      },
+      "after_gc": {
+        "rss_kib": 118464,
+        "peak_rss_kib": 122332,
+        "live_objects": 288587,
+        "ruby_object_bytes": 19320657
+      },
+      "native_before": {
+        "fused": 11173,
+        "fallback": 0,
+        "direct_calls": 44692,
+        "context_calls": 0,
+        "lexical_calls": 22346,
+        "root_entries": 11173,
+        "active_frames": 0,
+        "peak_frames": 1,
+        "ordinary_calls": 0,
+        "keyword_api_calls": 44692,
+        "ancestor_arrays": 11173,
+        "shadow_checks": 0
+      },
+      "native_after": {
+        "fused": 38423,
+        "fallback": 0,
+        "direct_calls": 153692,
+        "context_calls": 0,
+        "lexical_calls": 76846,
+        "root_entries": 38423,
+        "active_frames": 0,
+        "peak_frames": 1,
+        "ordinary_calls": 0,
+        "keyword_api_calls": 153692,
+        "ancestor_arrays": 38423,
+        "shadow_checks": 0
+      },
+      "test_gems_loaded": [],
+      "yjit_code": null,
+      "checks": 14,
+      "requests": 500,
+      "concurrency": 1,
+      "offered_rps": 250,
+      "wall_seconds": 2.2400252879961045,
+      "latency_ms": {
+        "p50": 175.51230799290352,
+        "p95": 251.2071799937985,
+        "p99": 254.25363398971967
+      },
+      "service_latency_ms": {
+        "p50": 4.090620997885708,
+        "p95": 7.844145002309233,
+        "p99": 12.133295997045934
+      },
+      "dispatch_lateness_ms": {
+        "p50": 171.19570299837505,
+        "p95": 247.21166999370325,
+        "p99": 250.2570540018496
+      },
+      "content_hashes": {
+        "index": "5bd6e6b84c7c5bb26a8798b9726006f312495521e2e32693e6e50999059506bf",
+        "detail": "9f9e97afaffd3d6683fd48bc8d2f9ea619903998658f596a59d2b3389cfc2bce"
+      },
+      "transport": "HTTP/1.1 keep-alive over container-local TCP, client process separate from server",
+      "repeat": 5,
+      "order_position": 3
+    },
+    {
+      "ruby": "ruby 4.0.7 (2026-09-15 revision 229531a6cf) +PRISM [x86_64-linux-musl]",
+      "rails": "8.1.2",
+      "puma": "7.1.0",
+      "yjit": false,
+      "mode": "boundary-shadow",
+      "installed": [
+        "ProductsController#index",
+        "ProductsController#show",
+        "ProductsController#new",
+        "ProductsController#create",
+        "ProductsController#edit",
+        "ProductsController#update",
+        "ProductsController#destroy",
+        "ProductsController#set_product",
+        "ProductsController#product_params",
+        "TagBuilder#content_tag_string"
+      ],
+      "production": true,
+      "cpu_seconds": 1.8800722109999994,
+      "allocated_objects": 1286953,
+      "gc_count": 11,
+      "gc_time_ms": 171,
+      "before": {
+        "rss_kib": 118424,
+        "peak_rss_kib": 122136,
+        "live_objects": 288825,
+        "ruby_object_bytes": 19357338
+      },
+      "after_burst": {
+        "rss_kib": 121840,
+        "peak_rss_kib": 122672,
+        "live_objects": 369506,
+        "ruby_object_bytes": 29531099
+      },
+      "after_gc": {
+        "rss_kib": 118672,
+        "peak_rss_kib": 122672,
+        "live_objects": 288730,
+        "ruby_object_bytes": 19342673
+      },
+      "native_before": {
+        "fused": 11173,
+        "fallback": 0,
+        "direct_calls": 44692,
+        "context_calls": 0,
+        "lexical_calls": 22346,
+        "root_entries": 11173,
+        "active_frames": 0,
+        "peak_frames": 1,
+        "ordinary_calls": 0,
+        "keyword_api_calls": 44692,
+        "ancestor_arrays": 0,
+        "shadow_checks": 11173
+      },
+      "native_after": {
+        "fused": 38423,
+        "fallback": 0,
+        "direct_calls": 153692,
+        "context_calls": 0,
+        "lexical_calls": 76846,
+        "root_entries": 38423,
+        "active_frames": 0,
+        "peak_frames": 1,
+        "ordinary_calls": 0,
+        "keyword_api_calls": 153692,
+        "ancestor_arrays": 0,
+        "shadow_checks": 38423
+      },
+      "test_gems_loaded": [],
+      "yjit_code": null,
+      "checks": 14,
+      "requests": 500,
+      "concurrency": 1,
+      "offered_rps": 250,
+      "wall_seconds": 2.1259433520026505,
+      "latency_ms": {
+        "p50": 50.868954000179656,
+        "p95": 152.38292799767805,
+        "p99": 157.71168200444663
+      },
+      "service_latency_ms": {
+        "p50": 3.5768240049947053,
+        "p95": 7.917404000181705,
+        "p99": 13.865357999748085
+      },
+      "dispatch_lateness_ms": {
+        "p50": 46.47736500191968,
+        "p95": 148.38554799644044,
+        "p99": 153.7155320038437
+      },
+      "content_hashes": {
+        "index": "5bd6e6b84c7c5bb26a8798b9726006f312495521e2e32693e6e50999059506bf",
+        "detail": "9f9e97afaffd3d6683fd48bc8d2f9ea619903998658f596a59d2b3389cfc2bce"
+      },
+      "transport": "HTTP/1.1 keep-alive over container-local TCP, client process separate from server",
+      "repeat": 5,
+      "order_position": 4
+    },
+    {
+      "ruby": "ruby 4.0.7 (2026-09-15 revision 229531a6cf) +PRISM [x86_64-linux-musl]",
+      "rails": "8.1.2",
+      "puma": "7.1.0",
+      "yjit": false,
+      "mode": "boundary-ordinary",
+      "installed": [
+        "ProductsController#index",
+        "ProductsController#show",
+        "ProductsController#new",
+        "ProductsController#create",
+        "ProductsController#edit",
+        "ProductsController#update",
+        "ProductsController#destroy",
+        "ProductsController#set_product",
+        "ProductsController#product_params",
+        "TagBuilder#content_tag_string"
+      ],
+      "production": true,
+      "cpu_seconds": 1.5395084430000003,
+      "allocated_objects": 1314349,
+      "gc_count": 11,
+      "gc_time_ms": 112,
+      "before": {
+        "rss_kib": 118244,
+        "peak_rss_kib": 121784,
+        "live_objects": 288542,
+        "ruby_object_bytes": 19313456
+      },
+      "after_burst": {
+        "rss_kib": 121544,
+        "peak_rss_kib": 122568,
+        "live_objects": 352211,
+        "ruby_object_bytes": 27472344
+      },
+      "after_gc": {
+        "rss_kib": 118612,
+        "peak_rss_kib": 122568,
+        "live_objects": 288591,
+        "ruby_object_bytes": 19320761
+      },
+      "native_before": {
+        "fused": 11173,
+        "fallback": 0,
+        "direct_calls": 44692,
+        "context_calls": 0,
+        "lexical_calls": 22346,
+        "root_entries": 11173,
+        "active_frames": 0,
+        "peak_frames": 1,
+        "ordinary_calls": 44692,
+        "keyword_api_calls": 0,
+        "ancestor_arrays": 11173,
+        "shadow_checks": 0
+      },
+      "native_after": {
+        "fused": 38423,
+        "fallback": 0,
+        "direct_calls": 153692,
+        "context_calls": 0,
+        "lexical_calls": 76846,
+        "root_entries": 38423,
+        "active_frames": 0,
+        "peak_frames": 1,
+        "ordinary_calls": 153692,
+        "keyword_api_calls": 0,
+        "ancestor_arrays": 38423,
+        "shadow_checks": 0
+      },
+      "test_gems_loaded": [],
+      "yjit_code": null,
+      "checks": 14,
+      "requests": 500,
+      "concurrency": 1,
+      "offered_rps": 250,
+      "wall_seconds": 1.9987639469982241,
+      "latency_ms": {
+        "p50": 3.6374889969010837,
+        "p95": 10.009941994212568,
+        "p99": 27.659883002343122
+      },
+      "service_latency_ms": {
+        "p50": 3.2439559945487417,
+        "p95": 5.177937004191335,
+        "p99": 7.758884996292181
+      },
+      "dispatch_lateness_ms": {
+        "p50": 0.060149999626446515,
+        "p95": 6.013281992636621,
+        "p99": 23.66214300127467
+      },
+      "content_hashes": {
+        "index": "5bd6e6b84c7c5bb26a8798b9726006f312495521e2e32693e6e50999059506bf",
+        "detail": "9f9e97afaffd3d6683fd48bc8d2f9ea619903998658f596a59d2b3389cfc2bce"
+      },
+      "transport": "HTTP/1.1 keep-alive over container-local TCP, client process separate from server",
+      "repeat": 5,
+      "order_position": 5
+    }
+  ],
+  "artifacts": {
+    "controller-base": {
+      "manifest": {
+        "schema_version": 1,
+        "ruby": "ruby 4.0.7 (2026-09-15 revision 229531a6cf) +PRISM [x86_64-linux-musl]",
+        "prism": "1.8.1",
+        "ruby_abi": [
+          "ruby",
+          "4.0.7",
+          0,
+          "229531a6cfbf07e3caef30dbac24a2a3f3fed482",
+          "x86_64-linux-musl",
+          8
+        ],
+        "owner": "ProductsController",
+        "scopes": [
+          [
+            "class",
+            "ProductsController"
+          ]
+        ],
+        "methods": [
+          {
+            "name": "index",
+            "line": 5,
+            "required": 0,
+            "parameters": []
+          },
+          {
+            "name": "show",
+            "line": 9,
+            "required": 0,
+            "parameters": []
+          },
+          {
+            "name": "new",
+            "line": 12,
+            "required": 0,
+            "parameters": []
+          },
+          {
+            "name": "create",
+            "line": 16,
+            "required": 0,
+            "parameters": []
+          },
+          {
+            "name": "edit",
+            "line": 25,
+            "required": 0,
+            "parameters": []
+          },
+          {
+            "name": "update",
+            "line": 28,
+            "required": 0,
+            "parameters": []
+          },
+          {
+            "name": "destroy",
+            "line": 36,
+            "required": 0,
+            "parameters": []
+          },
+          {
+            "name": "set_product",
+            "line": 42,
+            "required": 0,
+            "parameters": []
+          },
+          {
+            "name": "product_params",
+            "line": 46,
+            "required": 0,
+            "parameters": []
+          }
+        ],
+        "sites": [
+          {
+            "source": "Product",
+            "arity": 0,
+            "line": 6,
+            "send": null,
+            "lexical_constant": true
+          },
+          {
+            "source": "__v0.all()",
+            "arity": 1,
+            "line": 6,
+            "send": {
+              "method": 1,
+              "explicit_receiver": true,
+              "positional": 0,
+              "keywords": []
+            },
+            "lexical_constant": false
+          },
+          {
+            "source": "Product",
+            "arity": 0,
+            "line": 13,
+            "send": null,
+            "lexical_constant": true
+          },
+          {
+            "source": "__v0.new()",
+            "arity": 1,
+            "line": 13,
+            "send": {
+              "method": 3,
+              "explicit_receiver": true,
+              "positional": 0,
+              "keywords": []
+            },
+            "lexical_constant": false
+          },
+          {
+            "source": "Product",
+            "arity": 0,
+            "line": 17,
+            "send": null,
+            "lexical_constant": true
+          },
+          {
+            "source": "product_params",
+            "arity": 0,
+            "line": 17,
+            "send": {
+              "method": 4,
+              "explicit_receiver": false,
+              "positional": 0,
+              "keywords": []
+            },
+            "lexical_constant": false
+          },
+          {
+            "source": "__v0.new(__v1)",
+            "arity": 2,
+            "line": 17,
+            "send": {
+              "method": 3,
+              "explicit_receiver": true,
+              "positional": 1,
+              "keywords": []
+            },
+            "lexical_constant": false
+          },
+          {
+            "source": "__v0.save()",
+            "arity": 1,
+            "line": 18,
+            "send": {
+              "method": 5,
+              "explicit_receiver": true,
+              "positional": 0,
+              "keywords": []
+            },
+            "lexical_constant": false
+          },
+          {
+            "source": "redirect_to(__v0)",
+            "arity": 1,
+            "line": 19,
+            "send": {
+              "method": 6,
+              "explicit_receiver": false,
+              "positional": 1,
+              "keywords": []
+            },
+            "lexical_constant": false
+          },
+          {
+            "source": "render(__v0, **{:status => __v1})",
+            "arity": 2,
+            "line": 21,
+            "send": {
+              "method": 9,
+              "explicit_receiver": false,
+              "positional": 1,
+              "keywords": [
+                7
+              ]
+            },
+            "lexical_constant": false
+          },
+          {
+            "source": "product_params",
+            "arity": 0,
+            "line": 29,
+            "send": {
+              "method": 4,
+              "explicit_receiver": false,
+              "positional": 0,
+              "keywords": []
+            },
+            "lexical_constant": false
+          },
+          {
+            "source": "__v0.update(__v1)",
+            "arity": 2,
+            "line": 29,
+            "send": {
+              "method": 10,
+              "explicit_receiver": true,
+              "positional": 1,
+              "keywords": []
+            },
+            "lexical_constant": false
+          },
+          {
+            "source": "redirect_to(__v0)",
+            "arity": 1,
+            "line": 30,
+            "send": {
+              "method": 6,
+              "explicit_receiver": false,
+              "positional": 1,
+              "keywords": []
+            },
+            "lexical_constant": false
+          },
+          {
+            "source": "render(__v0, **{:status => __v1})",
+            "arity": 2,
+            "line": 32,
+            "send": {
+              "method": 9,
+              "explicit_receiver": false,
+              "positional": 1,
+              "keywords": [
+                7
+              ]
+            },
+            "lexical_constant": false
+          },
+          {
+            "source": "__v0.destroy()",
+            "arity": 1,
+            "line": 37,
+            "send": {
+              "method": 12,
+              "explicit_receiver": true,
+              "positional": 0,
+              "keywords": []
+            },
+            "lexical_constant": false
+          },
+          {
+            "source": "products_path",
+            "arity": 0,
+            "line": 38,
+            "send": {
+              "method": 13,
+              "explicit_receiver": false,
+              "positional": 0,
+              "keywords": []
+            },
+            "lexical_constant": false
+          },
+          {
+            "source": "redirect_to(__v0)",
+            "arity": 1,
+            "line": 38,
+            "send": {
+              "method": 6,
+              "explicit_receiver": false,
+              "positional": 1,
+              "keywords": []
+            },
+            "lexical_constant": false
+          },
+          {
+            "source": "Product",
+            "arity": 0,
+            "line": 43,
+            "send": null,
+            "lexical_constant": true
+          },
+          {
+            "source": "params",
+            "arity": 0,
+            "line": 43,
+            "send": {
+              "method": 14,
+              "explicit_receiver": false,
+              "positional": 0,
+              "keywords": []
+            },
+            "lexical_constant": false
+          },
+          {
+            "source": "__v0.[](__v1)",
+            "arity": 2,
+            "line": 43,
+            "send": {
+              "method": 16,
+              "explicit_receiver": true,
+              "positional": 1,
+              "keywords": []
+            },
+            "lexical_constant": false
+          },
+          {
+            "source": "__v0.find(__v1)",
+            "arity": 2,
+            "line": 43,
+            "send": {
+              "method": 17,
+              "explicit_receiver": true,
+              "positional": 1,
+              "keywords": []
+            },
+            "lexical_constant": false
+          },
+          {
+            "source": "params",
+            "arity": 0,
+            "line": 47,
+            "send": {
+              "method": 14,
+              "explicit_receiver": false,
+              "positional": 0,
+              "keywords": []
+            },
+            "lexical_constant": false
+          },
+          {
+            "source": "__v0.expect(**{:product => __v1})",
+            "arity": 2,
+            "line": 47,
+            "send": {
+              "method": 20,
+              "explicit_receiver": true,
+              "positional": 0,
+              "keywords": [
+                18
+              ]
+            },
+            "lexical_constant": false
+          }
+        ],
+        "rejected": [],
+        "source_sha256": "07262cdcdd9f9456eb32ba37d7b08f1f268269721cb960a8f3c8669e2b2afb92",
+        "safe_interpolation": false,
+        "direct_calls": true,
+        "lexical_constants": true,
+        "frame_roots": true,
+        "direct_shadow": false,
+        "ordinary_calls": false,
+        "lookup": {
+          "available": false,
+          "reason": "no fused methods"
+        },
+        "llvm": "LLVM (http://llvm.org/):"
+      },
+      "binary_sha256": "59246dd5c5648fc3a6d7bb22fbcff3bf719306765494790f704ceefc22459a06",
+      "binary_bytes": 37696
+    },
+    "tag-base": {
+      "manifest": {
+        "schema_version": 1,
+        "ruby": "ruby 4.0.7 (2026-09-15 revision 229531a6cf) +PRISM [x86_64-linux-musl]",
+        "prism": "1.8.1",
+        "ruby_abi": [
+          "ruby",
+          "4.0.7",
+          0,
+          "229531a6cfbf07e3caef30dbac24a2a3f3fed482",
+          "x86_64-linux-musl",
+          8
+        ],
+        "owner": "ActionView::Helpers::TagHelper::TagBuilder",
+        "scopes": [
+          [
+            "module",
+            "ActionView"
+          ],
+          [
+            "module",
+            "Helpers"
+          ],
+          [
+            "module",
+            "TagHelper"
+          ],
+          [
+            "class",
+            "TagBuilder"
+          ]
+        ],
+        "methods": [
+          {
+            "name": "content_tag_string",
+            "line": 226,
+            "required": 3,
+            "parameters": [
+              "name",
+              "content",
+              "options",
+              "escape"
+            ]
+          }
+        ],
+        "sites": [
+          {
+            "source": "tag_options(__v0, __v1)",
+            "arity": 2,
+            "line": 227,
+            "send": {
+              "method": 0,
+              "explicit_receiver": false,
+              "positional": 2,
+              "keywords": []
+            },
+            "lexical_constant": false
+          },
+          {
+            "source": "__v0.present?()",
+            "arity": 1,
+            "line": 229,
+            "send": {
+              "method": 1,
+              "explicit_receiver": true,
+              "positional": 0,
+              "keywords": []
+            },
+            "lexical_constant": false
+          },
+          {
+            "source": "ERB::Util",
+            "arity": 0,
+            "line": 230,
+            "send": null,
+            "lexical_constant": true
+          },
+          {
+            "source": "__v0.unwrapped_html_escape(__v1)",
+            "arity": 2,
+            "line": 230,
+            "send": {
+              "method": 2,
+              "explicit_receiver": true,
+              "positional": 1,
+              "keywords": []
+            },
+            "lexical_constant": false
+          },
+          {
+            "source": "PRE_CONTENT_STRINGS",
+            "arity": 0,
+            "line": 232,
+            "send": null,
+            "lexical_constant": true
+          },
+          {
+            "source": "__v0.[](__v1)",
+            "arity": 2,
+            "line": 232,
+            "send": {
+              "method": 3,
+              "explicit_receiver": true,
+              "positional": 1,
+              "keywords": []
+            },
+            "lexical_constant": false
+          },
+          {
+            "source": "__v0.html_safe()",
+            "arity": 1,
+            "line": 232,
+            "send": {
+              "method": 4,
+              "explicit_receiver": true,
+              "positional": 0,
+              "keywords": []
+            },
+            "lexical_constant": false
+          }
+        ],
+        "rejected": [],
+        "source_sha256": "288d9d14a4ad23077d998f80a4ab88f609373b5f73f6d278b750c65170e11b4f",
+        "safe_interpolation": true,
+        "direct_calls": true,
+        "lexical_constants": true,
+        "frame_roots": true,
+        "direct_shadow": false,
+        "ordinary_calls": false,
+        "lookup": {
+          "available": true,
+          "library_sha256": "99a0f56297c9b5f39b0fc75119e74842e49685a370aaa9acaa5399cb51d675f0",
+          "build_id": "60b2a06380df9b7f6f3cf63712fcf9c9b0fb289d",
+          "expected_build_id": "60b2a06380df9b7f6f3cf63712fcf9c9b0fb289d",
+          "offsets": {
+            "rb_method_entry": 3700176,
+            "rb_method_boundp": 3701040,
+            "rb_public_const_defined_from": 3598528
+          }
+        },
+        "llvm": "LLVM (http://llvm.org/):"
+      },
+      "binary_sha256": "e26d5fb04d6e75139f43576f45f544d4ddf1c399c2835ff7fd0dce9dfff9d45b",
+      "binary_bytes": 34600
+    },
+    "controller-shadow": {
+      "manifest": {
+        "schema_version": 1,
+        "ruby": "ruby 4.0.7 (2026-09-15 revision 229531a6cf) +PRISM [x86_64-linux-musl]",
+        "prism": "1.8.1",
+        "ruby_abi": [
+          "ruby",
+          "4.0.7",
+          0,
+          "229531a6cfbf07e3caef30dbac24a2a3f3fed482",
+          "x86_64-linux-musl",
+          8
+        ],
+        "owner": "ProductsController",
+        "scopes": [
+          [
+            "class",
+            "ProductsController"
+          ]
+        ],
+        "methods": [
+          {
+            "name": "index",
+            "line": 5,
+            "required": 0,
+            "parameters": []
+          },
+          {
+            "name": "show",
+            "line": 9,
+            "required": 0,
+            "parameters": []
+          },
+          {
+            "name": "new",
+            "line": 12,
+            "required": 0,
+            "parameters": []
+          },
+          {
+            "name": "create",
+            "line": 16,
+            "required": 0,
+            "parameters": []
+          },
+          {
+            "name": "edit",
+            "line": 25,
+            "required": 0,
+            "parameters": []
+          },
+          {
+            "name": "update",
+            "line": 28,
+            "required": 0,
+            "parameters": []
+          },
+          {
+            "name": "destroy",
+            "line": 36,
+            "required": 0,
+            "parameters": []
+          },
+          {
+            "name": "set_product",
+            "line": 42,
+            "required": 0,
+            "parameters": []
+          },
+          {
+            "name": "product_params",
+            "line": 46,
+            "required": 0,
+            "parameters": []
+          }
+        ],
+        "sites": [
+          {
+            "source": "Product",
+            "arity": 0,
+            "line": 6,
+            "send": null,
+            "lexical_constant": true
+          },
+          {
+            "source": "__v0.all()",
+            "arity": 1,
+            "line": 6,
+            "send": {
+              "method": 1,
+              "explicit_receiver": true,
+              "positional": 0,
+              "keywords": []
+            },
+            "lexical_constant": false
+          },
+          {
+            "source": "Product",
+            "arity": 0,
+            "line": 13,
+            "send": null,
+            "lexical_constant": true
+          },
+          {
+            "source": "__v0.new()",
+            "arity": 1,
+            "line": 13,
+            "send": {
+              "method": 3,
+              "explicit_receiver": true,
+              "positional": 0,
+              "keywords": []
+            },
+            "lexical_constant": false
+          },
+          {
+            "source": "Product",
+            "arity": 0,
+            "line": 17,
+            "send": null,
+            "lexical_constant": true
+          },
+          {
+            "source": "product_params",
+            "arity": 0,
+            "line": 17,
+            "send": {
+              "method": 4,
+              "explicit_receiver": false,
+              "positional": 0,
+              "keywords": []
+            },
+            "lexical_constant": false
+          },
+          {
+            "source": "__v0.new(__v1)",
+            "arity": 2,
+            "line": 17,
+            "send": {
+              "method": 3,
+              "explicit_receiver": true,
+              "positional": 1,
+              "keywords": []
+            },
+            "lexical_constant": false
+          },
+          {
+            "source": "__v0.save()",
+            "arity": 1,
+            "line": 18,
+            "send": {
+              "method": 5,
+              "explicit_receiver": true,
+              "positional": 0,
+              "keywords": []
+            },
+            "lexical_constant": false
+          },
+          {
+            "source": "redirect_to(__v0)",
+            "arity": 1,
+            "line": 19,
+            "send": {
+              "method": 6,
+              "explicit_receiver": false,
+              "positional": 1,
+              "keywords": []
+            },
+            "lexical_constant": false
+          },
+          {
+            "source": "render(__v0, **{:status => __v1})",
+            "arity": 2,
+            "line": 21,
+            "send": {
+              "method": 9,
+              "explicit_receiver": false,
+              "positional": 1,
+              "keywords": [
+                7
+              ]
+            },
+            "lexical_constant": false
+          },
+          {
+            "source": "product_params",
+            "arity": 0,
+            "line": 29,
+            "send": {
+              "method": 4,
+              "explicit_receiver": false,
+              "positional": 0,
+              "keywords": []
+            },
+            "lexical_constant": false
+          },
+          {
+            "source": "__v0.update(__v1)",
+            "arity": 2,
+            "line": 29,
+            "send": {
+              "method": 10,
+              "explicit_receiver": true,
+              "positional": 1,
+              "keywords": []
+            },
+            "lexical_constant": false
+          },
+          {
+            "source": "redirect_to(__v0)",
+            "arity": 1,
+            "line": 30,
+            "send": {
+              "method": 6,
+              "explicit_receiver": false,
+              "positional": 1,
+              "keywords": []
+            },
+            "lexical_constant": false
+          },
+          {
+            "source": "render(__v0, **{:status => __v1})",
+            "arity": 2,
+            "line": 32,
+            "send": {
+              "method": 9,
+              "explicit_receiver": false,
+              "positional": 1,
+              "keywords": [
+                7
+              ]
+            },
+            "lexical_constant": false
+          },
+          {
+            "source": "__v0.destroy()",
+            "arity": 1,
+            "line": 37,
+            "send": {
+              "method": 12,
+              "explicit_receiver": true,
+              "positional": 0,
+              "keywords": []
+            },
+            "lexical_constant": false
+          },
+          {
+            "source": "products_path",
+            "arity": 0,
+            "line": 38,
+            "send": {
+              "method": 13,
+              "explicit_receiver": false,
+              "positional": 0,
+              "keywords": []
+            },
+            "lexical_constant": false
+          },
+          {
+            "source": "redirect_to(__v0)",
+            "arity": 1,
+            "line": 38,
+            "send": {
+              "method": 6,
+              "explicit_receiver": false,
+              "positional": 1,
+              "keywords": []
+            },
+            "lexical_constant": false
+          },
+          {
+            "source": "Product",
+            "arity": 0,
+            "line": 43,
+            "send": null,
+            "lexical_constant": true
+          },
+          {
+            "source": "params",
+            "arity": 0,
+            "line": 43,
+            "send": {
+              "method": 14,
+              "explicit_receiver": false,
+              "positional": 0,
+              "keywords": []
+            },
+            "lexical_constant": false
+          },
+          {
+            "source": "__v0.[](__v1)",
+            "arity": 2,
+            "line": 43,
+            "send": {
+              "method": 16,
+              "explicit_receiver": true,
+              "positional": 1,
+              "keywords": []
+            },
+            "lexical_constant": false
+          },
+          {
+            "source": "__v0.find(__v1)",
+            "arity": 2,
+            "line": 43,
+            "send": {
+              "method": 17,
+              "explicit_receiver": true,
+              "positional": 1,
+              "keywords": []
+            },
+            "lexical_constant": false
+          },
+          {
+            "source": "params",
+            "arity": 0,
+            "line": 47,
+            "send": {
+              "method": 14,
+              "explicit_receiver": false,
+              "positional": 0,
+              "keywords": []
+            },
+            "lexical_constant": false
+          },
+          {
+            "source": "__v0.expect(**{:product => __v1})",
+            "arity": 2,
+            "line": 47,
+            "send": {
+              "method": 20,
+              "explicit_receiver": true,
+              "positional": 0,
+              "keywords": [
+                18
+              ]
+            },
+            "lexical_constant": false
+          }
+        ],
+        "rejected": [],
+        "source_sha256": "07262cdcdd9f9456eb32ba37d7b08f1f268269721cb960a8f3c8669e2b2afb92",
+        "safe_interpolation": false,
+        "direct_calls": true,
+        "lexical_constants": true,
+        "frame_roots": true,
+        "direct_shadow": true,
+        "ordinary_calls": false,
+        "lookup": {
+          "available": false,
+          "reason": "no fused methods"
+        },
+        "llvm": "LLVM (http://llvm.org/):"
+      },
+      "binary_sha256": "59246dd5c5648fc3a6d7bb22fbcff3bf719306765494790f704ceefc22459a06",
+      "binary_bytes": 37696
+    },
+    "tag-shadow": {
+      "manifest": {
+        "schema_version": 1,
+        "ruby": "ruby 4.0.7 (2026-09-15 revision 229531a6cf) +PRISM [x86_64-linux-musl]",
+        "prism": "1.8.1",
+        "ruby_abi": [
+          "ruby",
+          "4.0.7",
+          0,
+          "229531a6cfbf07e3caef30dbac24a2a3f3fed482",
+          "x86_64-linux-musl",
+          8
+        ],
+        "owner": "ActionView::Helpers::TagHelper::TagBuilder",
+        "scopes": [
+          [
+            "module",
+            "ActionView"
+          ],
+          [
+            "module",
+            "Helpers"
+          ],
+          [
+            "module",
+            "TagHelper"
+          ],
+          [
+            "class",
+            "TagBuilder"
+          ]
+        ],
+        "methods": [
+          {
+            "name": "content_tag_string",
+            "line": 226,
+            "required": 3,
+            "parameters": [
+              "name",
+              "content",
+              "options",
+              "escape"
+            ]
+          }
+        ],
+        "sites": [
+          {
+            "source": "tag_options(__v0, __v1)",
+            "arity": 2,
+            "line": 227,
+            "send": {
+              "method": 0,
+              "explicit_receiver": false,
+              "positional": 2,
+              "keywords": []
+            },
+            "lexical_constant": false
+          },
+          {
+            "source": "__v0.present?()",
+            "arity": 1,
+            "line": 229,
+            "send": {
+              "method": 1,
+              "explicit_receiver": true,
+              "positional": 0,
+              "keywords": []
+            },
+            "lexical_constant": false
+          },
+          {
+            "source": "ERB::Util",
+            "arity": 0,
+            "line": 230,
+            "send": null,
+            "lexical_constant": true
+          },
+          {
+            "source": "__v0.unwrapped_html_escape(__v1)",
+            "arity": 2,
+            "line": 230,
+            "send": {
+              "method": 2,
+              "explicit_receiver": true,
+              "positional": 1,
+              "keywords": []
+            },
+            "lexical_constant": false
+          },
+          {
+            "source": "PRE_CONTENT_STRINGS",
+            "arity": 0,
+            "line": 232,
+            "send": null,
+            "lexical_constant": true
+          },
+          {
+            "source": "__v0.[](__v1)",
+            "arity": 2,
+            "line": 232,
+            "send": {
+              "method": 3,
+              "explicit_receiver": true,
+              "positional": 1,
+              "keywords": []
+            },
+            "lexical_constant": false
+          },
+          {
+            "source": "__v0.html_safe()",
+            "arity": 1,
+            "line": 232,
+            "send": {
+              "method": 4,
+              "explicit_receiver": true,
+              "positional": 0,
+              "keywords": []
+            },
+            "lexical_constant": false
+          }
+        ],
+        "rejected": [],
+        "source_sha256": "288d9d14a4ad23077d998f80a4ab88f609373b5f73f6d278b750c65170e11b4f",
+        "safe_interpolation": true,
+        "direct_calls": true,
+        "lexical_constants": true,
+        "frame_roots": true,
+        "direct_shadow": true,
+        "ordinary_calls": false,
+        "lookup": {
+          "available": true,
+          "library_sha256": "99a0f56297c9b5f39b0fc75119e74842e49685a370aaa9acaa5399cb51d675f0",
+          "build_id": "60b2a06380df9b7f6f3cf63712fcf9c9b0fb289d",
+          "expected_build_id": "60b2a06380df9b7f6f3cf63712fcf9c9b0fb289d",
+          "offsets": {
+            "rb_method_entry": 3700176,
+            "rb_method_boundp": 3701040,
+            "rb_public_const_defined_from": 3598528
+          }
+        },
+        "llvm": "LLVM (http://llvm.org/):"
+      },
+      "binary_sha256": "4073bbecff3644312e81fec09da7c6f75e4d8f08f31082f79a40c0a60100eafe",
+      "binary_bytes": 34552
+    },
+    "controller-ordinary": {
+      "manifest": {
+        "schema_version": 1,
+        "ruby": "ruby 4.0.7 (2026-09-15 revision 229531a6cf) +PRISM [x86_64-linux-musl]",
+        "prism": "1.8.1",
+        "ruby_abi": [
+          "ruby",
+          "4.0.7",
+          0,
+          "229531a6cfbf07e3caef30dbac24a2a3f3fed482",
+          "x86_64-linux-musl",
+          8
+        ],
+        "owner": "ProductsController",
+        "scopes": [
+          [
+            "class",
+            "ProductsController"
+          ]
+        ],
+        "methods": [
+          {
+            "name": "index",
+            "line": 5,
+            "required": 0,
+            "parameters": []
+          },
+          {
+            "name": "show",
+            "line": 9,
+            "required": 0,
+            "parameters": []
+          },
+          {
+            "name": "new",
+            "line": 12,
+            "required": 0,
+            "parameters": []
+          },
+          {
+            "name": "create",
+            "line": 16,
+            "required": 0,
+            "parameters": []
+          },
+          {
+            "name": "edit",
+            "line": 25,
+            "required": 0,
+            "parameters": []
+          },
+          {
+            "name": "update",
+            "line": 28,
+            "required": 0,
+            "parameters": []
+          },
+          {
+            "name": "destroy",
+            "line": 36,
+            "required": 0,
+            "parameters": []
+          },
+          {
+            "name": "set_product",
+            "line": 42,
+            "required": 0,
+            "parameters": []
+          },
+          {
+            "name": "product_params",
+            "line": 46,
+            "required": 0,
+            "parameters": []
+          }
+        ],
+        "sites": [
+          {
+            "source": "Product",
+            "arity": 0,
+            "line": 6,
+            "send": null,
+            "lexical_constant": true
+          },
+          {
+            "source": "__v0.all()",
+            "arity": 1,
+            "line": 6,
+            "send": {
+              "method": 1,
+              "explicit_receiver": true,
+              "positional": 0,
+              "keywords": []
+            },
+            "lexical_constant": false
+          },
+          {
+            "source": "Product",
+            "arity": 0,
+            "line": 13,
+            "send": null,
+            "lexical_constant": true
+          },
+          {
+            "source": "__v0.new()",
+            "arity": 1,
+            "line": 13,
+            "send": {
+              "method": 3,
+              "explicit_receiver": true,
+              "positional": 0,
+              "keywords": []
+            },
+            "lexical_constant": false
+          },
+          {
+            "source": "Product",
+            "arity": 0,
+            "line": 17,
+            "send": null,
+            "lexical_constant": true
+          },
+          {
+            "source": "product_params",
+            "arity": 0,
+            "line": 17,
+            "send": {
+              "method": 4,
+              "explicit_receiver": false,
+              "positional": 0,
+              "keywords": []
+            },
+            "lexical_constant": false
+          },
+          {
+            "source": "__v0.new(__v1)",
+            "arity": 2,
+            "line": 17,
+            "send": {
+              "method": 3,
+              "explicit_receiver": true,
+              "positional": 1,
+              "keywords": []
+            },
+            "lexical_constant": false
+          },
+          {
+            "source": "__v0.save()",
+            "arity": 1,
+            "line": 18,
+            "send": {
+              "method": 5,
+              "explicit_receiver": true,
+              "positional": 0,
+              "keywords": []
+            },
+            "lexical_constant": false
+          },
+          {
+            "source": "redirect_to(__v0)",
+            "arity": 1,
+            "line": 19,
+            "send": {
+              "method": 6,
+              "explicit_receiver": false,
+              "positional": 1,
+              "keywords": []
+            },
+            "lexical_constant": false
+          },
+          {
+            "source": "render(__v0, **{:status => __v1})",
+            "arity": 2,
+            "line": 21,
+            "send": {
+              "method": 9,
+              "explicit_receiver": false,
+              "positional": 1,
+              "keywords": [
+                7
+              ]
+            },
+            "lexical_constant": false
+          },
+          {
+            "source": "product_params",
+            "arity": 0,
+            "line": 29,
+            "send": {
+              "method": 4,
+              "explicit_receiver": false,
+              "positional": 0,
+              "keywords": []
+            },
+            "lexical_constant": false
+          },
+          {
+            "source": "__v0.update(__v1)",
+            "arity": 2,
+            "line": 29,
+            "send": {
+              "method": 10,
+              "explicit_receiver": true,
+              "positional": 1,
+              "keywords": []
+            },
+            "lexical_constant": false
+          },
+          {
+            "source": "redirect_to(__v0)",
+            "arity": 1,
+            "line": 30,
+            "send": {
+              "method": 6,
+              "explicit_receiver": false,
+              "positional": 1,
+              "keywords": []
+            },
+            "lexical_constant": false
+          },
+          {
+            "source": "render(__v0, **{:status => __v1})",
+            "arity": 2,
+            "line": 32,
+            "send": {
+              "method": 9,
+              "explicit_receiver": false,
+              "positional": 1,
+              "keywords": [
+                7
+              ]
+            },
+            "lexical_constant": false
+          },
+          {
+            "source": "__v0.destroy()",
+            "arity": 1,
+            "line": 37,
+            "send": {
+              "method": 12,
+              "explicit_receiver": true,
+              "positional": 0,
+              "keywords": []
+            },
+            "lexical_constant": false
+          },
+          {
+            "source": "products_path",
+            "arity": 0,
+            "line": 38,
+            "send": {
+              "method": 13,
+              "explicit_receiver": false,
+              "positional": 0,
+              "keywords": []
+            },
+            "lexical_constant": false
+          },
+          {
+            "source": "redirect_to(__v0)",
+            "arity": 1,
+            "line": 38,
+            "send": {
+              "method": 6,
+              "explicit_receiver": false,
+              "positional": 1,
+              "keywords": []
+            },
+            "lexical_constant": false
+          },
+          {
+            "source": "Product",
+            "arity": 0,
+            "line": 43,
+            "send": null,
+            "lexical_constant": true
+          },
+          {
+            "source": "params",
+            "arity": 0,
+            "line": 43,
+            "send": {
+              "method": 14,
+              "explicit_receiver": false,
+              "positional": 0,
+              "keywords": []
+            },
+            "lexical_constant": false
+          },
+          {
+            "source": "__v0.[](__v1)",
+            "arity": 2,
+            "line": 43,
+            "send": {
+              "method": 16,
+              "explicit_receiver": true,
+              "positional": 1,
+              "keywords": []
+            },
+            "lexical_constant": false
+          },
+          {
+            "source": "__v0.find(__v1)",
+            "arity": 2,
+            "line": 43,
+            "send": {
+              "method": 17,
+              "explicit_receiver": true,
+              "positional": 1,
+              "keywords": []
+            },
+            "lexical_constant": false
+          },
+          {
+            "source": "params",
+            "arity": 0,
+            "line": 47,
+            "send": {
+              "method": 14,
+              "explicit_receiver": false,
+              "positional": 0,
+              "keywords": []
+            },
+            "lexical_constant": false
+          },
+          {
+            "source": "__v0.expect(**{:product => __v1})",
+            "arity": 2,
+            "line": 47,
+            "send": {
+              "method": 20,
+              "explicit_receiver": true,
+              "positional": 0,
+              "keywords": [
+                18
+              ]
+            },
+            "lexical_constant": false
+          }
+        ],
+        "rejected": [],
+        "source_sha256": "07262cdcdd9f9456eb32ba37d7b08f1f268269721cb960a8f3c8669e2b2afb92",
+        "safe_interpolation": false,
+        "direct_calls": true,
+        "lexical_constants": true,
+        "frame_roots": true,
+        "direct_shadow": false,
+        "ordinary_calls": true,
+        "lookup": {
+          "available": false,
+          "reason": "no fused methods"
+        },
+        "llvm": "LLVM (http://llvm.org/):"
+      },
+      "binary_sha256": "80bede62998116740d719a45d3a4197fd4c984200baeb00fc5bb6019b09f3726",
+      "binary_bytes": 37824
+    },
+    "tag-ordinary": {
+      "manifest": {
+        "schema_version": 1,
+        "ruby": "ruby 4.0.7 (2026-09-15 revision 229531a6cf) +PRISM [x86_64-linux-musl]",
+        "prism": "1.8.1",
+        "ruby_abi": [
+          "ruby",
+          "4.0.7",
+          0,
+          "229531a6cfbf07e3caef30dbac24a2a3f3fed482",
+          "x86_64-linux-musl",
+          8
+        ],
+        "owner": "ActionView::Helpers::TagHelper::TagBuilder",
+        "scopes": [
+          [
+            "module",
+            "ActionView"
+          ],
+          [
+            "module",
+            "Helpers"
+          ],
+          [
+            "module",
+            "TagHelper"
+          ],
+          [
+            "class",
+            "TagBuilder"
+          ]
+        ],
+        "methods": [
+          {
+            "name": "content_tag_string",
+            "line": 226,
+            "required": 3,
+            "parameters": [
+              "name",
+              "content",
+              "options",
+              "escape"
+            ]
+          }
+        ],
+        "sites": [
+          {
+            "source": "tag_options(__v0, __v1)",
+            "arity": 2,
+            "line": 227,
+            "send": {
+              "method": 0,
+              "explicit_receiver": false,
+              "positional": 2,
+              "keywords": []
+            },
+            "lexical_constant": false
+          },
+          {
+            "source": "__v0.present?()",
+            "arity": 1,
+            "line": 229,
+            "send": {
+              "method": 1,
+              "explicit_receiver": true,
+              "positional": 0,
+              "keywords": []
+            },
+            "lexical_constant": false
+          },
+          {
+            "source": "ERB::Util",
+            "arity": 0,
+            "line": 230,
+            "send": null,
+            "lexical_constant": true
+          },
+          {
+            "source": "__v0.unwrapped_html_escape(__v1)",
+            "arity": 2,
+            "line": 230,
+            "send": {
+              "method": 2,
+              "explicit_receiver": true,
+              "positional": 1,
+              "keywords": []
+            },
+            "lexical_constant": false
+          },
+          {
+            "source": "PRE_CONTENT_STRINGS",
+            "arity": 0,
+            "line": 232,
+            "send": null,
+            "lexical_constant": true
+          },
+          {
+            "source": "__v0.[](__v1)",
+            "arity": 2,
+            "line": 232,
+            "send": {
+              "method": 3,
+              "explicit_receiver": true,
+              "positional": 1,
+              "keywords": []
+            },
+            "lexical_constant": false
+          },
+          {
+            "source": "__v0.html_safe()",
+            "arity": 1,
+            "line": 232,
+            "send": {
+              "method": 4,
+              "explicit_receiver": true,
+              "positional": 0,
+              "keywords": []
+            },
+            "lexical_constant": false
+          }
+        ],
+        "rejected": [],
+        "source_sha256": "288d9d14a4ad23077d998f80a4ab88f609373b5f73f6d278b750c65170e11b4f",
+        "safe_interpolation": true,
+        "direct_calls": true,
+        "lexical_constants": true,
+        "frame_roots": true,
+        "direct_shadow": false,
+        "ordinary_calls": true,
+        "lookup": {
+          "available": true,
+          "library_sha256": "99a0f56297c9b5f39b0fc75119e74842e49685a370aaa9acaa5399cb51d675f0",
+          "build_id": "60b2a06380df9b7f6f3cf63712fcf9c9b0fb289d",
+          "expected_build_id": "60b2a06380df9b7f6f3cf63712fcf9c9b0fb289d",
+          "offsets": {
+            "rb_method_entry": 3700176,
+            "rb_method_boundp": 3701040,
+            "rb_public_const_defined_from": 3598528
+          }
+        },
+        "llvm": "LLVM (http://llvm.org/):"
+      },
+      "binary_sha256": "3168adb20050cef3387b845902bb1d3cc53c7020be8b16e46014ad98b1c75d52",
+      "binary_bytes": 34320
+    },
+    "controller-combined": {
+      "manifest": {
+        "schema_version": 1,
+        "ruby": "ruby 4.0.7 (2026-09-15 revision 229531a6cf) +PRISM [x86_64-linux-musl]",
+        "prism": "1.8.1",
+        "ruby_abi": [
+          "ruby",
+          "4.0.7",
+          0,
+          "229531a6cfbf07e3caef30dbac24a2a3f3fed482",
+          "x86_64-linux-musl",
+          8
+        ],
+        "owner": "ProductsController",
+        "scopes": [
+          [
+            "class",
+            "ProductsController"
+          ]
+        ],
+        "methods": [
+          {
+            "name": "index",
+            "line": 5,
+            "required": 0,
+            "parameters": []
+          },
+          {
+            "name": "show",
+            "line": 9,
+            "required": 0,
+            "parameters": []
+          },
+          {
+            "name": "new",
+            "line": 12,
+            "required": 0,
+            "parameters": []
+          },
+          {
+            "name": "create",
+            "line": 16,
+            "required": 0,
+            "parameters": []
+          },
+          {
+            "name": "edit",
+            "line": 25,
+            "required": 0,
+            "parameters": []
+          },
+          {
+            "name": "update",
+            "line": 28,
+            "required": 0,
+            "parameters": []
+          },
+          {
+            "name": "destroy",
+            "line": 36,
+            "required": 0,
+            "parameters": []
+          },
+          {
+            "name": "set_product",
+            "line": 42,
+            "required": 0,
+            "parameters": []
+          },
+          {
+            "name": "product_params",
+            "line": 46,
+            "required": 0,
+            "parameters": []
+          }
+        ],
+        "sites": [
+          {
+            "source": "Product",
+            "arity": 0,
+            "line": 6,
+            "send": null,
+            "lexical_constant": true
+          },
+          {
+            "source": "__v0.all()",
+            "arity": 1,
+            "line": 6,
+            "send": {
+              "method": 1,
+              "explicit_receiver": true,
+              "positional": 0,
+              "keywords": []
+            },
+            "lexical_constant": false
+          },
+          {
+            "source": "Product",
+            "arity": 0,
+            "line": 13,
+            "send": null,
+            "lexical_constant": true
+          },
+          {
+            "source": "__v0.new()",
+            "arity": 1,
+            "line": 13,
+            "send": {
+              "method": 3,
+              "explicit_receiver": true,
+              "positional": 0,
+              "keywords": []
+            },
+            "lexical_constant": false
+          },
+          {
+            "source": "Product",
+            "arity": 0,
+            "line": 17,
+            "send": null,
+            "lexical_constant": true
+          },
+          {
+            "source": "product_params",
+            "arity": 0,
+            "line": 17,
+            "send": {
+              "method": 4,
+              "explicit_receiver": false,
+              "positional": 0,
+              "keywords": []
+            },
+            "lexical_constant": false
+          },
+          {
+            "source": "__v0.new(__v1)",
+            "arity": 2,
+            "line": 17,
+            "send": {
+              "method": 3,
+              "explicit_receiver": true,
+              "positional": 1,
+              "keywords": []
+            },
+            "lexical_constant": false
+          },
+          {
+            "source": "__v0.save()",
+            "arity": 1,
+            "line": 18,
+            "send": {
+              "method": 5,
+              "explicit_receiver": true,
+              "positional": 0,
+              "keywords": []
+            },
+            "lexical_constant": false
+          },
+          {
+            "source": "redirect_to(__v0)",
+            "arity": 1,
+            "line": 19,
+            "send": {
+              "method": 6,
+              "explicit_receiver": false,
+              "positional": 1,
+              "keywords": []
+            },
+            "lexical_constant": false
+          },
+          {
+            "source": "render(__v0, **{:status => __v1})",
+            "arity": 2,
+            "line": 21,
+            "send": {
+              "method": 9,
+              "explicit_receiver": false,
+              "positional": 1,
+              "keywords": [
+                7
+              ]
+            },
+            "lexical_constant": false
+          },
+          {
+            "source": "product_params",
+            "arity": 0,
+            "line": 29,
+            "send": {
+              "method": 4,
+              "explicit_receiver": false,
+              "positional": 0,
+              "keywords": []
+            },
+            "lexical_constant": false
+          },
+          {
+            "source": "__v0.update(__v1)",
+            "arity": 2,
+            "line": 29,
+            "send": {
+              "method": 10,
+              "explicit_receiver": true,
+              "positional": 1,
+              "keywords": []
+            },
+            "lexical_constant": false
+          },
+          {
+            "source": "redirect_to(__v0)",
+            "arity": 1,
+            "line": 30,
+            "send": {
+              "method": 6,
+              "explicit_receiver": false,
+              "positional": 1,
+              "keywords": []
+            },
+            "lexical_constant": false
+          },
+          {
+            "source": "render(__v0, **{:status => __v1})",
+            "arity": 2,
+            "line": 32,
+            "send": {
+              "method": 9,
+              "explicit_receiver": false,
+              "positional": 1,
+              "keywords": [
+                7
+              ]
+            },
+            "lexical_constant": false
+          },
+          {
+            "source": "__v0.destroy()",
+            "arity": 1,
+            "line": 37,
+            "send": {
+              "method": 12,
+              "explicit_receiver": true,
+              "positional": 0,
+              "keywords": []
+            },
+            "lexical_constant": false
+          },
+          {
+            "source": "products_path",
+            "arity": 0,
+            "line": 38,
+            "send": {
+              "method": 13,
+              "explicit_receiver": false,
+              "positional": 0,
+              "keywords": []
+            },
+            "lexical_constant": false
+          },
+          {
+            "source": "redirect_to(__v0)",
+            "arity": 1,
+            "line": 38,
+            "send": {
+              "method": 6,
+              "explicit_receiver": false,
+              "positional": 1,
+              "keywords": []
+            },
+            "lexical_constant": false
+          },
+          {
+            "source": "Product",
+            "arity": 0,
+            "line": 43,
+            "send": null,
+            "lexical_constant": true
+          },
+          {
+            "source": "params",
+            "arity": 0,
+            "line": 43,
+            "send": {
+              "method": 14,
+              "explicit_receiver": false,
+              "positional": 0,
+              "keywords": []
+            },
+            "lexical_constant": false
+          },
+          {
+            "source": "__v0.[](__v1)",
+            "arity": 2,
+            "line": 43,
+            "send": {
+              "method": 16,
+              "explicit_receiver": true,
+              "positional": 1,
+              "keywords": []
+            },
+            "lexical_constant": false
+          },
+          {
+            "source": "__v0.find(__v1)",
+            "arity": 2,
+            "line": 43,
+            "send": {
+              "method": 17,
+              "explicit_receiver": true,
+              "positional": 1,
+              "keywords": []
+            },
+            "lexical_constant": false
+          },
+          {
+            "source": "params",
+            "arity": 0,
+            "line": 47,
+            "send": {
+              "method": 14,
+              "explicit_receiver": false,
+              "positional": 0,
+              "keywords": []
+            },
+            "lexical_constant": false
+          },
+          {
+            "source": "__v0.expect(**{:product => __v1})",
+            "arity": 2,
+            "line": 47,
+            "send": {
+              "method": 20,
+              "explicit_receiver": true,
+              "positional": 0,
+              "keywords": [
+                18
+              ]
+            },
+            "lexical_constant": false
+          }
+        ],
+        "rejected": [],
+        "source_sha256": "07262cdcdd9f9456eb32ba37d7b08f1f268269721cb960a8f3c8669e2b2afb92",
+        "safe_interpolation": false,
+        "direct_calls": true,
+        "lexical_constants": true,
+        "frame_roots": true,
+        "direct_shadow": true,
+        "ordinary_calls": true,
+        "lookup": {
+          "available": false,
+          "reason": "no fused methods"
+        },
+        "llvm": "LLVM (http://llvm.org/):"
+      },
+      "binary_sha256": "80bede62998116740d719a45d3a4197fd4c984200baeb00fc5bb6019b09f3726",
+      "binary_bytes": 37824
+    },
+    "tag-combined": {
+      "manifest": {
+        "schema_version": 1,
+        "ruby": "ruby 4.0.7 (2026-09-15 revision 229531a6cf) +PRISM [x86_64-linux-musl]",
+        "prism": "1.8.1",
+        "ruby_abi": [
+          "ruby",
+          "4.0.7",
+          0,
+          "229531a6cfbf07e3caef30dbac24a2a3f3fed482",
+          "x86_64-linux-musl",
+          8
+        ],
+        "owner": "ActionView::Helpers::TagHelper::TagBuilder",
+        "scopes": [
+          [
+            "module",
+            "ActionView"
+          ],
+          [
+            "module",
+            "Helpers"
+          ],
+          [
+            "module",
+            "TagHelper"
+          ],
+          [
+            "class",
+            "TagBuilder"
+          ]
+        ],
+        "methods": [
+          {
+            "name": "content_tag_string",
+            "line": 226,
+            "required": 3,
+            "parameters": [
+              "name",
+              "content",
+              "options",
+              "escape"
+            ]
+          }
+        ],
+        "sites": [
+          {
+            "source": "tag_options(__v0, __v1)",
+            "arity": 2,
+            "line": 227,
+            "send": {
+              "method": 0,
+              "explicit_receiver": false,
+              "positional": 2,
+              "keywords": []
+            },
+            "lexical_constant": false
+          },
+          {
+            "source": "__v0.present?()",
+            "arity": 1,
+            "line": 229,
+            "send": {
+              "method": 1,
+              "explicit_receiver": true,
+              "positional": 0,
+              "keywords": []
+            },
+            "lexical_constant": false
+          },
+          {
+            "source": "ERB::Util",
+            "arity": 0,
+            "line": 230,
+            "send": null,
+            "lexical_constant": true
+          },
+          {
+            "source": "__v0.unwrapped_html_escape(__v1)",
+            "arity": 2,
+            "line": 230,
+            "send": {
+              "method": 2,
+              "explicit_receiver": true,
+              "positional": 1,
+              "keywords": []
+            },
+            "lexical_constant": false
+          },
+          {
+            "source": "PRE_CONTENT_STRINGS",
+            "arity": 0,
+            "line": 232,
+            "send": null,
+            "lexical_constant": true
+          },
+          {
+            "source": "__v0.[](__v1)",
+            "arity": 2,
+            "line": 232,
+            "send": {
+              "method": 3,
+              "explicit_receiver": true,
+              "positional": 1,
+              "keywords": []
+            },
+            "lexical_constant": false
+          },
+          {
+            "source": "__v0.html_safe()",
+            "arity": 1,
+            "line": 232,
+            "send": {
+              "method": 4,
+              "explicit_receiver": true,
+              "positional": 0,
+              "keywords": []
+            },
+            "lexical_constant": false
+          }
+        ],
+        "rejected": [],
+        "source_sha256": "288d9d14a4ad23077d998f80a4ab88f609373b5f73f6d278b750c65170e11b4f",
+        "safe_interpolation": true,
+        "direct_calls": true,
+        "lexical_constants": true,
+        "frame_roots": true,
+        "direct_shadow": true,
+        "ordinary_calls": true,
+        "lookup": {
+          "available": true,
+          "library_sha256": "99a0f56297c9b5f39b0fc75119e74842e49685a370aaa9acaa5399cb51d675f0",
+          "build_id": "60b2a06380df9b7f6f3cf63712fcf9c9b0fb289d",
+          "expected_build_id": "60b2a06380df9b7f6f3cf63712fcf9c9b0fb289d",
+          "offsets": {
+            "rb_method_entry": 3700176,
+            "rb_method_boundp": 3701040,
+            "rb_public_const_defined_from": 3598528
+          }
+        },
+        "llvm": "LLVM (http://llvm.org/):"
+      },
+      "binary_sha256": "1f75c790ce5acd390e286d561c33044dab58b58616bebeab35538a3b0e2809ad",
+      "binary_bytes": 34256
+    }
+  },
+  "app": {
+    "repository": "https://github.com/mfmfuyu/store",
+    "commit": "32aa59370d4dd010ee2a5e21beea12adfc2bc9c4",
+    "license": "MIT",
+    "declared_ruby": "3.4.7",
+    "rails": "8.1.2"
+  },
+  "lock_sha256": "a8aad56caf8e887e28b9ddd24f1b274d8a07df30e84ffe4b0e24972c735ee7f2",
+  "source_sha256": {
+    "compiler/class_methods.rb": "ade04faffc3563eb807c6a141277d6afadfbb1e7e0e6dcbf1464ba0f4eb8de7b",
+    "compiler/class_loader.rb": "049e1bd1067dfde288d59bca2420c08fe7450bee415bfe74d25209eb4a70b53e",
+    "runtime/class_methods.c": "05d2ec2a9f6ead9e5f55d7cafc4a0daab590d0e1f75ff676ef49e7b63ffb4697",
+    "runtime/native.c": "e2918ee6473eb769f5bf6ec8a7ffc4ef95f38ea6a0b1cb07b7d223a49d32e205",
+    "runtime/method_lookup.c": "76b6df1127a456dbfc3d16731cc76376f6e975609b3f305f86efc3c342c3ba87",
+    "experiments/rails/production.rb": "bb23c006a38d4ce82f57019758550012fbf2b5db7705f5b3e5f5c9df4f803abb",
+    "experiments/rails/compiled_test_boot.rb": "702a4ccba81c68376ff08ba14329c286ded62e651e079605f062935708d6008c",
+    "tools/rails_boundary.py": "a02ed918ab1f4559c578f0b5198763f61b0ce756fc176cbaade0674d9a095a79",
+    "tests/class_verify.rb": "1edd4a63c717c00be305bb3a17a9cd467f94cf3471fae5088d2ac483bbf2fb2a",
+    "tests/class_dispatch_verify.rb": "15ba1063dbe2efa8fb679cb64cf65a8a7e3c31bce271c6c205e49677c8f0e9c1",
+    "tests/class_constants_verify.rb": "bcab39439796ec11855963808ea3a853e9ec4a68d0946367d9f06c83bffc4e2a",
+    "tests/class_roots_verify.rb": "c161b0f2338e8f8bb17ef3217e2712b16ffbaaa13a76f062f4c94f42cb69f682",
+    "tests/rails_tag_verify.rb": "01a19ce08d0382166268d5a16f8d6e46679fd87ec98ad8d38e17980c331f5071",
+    "tests/rails_lookup_verify.rb": "954d70c718457e41a48f3db19dbdaa26997e914139a8f3b71f4b01a1440aa38a"
+  },
+  "host": {
+    "kernel": "7.0.0-38-generic",
+    "architecture": "x86_64",
+    "cpu_pinned": false,
+    "cpu": "AMD Ryzen 5 5600X 6-Core Processor"
+  },
+  "measurement": {
+    "offered_rps": 250,
+    "requests": 500,
+    "warmup_requests": 200,
+    "products": 100
+  }
+}

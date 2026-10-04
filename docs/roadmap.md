@@ -66,6 +66,13 @@ Run the same application behavior tests under CRuby and Tumbler. Report unsuppor
 
 ## Next implementation focus
 
+The [boundary experiment](rails-boundary.md) implements the direct ancestry
+predicate and ordinary dispatch as independent options. It removes about 54.5
+objects/request, putting the selected path 3.9% below ordinary Ruby's allocation
+count. CPU ranges overlap substantially and RSS does not improve. Keep these
+options opt-in. Before selecting another CPU optimization, use longer steady
+measurements with explicit CPU placement and profile complete production routes.
+
 The [pinned CRuby investigation](cruby-internals.md) finds that our SafeBuffer guard
 materializes one ancestors Array per fused tag. A public predicate removes that
 allocation and is about 41x faster in a scoped comparison; the complete guard must

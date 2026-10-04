@@ -139,6 +139,67 @@ verify_mutation.call('String ancestor shadow') do
   String.prepend(ancestor)
   compare.call
 end
+verify_mutation.call('private String lexical shadow') do
+  shadow = Module.new
+  shadow.const_set(:SafeBuffer, Class.new(String))
+  String.const_set(:ActiveSupport, shadow)
+  String.private_constant(:ActiveSupport)
+  compare.call
+end
+verify_mutation.call('included ancestor shadow') do
+  shadow = Module.new
+  shadow.const_set(:SafeBuffer, Class.new(String))
+  ancestor = Module.new
+  ancestor.const_set(:ActiveSupport, shadow)
+  String.include(ancestor)
+  compare.call
+end
+verify_mutation.call('Object root replacement') do
+  shadow = Module.new
+  shadow.const_set(:SafeBuffer, Class.new(String))
+  Object.send(:remove_const, :ActiveSupport)
+  Object.const_set(:ActiveSupport, shadow)
+  compare.call
+end
+verify_mutation.call('missing Object root with Kernel shadow') do
+  shadow = Module.new
+  shadow.const_set(:SafeBuffer, Class.new(String))
+  Kernel.const_set(:ActiveSupport, shadow)
+  Object.send(:remove_const, :ActiveSupport)
+  compare.call
+end
+verify_mutation.call('missing Object root with const_missing') do
+  support = ActiveSupport
+  Object.send(:remove_const, :ActiveSupport)
+  events = []
+  String.define_singleton_method(:const_missing) do |name|
+    events << name
+    name == :ActiveSupport ? support : super(name)
+  end
+  actual = outcome.call { builder.content_tag_string('a', 'value', nil, false) }
+  actual_events = events.dup
+  events.clear
+  expected = outcome.call { original.bind_call(builder, 'a', 'value', nil, false) }
+  raise 'guard invoked const_missing' unless actual == expected && events == actual_events && events == [:ActiveSupport]
+end
+verify_mutation.call('Object root autoload timing') do
+  original_html = String.instance_method(:html_safe)
+  $tumbler_original_support = ActiveSupport
+  $tumbler_root_events = []
+  path = '/tmp/tumbler-root-autoload.rb'
+  File.write(path, "$tumbler_root_events << :autoload; Object.const_set(:ActiveSupport, $tumbler_original_support); String.define_method(:html_safe) { :changed_by_root_autoload }")
+  Object.send(:remove_const, :ActiveSupport)
+  Object.autoload(:ActiveSupport, path)
+  actual = outcome.call { builder.content_tag_string('a', 'value', nil, false) }
+  actual_events = $tumbler_root_events.dup
+  Object.send(:remove_const, :ActiveSupport)
+  $LOADED_FEATURES.delete(path)
+  Object.autoload(:ActiveSupport, path)
+  String.define_method(:html_safe, original_html)
+  $tumbler_root_events.clear
+  expected = outcome.call { original.bind_call(builder, 'a', 'value', nil, false) }
+  raise 'guard changed root autoload timing' unless actual == expected && $tumbler_root_events == actual_events && actual_events == [:autoload]
+end
 verify_mutation.call('private SafeBuffer constant') do
   ActiveSupport.send(:private_constant, :SafeBuffer)
   compare.call
@@ -172,5 +233,16 @@ verify_mutation.call('prepended html_safe') do
   String.prepend(ancestor)
   compare.call
 end
+child = fork do
+  Object.private_constant(:ActiveSupport)
+  before = TumblerClassNative.stats
+  compare.call
+  after = TumblerClassNative.stats
+  raise 'private root broke valid lexical fusion' unless after[:fused] - before[:fused] == 1 && after[:fallback] == before[:fallback]
+  exit! 0
+end
+Process.wait(child)
+raise 'private Object root failed' unless $?.success?
+checks += 1
 puts JSON.generate(checks: checks, stats: TumblerClassNative.stats, independently_verified_fallbacks: mutations,
                    fused_gc_stress_calls: 10, ruby: RUBY_DESCRIPTION)

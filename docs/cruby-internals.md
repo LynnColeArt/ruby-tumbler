@@ -1,5 +1,9 @@
 # CRuby boundary investigation
 
+The candidates below are now implemented and compared in the subsequent
+[production boundary experiment](rails-boundary.md). Its results supersede these
+isolated measurements for application performance decisions.
+
 On 2026-10-04 we inspected the exact CRuby revision used by the Rails milestone,
 then ran isolated C API kernels and an untimed probe of the existing tag binaries.
 The strongest next candidate is **removing the ancestors Array from Tumbler's

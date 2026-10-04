@@ -198,7 +198,7 @@ module Tumbler
   end
 
   class ClassBuild < Build
-    def compile(source, output, optimize: false, owner: nil, selected: nil, direct_calls: true, lexical_constants: false, frame_roots: false)
+    def compile(source, output, optimize: false, owner: nil, selected: nil, direct_calls: true, lexical_constants: false, frame_roots: false, direct_shadow: false, ordinary_calls: false)
       raise Unsupported, 'requires 64-bit CRuby 4.0.7' unless RUBY_ENGINE == 'ruby' && RUBY_VERSION == '4.0.7' && [0].pack('J').bytesize == 8
       front = ClassFrontend.new(source, owner: owner, selected: selected)
       methods = front.compile
@@ -240,6 +240,8 @@ module Tumbler
         static VALUE class_sites[#{[front.sites.length, 1].max}];
         #define TUMBLER_LEXICAL_CONSTANTS #{lexical_constants ? 1 : 0}
         #define TUMBLER_FRAME_ROOTS #{frame_roots ? 1 : 0}
+        #define TUMBLER_DIRECT_SHADOW #{direct_shadow ? 1 : 0}
+        #define TUMBLER_ORDINARY_CALLS #{ordinary_calls ? 1 : 0}
         static const int class_lexical_sites[] = {#{front.sites.empty? ? '0' : front.sites.map { |s| s[:lexical_constant] ? '1' : '0' }.join(', ')}};
         #define TUMBLER_DIRECT_CALLS #{direct_calls ? 1 : 0}
         struct class_send_site { int method, explicit_receiver, positional, keywords; int keys[16]; };
@@ -297,6 +299,10 @@ module Tumbler
           rb_hash_aset(result, ID2SYM(rb_intern("root_entries")), ULONG2NUM(class_root_entries));
           rb_hash_aset(result, ID2SYM(rb_intern("active_frames")), ULONG2NUM(class_active_frames));
           rb_hash_aset(result, ID2SYM(rb_intern("peak_frames")), ULONG2NUM(class_peak_frames));
+          rb_hash_aset(result, ID2SYM(rb_intern("ordinary_calls")), ULONG2NUM(class_ordinary_count));
+          rb_hash_aset(result, ID2SYM(rb_intern("keyword_api_calls")), ULONG2NUM(class_keyword_api_count));
+          rb_hash_aset(result, ID2SYM(rb_intern("ancestor_arrays")), ULONG2NUM(class_ancestor_count));
+          rb_hash_aset(result, ID2SYM(rb_intern("shadow_checks")), ULONG2NUM(class_shadow_count));
           return result;
         }
         RUBY_FUNC_EXPORTED void Init_tumbler_class(void) {
@@ -338,6 +344,7 @@ module Tumbler
         owner: front.owner, scopes: front.scopes, methods: methods.map { |m| m.slice(:name, :line, :required, :parameters) },
         sites: front.sites, rejected: front.rejected, source_sha256: Digest::SHA256.file(source).hexdigest,
         safe_interpolation: optimize, direct_calls: direct_calls, lexical_constants: lexical_constants, frame_roots: frame_roots,
+        direct_shadow: direct_shadow, ordinary_calls: ordinary_calls,
         lookup: bridge, llvm: command('opt', '--version').lines.first.strip}) + "\n")
       puts "Built #{out}/tumbler_class.so"
     end
@@ -347,5 +354,6 @@ end
 if $PROGRAM_NAME == __FILE__
   Tumbler::ClassBuild.new.compile(ARGV.fetch(0), ARGV.fetch(1), optimize: ENV['TUMBLER_SAFE_INTERPOLATION'] == '1',
     owner: ENV['TUMBLER_CLASS_OWNER'], selected: ENV['TUMBLER_CLASS_METHODS']&.split(','), direct_calls: ENV['TUMBLER_DIRECT_CALLS'] != '0',
-    lexical_constants: ENV['TUMBLER_LEXICAL_CONSTANTS'] == '1', frame_roots: ENV['TUMBLER_FRAME_ROOTS'] == '1')
+    lexical_constants: ENV['TUMBLER_LEXICAL_CONSTANTS'] == '1', frame_roots: ENV['TUMBLER_FRAME_ROOTS'] == '1',
+    direct_shadow: ENV['TUMBLER_DIRECT_SHADOW'] == '1', ordinary_calls: ENV['TUMBLER_ORDINARY_CALLS'] == '1')
 end

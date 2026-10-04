@@ -5,6 +5,8 @@ static ID class_safe_id, class_initialize_id;
 static unsigned long class_fused_count, class_fallback_count;
 static unsigned long class_direct_count, class_context_count;
 static unsigned long class_lexical_count;
+static unsigned long class_ordinary_count, class_keyword_api_count;
+static unsigned long class_ancestor_count, class_shadow_count;
 static int (*class_public_constant)(VALUE, ID);
 
 /* One GC-visible owner per unit, with stack-resident frames. Ruby threads may
@@ -137,8 +139,19 @@ VALUE class_bridge(VALUE self, int site, VALUE *slots, int count, const int *ind
                after the last allocation before dispatch. Never cache a target. */
             if (!send->keywords || rb_method_boundp(CLASS_OF(receiver), method, visibility) == 1) {
                 class_direct_count++;
-                VALUE result = offset ? rb_funcallv_public_kw(receiver, method, argc, argv, send->keywords ? RB_PASS_KEYWORDS : RB_NO_KEYWORDS)
-                                      : rb_funcallv_kw(receiver, method, argc, argv, send->keywords ? RB_PASS_KEYWORDS : RB_NO_KEYWORDS);
+                VALUE result;
+#if TUMBLER_ORDINARY_CALLS
+                if (!send->keywords) {
+                    class_ordinary_count++;
+                    result = offset ? rb_funcallv_public(receiver, method, argc, argv)
+                                    : rb_funcallv(receiver, method, argc, argv);
+                } else
+#endif
+                {
+                    class_keyword_api_count++;
+                    result = offset ? rb_funcallv_public_kw(receiver, method, argc, argv, send->keywords ? RB_PASS_KEYWORDS : RB_NO_KEYWORDS)
+                                    : rb_funcallv_kw(receiver, method, argc, argv, send->keywords ? RB_PASS_KEYWORDS : RB_NO_KEYWORDS);
+                }
                 RB_GC_GUARD(keywords);
                 return result;
             }
@@ -179,12 +192,23 @@ static int class_safe_valid(void) {
     /* html_safe's lexical String scope can shadow the top-level constant,
        including through a newly included/prepended module or an autoload.
        Never execute an autoload or const_missing while testing a guard. */
+#if TUMBLER_DIRECT_SHADOW
+    /* Excluding Object is equivalent to our explicit stop only with a valid
+       Object binding. Reject missing/replaced/autoload roots first, then retain
+       the full dependency checks below after the ancestry predicate. */
+    if (!rb_const_defined_at(rb_cObject, support) || !NIL_P(rb_autoload_p(rb_cObject, support)) ||
+        rb_const_get_at(rb_cObject, support) != class_support) return 0;
+    class_shadow_count++;
+    if (rb_const_defined_from(rb_cString, support)) return 0;
+#else
+    class_ancestor_count++;
     VALUE ancestors = rb_mod_ancestors(rb_cString);
     for (long i = 0; i < RARRAY_LEN(ancestors); i++) {
         VALUE scope = rb_ary_entry(ancestors, i);
         if (scope == rb_cObject) break;
         if (rb_const_defined_at(scope, support)) return 0;
     }
+#endif
     if (!rb_const_defined_at(rb_cObject, support) || !NIL_P(rb_autoload_p(rb_cObject, support)) ||
         rb_const_get_at(rb_cObject, support) != class_support ||
         !rb_const_defined_at(class_support, safe) || !class_public_constant(class_support, safe) ||

@@ -46,6 +46,10 @@ assert.call(instance.explicit(receiver, value).equal?(value), 'direct result ide
 after = stats.call
 direct = info[:manifest].fetch('direct_calls')
 assert.call(after[direct ? :direct_calls : :context_calls] - before[direct ? :direct_calls : :context_calls] == 1, 'selected dispatch path active')
+if direct && info[:manifest].key?('ordinary_calls')
+  channel = info[:manifest]['ordinary_calls'] ? :ordinary_calls : :keyword_api_calls
+  assert.call(after[channel] - before[channel] == 1, 'selected non-keyword API active')
+end
 %i[public protected private].each do |visibility|
   DispatchFixture.send(visibility, :accept)
   %i[implicit literal_self].each { |name| compare.call(name, value) }
@@ -117,6 +121,11 @@ assert.call(after[:context_calls] - before[:context_calls] == (info[:manifest].f
 # Incoming blocks do not get forwarded by ordinary sends.
 receiver.singleton_class.class_eval('def accept(*); block_given?; end')
 assert.call(!instance.explicit(receiver, value) { true }, 'no implicit block forwarding')
+receiver.singleton_class.class_eval('def accept(*args, **kwargs); [args, kwargs]; end')
+positional = {amount: value}
+compare.call(:explicit, receiver, positional)
+actual = instance.explicit(receiver, positional)
+assert.call(actual[0][0].equal?(positional) && actual[1].empty?, 'positional Hash stays positional')
 receiver.singleton_class.class_eval('def accept(*); throw :done, :escaped; end')
 assert.call(catch(:done) { instance.explicit(receiver, value) } == :escaped, 'nonlocal exit crosses native frame')
 GC.start
