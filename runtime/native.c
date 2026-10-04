@@ -303,6 +303,64 @@ VALUE tumbler_materialize_strings(int atom_count, const VALUE *atoms,
     return output;
 }
 
+/* Terminal plain-String sink. Every speculative rejection precedes expansion.
+ * Expansion may allocate/raise: once it starts, never return Qundef or replay.
+ * Obtain all byte pointers afterward; copying and publishing contain no GC or
+ * Ruby callbacks. Aliases of the destination use the generic snapshot path. */
+VALUE tumbler_append_strings(int atom_count, const VALUE *atoms,
+        int check_count, const struct tumbler_string_check *checks,
+        int output_count, const unsigned char *output_pieces,
+        const int *literal_indices, int uses_plus, VALUE destination) {
+    volatile VALUE buffer = destination, pinned[64];
+    long lengths[64], total = 0;
+    int ranges[64];
+    rb_encoding *encoding;
+    ID append = rb_intern("<<");
+    if (!RB_TYPE_P(buffer, T_STRING) || CLASS_OF(buffer) != rb_cString ||
+        RB_OBJ_FROZEN(buffer) || !rb_method_basic_definition_p(rb_cString, append) ||
+        !rb_method_boundp(rb_cString, append, 3)) return Qundef;
+    for (int i = 0; i < atom_count; ++i) {
+        pinned[i] = atoms[i];
+        if (atoms[i] == buffer) return Qundef;
+    }
+    if (!tumbler_check_strings(atom_count, atoms, check_count, checks,
+            literal_indices, uses_plus, 0, lengths, ranges, &encoding)) return Qundef;
+    if (rb_enc_get(buffer) != encoding) return Qundef;
+    int coderange = rb_enc_str_coderange(buffer);
+    if (coderange != RUBY_ENC_CODERANGE_7BIT && coderange != RUBY_ENC_CODERANGE_VALID)
+        return Qundef;
+    long previous = RSTRING_LEN(buffer);
+    for (int i = 0; i < output_count; ++i) {
+        int atom = output_pieces[i];
+        if (lengths[atom] >= LONG_MAX - previous - total) return Qundef;
+        total += lengths[atom];
+        coderange = RB_ENC_CODERANGE_AND(coderange, ranges[atom]);
+    }
+    /* Match amortized buffer growth rather than reallocating exact capacity on
+     * every row. The public capacity API accounts for shared/embedded storage.
+     * Both preparation calls can allocate/raise and mark the commit boundary. */
+    long needed = previous + total;
+    long capacity = (long)rb_str_capacity(buffer);
+    if (capacity < needed) {
+        capacity = capacity <= (LONG_MAX - 1) / 2 ? 2 * capacity + 1 : needed;
+        if (capacity < needed) capacity = needed;
+        rb_str_modify_expand(buffer, capacity - previous);
+    } else {
+        rb_str_modify(buffer);
+    }
+    char *target = RSTRING_PTR(buffer) + previous;
+    for (int i = 0; i < output_count; ++i) {
+        int atom = output_pieces[i];
+        memcpy(target, RSTRING_PTR(pinned[atom]), (size_t)lengths[atom]);
+        target += lengths[atom];
+    }
+    rb_str_set_len(buffer, previous + total);
+    RB_ENC_CODERANGE_SET(buffer, coderange);
+    for (int i = 0; i < atom_count; ++i) RB_GC_GUARD(pinned[i]);
+    RB_GC_GUARD(buffer);
+    return buffer;
+}
+
 VALUE tumbler_send(VALUE receiver, VALUE argument, int operator) {
     /* Recheck on every operation: Ruby callbacks/interrupts can change methods. */
     if (RB_FIXNUM_P(receiver) && RB_FIXNUM_P(argument) &&

@@ -233,3 +233,8 @@ python3 tools/semantic.py verify --output build/output-buffer/regression --repor
 Builds use `build/output-buffer/`, preserving earlier measured units. Prepared
 applications execute in disposable `/tmp` copies, without changing the original
 checkout, prepared app, lockfile, or template.
+
+The subsequent [terminal String sink](string-sinks.md) implements a larger
+plain-String suffix that removes temporary fragments and commits once into an
+existing destination. It measures growing/fresh buffers separately; Rails
+SafeBuffer and OutputBuffer integration remain future work.

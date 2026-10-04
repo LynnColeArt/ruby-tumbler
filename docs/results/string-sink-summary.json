@@ -1,0 +1,296 @@
+{
+  "schema_version": 1,
+  "checks": 22222,
+  "upstream": "12 tests / 48 assertions",
+  "scope": "plain-String component; new sink not installed in Rails routes",
+  "medians": {
+    "yjit": {
+      "small/ruby": {
+        "cpu_seconds": 0.2278575625,
+        "wall_seconds": 0.22787339000205975,
+        "allocated_objects": 1500011.0,
+        "rss_kib": 15732.0,
+        "peak_rss_kib": 15766.0
+      },
+      "small/nosink": {
+        "cpu_seconds": 0.288700346,
+        "wall_seconds": 0.288706662999175,
+        "allocated_objects": 1500011.0,
+        "rss_kib": 15832.0,
+        "peak_rss_kib": 15832.0
+      },
+      "small/native": {
+        "cpu_seconds": 0.173259443,
+        "wall_seconds": 0.17326631199830445,
+        "allocated_objects": 11.0,
+        "rss_kib": 15954.0,
+        "peak_rss_kib": 15972.0
+      },
+      "small/pieces": {
+        "cpu_seconds": 0.10242607000000001,
+        "wall_seconds": 0.1024255064985482,
+        "allocated_objects": 11.0,
+        "rss_kib": 15696.0,
+        "peak_rss_kib": 15722.0
+      },
+      "large/ruby": {
+        "cpu_seconds": 3.257702587,
+        "wall_seconds": 3.258078171995294,
+        "allocated_objects": 300011.0,
+        "rss_kib": 15980.0,
+        "peak_rss_kib": 84980.0
+      },
+      "large/nosink": {
+        "cpu_seconds": 3.1275729815,
+        "wall_seconds": 3.1277766185012297,
+        "allocated_objects": 300011.0,
+        "rss_kib": 16238.0,
+        "peak_rss_kib": 82158.0
+      },
+      "large/native": {
+        "cpu_seconds": 0.14872030049999999,
+        "wall_seconds": 0.14872056400054134,
+        "allocated_objects": 11.0,
+        "rss_kib": 15912.0,
+        "peak_rss_kib": 15912.0
+      },
+      "large/pieces": {
+        "cpu_seconds": 1.6847144985,
+        "wall_seconds": 1.6848264905056567,
+        "allocated_objects": 11.0,
+        "rss_kib": 15864.0,
+        "peak_rss_kib": 15924.0
+      },
+      "snapshot/ruby": {
+        "cpu_seconds": 3.274816371,
+        "wall_seconds": 3.275052960496396,
+        "allocated_objects": 400011.0,
+        "rss_kib": 16148.0,
+        "peak_rss_kib": 81314.0
+      },
+      "snapshot/nosink": {
+        "cpu_seconds": 3.3491590364999997,
+        "wall_seconds": 3.349401215004036,
+        "allocated_objects": 400011.0,
+        "rss_kib": 16236.0,
+        "peak_rss_kib": 78110.0
+      },
+      "snapshot/native": {
+        "cpu_seconds": 0.6841198934999999,
+        "wall_seconds": 0.6841503209943767,
+        "allocated_objects": 100011.0,
+        "rss_kib": 16092.0,
+        "peak_rss_kib": 65552.0
+      },
+      "snapshot/pieces": {
+        "cpu_seconds": 2.211452958,
+        "wall_seconds": 2.2116086285022902,
+        "allocated_objects": 100011.0,
+        "rss_kib": 15994.0,
+        "peak_rss_kib": 68210.0
+      },
+      "growing/ruby": {
+        "cpu_seconds": 2.367628892,
+        "wall_seconds": 2.367811066505965,
+        "allocated_objects": 300011.0,
+        "rss_kib": 19180.0,
+        "peak_rss_kib": 87542.0
+      },
+      "growing/nosink": {
+        "cpu_seconds": 2.3495941975,
+        "wall_seconds": 2.3498021380000864,
+        "allocated_objects": 300011.0,
+        "rss_kib": 19318.0,
+        "peak_rss_kib": 84580.0
+      },
+      "growing/native": {
+        "cpu_seconds": 0.9077062149999999,
+        "wall_seconds": 0.9077717574982671,
+        "allocated_objects": 11.0,
+        "rss_kib": 19162.0,
+        "peak_rss_kib": 19162.0
+      },
+      "growing/pieces": {
+        "cpu_seconds": 0.884227002,
+        "wall_seconds": 0.8842851455046912,
+        "allocated_objects": 11.0,
+        "rss_kib": 19044.0,
+        "peak_rss_kib": 19120.0
+      },
+      "fresh/ruby": {
+        "cpu_seconds": 3.5308965199999998,
+        "wall_seconds": 3.5314161965070525,
+        "allocated_objects": 400011.0,
+        "rss_kib": 16572.0,
+        "peak_rss_kib": 78344.0
+      },
+      "fresh/nosink": {
+        "cpu_seconds": 3.6183674464999998,
+        "wall_seconds": 3.6187007055050344,
+        "allocated_objects": 400011.0,
+        "rss_kib": 16682.0,
+        "peak_rss_kib": 78492.0
+      },
+      "fresh/native": {
+        "cpu_seconds": 1.027861694,
+        "wall_seconds": 1.0279397505000816,
+        "allocated_objects": 100011.0,
+        "rss_kib": 16328.0,
+        "peak_rss_kib": 90800.0
+      },
+      "fresh/pieces": {
+        "cpu_seconds": 1.4118466619999999,
+        "wall_seconds": 1.4119553929922404,
+        "allocated_objects": 100011.0,
+        "rss_kib": 15926.0,
+        "peak_rss_kib": 66034.0
+      }
+    },
+    "off": {
+      "small/ruby": {
+        "cpu_seconds": 0.2395909595,
+        "wall_seconds": 0.23959500350611052,
+        "allocated_objects": 1500011.0,
+        "rss_kib": 15146.0,
+        "peak_rss_kib": 15198.0
+      },
+      "small/nosink": {
+        "cpu_seconds": 0.30705386549999997,
+        "wall_seconds": 0.30706075499620056,
+        "allocated_objects": 1500011.0,
+        "rss_kib": 15282.0,
+        "peak_rss_kib": 15282.0
+      },
+      "small/native": {
+        "cpu_seconds": 0.188860902,
+        "wall_seconds": 0.1888649625107064,
+        "allocated_objects": 11.0,
+        "rss_kib": 15376.0,
+        "peak_rss_kib": 15376.0
+      },
+      "small/pieces": {
+        "cpu_seconds": 0.11173637,
+        "wall_seconds": 0.11173378500097897,
+        "allocated_objects": 11.0,
+        "rss_kib": 15284.0,
+        "peak_rss_kib": 15340.0
+      },
+      "large/ruby": {
+        "cpu_seconds": 3.195501054,
+        "wall_seconds": 3.1956262239909847,
+        "allocated_objects": 300011.0,
+        "rss_kib": 15472.0,
+        "peak_rss_kib": 84588.0
+      },
+      "large/nosink": {
+        "cpu_seconds": 3.3629029595000004,
+        "wall_seconds": 3.3631263395000133,
+        "allocated_objects": 300011.0,
+        "rss_kib": 15720.0,
+        "peak_rss_kib": 81432.0
+      },
+      "large/native": {
+        "cpu_seconds": 0.12997425,
+        "wall_seconds": 0.12997387000359595,
+        "allocated_objects": 11.0,
+        "rss_kib": 15358.0,
+        "peak_rss_kib": 15358.0
+      },
+      "large/pieces": {
+        "cpu_seconds": 1.6720020614999997,
+        "wall_seconds": 1.6720790065010078,
+        "allocated_objects": 11.0,
+        "rss_kib": 15410.0,
+        "peak_rss_kib": 15482.0
+      },
+      "snapshot/ruby": {
+        "cpu_seconds": 3.1906434810000004,
+        "wall_seconds": 3.1908084110036725,
+        "allocated_objects": 400011.0,
+        "rss_kib": 15586.0,
+        "peak_rss_kib": 80536.0
+      },
+      "snapshot/nosink": {
+        "cpu_seconds": 3.2477468715000004,
+        "wall_seconds": 3.2479230664976058,
+        "allocated_objects": 400011.0,
+        "rss_kib": 15636.0,
+        "peak_rss_kib": 77324.0
+      },
+      "snapshot/native": {
+        "cpu_seconds": 0.671661182,
+        "wall_seconds": 0.6716905720022623,
+        "allocated_objects": 100011.0,
+        "rss_kib": 15552.0,
+        "peak_rss_kib": 64904.0
+      },
+      "snapshot/pieces": {
+        "cpu_seconds": 2.1987495355,
+        "wall_seconds": 2.1988385349905,
+        "allocated_objects": 100011.0,
+        "rss_kib": 15510.0,
+        "peak_rss_kib": 67510.0
+      },
+      "growing/ruby": {
+        "cpu_seconds": 2.4339456874999996,
+        "wall_seconds": 2.4340638004941866,
+        "allocated_objects": 300011.0,
+        "rss_kib": 18612.0,
+        "peak_rss_kib": 87054.0
+      },
+      "growing/nosink": {
+        "cpu_seconds": 2.3105104415,
+        "wall_seconds": 2.31062323050719,
+        "allocated_objects": 300011.0,
+        "rss_kib": 18692.0,
+        "peak_rss_kib": 83674.0
+      },
+      "growing/native": {
+        "cpu_seconds": 0.858793578,
+        "wall_seconds": 0.8588319819973549,
+        "allocated_objects": 11.0,
+        "rss_kib": 18516.0,
+        "peak_rss_kib": 18516.0
+      },
+      "growing/pieces": {
+        "cpu_seconds": 0.829481848,
+        "wall_seconds": 0.8295171475037932,
+        "allocated_objects": 11.0,
+        "rss_kib": 18570.0,
+        "peak_rss_kib": 18592.0
+      },
+      "fresh/ruby": {
+        "cpu_seconds": 3.4570773499999996,
+        "wall_seconds": 3.45736615149508,
+        "allocated_objects": 400011.0,
+        "rss_kib": 16134.0,
+        "peak_rss_kib": 77898.0
+      },
+      "fresh/nosink": {
+        "cpu_seconds": 3.480963617,
+        "wall_seconds": 3.4812016644937103,
+        "allocated_objects": 400011.0,
+        "rss_kib": 16154.0,
+        "peak_rss_kib": 78070.0
+      },
+      "fresh/native": {
+        "cpu_seconds": 1.003888167,
+        "wall_seconds": 1.0039478809994762,
+        "allocated_objects": 100011.0,
+        "rss_kib": 15774.0,
+        "peak_rss_kib": 90312.0
+      },
+      "fresh/pieces": {
+        "cpu_seconds": 1.3972955285,
+        "wall_seconds": 1.3974476639996283,
+        "allocated_objects": 100011.0,
+        "rss_kib": 15304.0,
+        "peak_rss_kib": 65388.0
+      }
+    }
+  },
+  "extension_bytes": {
+    "nosink": 39344,
+    "native": 43272
+  }
+}

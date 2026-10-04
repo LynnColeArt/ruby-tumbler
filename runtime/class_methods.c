@@ -11,7 +11,7 @@ static unsigned long class_typed_count, class_integer_count;
 static unsigned long class_continuation_attempts, class_continuation_typed;
 static unsigned long class_continuation_integer, class_continuation_fallbacks;
 static unsigned long class_continuation_strings;
-static unsigned long class_continuation_materialized;
+static unsigned long class_continuation_materialized, class_continuation_appended;
 static unsigned long class_string_appends, class_string_append_fallbacks;
 static unsigned long class_original_append_bodies;
 static VALUE class_original_entries[TUMBLER_METHOD_COUNT];

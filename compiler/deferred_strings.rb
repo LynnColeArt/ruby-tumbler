@@ -26,6 +26,13 @@ module Tumbler
       terminal = body[:body].last
       terminal = terminal[:body].first while terminal[:op] == "sequence" && terminal[:body].length == 1
       @consumer = "bytesize" if terminal[:op] == "bytesize"
+      if ENV['TUMBLER_STRING_SINK'] == '1' && terminal[:op] == 'ruby_send' &&
+          terminal[:name] == '<<' && terminal[:dispatch] == 'explicit' &&
+          !terminal[:context] && terminal[:keywords].empty? && terminal[:arguments].length == 1 &&
+          terminal[:receiver][:op] == 'read'
+        @consumer = "append"
+        @destination_name = terminal[:receiver][:name]
+      end
       return unless @consumer == "bytesize" || body[:body].any? { |node| node[:op] == "write" }
 
       begin
@@ -35,7 +42,12 @@ module Tumbler
         end
         result = nil
         body[:body].each_with_index do |node, index|
-          if @consumer == "bytesize" && index == body[:body].length - 1
+          if @consumer == "append" && index == body[:body].length - 1
+            destination = @environment.fetch(@destination_name) { raise Ineligible }
+            raise Ineligible if destination.fresh || destination.pieces.length != 1
+            @destination = @atoms.fetch(destination.pieces.first)
+            result = value(terminal[:arguments].first)
+          elsif @consumer == "bytesize" && index == body[:body].length - 1
             result = value(terminal[:receiver])
           elsif node[:op] == "write"
             result = value(node[:value])
@@ -48,8 +60,8 @@ module Tumbler
           end
         end
         # A borrowed parameter/frozen literal must retain its actual identity.
-        # A bytesize consumer can eliminate even a single fresh construction.
-        minimum = @consumer == "bytesize" ? 1 : 2
+        # A bytesize or append consumer can eliminate one fresh construction.
+        minimum = @consumer == "string" ? 2 : 1
         return unless result.fresh && @constructions.length >= minimum
         @result = result
         @parts = result.pieces
@@ -139,7 +151,7 @@ module Tumbler
     def report
       return nil unless eligible?
       { name: @method[:name], atoms: @atoms, bindings: @bindings,
-        consumer: @consumer,
+        consumer: @consumer, destination: @destination,
         constructions: @constructions, return_value: @result.id,
         output_pieces: @parts, uses_plus: @uses_plus }
     end
@@ -157,14 +169,17 @@ module Tumbler
       checks = @constructions.map do |construction|
         "{#{construction[:pieces].length}, #{construction[:reserve]}, {#{construction[:pieces].join(', ')}}}"
       end.join(",\n")
+      function = @consumer == 'append' ? 'tumbler_append_strings' : 'tumbler_materialize_strings'
+      destination = @destination&.sub(/\Aargv\[/, "#{argv}[")
+      extra = @consumer == 'append' ? ", #{destination}" : ", #{@consumer == 'bytesize' ? 1 : 0}"
       <<~C
         VALUE deferred_atoms[] = {#{@atoms.map { |expression| expression.sub(/\Aargv\[/, "#{argv}[") }.join(', ')}};
         static const struct tumbler_string_check deferred_checks[] = {#{checks}};
         static const unsigned char deferred_output[] = {#{@parts.join(', ')}};
         static const int deferred_literals[] = {#{literal_indices.join(', ')}};
-        VALUE materialized = tumbler_materialize_strings(#{@atoms.length}, deferred_atoms,
+        VALUE materialized = #{function}(#{@atoms.length}, deferred_atoms,
           #{@constructions.length}, deferred_checks, #{@parts.length}, deferred_output,
-          deferred_literals, #{@uses_plus ? 1 : 0}, #{@consumer == 'bytesize' ? 1 : 0});
+          deferred_literals, #{@uses_plus ? 1 : 0}#{extra});
         if (materialized != Qundef) { #{success} return materialized; }
       C
     end

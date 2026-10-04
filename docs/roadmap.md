@@ -67,6 +67,19 @@ Run the same application behavior tests under CRuby and Tumbler. Report unsuppor
 
 ## Next implementation focus
 
+The [terminal String sink](string-sinks.md) now fuses a larger pure suffix into
+an existing plain String, eliminating temporary fragments while preserving
+identity, earlier visible writes, callback order, and original suffix fallback.
+It passes 22,222 checks plus the upstream Rails suite. Measurements include
+small/large fragments, pre-callback snapshots, growing pages, fresh destinations,
+and a manually fused Ruby reference. Buffer lifetime changes both CPU gains and
+peak memory: growing-page peaks fall, while fresh-buffer peaks rise despite fewer
+objects. Investigate that memory behavior before broader enablement; the option
+remains disabled by default. The next application step
+is a guarded interprocedural tag/link-to-OutputBuffer region with explicit
+SafeBuffer, escaping, capture/replacement, and visibility proofs. The original
+ERB already avoids the temporary plain Strings used by this component fixture.
+
 The [existing output-buffer experiment](output-buffer.md) now compiles guarded
 literal appends and installs the checked `safe_append=` alias without changing
 ERB. It preserves raw-buffer identity and append order, with captured original
@@ -85,7 +98,8 @@ String/SafeBuffer boundaries add allocations of their own, so removing fragment
 objects is insufficient to establish a request or memory win. Next investigate
 String/SafeBuffer representation boundaries and buffer lifetimes before
 introducing further helper boundaries. The output-buffer experiment above now
-tests the existing consumer directly; larger regions remain open.
+tests the existing consumer directly. The terminal String sink establishes a
+commit mechanism for larger regions; its Rails safety/ownership proofs remain open.
 
 The [String continuation milestone](string-continuations.md) now rechecks mutable
 inputs after callbacks and removes temporary Strings from terminal scalar tails.

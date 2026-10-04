@@ -2,7 +2,7 @@
 require 'set'
 
 module Tumbler
-  # One trailing pure region in a class method. The generic prefix commits its
+  # One trailing guarded region in a class method. The generic prefix commits its
   # effects into the existing rooted frame; speculative local writes stay in
   # private scalar storage. Failure starts the generic suffix at that checkpoint.
   class Continuation
@@ -26,7 +26,7 @@ module Tumbler
         typed = TypedCalls.new(region, @index, methods)
         strings = ScalarStrings.new(region, @index)
         materialized = DeferredStrings.new(region)
-        materialized = nil unless materialized.eligible? && materialized.report[:consumer] == 'string' &&
+        materialized = nil unless materialized.eligible? && %w[string append].include?(materialized.report[:consumer]) &&
                                   ENV['TUMBLER_DISABLE_STRING_MATERIALIZATION'] != '1'
         next unless integer.eligible? || typed.eligible? || strings.eligible? || materialized
         @start, @integer, @typed, @strings = start, integer, typed, strings
@@ -119,11 +119,21 @@ module Tumbler
           #{typed_entry}
           #{integer_entry}
           #{string_entry}
-          #{@materialized&.entry(argv: 'values', success: 'class_continuation_materialized++;')}
+          #{@materialized&.entry(argv: 'values', success: @materialized.report[:consumer] == 'append' ? 'class_continuation_appended++;' : 'class_continuation_materialized++;')}
           class_continuation_fallbacks++;
           return Qundef;
         }
       C
+    end
+
+    def success_description
+      if @materialized&.report&.fetch(:consumer) == 'append'
+        'append virtual pieces to the existing String; commit begins at capacity preparation; no restart afterward'
+      elsif @materialized
+        'return one fresh String; inputs remain rooted through allocation; no later suffix-local observers'
+      else
+        'return an immediate result; no subsequent code observes suffix locals'
+      end
     end
 
     def report
@@ -131,8 +141,7 @@ module Tumbler
        suffix_line: @method[:body][:body][@start][:line], live_inputs: @inputs,
        checkpoint: 'rooted boxed locals after prefix; String metadata rechecked here; speculative writes do not modify locals',
        failure: 'execute only the generic suffix in the same native frame',
-       success: @materialized ? 'return one fresh String; inputs remain rooted through allocation; no later suffix-local observers' :
-                                'return an immediate result; no subsequent code observes suffix locals',
+       success: success_description,
        integer: @integer.eligible?, typed_calls: @typed.report, scalar_strings: @strings.report,
        materialized_string: @materialized&.report,
        bounds: {candidate_cuts: MAX_CUTS, live_inputs: MAX_INPUTS}}
