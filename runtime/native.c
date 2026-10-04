@@ -303,6 +303,38 @@ VALUE tumbler_materialize_strings(int atom_count, const VALUE *atoms,
     return output;
 }
 
+/* Commit-only primitive shared by guarded consumers. Its caller has checked
+ * classes, lookup, encoding, aliasing, original constructions, and lengths. */
+static VALUE tumbler_append_checked(VALUE destination, int atom_count,
+        const volatile VALUE *pinned, const long *lengths, int output_count,
+        const unsigned char *output_pieces, long total, int coderange) {
+    volatile VALUE buffer = destination;
+    long previous = RSTRING_LEN(buffer);
+    /* Match amortized buffer growth rather than reallocating exact capacity on
+     * every row. The public capacity API accounts for shared/embedded storage.
+     * Both preparation calls can allocate/raise and mark the commit boundary. */
+    long needed = previous + total;
+    long capacity = (long)rb_str_capacity(buffer);
+    if (capacity < needed) {
+        capacity = capacity <= (LONG_MAX - 1) / 2 ? 2 * capacity + 1 : needed;
+        if (capacity < needed) capacity = needed;
+        rb_str_modify_expand(buffer, capacity - previous);
+    } else {
+        rb_str_modify(buffer);
+    }
+    char *target = RSTRING_PTR(buffer) + previous;
+    for (int i = 0; i < output_count; ++i) {
+        int atom = output_pieces[i];
+        memcpy(target, RSTRING_PTR(pinned[atom]), (size_t)lengths[atom]);
+        target += lengths[atom];
+    }
+    rb_str_set_len(buffer, previous + total);
+    RB_ENC_CODERANGE_SET(buffer, coderange);
+    for (int i = 0; i < atom_count; ++i) RB_GC_GUARD(pinned[i]);
+    RB_GC_GUARD(buffer);
+    return buffer;
+}
+
 /* Terminal plain-String sink. Every speculative rejection precedes expansion.
  * Expansion may allocate/raise: once it starts, never return Qundef or replay.
  * Obtain all byte pointers afterward; copying and publishing contain no GC or
@@ -336,29 +368,8 @@ VALUE tumbler_append_strings(int atom_count, const VALUE *atoms,
         total += lengths[atom];
         coderange = RB_ENC_CODERANGE_AND(coderange, ranges[atom]);
     }
-    /* Match amortized buffer growth rather than reallocating exact capacity on
-     * every row. The public capacity API accounts for shared/embedded storage.
-     * Both preparation calls can allocate/raise and mark the commit boundary. */
-    long needed = previous + total;
-    long capacity = (long)rb_str_capacity(buffer);
-    if (capacity < needed) {
-        capacity = capacity <= (LONG_MAX - 1) / 2 ? 2 * capacity + 1 : needed;
-        if (capacity < needed) capacity = needed;
-        rb_str_modify_expand(buffer, capacity - previous);
-    } else {
-        rb_str_modify(buffer);
-    }
-    char *target = RSTRING_PTR(buffer) + previous;
-    for (int i = 0; i < output_count; ++i) {
-        int atom = output_pieces[i];
-        memcpy(target, RSTRING_PTR(pinned[atom]), (size_t)lengths[atom]);
-        target += lengths[atom];
-    }
-    rb_str_set_len(buffer, previous + total);
-    RB_ENC_CODERANGE_SET(buffer, coderange);
-    for (int i = 0; i < atom_count; ++i) RB_GC_GUARD(pinned[i]);
-    RB_GC_GUARD(buffer);
-    return buffer;
+    return tumbler_append_checked(buffer, atom_count, pinned, lengths,
+        output_count, output_pieces, total, coderange);
 }
 
 VALUE tumbler_send(VALUE receiver, VALUE argument, int operator) {

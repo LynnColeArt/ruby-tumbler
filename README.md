@@ -24,8 +24,11 @@ The [shared semantic pipeline](docs/semantic-pipeline.md) now preserves Ruby cal
 
 [Terminal String sinks](docs/string-sinks.md) now copy virtual fragments directly into an existing plain String after callbacks, removing three temporary Strings and preserving buffer identity and earlier writes. The opt-in prototype passes 22,222 checks plus the Rails regression suite. The growing-page component uses 2.61x less CPU with YJIT and cuts peak RSS about 78%, while fresh destinations use 3.44x less CPU but increase peak RSS about 16%. A manually fused Ruby reference remains faster on tiny/growing rows. This is not yet a Rails template optimization.
 
+[Rails tag consumers](docs/tag-sinks.md) now have an opt-in compiler composition entry that can write a reviewed tag producer directly into the existing OutputBuffer after its Ruby escaping and callbacks. It preserves capture/replacement, guards safety and constructor behavior, and fixes an included-module `initialize`/`super` proof gap. With YJIT, the large component uses 1.81x less CPU and growing output uses 1.39x less, with peak RSS reduced about 53–54%. Small/attribute tags lose to Ruby, and fresh/escaping-heavy cases increase peak RSS. The milestone passes 26,013 checks plus the Rails regression suite. Automatic ERB/link_to integration remains future work.
+
 ## Start here
 
+- [Rails tag consumer](docs/tag-sinks.md): compose the reviewed producer/consumer, preserve constructor and safety dependencies, and measure escaping and destination lifetimes.
 - [Terminal String sink](docs/string-sinks.md): fuse a larger output suffix, preserve commit/alias rules, and measure destination lifetimes.
 - [Existing output-buffer consumer](docs/output-buffer.md): preserve raw-buffer identity and original append order, verify aliases/fallback, and measure untouched Rails templates. The native append option remains disabled by default.
 - [Returning real String bytes](docs/materialized-continuations.md): materialize one returned String after effects, preserve snapshots, and compare an experimental product renderer against the original Rails ERB.

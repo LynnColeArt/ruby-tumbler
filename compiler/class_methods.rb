@@ -1,6 +1,7 @@
 # frozen_string_literal: true
 require_relative 'tumbler'
 require_relative 'string_append'
+require_relative 'tag_sink'
 
 module Tumbler
   # Compile selected instance-method bodies; CRuby still loads the original class.
@@ -195,13 +196,15 @@ module Tumbler
       when 'symbol'
         helper('class_symbol', "i32 #{node[:id]}")
       when 'bridge'
-        fused = @optimize && node[:kind] == 'html_safe' && node[:values].length == 1 && node[:values][0][:op] == 'interpolate'
+        fused = @optimize && %w[html_safe tag_sink_html].include?(node[:kind]) && node[:values].length == 1 && node[:values][0][:op] == 'interpolate'
         children = fused ? node[:values][0][:parts] : node[:values]
         arguments = children.map { |child| expression(child) }
         name = "@class_args_#{@index}_#{@constants.length}"
         @constants << "#{name} = private constant [#{[arguments.length, 1].max} x i32] [#{(arguments.empty? ? [0] : arguments).map { |s| "i32 #{s}" }.join(', ')}]"
-        result = helper(fused ? 'class_safe_interpolate' : 'class_bridge',
-                        "i64 #{load(@self_slot)}, i32 #{node[:site]}, ptr %slots, i32 #{arguments.length}, ptr #{name}")
+        sink = node[:kind] == 'tag_sink_html'
+        extra = sink ? ", i64 #{load(@slots.fetch(node[:destination]))}" : ''
+        result = helper(sink ? 'class_tag_sink_interpolate' : fused ? 'class_safe_interpolate' : 'class_bridge',
+                        "i64 #{load(@self_slot)}, i32 #{node[:site]}, ptr %slots, i32 #{arguments.length}, ptr #{name}#{extra}")
         arguments.each { |arg| release(arg) }
         result
       else
@@ -236,7 +239,7 @@ module Tumbler
   end
 
   class ClassBuild < Build
-    def compile(source, output, optimize: false, owner: nil, selected: nil, direct_calls: true, lexical_constants: false, frame_roots: false, direct_shadow: false, ordinary_calls: false, string_append: false, string_append_control: false, aliases: {})
+    def compile(source, output, optimize: false, owner: nil, selected: nil, direct_calls: true, lexical_constants: false, frame_roots: false, direct_shadow: false, ordinary_calls: false, string_append: false, string_append_control: false, aliases: {}, tag_sink: false, tag_sink_fusion: false)
       raise Unsupported, 'requires 64-bit CRuby 4.0.7' unless RUBY_ENGINE == 'ruby' && RUBY_VERSION == '4.0.7' && [0].pack('J').bytesize == 8
       front = ClassFrontend.new(source, owner: owner, selected: selected)
       pipeline = SemanticPipeline.new(front.compile, backend: :class)
@@ -245,11 +248,15 @@ module Tumbler
         raise Unsupported, "alias must occur in source and target a compiled body: #{name}" unless
           front.aliases[name] == target && methods.any? { |method| method[:name] == target }
       end
+      raise Unsupported, 'tag sink requires safe interpolation and cannot combine append entry or aliases' if
+        tag_sink && (!optimize || string_append || string_append_control || !aliases.empty?)
+      sink_plan = TagSink.new(methods, front.owner, source) if tag_sink
       append_paths = pipeline.methods.map { |method| StringAppend.new(method) }
       append_entry = string_append || string_append_control
       fast_paths, typed_paths = pipeline.integer_paths, pipeline.typed_paths
       continuations = pipeline.continuations.compact
       generators = methods.each_with_index.map { |m, i| ClassLLVM.new(m, i, optimize, pipeline.continuations[i]) }
+      sink_generator = ClassLLVM.new(sink_plan.method, sink_plan.index, true) if sink_plan
       bridge = native_lookup_bridge(optimize || (pipeline.enabled? && typed_paths.any?(&:eligible?)) || continuations.any? { |plan| plan.typed.eligible? })
       if bridge[:available]
         library = File.realpath(File.join(RbConfig::CONFIG.fetch('libdir'), RbConfig::CONFIG.fetch('LIBRUBY_SO')))
@@ -268,14 +275,15 @@ module Tumbler
         declare i64 @class_symbol(i32)
         declare i64 @class_bridge(i64, i32, ptr, i32, ptr)
         declare i64 @class_safe_interpolate(i64, i32, ptr, i32, ptr)
+        declare i64 @class_tag_sink_interpolate(i64, i32, ptr, i32, ptr, i64)
         declare i32 @class_region_succeeded(i64)
       LLVM
       declarations += continuations.map(&:declaration).join
       specializations = pipeline.enabled? ? fast_paths.map(&:compile).join("\n") + typed_paths.map(&:compile).join("\n") : ''
       specializations += continuations.map(&:compile).join("\n")
-      File.write("#{out}/methods.ll", declarations + generators.map(&:compile).join("\n") + specializations)
+      File.write("#{out}/methods.ll", declarations + (generators + [sink_generator].compact).map(&:compile).join("\n") + specializations)
       File.write("#{out}/semantic-ir.json", JSON.pretty_generate(pipeline.report.merge(literals: front.literals,
-        identifiers: front.ids, sites: front.sites, scopes: front.scopes), max_nesting: false) + "\n")
+        identifiers: front.ids, sites: front.sites, scopes: front.scopes, tag_sink: sink_plan&.report), max_nesting: false) + "\n")
       bytes = bridge.fetch(:expected_build_id, '00' * 20).scan(/../).map { |b| "0x#{b}" }.join(', ')
       prefix = <<~C
         #define _GNU_SOURCE
@@ -296,6 +304,7 @@ module Tumbler
         #define TUMBLER_DIRECT_SHADOW #{direct_shadow ? 1 : 0}
         #define TUMBLER_ORDINARY_CALLS #{ordinary_calls ? 1 : 0}
         static const int class_lexical_sites[] = {#{front.sites.empty? ? '0' : front.sites.map { |s| s[:lexical_constant] ? '1' : '0' }.join(', ')}};
+        #define TUMBLER_TAG_SINK_FUSION #{tag_sink_fusion ? 1 : 0}
         #define TUMBLER_DIRECT_CALLS #{direct_calls ? 1 : 0}
         struct class_send_site { int method, explicit_receiver, positional, keywords; int keys[16]; };
         static const struct class_send_site class_sends[] = {
@@ -342,6 +351,33 @@ module Tumbler
           }
         C
       end.join("\n")
+      if sink_plan
+        positions = sink_plan.method[:parameters].map { |name| sink_plan.method[:locals].index(name) }
+        wrappers += <<~C
+          extern VALUE tumbler_body_#{sink_plan.index}(VALUE *, VALUE);
+          static VALUE class_append_tag(int argc, VALUE *argv, VALUE mod) {
+            (void)mod;
+            rb_check_arity(argc, 5, 6);
+            VALUE output = argv[0], builder = argv[1];
+            if (CLASS_OF(builder) != class_tag_owner || !class_same_method(builder, 0) ||
+                !rb_method_boundp(CLASS_OF(builder), tumbler_method_ids[0], 3)) {
+              class_tag_entry_fallbacks++;
+              volatile VALUE result = rb_funcallv_public(builder, tumbler_method_ids[0], argc - 2, argv + 2);
+              VALUE appended = rb_funcallv_public(output, rb_intern("<<"), 1, (const VALUE *)&result);
+              RB_GC_GUARD(result);
+              return appended;
+            }
+            VALUE values[] = {argv[2], argv[3], argv[4], argc == 6 ? argv[5] : Qtrue, output};
+            VALUE slots[#{sink_generator.slot_count}];
+            static const size_t positions[] = {#{positions.join(', ')}};
+            struct tumbler_frame frame = {slots, #{sink_generator.slot_count}, 0,
+              values, 5, positions, tumbler_body_#{sink_plan.index}, builder};
+            for (size_t j = 0; j < frame.count; j++) slots[j] = Qnil;
+            struct class_root_frame rooted = {&frame, NULL, NULL, 0};
+            return rb_ensure(class_root_execute, (VALUE)&rooted, class_root_cleanup, (VALUE)&rooted);
+          }
+        C
+      end
       install = methods.each_with_index.map { |m, i| "rb_define_method(owner, #{m[:name].to_json}, entry_#{i}, -1);\nclass_capture_method(owner, #{i});" }.join("\n")
       install += "\n" + aliases.map { |name, target| "rb_define_alias(owner, #{name.to_json}, #{target.to_json});" }.join("\n")
       pool = front.literals.each_with_index.map do |literal, i|
@@ -358,7 +394,7 @@ module Tumbler
       runtime = prefix + File.read(File.expand_path('../runtime/native.c', __dir__)) +
                 File.read(File.expand_path('../runtime/method_lookup.c', __dir__)) +
                 File.read(File.expand_path('../runtime/class_methods.c', __dir__)) + continuations.map(&:definition).join("\n") + wrappers + <<~C
-        static VALUE class_install(VALUE mod, VALUE owner, VALUE sites, VALUE safe_class#{append_entry ? ', VALUE originals' : ''}) {
+        static VALUE class_install(VALUE mod, VALUE owner, VALUE sites, VALUE safe_class#{tag_sink ? ', VALUE sink_class' : append_entry ? ', VALUE originals' : ''}) {
           (void)mod;
           Check_Type(sites, T_ARRAY);
           if (RARRAY_LEN(sites) != #{front.sites.length}) rb_raise(rb_eArgError, "site count mismatch");
@@ -366,6 +402,7 @@ module Tumbler
           class_prepare_safe(safe_class);
           #{append_entry ? 'class_prepare_originals(originals);' : ''}
           class_prepare_capture(owner);
+          #{tag_sink ? 'class_prepare_tag_sink(owner, sink_class);' : ''}
           #{install}
           return owner;
         }
@@ -392,6 +429,10 @@ module Tumbler
           rb_hash_aset(result, ID2SYM(rb_intern("continuation_strings")), ULONG2NUM(class_continuation_strings));
           rb_hash_aset(result, ID2SYM(rb_intern("continuation_materialized")), ULONG2NUM(class_continuation_materialized));
           rb_hash_aset(result, ID2SYM(rb_intern("continuation_appended")), ULONG2NUM(class_continuation_appended));
+          rb_hash_aset(result, ID2SYM(rb_intern("tag_sink_attempts")), ULONG2NUM(class_tag_sink_attempts));
+          rb_hash_aset(result, ID2SYM(rb_intern("tag_sink_commits")), ULONG2NUM(class_tag_sink_commits));
+          rb_hash_aset(result, ID2SYM(rb_intern("tag_sink_fallbacks")), ULONG2NUM(class_tag_sink_fallbacks));
+          rb_hash_aset(result, ID2SYM(rb_intern("tag_entry_fallbacks")), ULONG2NUM(class_tag_entry_fallbacks));
           rb_hash_aset(result, ID2SYM(rb_intern("continuation_fallbacks")), ULONG2NUM(class_continuation_fallbacks));
           rb_hash_aset(result, ID2SYM(rb_intern("string_appends")), ULONG2NUM(class_string_appends));
           rb_hash_aset(result, ID2SYM(rb_intern("string_append_fallbacks")), ULONG2NUM(class_string_append_fallbacks));
@@ -406,7 +447,8 @@ module Tumbler
           class_prepare_executor();
           class_prepare_roots();
           VALUE mod = rb_define_module("TumblerClassNative");
-          rb_define_singleton_method(mod, "install", class_install, #{append_entry ? 4 : 3});
+          rb_define_singleton_method(mod, "install", class_install, #{tag_sink || append_entry ? 4 : 3});
+          #{tag_sink ? 'rb_define_singleton_method(mod, "append_tag", class_append_tag, -1);' : ''}
           rb_define_singleton_method(mod, "stats", class_stats, 0);
         }
       C
@@ -438,6 +480,7 @@ module Tumbler
         owner: front.owner, scopes: front.scopes, methods: methods.map { |m| m.slice(:name, :line, :required, :parameters) },
         sites: front.sites, rejected: front.rejected, aliases: aliases, source_sha256: Digest::SHA256.file(source).hexdigest,
         string_append: {enabled: string_append, original_entry: append_entry, paths: append_entry ? append_paths.filter_map(&:report) : []},
+        tag_sink: sink_plan&.report&.merge(fusion_enabled: tag_sink_fusion),
         safe_interpolation: optimize, direct_calls: direct_calls, lexical_constants: lexical_constants, frame_roots: frame_roots,
         direct_shadow: direct_shadow, ordinary_calls: ordinary_calls,
         semantic_pipeline: {specialization_enabled: pipeline.enabled?,
@@ -457,5 +500,7 @@ if $PROGRAM_NAME == __FILE__
     direct_shadow: ENV['TUMBLER_DIRECT_SHADOW'] == '1', ordinary_calls: ENV['TUMBLER_ORDINARY_CALLS'] == '1',
     string_append: ENV['TUMBLER_STRING_APPEND'] == '1',
     string_append_control: ENV['TUMBLER_STRING_APPEND_CONTROL'] == '1',
-    aliases: ENV.fetch('TUMBLER_CLASS_ALIASES', '').split(',').to_h { |pair| pair.split(':', 2) })
+    aliases: ENV.fetch('TUMBLER_CLASS_ALIASES', '').split(',').to_h { |pair| pair.split(':', 2) },
+    tag_sink: ENV['TUMBLER_TAG_SINK'] == '1' || ENV['TUMBLER_TAG_SINK_CONTROL'] == '1',
+    tag_sink_fusion: ENV['TUMBLER_TAG_SINK'] == '1')
 end

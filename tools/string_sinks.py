@@ -3,6 +3,7 @@
 import argparse
 import json
 import platform
+import re
 import statistics
 import subprocess
 from semantic import SOURCES, build, command, digest, parsed
@@ -22,11 +23,19 @@ INPUTS = SOURCES + ['compiler/deferred_strings.rb', 'compiler/scalar_strings.rb'
 
 
 def main():
+    global BASE
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('action', choices=('build', 'verify', 'benchmark', 'regression'))
     parser.add_argument('--jit', choices=('off', 'yjit'), default='yjit')
     parser.add_argument('--cpu', type=int, default=4)
+    parser.add_argument('--output', default=BASE)
+    parser.add_argument('--report-prefix', default='string-sink')
     args = parser.parse_args()
+    output = (ROOT/args.output).resolve()
+    if (not output.is_relative_to(ROOT) or not re.fullmatch(r'[a-zA-Z0-9_./-]+', args.output)
+            or not re.fullmatch(r'[a-z0-9-]+', args.report_prefix)):
+        parser.error('output must be within the project; report prefix must use lowercase letters, digits and hyphens')
+    BASE = str(output.relative_to(ROOT))
     image = subprocess.check_output(['docker', 'image', 'inspect', '--format', '{{.Id}}', IMAGE], text=True).strip()
     if args.action == 'build':
         for mode, env in MODES.items():
@@ -91,7 +100,7 @@ def main():
                            for mode in MODES}
     assert all(digest(ROOT/name) == value for name, value in hashes.items()), 'sources changed during run'
     report['source_sha256'] = hashes
-    path = ROOT/f'benchmarks/results/string-sink-{args.action}-{args.jit}.json'
+    path = ROOT/f'benchmarks/results/{args.report_prefix}-{args.action}-{args.jit}.json'
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(report, indent=2)+'\n')
     print(path)

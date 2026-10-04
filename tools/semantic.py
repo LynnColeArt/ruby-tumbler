@@ -12,10 +12,10 @@ from pathlib import Path
 from rails_milestone import ROOT, IMAGE, TAG_SOURCE, container, run
 
 BASE = 'build/semantic'
-SOURCES = ['compiler/semantic_pipeline.rb', 'compiler/continuation.rb', 'compiler/tumbler.rb', 'compiler/class_methods.rb', 'compiler/string_append.rb',
+SOURCES = ['compiler/semantic_pipeline.rb', 'compiler/continuation.rb', 'compiler/tumbler.rb', 'compiler/class_methods.rb', 'compiler/string_append.rb', 'compiler/tag_sink.rb',
            'compiler/typed_calls.rb', 'compiler/integer_fast_path.rb', 'compiler/class_loader.rb',
            'runtime/native.c', 'runtime/method_lookup.c', 'runtime/class_methods.c',
-           'tests/semantic_fixture.rb', 'tests/semantic_verify.rb', 'benchmarks/semantic.rb',
+           'tests/semantic_fixture.rb', 'tests/semantic_verify.rb', 'tests/rails_tag_verify.rb', 'benchmarks/semantic.rb',
            'tools/semantic.py', 'experiments/rails/production.rb', 'experiments/rails/compiled_test_boot.rb']
 
 

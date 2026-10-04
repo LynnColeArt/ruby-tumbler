@@ -8,6 +8,7 @@ module Tumbler
     # forwarding to String, and String#html_safe constructing that SafeBuffer.
     # Matching an arbitrary redefinition to its own source is not a proof.
     SAFE_SOURCE_SHA256 = '9b8aca9981b4cf9d96aa959ffbdbdd37e15e258c12e393e662444793b3fe7aad'
+    BUFFER_SOURCE_SHA256 = '3273ae55826b56e2e86e0d71fbb2dea8faa2a2eb468951714760a55e501abe70'
     module_function
 
     def vm_body(method)
@@ -28,10 +29,10 @@ module Tumbler
       results
     end
 
-    def original_body?(method)
+    def original_body?(method, sha256: SAFE_SOURCE_SHA256)
       path, line = method.source_location
       return false unless path && File.file?(path)
-      return false unless Digest::SHA256.file(path).hexdigest == SAFE_SOURCE_SHA256
+      return false unless Digest::SHA256.file(path).hexdigest == sha256
       candidates = source_bodies(path).select { |body| body[5] == method.name.to_s && body[8] == line }
       candidates.length == 1 && candidates[0][10..13] == vm_body(method)
     end
@@ -72,13 +73,29 @@ module Tumbler
       require "#{directory}/tumbler_class.so"
       installer = TumblerClassNative.method(:install)
       @loaded_units[directory] = installer
-      if manifest.dig('string_append', 'original_entry')
+      if manifest['tag_sink']
+        installer.call(owner, sites, safe_class, tag_sink_candidate)
+      elsif manifest.dig('string_append', 'original_entry')
         installer.call(owner, sites, safe_class, manifest.fetch('methods').map { |entry| originals.fetch(entry.fetch('name')) })
       else
         installer.call(owner, sites, safe_class)
       end
       visibility.each { |name, mode| owner.send(mode, name) }
       {owner: owner, originals: originals, manifest: manifest}
+    end
+
+    def tag_sink_candidate
+      return unless safe_candidate && defined?(ActionView::OutputBuffer)
+      output = ActionView::OutputBuffer
+      append = output.instance_method(:<<)
+      return unless append.owner == output && original_body?(append, sha256: BUFFER_SOURCE_SHA256)
+      %i[to_s html_safe?].each do |name|
+        method = ActiveSupport::SafeBuffer.instance_method(name)
+        return unless method.owner == ActiveSupport::SafeBuffer && original_body?(method)
+      end
+      output
+    rescue NameError
+      nil
     end
 
     def safe_candidate

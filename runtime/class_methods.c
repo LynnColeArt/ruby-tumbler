@@ -18,6 +18,10 @@ static VALUE class_original_entries[TUMBLER_METHOD_COUNT];
 static int class_capture_enabled;
 static VALUE class_expected_methods[TUMBLER_METHOD_COUNT];
 static int (*class_public_constant)(VALUE, ID);
+static VALUE class_tag_owner, class_tag_output = Qnil;
+static VALUE class_tag_dependencies[3];
+static unsigned long class_tag_sink_attempts, class_tag_sink_commits;
+static unsigned long class_tag_sink_fallbacks, class_tag_entry_fallbacks;
 
 /* Qundef is internal failure, distinct from every legal immediate result. */
 int class_region_succeeded(VALUE result) { return result != Qundef; }
@@ -265,6 +269,13 @@ static void class_prepare_safe(VALUE safe_class) {
 
 static int class_safe_valid(void) {
     if (NIL_P(class_safe) || !tumbler_lookup || !class_public_constant) return 0;
+    /* The reviewed Ruby initializer calls super. An included module can
+     * intercept that call while leaving SafeBuffer's own entry unchanged.
+     * This public accessor includes ICLASS nodes; inspect lookup from the
+     * actual next node, rather than Ruby's superclass view which skips them. */
+    VALUE initialize_super = RCLASS_SUPER(class_safe);
+    if (!initialize_super || NIL_P(initialize_super) ||
+        !rb_method_basic_definition_p(initialize_super, class_initialize_id)) return 0;
     ID support = rb_intern("ActiveSupport"), safe = rb_intern("SafeBuffer");
     /* html_safe's lexical String scope can shadow the top-level constant,
        including through a newly included/prepended module or an autoload.
@@ -331,4 +342,77 @@ VALUE class_safe_interpolate(VALUE self, int site, VALUE *slots, int count, cons
     VALUE output = class_bridge(self, site, local, 1, position);
     RB_GC_GUARD(result);
     return output;
+}
+
+static void class_prepare_tag_sink(VALUE owner, VALUE output) {
+    class_tag_owner = owner;
+    rb_gc_register_address(&class_tag_owner);
+    if (NIL_P(output) || NIL_P(class_safe) || !tumbler_lookup) return;
+    class_tag_output = output;
+    rb_gc_register_address(&class_tag_output);
+    class_tag_dependencies[0] = (VALUE)tumbler_lookup(output, rb_intern("<<"));
+    class_tag_dependencies[1] = (VALUE)tumbler_lookup(class_safe, rb_intern("to_s"));
+    class_tag_dependencies[2] = (VALUE)tumbler_lookup(class_safe, rb_intern("html_safe?"));
+    for (int i = 0; i < 3; ++i) rb_gc_register_address(&class_tag_dependencies[i]);
+}
+
+static int class_tag_sink_valid(VALUE output) {
+    if (NIL_P(class_tag_output) || CLASS_OF(output) != class_tag_output || !tumbler_lookup) return 0;
+    VALUE classes[] = {class_tag_output, class_safe, class_safe};
+    ID names[] = {rb_intern("<<"), rb_intern("to_s"), rb_intern("html_safe?")};
+    for (int i = 0; i < 3; ++i) {
+        if ((VALUE)tumbler_lookup(classes[i], names[i]) != class_tag_dependencies[i] ||
+            !rb_method_boundp(classes[i], names[i], 3)) return 0;
+    }
+    /* The newly constructed SafeBuffer has no @html_unsafe ivar. Its reviewed
+     * safety predicate calls nil? on nil; OutputBuffer first calls value.nil?. */
+    ID nil_p = rb_intern("nil?");
+    return rb_method_basic_definition_p(rb_cNilClass, nil_p) && rb_method_boundp(rb_cNilClass, nil_p, 3) &&
+        rb_method_basic_definition_p(class_safe, nil_p) && rb_method_boundp(class_safe, nil_p, 3);
+}
+
+static VALUE class_try_tag_sink(VALUE output, VALUE *slots, int count, const int *indices) {
+    if (!TUMBLER_TAG_SINK_FUSION || count < 1 || count > 16 ||
+        !class_safe_valid() || !class_tag_sink_valid(output)) return Qundef;
+    volatile VALUE buffer = rb_ivar_get(output, rb_intern("@raw_buffer")), pinned[16];
+    ID append = rb_intern("<<");
+    if (!RB_TYPE_P(buffer, T_STRING) || CLASS_OF(buffer) != rb_cString || RB_OBJ_FROZEN(buffer) ||
+        !rb_method_basic_definition_p(rb_cString, append) || !rb_method_boundp(rb_cString, append, 3) ||
+        rb_enc_get_index(buffer) != rb_utf8_encindex()) return Qundef;
+    int coderange = rb_enc_str_coderange(buffer);
+    if (coderange != RUBY_ENC_CODERANGE_7BIT && coderange != RUBY_ENC_CODERANGE_VALID) return Qundef;
+    long lengths[16], total = 0, previous = RSTRING_LEN(buffer);
+    unsigned char pieces[16];
+    for (int i = 0; i < count; ++i) {
+        VALUE part = slots[indices[i]];
+        pinned[i] = part;
+        if (!RB_TYPE_P(part, T_STRING) || (CLASS_OF(part) != rb_cString && CLASS_OF(part) != class_safe) || part == buffer)
+            return Qundef;
+        int encoding = rb_enc_get_index(part), range = rb_enc_str_coderange(part);
+        /* The reviewed producer starts with a UTF-8 '<'. US-ASCII pieces only
+         * contain ASCII, so the complete interpolation retains UTF-8. */
+        if ((encoding != rb_utf8_encindex() && encoding != rb_usascii_encindex()) ||
+            (range != RUBY_ENC_CODERANGE_7BIT && range != RUBY_ENC_CODERANGE_VALID) ||
+            (encoding == rb_usascii_encindex() && range != RUBY_ENC_CODERANGE_7BIT)) return Qundef;
+        lengths[i] = RSTRING_LEN(part);
+        if (lengths[i] >= LONG_MAX - previous - total - 1) return Qundef;
+        total += lengths[i];
+        coderange = RB_ENC_CODERANGE_AND(coderange, range);
+        pieces[i] = (unsigned char)i;
+    }
+    tumbler_append_checked(buffer, count, pinned, lengths, count, pieces, total, coderange);
+    class_tag_sink_commits++;
+    RB_GC_GUARD(buffer);
+    return output;
+}
+
+VALUE class_tag_sink_interpolate(VALUE self, int site, VALUE *slots, int count, const int *indices, VALUE output) {
+    class_tag_sink_attempts++;
+    VALUE appended = class_try_tag_sink(output, slots, count, indices);
+    if (appended != Qundef) return appended;
+    class_tag_sink_fallbacks++;
+    volatile VALUE result = class_safe_interpolate(self, site, slots, count, indices);
+    appended = rb_funcallv_public(output, rb_intern("<<"), 1, (const VALUE *)&result);
+    RB_GC_GUARD(result);
+    return appended;
 }

@@ -213,3 +213,8 @@ Evidence: [YJIT checks](results/string-sink-verify-yjit.json),
 [shared/Rails regressions](results/string-sink-regression-verify.json),
 [YJIT measurements](results/string-sink-benchmark-yjit.json), and
 [JIT-off measurements](results/string-sink-benchmark-off.json).
+
+The subsequent [Rails tag consumer experiment](tag-sinks.md) now establishes an
+explicit compiled composition entry with reviewed SafeBuffer/OutputBuffer
+contracts and current raw-buffer selection. Automatic ERB/link_to integration
+remains open.

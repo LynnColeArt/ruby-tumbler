@@ -115,6 +115,14 @@ verify_mutation.call('SafeBuffer#initialize') do
   ActiveSupport::SafeBuffer.define_method(:initialize) { |value=''| initialize.bind_call(self, 'custom:' + value) }
   compare.call
 end
+verify_mutation.call('SafeBuffer included initialize intercepts super') do
+  ActiveSupport::SafeBuffer.include(Module.new do
+    def initialize(value='')
+      super("included:#{value}")
+    end
+  end)
+  compare.call
+end
 verify_mutation.call('String#initialize') do
   initialize = String.instance_method(:initialize)
   String.define_method(:initialize) { |value=''| initialize.bind_call(self, 'string:' + value) }

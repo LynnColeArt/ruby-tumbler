@@ -67,6 +67,20 @@ Run the same application behavior tests under CRuby and Tumbler. Report unsuppor
 
 ## Next implementation focus
 
+The [Rails tag consumer](tag-sinks.md) now supplies an explicit compiler
+composition entry for the reviewed TagBuilder-to-OutputBuffer pair. Its producer
+callbacks and escaping remain in order; the final returned String/SafeBuffer can
+be eliminated after live constructor, safety, lookup, encoding and buffer checks.
+The experiment also fixes an earlier constructor-proof gap: an included module
+can intercept SafeBuffer's initializer through `super`. It passes 26,013 checks
+plus the upstream Rails suite. Automatic ERB/link_to call-site selection remains
+open; complete caller effects and escape analysis must precede it. With YJIT, the
+large/growing components reduce CPU by about 45%/28%, while small/attribute tags
+lose and fresh/escaping-heavy cases increase peak RSS. The next experiment should
+prove a larger caller region, amortize guards across its effects, and retain a
+profitability decision. Entry/guard costs and destination-specific peak memory
+remain acceptance criteria.
+
 The [terminal String sink](string-sinks.md) now fuses a larger pure suffix into
 an existing plain String, eliminating temporary fragments while preserving
 identity, earlier visible writes, callback order, and original suffix fallback.
