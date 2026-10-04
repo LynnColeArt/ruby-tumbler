@@ -38,6 +38,7 @@ The [shared semantic pipeline](docs/semantic-pipeline.md) now preserves Ruby cal
 - [Architecture](docs/architecture.md): compilation boundaries, dynamic Ruby, memory, and deployment.
 - [Crystal study](docs/crystal-study.md): useful implementation ideas and compatibility differences.
 - [Roadmap](docs/roadmap.md): the experiments that decide whether to build further.
+- [Semantic diagnostics proposal](docs/semantic-diagnostics.md): planned after performance optimization; structured evidence for compiler decisions, guard outcomes, and safe fallback, with deterministic human and machine output.
 - [Benchmarks](benchmarks/README.md): reproducible CPU, allocation, and process-memory measurements.
 - [Native experiment](docs/native-experiment.md): implementation, supported subset, verification, and measured limits.
 - [String allocation experiment](docs/string-allocation.md): guarded concatenation, root liveness, and memory/CPU results.

@@ -25,6 +25,7 @@ A subsequent [rendering experiment](rendering.md) compiles an unchanged HTML out
 | 3: metaprogramming | Known generated methods compiled with correct installation timing and lookup invalidation. | Binding, redefinition, reflection, and unobserved-path fixtures pass; unsupported cases fall back or produce explicit sealed-mode diagnostics. |
 | 4: Rails slice | One locked Rails app packaged and run through Rack and an embedded server. | Route behavior, errors, database access, callbacks, streaming, jobs, and selected native gems work; matched-load measurements. |
 | 5: deeper optimization | ORM IR and selective runtime/collector changes driven by bottlenecks. | Useful end-to-end gains, adapter correctness, extension strategy, and bounded memory under overload. |
+| 6: semantic diagnostics, after performance optimization | Stable semantic evidence records and deterministic text/JSONL explanations of compiler decisions and continuation outcomes. | Accurate source spans/reasons, unchanged Ruby behavior and fallback contracts, bounded collection, and measured disabled/enabled overhead. |
 
 ## First compiler experiment
 
@@ -147,3 +148,26 @@ The [bounded deferred String pass](deferred-string-pass.md) fuses private fragme
 [Inferred primitive signatures](typed-calls.md) now cross guarded method boundaries through specialized native interfaces. The bounded recurrence performs close to flattened native code; callee inlining improves the longer native comparison by 1.43–1.44x. Small callers still lose to YJIT, and immediate-value allocation counts are unchanged. Root entry costs and specialization code size therefore remain explicit constraints.
 
 The next experiments should share type/effect summaries across passes, apply these proofs to a common parser/serializer path, measure and reduce guard/entry costs, and introduce path-specific String state and effects. Establish where callbacks require byte snapshots, safepoints, or continuations after effects have occurred. Preserve aliases and failure checkpoints across selected paths; profiles alone cannot prove them. Broader Rack compilation, a supported runtime adapter, an embedded server with matched-load measurements, and then a locked Rails slice follow those boundaries.
+
+## After performance optimization: semantic diagnostics
+
+The [semantic diagnostics proposal](semantic-diagnostics.md) is queued after
+performance optimization. Existing output-buffer consumers, String/SafeBuffer
+boundaries, guard/entry costs, and representative CPU/memory measurements remain
+the immediate focus. Diagnostics are a later milestone, not implemented behavior
+or a prerequisite for the current performance experiments.
+
+Expose compiler contracts and runtime observations through one stable evidence
+interface, with deterministic human and JSONL renderers. Start with scalar and
+String-returning continuations: source spans, compile-time rejection reasons,
+existing guard failures, candidate selection, materialization, and generic suffix
+selection without repeating effects. Keep optimization behavior intact and measure
+collection overhead separately from application performance.
+
+Distinguish compiler decisions, observed execution facts, and actual Ruby failures.
+Do not attribute a checkpoint failure to a callback without supporting history;
+do not describe a rejected candidate as overall fallback if another candidate
+succeeds. Safe fallback normally requires no source repair. General mutation
+history, method-resolution explanations, nil provenance, and interactive debugger
+features follow only when their evidence can be collected safely. Compatibility
+observation limits and unavailable facts must be explicit.
