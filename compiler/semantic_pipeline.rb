@@ -5,7 +5,7 @@ module Tumbler
   # representation. Compatibility projections keep the existing passes usable.
   class SemanticPipeline
     CALL_EFFECTS = %w[dispatch callback heap_read heap_write allocate raise safepoint].freeze
-    attr_reader :methods, :integer_paths, :typed_paths
+    attr_reader :methods, :integer_paths, :typed_paths, :continuations
 
     def initialize(methods, backend:)
       @backend = backend
@@ -13,6 +13,12 @@ module Tumbler
       candidates = transform(@methods) { |node| candidate(node) }
       @integer_paths = candidates.each_with_index.map { |method, index| IntegerFastPath.new(method, index) }
       @typed_paths = candidates.each_with_index.map { |method, index| TypedCalls.new(method, index, candidates) }
+      @continuations = candidates.each_with_index.map do |method, index|
+        next unless backend == :class && enabled? && ENV['TUMBLER_DISABLE_CONTINUATIONS'] != '1'
+        next if @integer_paths[index].eligible? || @typed_paths[index].eligible?
+        plan = Continuation.new(method, index, candidates)
+        plan if plan.eligible?
+      end
     end
 
     def enabled?
@@ -101,6 +107,7 @@ module Tumbler
         {name: method[:name], generic_effects: effects.sort, barriers: barriers,
          guarded_integer: enabled? && @integer_paths[index].eligible?,
          guarded_calls: enabled? ? @typed_paths[index].report : nil,
+         continuation: @continuations[index]&.report,
          restart: 'only a fully guarded region with no Ruby calls, allocations, safepoints, or visible writes'}
       end
       {schema_version: 1, backend: @backend, methods: @methods, summaries: summaries,

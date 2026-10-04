@@ -30,7 +30,10 @@ constants survive until analysis; guarded primitive call graphs use unboxed
 interfaces, and the generic backend retains live Ruby bridges. Conservative
 effect summaries are emitted alongside the existing primitive proofs. Other
 representation passes still use compatibility projections. General lifetime
-analysis and continuations after effects remain proposed work.
+analysis remains proposed work. A subsequent [bounded continuation](continuations.md)
+now checkpoints rooted locals after effects and falls back at a terminal pure
+suffix. General heap representations and continuations through later code remain
+proposed work.
 
 The first native functions should use a pinned CRuby runtime for unknown operations, object allocation, exceptions, and GC integration. Native code must participate in root tracking and safepoints. This is a compatibility bridge, with real memory and concurrency limits: retaining CRuby also retains its object model and, initially, its global VM lock. An embedded server alone does not make Ruby execution parallel.
 

@@ -66,6 +66,14 @@ Run the same application behavior tests under CRuby and Tumbler. Report unsuppor
 
 ## Next implementation focus
 
+The [continuation milestone](continuations.md) now enters a guarded terminal pure
+suffix after effects and restarts only that suffix on failure. Targeted controls
+and Rails regressions pass. The long fixture improves CPU; the short fixture
+still loses to YJIT, and RAM does not improve. Next carry virtual String facts
+through the semantic pipeline with explicit snapshot and escape rules, then
+widen representative rendering/serialization regions. Output locals for regions
+in the middle of a method and general heap-state continuations remain future work.
+
 The [shared semantic milestone](semantic-pipeline.md) connects the previously
 separate class and kernel paths. Calls/constants remain explicit before lowering,
 and class instance graphs can use guarded inferred primitive signatures. Existing

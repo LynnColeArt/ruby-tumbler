@@ -79,7 +79,7 @@ module Tumbler
     end
 
     def initialize(method, index, methods)
-      @index = index
+      @index, @method_name = index, method[:name]
       @definitions = methods.each_with_index.to_h { |definition, number| [definition[:name], [definition, number]] }
       @variants, @dependencies, @calls = {}, {}, []
       @active, @nodes, @serial = [index], 0, 0
@@ -133,7 +133,7 @@ module Tumbler
 
     def report
       return nil unless eligible?
-      { name: @definitions.values.find { |_, index| index == @index }.first[:name],
+      { name: @method_name,
         parameter_types: @root.signature, result_type: @root.result_type,
         variants: @variants.values.map { |region| { symbol: region.symbol, parameter_types: region.signature, result_type: region.result_type } },
         calls: @calls, method_dependencies: @dependencies.values, integer_mask: mask,

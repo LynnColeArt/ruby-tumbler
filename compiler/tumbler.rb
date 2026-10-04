@@ -13,6 +13,7 @@ require_relative "scalar_strings"
 require_relative "call_fusion"
 require_relative "byte_views"
 require_relative "typed_calls"
+require_relative "continuation"
 require_relative "semantic_pipeline"
 
 module Tumbler

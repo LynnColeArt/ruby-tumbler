@@ -152,14 +152,15 @@ module Tumbler
   end
 
   class ClassLLVM < LLVM
-    def initialize(method, index, optimize)
+    def initialize(method, index, optimize, continuation = nil)
       super(method, index)
-      @optimize = optimize
+      @optimize, @continuation = optimize, continuation
     end
 
     def self_used?(_value) = true
 
     def expression(node)
+      return continuation(node) if @continuation && node.equal?(@method[:body])
       case node[:op]
       when 'logical'
         result = allocate
@@ -202,6 +203,31 @@ module Tumbler
         super
       end
     end
+
+    def continuation(node)
+      node[:body].take(@continuation.start).each { |child| release(expression(child)) }
+      result = allocate
+      attempt = helper("class_region_#{@continuation.index}", "i64 #{load(@self_slot)}, ptr %slots")
+      value = load(attempt)
+      status, bit = temp, temp
+      emit "#{status} = call i32 @class_region_succeeded(i64 #{value})"
+      emit "#{bit} = icmp ne i32 #{status}, 0"
+      release(attempt)
+      yes, no, done = label, label, label
+      emit "br i1 #{bit}, label %#{yes}, label %#{no}"
+      block(yes)
+      store(result, value)
+      emit "br label %#{done}"
+      block(no)
+      # This suffix shares the prefix's locals and roots. It never re-enters the
+      # method wrapper or evaluates a prefix statement after a failed attempt.
+      fallback = expression({op: 'sequence', body: node[:body].drop(@continuation.start)})
+      store(result, load(fallback))
+      release(fallback)
+      emit "br label %#{done}"
+      block(done)
+      result
+    end
   end
 
   class ClassBuild < Build
@@ -211,8 +237,9 @@ module Tumbler
       pipeline = SemanticPipeline.new(front.compile, backend: :class)
       methods = pipeline.lower
       fast_paths, typed_paths = pipeline.integer_paths, pipeline.typed_paths
-      generators = methods.each_with_index.map { |m, i| ClassLLVM.new(m, i, optimize) }
-      bridge = native_lookup_bridge(optimize || (pipeline.enabled? && typed_paths.any?(&:eligible?)))
+      continuations = pipeline.continuations.compact
+      generators = methods.each_with_index.map { |m, i| ClassLLVM.new(m, i, optimize, pipeline.continuations[i]) }
+      bridge = native_lookup_bridge(optimize || (pipeline.enabled? && typed_paths.any?(&:eligible?)) || continuations.any? { |plan| plan.typed.eligible? })
       if bridge[:available]
         library = File.realpath(File.join(RbConfig::CONFIG.fetch('libdir'), RbConfig::CONFIG.fetch('LIBRUBY_SO')))
         symbol = /^([0-9a-f]+) [Tt] rb_public_const_defined_from$/.match(command('nm', library))
@@ -230,8 +257,11 @@ module Tumbler
         declare i64 @class_symbol(i32)
         declare i64 @class_bridge(i64, i32, ptr, i32, ptr)
         declare i64 @class_safe_interpolate(i64, i32, ptr, i32, ptr)
+        declare i32 @class_region_succeeded(i64)
       LLVM
+      declarations += continuations.map(&:declaration).join
       specializations = pipeline.enabled? ? fast_paths.map(&:compile).join("\n") + typed_paths.map(&:compile).join("\n") : ''
+      specializations += continuations.map(&:compile).join("\n")
       File.write("#{out}/methods.ll", declarations + generators.map(&:compile).join("\n") + specializations)
       File.write("#{out}/semantic-ir.json", JSON.pretty_generate(pipeline.report.merge(literals: front.literals,
         identifiers: front.ids, sites: front.sites, scopes: front.scopes), max_nesting: false) + "\n")
@@ -307,7 +337,7 @@ module Tumbler
       end.join("\n")
       runtime = prefix + File.read(File.expand_path('../runtime/native.c', __dir__)) +
                 File.read(File.expand_path('../runtime/method_lookup.c', __dir__)) +
-                File.read(File.expand_path('../runtime/class_methods.c', __dir__)) + wrappers + <<~C
+                File.read(File.expand_path('../runtime/class_methods.c', __dir__)) + continuations.map(&:definition).join("\n") + wrappers + <<~C
         static VALUE class_install(VALUE mod, VALUE owner, VALUE sites, VALUE safe_class) {
           (void)mod;
           Check_Type(sites, T_ARRAY);
@@ -335,6 +365,10 @@ module Tumbler
           rb_hash_aset(result, ID2SYM(rb_intern("shadow_checks")), ULONG2NUM(class_shadow_count));
           rb_hash_aset(result, ID2SYM(rb_intern("typed_regions")), ULONG2NUM(class_typed_count));
           rb_hash_aset(result, ID2SYM(rb_intern("integer_regions")), ULONG2NUM(class_integer_count));
+          rb_hash_aset(result, ID2SYM(rb_intern("continuation_attempts")), ULONG2NUM(class_continuation_attempts));
+          rb_hash_aset(result, ID2SYM(rb_intern("continuation_typed")), ULONG2NUM(class_continuation_typed));
+          rb_hash_aset(result, ID2SYM(rb_intern("continuation_integer")), ULONG2NUM(class_continuation_integer));
+          rb_hash_aset(result, ID2SYM(rb_intern("continuation_fallbacks")), ULONG2NUM(class_continuation_fallbacks));
           return result;
         }
         RUBY_FUNC_EXPORTED void Init_tumbler_class(void) {
@@ -379,6 +413,7 @@ module Tumbler
         safe_interpolation: optimize, direct_calls: direct_calls, lexical_constants: lexical_constants, frame_roots: frame_roots,
         direct_shadow: direct_shadow, ordinary_calls: ordinary_calls,
         semantic_pipeline: {specialization_enabled: pipeline.enabled?,
+          continuations: continuations.map(&:report),
           integer_paths: methods.each_with_index.filter_map { |m, i| m[:name] if pipeline.enabled? && fast_paths[i].eligible? },
           typed_call_paths: pipeline.enabled? ? typed_paths.filter_map(&:report) : []},
         lookup: bridge, llvm: command('opt', '--version').lines.first.strip}) + "\n")

@@ -12,10 +12,13 @@ Inferred primitive signatures propagate across guarded calls, keeping Integer/bo
 
 Earlier [guarded call fusion](docs/call-fusion.md) shares virtual String facts across methods and materializes nested response graphs at the boundary. It improves the generic compiled caller by 1.35–1.47x with YJIT; complete requests remain close to the earlier native fixture, and the manual Ruby control remains faster. That method adapter is pinned to a tested Linux CRuby library. Derived byte views use public C APIs. There is no Rails compiler or application executable yet.
 
-The [shared semantic pipeline](docs/semantic-pipeline.md) now preserves Ruby calls and lexical constants until analysis and connects class instance methods to guarded unboxed specialization. Its bounded class-loop fixture uses 3.07x less CPU than Ruby with YJIT, with unchanged allocations and a larger extension. The milestone passes 32,205 checks plus the Rails app's 12 tests; broader rendering representations and continuations after effects remain future work.
+The [shared semantic pipeline](docs/semantic-pipeline.md) now preserves Ruby calls and lexical constants until analysis and connects class instance methods to guarded unboxed specialization. Its bounded class-loop fixture uses 3.07x less CPU than Ruby with YJIT, with unchanged allocations and a larger extension. The milestone passes 32,205 checks plus the Rails app's 12 tests.
+
+[Terminal continuations](docs/continuations.md) now checkpoint rooted locals after callbacks and fall back without repeating effects. The longer fixture uses 4.17x less CPU than Ruby/YJIT, while the short fixture uses 11% more. Allocation counts are unchanged and RAM does not improve. This milestone passes 17,069 targeted checks plus the Rails app's 12 tests; general heap representations and continuations through later code remain future work.
 
 ## Start here
 
+- [Continuations after effects](docs/continuations.md): checkpoint rooted locals after a callback, specialize a pure tail, and fall back without repeating effects. The longer fixture beats YJIT; the short fixture loses.
 - [Shared semantic pipeline](docs/semantic-pipeline.md): preserve Ruby calls before lowering, share effect summaries and primitive analysis across frontends, and specialize guarded instance-method graphs.
 - [Steady HTTP measurements](docs/rails-steady.md): longer warmup/load windows, per-thread CPU affinity, complete-route profiles, and a verified nine-probe static-file miss candidate.
 - [Ancestry and dispatch controls](docs/rails-boundary.md): remove guard Arrays, preserve dynamic lookup and keyword handling, and compare 37,500 production requests across independent controls.

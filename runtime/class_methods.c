@@ -8,9 +8,14 @@ static unsigned long class_lexical_count;
 static unsigned long class_ordinary_count, class_keyword_api_count;
 static unsigned long class_ancestor_count, class_shadow_count;
 static unsigned long class_typed_count, class_integer_count;
+static unsigned long class_continuation_attempts, class_continuation_typed;
+static unsigned long class_continuation_integer, class_continuation_fallbacks;
 static int class_capture_enabled;
 static VALUE class_expected_methods[TUMBLER_METHOD_COUNT];
 static int (*class_public_constant)(VALUE, ID);
+
+/* Qundef is internal failure, distinct from every legal immediate result. */
+int class_region_succeeded(VALUE result) { return result != Qundef; }
 
 /* Instance receivers may be subclasses or have singleton classes. Compare the
    actual receiver's live lookup against the installed callee, without reading

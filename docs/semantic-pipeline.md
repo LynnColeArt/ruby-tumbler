@@ -4,6 +4,10 @@ Implemented on 2026-10-04. Both compiler entry points now use a shared semantic
 pipeline, and selected class instance methods can use the earlier inferred,
 unboxed call-graph optimizer. The output remains CRuby extensions.
 
+The subsequent [continuation milestone](continuations.md) now specializes one
+terminal scalar suffix after effects. The implementation and measurements below
+describe this earlier shared-pipeline milestone and its saved artifacts.
+
 ## The design problem
 
 The isolated kernel compiler could infer signatures and fuse calls, while the

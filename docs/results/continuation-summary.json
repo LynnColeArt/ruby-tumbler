@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "image": "sha256:aeeb70b16a379d119ac15c63aa097e41b3b2c63f1fe27d4235f5470ae53d569e",
+  "checks": 17069,
+  "continuation_checks": 8666,
+  "class_rails_regression_checks": 2898,
+  "typed_call_checks": 5505,
+  "upstream": "12 runs, 48 assertions, 0 failures, 0 errors, 0 skips",
+  "typed_report_sha256": "697de1dce1a9bf30e4d9fb7e73faaa0d4a1dac61634d15d99125dcf36c84d518",
+  "typed_artifacts": {
+    "manifest.json": "c605adcc94d2699f1c4b43a567ace7e116f31c7dadcceaf1e33890b1cb40f3fb",
+    "methods.ll": "d99a12d7e96d41dc6fd2b25b2de450fe4c78b3da4988ee55b5cc8222c2d31ebb",
+    "tumbler_native.so": "189dd69b1e91c434943b570e11d0e629792bedb211b48914d46140474154bc02"
+  },
+  "bounds_artifacts": {
+    "input.rb": "1390988dda81ed47564d3d28942d147ad01b387f4c8ada7e78874f83d335f7b5",
+    "manifest.json": "eb1223a2a995cf2c01f33bbae3903f25addcd5730ffdc867443f871b440dd3d5",
+    "semantic-ir.json": "d5073ad235ebf7afcabc599ca4feb21eb4a8a02fbadd3c20ef769d3086a99885",
+    "methods.ll": "229d0dd1768206909ba7514a079d69d3e6ef536bbf520ab404aa15ab8818335c",
+    "tumbler_class.so": "85d355346af07adf3d254c7600d426275546093b857d9e86b3997bfbcaa5dc24"
+  }
+}
