@@ -1,0 +1,1128 @@
+{
+  "schema_version": 1,
+  "date": "2026-10-04",
+  "image": "sha256:aeeb70b16a379d119ac15c63aa097e41b3b2c63f1fe27d4235f5470ae53d569e",
+  "revision": "229531a6cfbf07e3caef30dbac24a2a3f3fed482",
+  "host": {
+    "kernel": "7.0.0-38-generic",
+    "architecture": "x86_64",
+    "cpu_pinned": false
+  },
+  "samples": [
+    {
+      "ruby": "ruby 4.0.7 (2026-09-15 revision 229531a6cf) +PRISM [x86_64-linux-musl]",
+      "yjit": false,
+      "samples": [
+        {
+          "operation": "public_kw",
+          "calls": 200000,
+          "cpu_seconds": 0.0045384329999999945,
+          "allocated_objects": 0,
+          "constant_cache_misses": 0
+        },
+        {
+          "operation": "public",
+          "calls": 200000,
+          "cpu_seconds": 0.0030200309999999925,
+          "allocated_objects": 0,
+          "constant_cache_misses": 0
+        },
+        {
+          "operation": "guarded_public_kw",
+          "calls": 200000,
+          "cpu_seconds": 0.005643693000000005,
+          "allocated_objects": 0,
+          "constant_cache_misses": 0
+        },
+        {
+          "operation": "guarded_public",
+          "calls": 200000,
+          "cpu_seconds": 0.004307391999999993,
+          "allocated_objects": 0,
+          "constant_cache_misses": 0
+        },
+        {
+          "operation": "fcall_kw",
+          "calls": 200000,
+          "cpu_seconds": 0.0037423220000000063,
+          "allocated_objects": 0,
+          "constant_cache_misses": 0
+        },
+        {
+          "operation": "fcall",
+          "calls": 200000,
+          "cpu_seconds": 0.003234022000000003,
+          "allocated_objects": 0,
+          "constant_cache_misses": 0
+        },
+        {
+          "operation": "proc_literal",
+          "calls": 200000,
+          "cpu_seconds": 0.005286523000000001,
+          "allocated_objects": 0,
+          "constant_cache_misses": 0
+        },
+        {
+          "operation": "proc_constant",
+          "calls": 200000,
+          "cpu_seconds": 0.00576951299999999,
+          "allocated_objects": 0,
+          "constant_cache_misses": 0
+        },
+        {
+          "operation": "ancestors",
+          "calls": 200000,
+          "cpu_seconds": 0.08934909799999999,
+          "allocated_objects": 200000,
+          "constant_cache_misses": 0
+        },
+        {
+          "operation": "shadow_array",
+          "calls": 200000,
+          "cpu_seconds": 0.09189296999999999,
+          "allocated_objects": 200000,
+          "constant_cache_misses": 0
+        },
+        {
+          "operation": "shadow",
+          "calls": 200000,
+          "cpu_seconds": 0.002334270999999999,
+          "allocated_objects": 0,
+          "constant_cache_misses": 0
+        }
+      ],
+      "checks": 30,
+      "replacement_observed": true,
+      "shadow_checks": 6,
+      "mutation_cache_invalidations": 4,
+      "repeat": 1
+    },
+    {
+      "ruby": "ruby 4.0.7 (2026-09-15 revision 229531a6cf) +PRISM [x86_64-linux-musl]",
+      "yjit": false,
+      "samples": [
+        {
+          "operation": "public",
+          "calls": 200000,
+          "cpu_seconds": 0.003290461999999994,
+          "allocated_objects": 0,
+          "constant_cache_misses": 0
+        },
+        {
+          "operation": "guarded_public_kw",
+          "calls": 200000,
+          "cpu_seconds": 0.005175762,
+          "allocated_objects": 0,
+          "constant_cache_misses": 0
+        },
+        {
+          "operation": "guarded_public",
+          "calls": 200000,
+          "cpu_seconds": 0.004317511999999996,
+          "allocated_objects": 0,
+          "constant_cache_misses": 0
+        },
+        {
+          "operation": "fcall_kw",
+          "calls": 200000,
+          "cpu_seconds": 0.003682482000000001,
+          "allocated_objects": 0,
+          "constant_cache_misses": 0
+        },
+        {
+          "operation": "fcall",
+          "calls": 200000,
+          "cpu_seconds": 0.0028777219999999992,
+          "allocated_objects": 0,
+          "constant_cache_misses": 0
+        },
+        {
+          "operation": "proc_literal",
+          "calls": 200000,
+          "cpu_seconds": 0.005140953000000004,
+          "allocated_objects": 0,
+          "constant_cache_misses": 0
+        },
+        {
+          "operation": "proc_constant",
+          "calls": 200000,
+          "cpu_seconds": 0.005659192999999993,
+          "allocated_objects": 0,
+          "constant_cache_misses": 0
+        },
+        {
+          "operation": "ancestors",
+          "calls": 200000,
+          "cpu_seconds": 0.08844771700000001,
+          "allocated_objects": 200000,
+          "constant_cache_misses": 0
+        },
+        {
+          "operation": "shadow_array",
+          "calls": 200000,
+          "cpu_seconds": 0.089413298,
+          "allocated_objects": 200000,
+          "constant_cache_misses": 0
+        },
+        {
+          "operation": "shadow",
+          "calls": 200000,
+          "cpu_seconds": 0.0021589710000000095,
+          "allocated_objects": 0,
+          "constant_cache_misses": 0
+        },
+        {
+          "operation": "public_kw",
+          "calls": 200000,
+          "cpu_seconds": 0.0037269529999999773,
+          "allocated_objects": 0,
+          "constant_cache_misses": 0
+        }
+      ],
+      "checks": 30,
+      "replacement_observed": true,
+      "shadow_checks": 6,
+      "mutation_cache_invalidations": 4,
+      "repeat": 2
+    },
+    {
+      "ruby": "ruby 4.0.7 (2026-09-15 revision 229531a6cf) +PRISM [x86_64-linux-musl]",
+      "yjit": false,
+      "samples": [
+        {
+          "operation": "guarded_public_kw",
+          "calls": 200000,
+          "cpu_seconds": 0.005167583000000003,
+          "allocated_objects": 0,
+          "constant_cache_misses": 0
+        },
+        {
+          "operation": "guarded_public",
+          "calls": 200000,
+          "cpu_seconds": 0.0044112820000000025,
+          "allocated_objects": 0,
+          "constant_cache_misses": 0
+        },
+        {
+          "operation": "fcall_kw",
+          "calls": 200000,
+          "cpu_seconds": 0.0038066620000000023,
+          "allocated_objects": 0,
+          "constant_cache_misses": 0
+        },
+        {
+          "operation": "fcall",
+          "calls": 200000,
+          "cpu_seconds": 0.0029310119999999967,
+          "allocated_objects": 0,
+          "constant_cache_misses": 0
+        },
+        {
+          "operation": "proc_literal",
+          "calls": 200000,
+          "cpu_seconds": 0.005102072999999999,
+          "allocated_objects": 0,
+          "constant_cache_misses": 0
+        },
+        {
+          "operation": "proc_constant",
+          "calls": 200000,
+          "cpu_seconds": 0.005724942999999996,
+          "allocated_objects": 0,
+          "constant_cache_misses": 0
+        },
+        {
+          "operation": "ancestors",
+          "calls": 200000,
+          "cpu_seconds": 0.090844989,
+          "allocated_objects": 200000,
+          "constant_cache_misses": 0
+        },
+        {
+          "operation": "shadow_array",
+          "calls": 200000,
+          "cpu_seconds": 0.090409459,
+          "allocated_objects": 200000,
+          "constant_cache_misses": 0
+        },
+        {
+          "operation": "shadow",
+          "calls": 200000,
+          "cpu_seconds": 0.002224221000000026,
+          "allocated_objects": 0,
+          "constant_cache_misses": 0
+        },
+        {
+          "operation": "public_kw",
+          "calls": 200000,
+          "cpu_seconds": 0.0037266420000000022,
+          "allocated_objects": 0,
+          "constant_cache_misses": 0
+        },
+        {
+          "operation": "public",
+          "calls": 200000,
+          "cpu_seconds": 0.0028933409999999937,
+          "allocated_objects": 0,
+          "constant_cache_misses": 0
+        }
+      ],
+      "checks": 30,
+      "replacement_observed": true,
+      "shadow_checks": 6,
+      "mutation_cache_invalidations": 4,
+      "repeat": 3
+    },
+    {
+      "ruby": "ruby 4.0.7 (2026-09-15 revision 229531a6cf) +PRISM [x86_64-linux-musl]",
+      "yjit": false,
+      "samples": [
+        {
+          "operation": "guarded_public",
+          "calls": 200000,
+          "cpu_seconds": 0.0045600020000000074,
+          "allocated_objects": 0,
+          "constant_cache_misses": 0
+        },
+        {
+          "operation": "fcall_kw",
+          "calls": 200000,
+          "cpu_seconds": 0.003738941999999995,
+          "allocated_objects": 0,
+          "constant_cache_misses": 0
+        },
+        {
+          "operation": "fcall",
+          "calls": 200000,
+          "cpu_seconds": 0.0032884519999999973,
+          "allocated_objects": 0,
+          "constant_cache_misses": 0
+        },
+        {
+          "operation": "proc_literal",
+          "calls": 200000,
+          "cpu_seconds": 0.006025992999999993,
+          "allocated_objects": 0,
+          "constant_cache_misses": 0
+        },
+        {
+          "operation": "proc_constant",
+          "calls": 200000,
+          "cpu_seconds": 0.005800763000000014,
+          "allocated_objects": 0,
+          "constant_cache_misses": 0
+        },
+        {
+          "operation": "ancestors",
+          "calls": 200000,
+          "cpu_seconds": 0.088549138,
+          "allocated_objects": 200000,
+          "constant_cache_misses": 0
+        },
+        {
+          "operation": "shadow_array",
+          "calls": 200000,
+          "cpu_seconds": 0.09004486900000003,
+          "allocated_objects": 200000,
+          "constant_cache_misses": 0
+        },
+        {
+          "operation": "shadow",
+          "calls": 200000,
+          "cpu_seconds": 0.0021645909999999935,
+          "allocated_objects": 0,
+          "constant_cache_misses": 0
+        },
+        {
+          "operation": "public_kw",
+          "calls": 200000,
+          "cpu_seconds": 0.0037095920000000393,
+          "allocated_objects": 0,
+          "constant_cache_misses": 0
+        },
+        {
+          "operation": "public",
+          "calls": 200000,
+          "cpu_seconds": 0.0029098009999999896,
+          "allocated_objects": 0,
+          "constant_cache_misses": 0
+        },
+        {
+          "operation": "guarded_public_kw",
+          "calls": 200000,
+          "cpu_seconds": 0.005245123000000018,
+          "allocated_objects": 0,
+          "constant_cache_misses": 0
+        }
+      ],
+      "checks": 30,
+      "replacement_observed": true,
+      "shadow_checks": 6,
+      "mutation_cache_invalidations": 4,
+      "repeat": 4
+    },
+    {
+      "ruby": "ruby 4.0.7 (2026-09-15 revision 229531a6cf) +PRISM [x86_64-linux-musl]",
+      "yjit": false,
+      "samples": [
+        {
+          "operation": "fcall_kw",
+          "calls": 200000,
+          "cpu_seconds": 0.0036987919999999924,
+          "allocated_objects": 0,
+          "constant_cache_misses": 0
+        },
+        {
+          "operation": "fcall",
+          "calls": 200000,
+          "cpu_seconds": 0.002802880999999993,
+          "allocated_objects": 0,
+          "constant_cache_misses": 0
+        },
+        {
+          "operation": "proc_literal",
+          "calls": 200000,
+          "cpu_seconds": 0.005103572000000001,
+          "allocated_objects": 0,
+          "constant_cache_misses": 0
+        },
+        {
+          "operation": "proc_constant",
+          "calls": 200000,
+          "cpu_seconds": 0.005544643000000002,
+          "allocated_objects": 0,
+          "constant_cache_misses": 0
+        },
+        {
+          "operation": "ancestors",
+          "calls": 200000,
+          "cpu_seconds": 0.090292198,
+          "allocated_objects": 200000,
+          "constant_cache_misses": 0
+        },
+        {
+          "operation": "shadow_array",
+          "calls": 200000,
+          "cpu_seconds": 0.09385181100000001,
+          "allocated_objects": 200000,
+          "constant_cache_misses": 0
+        },
+        {
+          "operation": "shadow",
+          "calls": 200000,
+          "cpu_seconds": 0.002273891000000028,
+          "allocated_objects": 0,
+          "constant_cache_misses": 0
+        },
+        {
+          "operation": "public_kw",
+          "calls": 200000,
+          "cpu_seconds": 0.0038169720000000296,
+          "allocated_objects": 0,
+          "constant_cache_misses": 0
+        },
+        {
+          "operation": "public",
+          "calls": 200000,
+          "cpu_seconds": 0.0029025619999999974,
+          "allocated_objects": 0,
+          "constant_cache_misses": 0
+        },
+        {
+          "operation": "guarded_public_kw",
+          "calls": 200000,
+          "cpu_seconds": 0.005110942999999979,
+          "allocated_objects": 0,
+          "constant_cache_misses": 0
+        },
+        {
+          "operation": "guarded_public",
+          "calls": 200000,
+          "cpu_seconds": 0.004317293,
+          "allocated_objects": 0,
+          "constant_cache_misses": 0
+        }
+      ],
+      "checks": 30,
+      "replacement_observed": true,
+      "shadow_checks": 6,
+      "mutation_cache_invalidations": 4,
+      "repeat": 5
+    },
+    {
+      "ruby": "ruby 4.0.7 (2026-09-15 revision 229531a6cf) +PRISM [x86_64-linux-musl]",
+      "yjit": false,
+      "samples": [
+        {
+          "operation": "fcall",
+          "calls": 200000,
+          "cpu_seconds": 0.0030051309999999942,
+          "allocated_objects": 0,
+          "constant_cache_misses": 0
+        },
+        {
+          "operation": "proc_literal",
+          "calls": 200000,
+          "cpu_seconds": 0.0057264529999999925,
+          "allocated_objects": 0,
+          "constant_cache_misses": 0
+        },
+        {
+          "operation": "proc_constant",
+          "calls": 200000,
+          "cpu_seconds": 0.005721102999999991,
+          "allocated_objects": 0,
+          "constant_cache_misses": 0
+        },
+        {
+          "operation": "ancestors",
+          "calls": 200000,
+          "cpu_seconds": 0.09282317999999999,
+          "allocated_objects": 200000,
+          "constant_cache_misses": 0
+        },
+        {
+          "operation": "shadow_array",
+          "calls": 200000,
+          "cpu_seconds": 0.091785109,
+          "allocated_objects": 200000,
+          "constant_cache_misses": 0
+        },
+        {
+          "operation": "shadow",
+          "calls": 200000,
+          "cpu_seconds": 0.0021849110000000116,
+          "allocated_objects": 0,
+          "constant_cache_misses": 0
+        },
+        {
+          "operation": "public_kw",
+          "calls": 200000,
+          "cpu_seconds": 0.003825672000000002,
+          "allocated_objects": 0,
+          "constant_cache_misses": 0
+        },
+        {
+          "operation": "public",
+          "calls": 200000,
+          "cpu_seconds": 0.0029119120000000165,
+          "allocated_objects": 0,
+          "constant_cache_misses": 0
+        },
+        {
+          "operation": "guarded_public_kw",
+          "calls": 200000,
+          "cpu_seconds": 0.0053010129999999656,
+          "allocated_objects": 0,
+          "constant_cache_misses": 0
+        },
+        {
+          "operation": "guarded_public",
+          "calls": 200000,
+          "cpu_seconds": 0.004283152000000012,
+          "allocated_objects": 0,
+          "constant_cache_misses": 0
+        },
+        {
+          "operation": "fcall_kw",
+          "calls": 200000,
+          "cpu_seconds": 0.0037676020000000365,
+          "allocated_objects": 0,
+          "constant_cache_misses": 0
+        }
+      ],
+      "checks": 30,
+      "replacement_observed": true,
+      "shadow_checks": 6,
+      "mutation_cache_invalidations": 4,
+      "repeat": 6
+    },
+    {
+      "ruby": "ruby 4.0.7 (2026-09-15 revision 229531a6cf) +PRISM [x86_64-linux-musl]",
+      "yjit": false,
+      "samples": [
+        {
+          "operation": "proc_literal",
+          "calls": 200000,
+          "cpu_seconds": 0.005274893000000003,
+          "allocated_objects": 0,
+          "constant_cache_misses": 0
+        },
+        {
+          "operation": "proc_constant",
+          "calls": 200000,
+          "cpu_seconds": 0.006455553000000003,
+          "allocated_objects": 0,
+          "constant_cache_misses": 0
+        },
+        {
+          "operation": "ancestors",
+          "calls": 200000,
+          "cpu_seconds": 0.091138299,
+          "allocated_objects": 200000,
+          "constant_cache_misses": 0
+        },
+        {
+          "operation": "shadow_array",
+          "calls": 200000,
+          "cpu_seconds": 0.0941215,
+          "allocated_objects": 200000,
+          "constant_cache_misses": 0
+        },
+        {
+          "operation": "shadow",
+          "calls": 200000,
+          "cpu_seconds": 0.0023267519999999875,
+          "allocated_objects": 0,
+          "constant_cache_misses": 0
+        },
+        {
+          "operation": "public_kw",
+          "calls": 200000,
+          "cpu_seconds": 0.003980562000000021,
+          "allocated_objects": 0,
+          "constant_cache_misses": 0
+        },
+        {
+          "operation": "public",
+          "calls": 200000,
+          "cpu_seconds": 0.002897550999999998,
+          "allocated_objects": 0,
+          "constant_cache_misses": 0
+        },
+        {
+          "operation": "guarded_public_kw",
+          "calls": 200000,
+          "cpu_seconds": 0.005284002999999982,
+          "allocated_objects": 0,
+          "constant_cache_misses": 0
+        },
+        {
+          "operation": "guarded_public",
+          "calls": 200000,
+          "cpu_seconds": 0.004338693000000005,
+          "allocated_objects": 0,
+          "constant_cache_misses": 0
+        },
+        {
+          "operation": "fcall_kw",
+          "calls": 200000,
+          "cpu_seconds": 0.0036887820000000016,
+          "allocated_objects": 0,
+          "constant_cache_misses": 0
+        },
+        {
+          "operation": "fcall",
+          "calls": 200000,
+          "cpu_seconds": 0.003058891000000008,
+          "allocated_objects": 0,
+          "constant_cache_misses": 0
+        }
+      ],
+      "checks": 30,
+      "replacement_observed": true,
+      "shadow_checks": 6,
+      "mutation_cache_invalidations": 4,
+      "repeat": 7
+    },
+    {
+      "ruby": "ruby 4.0.7 (2026-09-15 revision 229531a6cf) +PRISM [x86_64-linux-musl]",
+      "yjit": false,
+      "samples": [
+        {
+          "operation": "proc_constant",
+          "calls": 200000,
+          "cpu_seconds": 0.005808743000000005,
+          "allocated_objects": 0,
+          "constant_cache_misses": 0
+        },
+        {
+          "operation": "ancestors",
+          "calls": 200000,
+          "cpu_seconds": 0.088652418,
+          "allocated_objects": 200000,
+          "constant_cache_misses": 0
+        },
+        {
+          "operation": "shadow_array",
+          "calls": 200000,
+          "cpu_seconds": 0.09208527,
+          "allocated_objects": 200000,
+          "constant_cache_misses": 0
+        },
+        {
+          "operation": "shadow",
+          "calls": 200000,
+          "cpu_seconds": 0.00231003099999999,
+          "allocated_objects": 0,
+          "constant_cache_misses": 0
+        },
+        {
+          "operation": "public_kw",
+          "calls": 200000,
+          "cpu_seconds": 0.0037445619999999513,
+          "allocated_objects": 0,
+          "constant_cache_misses": 0
+        },
+        {
+          "operation": "public",
+          "calls": 200000,
+          "cpu_seconds": 0.002923962000000002,
+          "allocated_objects": 0,
+          "constant_cache_misses": 0
+        },
+        {
+          "operation": "guarded_public_kw",
+          "calls": 200000,
+          "cpu_seconds": 0.005162812999999988,
+          "allocated_objects": 0,
+          "constant_cache_misses": 0
+        },
+        {
+          "operation": "guarded_public",
+          "calls": 200000,
+          "cpu_seconds": 0.004331852999999997,
+          "allocated_objects": 0,
+          "constant_cache_misses": 0
+        },
+        {
+          "operation": "fcall_kw",
+          "calls": 200000,
+          "cpu_seconds": 0.003679382000000009,
+          "allocated_objects": 0,
+          "constant_cache_misses": 0
+        },
+        {
+          "operation": "fcall",
+          "calls": 200000,
+          "cpu_seconds": 0.0028138220000000214,
+          "allocated_objects": 0,
+          "constant_cache_misses": 0
+        },
+        {
+          "operation": "proc_literal",
+          "calls": 200000,
+          "cpu_seconds": 0.005125622999999968,
+          "allocated_objects": 0,
+          "constant_cache_misses": 0
+        }
+      ],
+      "checks": 30,
+      "replacement_observed": true,
+      "shadow_checks": 6,
+      "mutation_cache_invalidations": 4,
+      "repeat": 8
+    },
+    {
+      "ruby": "ruby 4.0.7 (2026-09-15 revision 229531a6cf) +PRISM [x86_64-linux-musl]",
+      "yjit": false,
+      "samples": [
+        {
+          "operation": "ancestors",
+          "calls": 200000,
+          "cpu_seconds": 0.090658449,
+          "allocated_objects": 200000,
+          "constant_cache_misses": 0
+        },
+        {
+          "operation": "shadow_array",
+          "calls": 200000,
+          "cpu_seconds": 0.09336023999999998,
+          "allocated_objects": 200000,
+          "constant_cache_misses": 0
+        },
+        {
+          "operation": "shadow",
+          "calls": 200000,
+          "cpu_seconds": 0.0021616609999999814,
+          "allocated_objects": 0,
+          "constant_cache_misses": 0
+        },
+        {
+          "operation": "public_kw",
+          "calls": 200000,
+          "cpu_seconds": 0.004295681999999967,
+          "allocated_objects": 0,
+          "constant_cache_misses": 0
+        },
+        {
+          "operation": "public",
+          "calls": 200000,
+          "cpu_seconds": 0.0028948720000000483,
+          "allocated_objects": 0,
+          "constant_cache_misses": 0
+        },
+        {
+          "operation": "guarded_public_kw",
+          "calls": 200000,
+          "cpu_seconds": 0.005504642000000004,
+          "allocated_objects": 0,
+          "constant_cache_misses": 0
+        },
+        {
+          "operation": "guarded_public",
+          "calls": 200000,
+          "cpu_seconds": 0.004361722000000012,
+          "allocated_objects": 0,
+          "constant_cache_misses": 0
+        },
+        {
+          "operation": "fcall_kw",
+          "calls": 200000,
+          "cpu_seconds": 0.0037816720000000137,
+          "allocated_objects": 0,
+          "constant_cache_misses": 0
+        },
+        {
+          "operation": "fcall",
+          "calls": 200000,
+          "cpu_seconds": 0.0028219319999999715,
+          "allocated_objects": 0,
+          "constant_cache_misses": 0
+        },
+        {
+          "operation": "proc_literal",
+          "calls": 200000,
+          "cpu_seconds": 0.005547093000000003,
+          "allocated_objects": 0,
+          "constant_cache_misses": 0
+        },
+        {
+          "operation": "proc_constant",
+          "calls": 200000,
+          "cpu_seconds": 0.006196833000000013,
+          "allocated_objects": 0,
+          "constant_cache_misses": 0
+        }
+      ],
+      "checks": 30,
+      "replacement_observed": true,
+      "shadow_checks": 6,
+      "mutation_cache_invalidations": 4,
+      "repeat": 9
+    },
+    {
+      "ruby": "ruby 4.0.7 (2026-09-15 revision 229531a6cf) +PRISM [x86_64-linux-musl]",
+      "yjit": false,
+      "samples": [
+        {
+          "operation": "shadow_array",
+          "calls": 200000,
+          "cpu_seconds": 0.093917031,
+          "allocated_objects": 200000,
+          "constant_cache_misses": 0
+        },
+        {
+          "operation": "shadow",
+          "calls": 200000,
+          "cpu_seconds": 0.002182611000000001,
+          "allocated_objects": 0,
+          "constant_cache_misses": 0
+        },
+        {
+          "operation": "public_kw",
+          "calls": 200000,
+          "cpu_seconds": 0.0037469920000000045,
+          "allocated_objects": 0,
+          "constant_cache_misses": 0
+        },
+        {
+          "operation": "public",
+          "calls": 200000,
+          "cpu_seconds": 0.0028869009999999973,
+          "allocated_objects": 0,
+          "constant_cache_misses": 0
+        },
+        {
+          "operation": "guarded_public_kw",
+          "calls": 200000,
+          "cpu_seconds": 0.0050680820000000015,
+          "allocated_objects": 0,
+          "constant_cache_misses": 0
+        },
+        {
+          "operation": "guarded_public",
+          "calls": 200000,
+          "cpu_seconds": 0.004317451999999999,
+          "allocated_objects": 0,
+          "constant_cache_misses": 0
+        },
+        {
+          "operation": "fcall_kw",
+          "calls": 200000,
+          "cpu_seconds": 0.00444386300000002,
+          "allocated_objects": 0,
+          "constant_cache_misses": 0
+        },
+        {
+          "operation": "fcall",
+          "calls": 200000,
+          "cpu_seconds": 0.002862401999999986,
+          "allocated_objects": 0,
+          "constant_cache_misses": 0
+        },
+        {
+          "operation": "proc_literal",
+          "calls": 200000,
+          "cpu_seconds": 0.005300603000000015,
+          "allocated_objects": 0,
+          "constant_cache_misses": 0
+        },
+        {
+          "operation": "proc_constant",
+          "calls": 200000,
+          "cpu_seconds": 0.0056024130000000005,
+          "allocated_objects": 0,
+          "constant_cache_misses": 0
+        },
+        {
+          "operation": "ancestors",
+          "calls": 200000,
+          "cpu_seconds": 0.090157289,
+          "allocated_objects": 200000,
+          "constant_cache_misses": 0
+        }
+      ],
+      "checks": 30,
+      "replacement_observed": true,
+      "shadow_checks": 6,
+      "mutation_cache_invalidations": 4,
+      "repeat": 10
+    },
+    {
+      "ruby": "ruby 4.0.7 (2026-09-15 revision 229531a6cf) +PRISM [x86_64-linux-musl]",
+      "yjit": false,
+      "samples": [
+        {
+          "operation": "shadow",
+          "calls": 200000,
+          "cpu_seconds": 0.0028124120000000002,
+          "allocated_objects": 0,
+          "constant_cache_misses": 0
+        },
+        {
+          "operation": "public_kw",
+          "calls": 200000,
+          "cpu_seconds": 0.0038175020000000004,
+          "allocated_objects": 0,
+          "constant_cache_misses": 0
+        },
+        {
+          "operation": "public",
+          "calls": 200000,
+          "cpu_seconds": 0.002986071000000007,
+          "allocated_objects": 0,
+          "constant_cache_misses": 0
+        },
+        {
+          "operation": "guarded_public_kw",
+          "calls": 200000,
+          "cpu_seconds": 0.005149702999999992,
+          "allocated_objects": 0,
+          "constant_cache_misses": 0
+        },
+        {
+          "operation": "guarded_public",
+          "calls": 200000,
+          "cpu_seconds": 0.004380611999999992,
+          "allocated_objects": 0,
+          "constant_cache_misses": 0
+        },
+        {
+          "operation": "fcall_kw",
+          "calls": 200000,
+          "cpu_seconds": 0.0037867119999999976,
+          "allocated_objects": 0,
+          "constant_cache_misses": 0
+        },
+        {
+          "operation": "fcall",
+          "calls": 200000,
+          "cpu_seconds": 0.0029552220000000073,
+          "allocated_objects": 0,
+          "constant_cache_misses": 0
+        },
+        {
+          "operation": "proc_literal",
+          "calls": 200000,
+          "cpu_seconds": 0.005335712999999992,
+          "allocated_objects": 0,
+          "constant_cache_misses": 0
+        },
+        {
+          "operation": "proc_constant",
+          "calls": 200000,
+          "cpu_seconds": 0.005639503000000004,
+          "allocated_objects": 0,
+          "constant_cache_misses": 0
+        },
+        {
+          "operation": "ancestors",
+          "calls": 200000,
+          "cpu_seconds": 0.08951199900000001,
+          "allocated_objects": 200000,
+          "constant_cache_misses": 0
+        },
+        {
+          "operation": "shadow_array",
+          "calls": 200000,
+          "cpu_seconds": 0.09483765099999997,
+          "allocated_objects": 200000,
+          "constant_cache_misses": 0
+        }
+      ],
+      "checks": 30,
+      "replacement_observed": true,
+      "shadow_checks": 6,
+      "mutation_cache_invalidations": 4,
+      "repeat": 11
+    }
+  ],
+  "medians": {
+    "public_kw": {
+      "cpu_ms_per_200000": 3.8169720000000296,
+      "cpu_ms_range": [
+        3.7095920000000393,
+        4.538432999999994
+      ],
+      "objects_per_call": 0.0,
+      "constant_cache_misses_range": [
+        0,
+        0
+      ]
+    },
+    "public": {
+      "cpu_ms_per_200000": 2.9098009999999896,
+      "cpu_ms_range": [
+        2.8869009999999973,
+        3.290461999999994
+      ],
+      "objects_per_call": 0.0,
+      "constant_cache_misses_range": [
+        0,
+        0
+      ]
+    },
+    "guarded_public_kw": {
+      "cpu_ms_per_200000": 5.175762000000001,
+      "cpu_ms_range": [
+        5.068082000000001,
+        5.643693000000005
+      ],
+      "objects_per_call": 0.0,
+      "constant_cache_misses_range": [
+        0,
+        0
+      ]
+    },
+    "guarded_public": {
+      "cpu_ms_per_200000": 4.331852999999997,
+      "cpu_ms_range": [
+        4.283152000000012,
+        4.560002000000008
+      ],
+      "objects_per_call": 0.0,
+      "constant_cache_misses_range": [
+        0,
+        0
+      ]
+    },
+    "fcall_kw": {
+      "cpu_ms_per_200000": 3.7423220000000064,
+      "cpu_ms_range": [
+        3.679382000000009,
+        4.44386300000002
+      ],
+      "objects_per_call": 0.0,
+      "constant_cache_misses_range": [
+        0,
+        0
+      ]
+    },
+    "fcall": {
+      "cpu_ms_per_200000": 2.931011999999997,
+      "cpu_ms_range": [
+        2.802880999999993,
+        3.2884519999999973
+      ],
+      "objects_per_call": 0.0,
+      "constant_cache_misses_range": [
+        0,
+        0
+      ]
+    },
+    "proc_literal": {
+      "cpu_ms_per_200000": 5.286523000000002,
+      "cpu_ms_range": [
+        5.102072999999999,
+        6.0259929999999935
+      ],
+      "objects_per_call": 0.0,
+      "constant_cache_misses_range": [
+        0,
+        0
+      ]
+    },
+    "proc_constant": {
+      "cpu_ms_per_200000": 5.724942999999996,
+      "cpu_ms_range": [
+        5.5446430000000015,
+        6.455553000000003
+      ],
+      "objects_per_call": 0.0,
+      "constant_cache_misses_range": [
+        0,
+        0
+      ]
+    },
+    "ancestors": {
+      "cpu_ms_per_200000": 90.157289,
+      "cpu_ms_range": [
+        88.44771700000001,
+        92.82318
+      ],
+      "objects_per_call": 1.0,
+      "constant_cache_misses_range": [
+        0,
+        0
+      ]
+    },
+    "shadow_array": {
+      "cpu_ms_per_200000": 92.08527,
+      "cpu_ms_range": [
+        89.413298,
+        94.83765099999997
+      ],
+      "objects_per_call": 1.0,
+      "constant_cache_misses_range": [
+        0,
+        0
+      ]
+    },
+    "shadow": {
+      "cpu_ms_per_200000": 2.224221000000026,
+      "cpu_ms_range": [
+        2.1589710000000095,
+        2.812412
+      ],
+      "objects_per_call": 0.0,
+      "constant_cache_misses_range": [
+        0,
+        0
+      ]
+    }
+  },
+  "source_sha256": {
+    "experiments/cruby_api_probe.c": "48787126eab2f228267de6722d3ba97ea52b2bd413dfe5ccd06229fd5f02973c",
+    "experiments/cruby_call_probe.c": "b1d3f5c11f054b4e61f6f382cc2752d570404deae5e28d8743d656f01e8440c5",
+    "experiments/cruby_boundaries.rb": "bc1f98153c07dfc31fb70f3291e2a8b754ca535ead7e633d1af7c84230ef065f",
+    "experiments/cruby_tag_probe.rb": "49822e697c58548e6a981a4a3a661a988cb081a32f87510fc5be5cd56d34c5c1",
+    "tools/cruby_internals.py": "aa53c7fa77d443312a13f63b906ffa69c23b0ae2b52c85494acc7c19fdab3481",
+    "runtime/class_methods.c": "3dac06ebaf47a38011e07dc1fc248148cf2014e5648ec104cae039cefcd285ea",
+    "compiler/class_methods.rb": "17d87a3b278782aae93d49b208d605f2034ae6d9560b3783bd7cd2bddc64141b"
+  },
+  "probe_binary_sha256": {
+    "api": "649ab82b93264b1fd732b39a863fa8dad7493b1ab808c33321c7bf6cc031b7b8",
+    "call": "3394ade81af9ee5e0e3aefb1e49bcc4ace9c8458cbab42e6fb088193727048cd"
+  }
+}

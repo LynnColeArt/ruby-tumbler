@@ -1,0 +1,101 @@
+{
+  "schema_version": 1,
+  "date": "2026-10-04",
+  "image": "sha256:aeeb70b16a379d119ac15c63aa097e41b3b2c63f1fe27d4235f5470ae53d569e",
+  "revision": "229531a6cfbf07e3caef30dbac24a2a3f3fed482",
+  "host": {
+    "kernel": "7.0.0-38-generic",
+    "architecture": "x86_64",
+    "cpu_pinned": false
+  },
+  "samples": [
+    {
+      "ruby": "ruby 4.0.7 (2026-09-15 revision 229531a6cf) +YJIT +PRISM [x86_64-linux-musl]",
+      "mode": "bridge",
+      "tags": 5000,
+      "checks": 5004,
+      "api_counts": {
+        "ancestors": 5000,
+        "method_basic": 10000,
+        "proc": 0,
+        "fcall_kw": 0,
+        "public_kw": 5000
+      },
+      "native_counters": {
+        "fused": 5000,
+        "fallback": 0,
+        "direct_calls": 5000,
+        "context_calls": 5000,
+        "lexical_calls": 0,
+        "root_entries": 0,
+        "active_frames": 0,
+        "peak_frames": 0
+      },
+      "diagnostic_only": true,
+      "binary_sha256": "b6f7b7a2e5904207b846072392270edb7598bab679eee887c9dc7b472208dfb6"
+    },
+    {
+      "ruby": "ruby 4.0.7 (2026-09-15 revision 229531a6cf) +YJIT +PRISM [x86_64-linux-musl]",
+      "mode": "lexical",
+      "tags": 5000,
+      "checks": 5004,
+      "api_counts": {
+        "ancestors": 5000,
+        "method_basic": 10000,
+        "proc": 5000,
+        "fcall_kw": 0,
+        "public_kw": 5000
+      },
+      "native_counters": {
+        "fused": 5000,
+        "fallback": 0,
+        "direct_calls": 5000,
+        "context_calls": 0,
+        "lexical_calls": 5000,
+        "root_entries": 0,
+        "active_frames": 0,
+        "peak_frames": 0
+      },
+      "diagnostic_only": true,
+      "binary_sha256": "4043ce87c07217c651c7ff87356b26f10a85b52512e9695f51b66d892102231d"
+    },
+    {
+      "ruby": "ruby 4.0.7 (2026-09-15 revision 229531a6cf) +YJIT +PRISM [x86_64-linux-musl]",
+      "mode": "rooted",
+      "tags": 5000,
+      "checks": 5004,
+      "api_counts": {
+        "ancestors": 5000,
+        "method_basic": 10000,
+        "proc": 5000,
+        "fcall_kw": 0,
+        "public_kw": 5000
+      },
+      "native_counters": {
+        "fused": 5000,
+        "fallback": 0,
+        "direct_calls": 5000,
+        "context_calls": 0,
+        "lexical_calls": 5000,
+        "root_entries": 5000,
+        "active_frames": 0,
+        "peak_frames": 0
+      },
+      "diagnostic_only": true,
+      "binary_sha256": "128a936bcad152b04da98455e3732d34db15b3e0076b5e816fc9b5259ccdee1b"
+    }
+  ],
+  "source_sha256": {
+    "experiments/cruby_api_probe.c": "48787126eab2f228267de6722d3ba97ea52b2bd413dfe5ccd06229fd5f02973c",
+    "experiments/cruby_call_probe.c": "b1d3f5c11f054b4e61f6f382cc2752d570404deae5e28d8743d656f01e8440c5",
+    "experiments/cruby_boundaries.rb": "bc1f98153c07dfc31fb70f3291e2a8b754ca535ead7e633d1af7c84230ef065f",
+    "experiments/cruby_tag_probe.rb": "49822e697c58548e6a981a4a3a661a988cb081a32f87510fc5be5cd56d34c5c1",
+    "tools/cruby_internals.py": "aa53c7fa77d443312a13f63b906ffa69c23b0ae2b52c85494acc7c19fdab3481",
+    "runtime/class_methods.c": "3dac06ebaf47a38011e07dc1fc248148cf2014e5648ec104cae039cefcd285ea",
+    "compiler/class_methods.rb": "17d87a3b278782aae93d49b208d605f2034ae6d9560b3783bd7cd2bddc64141b"
+  },
+  "probe_binary_sha256": {
+    "api": "649ab82b93264b1fd732b39a863fa8dad7493b1ab808c33321c7bf6cc031b7b8",
+    "call": "3394ade81af9ee5e0e3aefb1e49bcc4ace9c8458cbab42e6fb088193727048cd"
+  }
+}

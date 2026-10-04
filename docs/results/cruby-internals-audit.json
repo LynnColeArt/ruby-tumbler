@@ -1,0 +1,35 @@
+{
+  "date": "2026-10-04",
+  "image": "sha256:aeeb70b16a379d119ac15c63aa097e41b3b2c63f1fe27d4235f5470ae53d569e",
+  "revision": "229531a6cfbf07e3caef30dbac24a2a3f3fed482",
+  "runtime": {
+    "ruby": "ruby 4.0.7 (2026-09-15 revision 229531a6cf) +PRISM [x86_64-linux-musl]",
+    "llvm": "Alpine clang version 22.1.3",
+    "library_sha256": "99a0f56297c9b5f39b0fc75119e74842e49685a370aaa9acaa5399cb51d675f0",
+    "cflags": "-fstack-protector-strong -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=2  -O3 -fno-fast-math -ggdb3 -Wall -Wextra -Wdeprecated-declarations -Wdiv-by-zero -Wduplicated-cond -Wimplicit-function-declaration -Wimplicit-int -Wpointer-arith -Wwrite-strings -Wold-style-definition -Wimplicit-fallthrough=0 -Wmissing-noreturn -Wno-cast-function-type -Wno-constant-logical-operand -Wno-long-long -Wno-missing-field-initializers -Wno-overlength-strings -Wno-packed-bitfield-compat -Wno-parentheses-equality -Wno-self-assign -Wno-tautological-compare -Wno-unused-parameter -Wno-unused-value -Wsuggest-attribute=format -Wsuggest-attribute=noreturn -Wunused-variable -Wmisleading-indentation -Wundef  -fPIC"
+  },
+  "cpu_pinned": false,
+  "api_processes": 22,
+  "api_calls_per_operation_per_jit": 2200000,
+  "api_checks": 660,
+  "tag_checks": 15012,
+  "untimed_tags": 15000,
+  "existing_production_binaries_unchanged": true,
+  "new_http_performance_measurement": false,
+  "audit_source_sha256": "bc5927b3d0afe5e6a5c58b4f47632be9ff451f56a81e4d1375da25aac6dcab16",
+  "evidence_sha256": {
+    "cruby-internals-api-yjit.json": "c61099d73991ce23f1be98eae56591b3b52688b8ed55c673aa9b8bb5faa37473",
+    "cruby-internals-api-off.json": "5282a7edc3648b6ec1fa6408ae7d435a0c53d690c5c578a3b4f7a25cb81310a9",
+    "cruby-internals-tags.json": "bd675ca1556fc6b6ca245a029e893bda2cb6ef3edbc01a8728f34a322fae019a",
+    "cruby-internals-source.json": "13b17919f267f9c90d5558d5b019735eead26d39e11f6d3329fc6003f6d74812",
+    "cruby-internals-api-disassembly.txt": "6ec9156167c1f940e11c8dc40bb7d5066d05ac6529f7d69476a41e3254bb0dd5"
+  },
+  "findings": {
+    "warm_constant_cache_misses": 0,
+    "ancestry_arrays_per_real_fused_tag": 1,
+    "shadow_predicate_speedup_yjit": 40.742839753546484,
+    "shadow_predicate_speedup_off": 41.40113325069717,
+    "guarded_public_cpu_reduction_yjit_pct": 15.733566766785746,
+    "guarded_public_cpu_reduction_off_pct": 16.305019434819524
+  }
+}

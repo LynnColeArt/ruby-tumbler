@@ -14,6 +14,7 @@ Earlier [guarded call fusion](docs/call-fusion.md) shares virtual String facts a
 
 ## Start here
 
+- [CRuby internals study](docs/cruby-internals.md): inspect the pinned VM, identify a per-tag guard Array, and compare public ancestry predicates and dispatch APIs.
 - [Lexical lookup and native entry](docs/rails-entry.md): preserve live constant lookup, share GC ownership across native frames, verify actual marking callbacks, and compare complete production requests.
 - [Guarded Rails dispatch](docs/rails-dispatch.md): identify internal lexical-context allocations, replace eligible bridges, preserve visibility/missing-call behavior, and measure 24,000 production HTTP requests.
 - [Compiled Rails class path](docs/rails-class-path.md): native controller bodies, guarded tag allocation removal, production assets/Puma/CSRF, and matched CPU/allocation/memory/latency controls.

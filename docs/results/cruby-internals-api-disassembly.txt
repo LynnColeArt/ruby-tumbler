@@ -1,0 +1,724 @@
+
+/usr/local/lib/libruby.so.4.0:	file format elf64-x86-64
+
+Disassembly of section .text:
+
+00000000000bf530 <rb_mod_ancestors>:
+   bf530: 41 55                        	pushq	%r13
+   bf532: 41 54                        	pushq	%r12
+   bf534: 55                           	pushq	%rbp
+   bf535: bd 04 00 00 00               	movl	$0x4, %ebp
+   bf53a: 53                           	pushq	%rbx
+   bf53b: 48 83 ec 18                  	subq	$0x18, %rsp
+   bf53f: 64 48 8b 1c 25 28 00 00 00   	movq	%fs:0x28, %rbx
+   bf548: 48 89 5c 24 08               	movq	%rbx, 0x8(%rsp)
+   bf54d: 48 89 fb                     	movq	%rdi, %rbx
+   bf550: e8 1b 8b fa ff               	callq	0x68070 <rb_ary_new@plt>
+   bf555: 49 89 c4                     	movq	%rax, %r12
+   bf558: 48 8b 03                     	movq	(%rbx), %rax
+   bf55b: 25 1f 20 00 00               	andl	$0x201f, %eax           # imm = 0x201F
+   bf560: 48 3d 03 20 00 00            	cmpq	$0x2003, %rax           # imm = 0x2003
+   bf566: 0f 84 a4 01 00 00            	je	0xbf710 <rb_mod_ancestors+0x1e0>
+   bf56c: 48 39 eb                     	cmpq	%rbp, %rbx
+   bf56f: 0f 85 10 01 00 00            	jne	0xbf685 <rb_mod_ancestors+0x155>
+   bf575: e9 30 01 00 00               	jmp	0xbf6aa <rb_mod_ancestors+0x17a>
+   bf57a: 66 0f 1f 44 00 00            	nopw	(%rax,%rax)
+   bf580: 48 83 bb a0 00 00 00 00      	cmpq	$0x0, 0xa0(%rbx)
+   bf588: 0f 84 05 01 00 00            	je	0xbf693 <rb_mod_ancestors+0x163>
+   bf58e: e8 dd 0e ff ff               	callq	0xb0470 <rb_current_box>
+   bf593: 48 89 c2                     	movq	%rax, %rdx
+   bf596: 48 8b 03                     	movq	(%rbx), %rax
+   bf599: 48 85 d2                     	testq	%rdx, %rdx
+   bf59c: 74 16                        	je	0xbf5b4 <rb_mod_ancestors+0x84>
+   bf59e: 80 ba 80 00 00 00 00         	cmpb	$0x0, 0x80(%rdx)
+   bf5a5: 75 0d                        	jne	0xbf5b4 <rb_mod_ancestors+0x84>
+   bf5a7: 80 ba 81 00 00 00 00         	cmpb	$0x0, 0x81(%rdx)
+   bf5ae: 0f 84 37 01 00 00            	je	0xbf6eb <rb_mod_ancestors+0x1bb>
+   bf5b4: a9 00 00 01 00               	testl	$0x10000, %eax          # imm = 0x10000
+   bf5b9: 0f 84 d4 00 00 00            	je	0xbf693 <rb_mod_ancestors+0x163>
+   bf5bf: 48 8b bb a0 00 00 00         	movq	0xa0(%rbx), %rdi
+   bf5c6: 48 85 ff                     	testq	%rdi, %rdi
+   bf5c9: 0f 84 29 01 00 00            	je	0xbf6f8 <rb_mod_ancestors+0x1c8>
+   bf5cf: 48 8b 32                     	movq	(%rdx), %rsi
+   bf5d2: 48 89 e2                     	movq	%rsp, %rdx
+   bf5d5: e8 26 ab fa ff               	callq	0x6a100 <rb_st_lookup@plt>
+   bf5da: 85 c0                        	testl	%eax, %eax
+   bf5dc: 0f 84 06 01 00 00            	je	0xbf6e8 <rb_mod_ancestors+0x1b8>
+   bf5e2: 48 8b 14 24                  	movq	(%rsp), %rdx
+   bf5e6: 48 8b 03                     	movq	(%rbx), %rax
+   bf5e9: 48 85 d2                     	testq	%rdx, %rdx
+   bf5ec: 0f 84 f9 00 00 00            	je	0xbf6eb <rb_mod_ancestors+0x1bb>
+   bf5f2: 48 3b 5a 60                  	cmpq	0x60(%rdx), %rbx
+   bf5f6: 75 1b                        	jne	0xbf613 <rb_mod_ancestors+0xe3>
+   bf5f8: 83 e0 1f                     	andl	$0x1f, %eax
+   bf5fb: 48 83 f8 1c                  	cmpq	$0x1c, %rax
+   bf5ff: 0f 84 cb 00 00 00            	je	0xbf6d0 <rb_mod_ancestors+0x1a0>
+   bf605: 48 89 de                     	movq	%rbx, %rsi
+   bf608: 4c 89 e7                     	movq	%r12, %rdi
+   bf60b: e8 50 c3 fa ff               	callq	0x6b960 <rb_ary_push@plt>
+   bf610: 48 8b 03                     	movq	(%rbx), %rax
+   bf613: a9 00 00 01 00               	testl	$0x10000, %eax          # imm = 0x10000
+   bf618: 0f 84 7f 00 00 00            	je	0xbf69d <rb_mod_ancestors+0x16d>
+   bf61e: 48 83 bb a0 00 00 00 00      	cmpq	$0x0, 0xa0(%rbx)
+   bf626: 74 75                        	je	0xbf69d <rb_mod_ancestors+0x16d>
+   bf628: e8 43 0e ff ff               	callq	0xb0470 <rb_current_box>
+   bf62d: 48 85 c0                     	testq	%rax, %rax
+   bf630: 74 12                        	je	0xbf644 <rb_mod_ancestors+0x114>
+   bf632: 80 b8 80 00 00 00 00         	cmpb	$0x0, 0x80(%rax)
+   bf639: 75 09                        	jne	0xbf644 <rb_mod_ancestors+0x114>
+   bf63b: 80 b8 81 00 00 00 00         	cmpb	$0x0, 0x81(%rax)
+   bf642: 74 59                        	je	0xbf69d <rb_mod_ancestors+0x16d>
+   bf644: f6 43 02 01                  	testb	$0x1, 0x2(%rbx)
+   bf648: 74 53                        	je	0xbf69d <rb_mod_ancestors+0x16d>
+   bf64a: 48 8b bb a0 00 00 00         	movq	0xa0(%rbx), %rdi
+   bf651: 48 85 ff                     	testq	%rdi, %rdi
+   bf654: 74 47                        	je	0xbf69d <rb_mod_ancestors+0x16d>
+   bf656: 48 8b 30                     	movq	(%rax), %rsi
+   bf659: 48 89 e2                     	movq	%rsp, %rdx
+   bf65c: e8 9f aa fa ff               	callq	0x6a100 <rb_st_lookup@plt>
+   bf661: 85 c0                        	testl	%eax, %eax
+   bf663: 74 38                        	je	0xbf69d <rb_mod_ancestors+0x16d>
+   bf665: 48 8b 04 24                  	movq	(%rsp), %rax
+   bf669: 48 85 c0                     	testq	%rax, %rax
+   bf66c: 74 2f                        	je	0xbf69d <rb_mod_ancestors+0x16d>
+   bf66e: 48 8b 58 08                  	movq	0x8(%rax), %rbx
+   bf672: 48 39 eb                     	cmpq	%rbp, %rbx
+   bf675: 74 33                        	je	0xbf6aa <rb_mod_ancestors+0x17a>
+   bf677: 66 0f 1f 84 00 00 00 00 00   	nopw	(%rax,%rax)
+   bf680: 48 85 db                     	testq	%rbx, %rbx
+   bf683: 74 25                        	je	0xbf6aa <rb_mod_ancestors+0x17a>
+   bf685: 48 8b 03                     	movq	(%rbx), %rax
+   bf688: a9 00 00 01 00               	testl	$0x10000, %eax          # imm = 0x10000
+   bf68d: 0f 85 ed fe ff ff            	jne	0xbf580 <rb_mod_ancestors+0x50>
+   bf693: 48 3b 5b 78                  	cmpq	0x78(%rbx), %rbx
+   bf697: 0f 84 5b ff ff ff            	je	0xbf5f8 <rb_mod_ancestors+0xc8>
+   bf69d: 48 8d 43 18                  	leaq	0x18(%rbx), %rax
+   bf6a1: 48 8b 58 08                  	movq	0x8(%rax), %rbx
+   bf6a5: 48 39 eb                     	cmpq	%rbp, %rbx
+   bf6a8: 75 d6                        	jne	0xbf680 <rb_mod_ancestors+0x150>
+   bf6aa: 48 8b 44 24 08               	movq	0x8(%rsp), %rax
+   bf6af: 64 48 2b 04 25 28 00 00 00   	subq	%fs:0x28, %rax
+   bf6b8: 75 6f                        	jne	0xbf729 <rb_mod_ancestors+0x1f9>
+   bf6ba: 48 83 c4 18                  	addq	$0x18, %rsp
+   bf6be: 4c 89 e0                     	movq	%r12, %rax
+   bf6c1: 5b                           	popq	%rbx
+   bf6c2: 5d                           	popq	%rbp
+   bf6c3: 41 5c                        	popq	%r12
+   bf6c5: 41 5d                        	popq	%r13
+   bf6c7: c3                           	retq
+   bf6c8: 0f 1f 84 00 00 00 00 00      	nopl	(%rax,%rax)
+   bf6d0: 48 8b 73 08                  	movq	0x8(%rbx), %rsi
+   bf6d4: 4c 89 e7                     	movq	%r12, %rdi
+   bf6d7: e8 84 c2 fa ff               	callq	0x6b960 <rb_ary_push@plt>
+   bf6dc: 48 8b 03                     	movq	(%rbx), %rax
+   bf6df: e9 2f ff ff ff               	jmp	0xbf613 <rb_mod_ancestors+0xe3>
+   bf6e4: 0f 1f 40 00                  	nopl	(%rax)
+   bf6e8: 48 8b 03                     	movq	(%rbx), %rax
+   bf6eb: 48 8d 53 18                  	leaq	0x18(%rbx), %rdx
+   bf6ef: e9 fe fe ff ff               	jmp	0xbf5f2 <rb_mod_ancestors+0xc2>
+   bf6f4: 0f 1f 40 00                  	nopl	(%rax)
+   bf6f8: 48 3b 5b 78                  	cmpq	0x78(%rbx), %rbx
+   bf6fc: 0f 84 f6 fe ff ff            	je	0xbf5f8 <rb_mod_ancestors+0xc8>
+   bf702: e9 17 ff ff ff               	jmp	0xbf61e <rb_mod_ancestors+0xee>
+   bf707: 66 0f 1f 84 00 00 00 00 00   	nopw	(%rax,%rax)
+   bf710: f6 c3 07                     	testb	$0x7, %bl
+   bf713: 0f 85 53 fe ff ff            	jne	0xbf56c <rb_mod_ancestors+0x3c>
+   bf719: 48 89 df                     	movq	%rbx, %rdi
+   bf71c: e8 3f 8f 0a 00               	callq	0x168660 <rb_refinement_module_get_refined_class>
+   bf721: 48 89 c5                     	movq	%rax, %rbp
+   bf724: e9 43 fe ff ff               	jmp	0xbf56c <rb_mod_ancestors+0x3c>
+   bf729: e8 02 86 fa ff               	callq	0x67d30 <__stack_chk_fail@plt>
+   bf72e: 66 90                        	nop
+
+00000000003a2d10 <rb_funcallv_kw>:
+  3a2d10: 41 56                        	pushq	%r14
+  3a2d12: 49 89 ce                     	movq	%rcx, %r14
+  3a2d15: 41 55                        	pushq	%r13
+  3a2d17: 41 89 d5                     	movl	%edx, %r13d
+  3a2d1a: 41 54                        	pushq	%r12
+  3a2d1c: 49 89 f4                     	movq	%rsi, %r12
+  3a2d1f: 55                           	pushq	%rbp
+  3a2d20: 48 89 fd                     	movq	%rdi, %rbp
+  3a2d23: 53                           	pushq	%rbx
+  3a2d24: 48 83 ec 10                  	subq	$0x10, %rsp
+  3a2d28: 41 83 f8 01                  	cmpl	$0x1, %r8d
+  3a2d2c: 19 db                        	sbbl	%ebx, %ebx
+  3a2d2e: 48 8d 3d 0b be 4d 00         	leaq	0x4dbe0b(%rip), %rdi    # 0x87eb40 <_GLOBAL_OFFSET_TABLE_+0x45d8>
+  3a2d35: e8 b6 7e cc ff               	callq	0x6abf0 <__tls_get_addr@plt>
+  3a2d3a: 48 83 ec 08                  	subq	$0x8, %rsp
+  3a2d3e: 83 e3 fd                     	andl	$-0x3, %ebx
+  3a2d41: 4d 89 f0                     	movq	%r14, %r8
+  3a2d44: 44 8d 4b 04                  	leal	0x4(%rbx), %r9d
+  3a2d48: 44 89 e9                     	movl	%r13d, %ecx
+  3a2d4b: 4c 89 e2                     	movq	%r12, %rdx
+  3a2d4e: 48 89 ee                     	movq	%rbp, %rsi
+  3a2d51: 48 8b 80 40 00 00 00         	movq	0x40(%rax), %rax
+  3a2d58: 48 89 44 24 10               	movq	%rax, 0x10(%rsp)
+  3a2d5d: 48 8b 7c 24 10               	movq	0x10(%rsp), %rdi
+  3a2d62: 48 8b 47 10                  	movq	0x10(%rdi), %rax
+  3a2d66: ff 70 18                     	pushq	0x18(%rax)
+  3a2d69: e8 42 f3 ff ff               	callq	0x3a20b0 <rb_call0>
+  3a2d6e: 48 83 c4 20                  	addq	$0x20, %rsp
+  3a2d72: 5b                           	popq	%rbx
+  3a2d73: 5d                           	popq	%rbp
+  3a2d74: 41 5c                        	popq	%r12
+  3a2d76: 41 5d                        	popq	%r13
+  3a2d78: 41 5e                        	popq	%r14
+  3a2d7a: c3                           	retq
+  3a2d7b: 0f 1f 44 00 00               	nopl	(%rax,%rax)
+
+00000000003a2d80 <rb_funcallv_public_kw>:
+  3a2d80: 41 56                        	pushq	%r14
+  3a2d82: 49 89 ce                     	movq	%rcx, %r14
+  3a2d85: 41 55                        	pushq	%r13
+  3a2d87: 41 89 d5                     	movl	%edx, %r13d
+  3a2d8a: 41 54                        	pushq	%r12
+  3a2d8c: 49 89 f4                     	movq	%rsi, %r12
+  3a2d8f: 55                           	pushq	%rbp
+  3a2d90: 48 89 fd                     	movq	%rdi, %rbp
+  3a2d93: 53                           	pushq	%rbx
+  3a2d94: 48 83 ec 10                  	subq	$0x10, %rsp
+  3a2d98: 41 f7 d8                     	negl	%r8d
+  3a2d9b: 19 db                        	sbbl	%ebx, %ebx
+  3a2d9d: 48 8d 3d 9c bd 4d 00         	leaq	0x4dbd9c(%rip), %rdi    # 0x87eb40 <_GLOBAL_OFFSET_TABLE_+0x45d8>
+  3a2da4: e8 47 7e cc ff               	callq	0x6abf0 <__tls_get_addr@plt>
+  3a2da9: 48 83 ec 08                  	subq	$0x8, %rsp
+  3a2dad: 83 e3 03                     	andl	$0x3, %ebx
+  3a2db0: 4d 89 f0                     	movq	%r14, %r8
+  3a2db3: 41 89 d9                     	movl	%ebx, %r9d
+  3a2db6: 44 89 e9                     	movl	%r13d, %ecx
+  3a2db9: 4c 89 e2                     	movq	%r12, %rdx
+  3a2dbc: 48 89 ee                     	movq	%rbp, %rsi
+  3a2dbf: 48 8b 80 40 00 00 00         	movq	0x40(%rax), %rax
+  3a2dc6: 48 89 44 24 10               	movq	%rax, 0x10(%rsp)
+  3a2dcb: 48 8b 7c 24 10               	movq	0x10(%rsp), %rdi
+  3a2dd0: 48 8b 47 10                  	movq	0x10(%rdi), %rax
+  3a2dd4: ff 70 18                     	pushq	0x18(%rax)
+  3a2dd7: e8 d4 f2 ff ff               	callq	0x3a20b0 <rb_call0>
+  3a2ddc: 48 83 c4 20                  	addq	$0x20, %rsp
+  3a2de0: 5b                           	popq	%rbx
+  3a2de1: 5d                           	popq	%rbp
+  3a2de2: 41 5c                        	popq	%r12
+  3a2de4: 41 5d                        	popq	%r13
+  3a2de6: 41 5e                        	popq	%r14
+  3a2de8: c3                           	retq
+  3a2de9: 0f 1f 80 00 00 00 00         	nopl	(%rax)
+
+00000000003a5230 <rb_funcallv_public>:
+  3a5230: 41 57                        	pushq	%r15
+  3a5232: 41 56                        	pushq	%r14
+  3a5234: 41 55                        	pushq	%r13
+  3a5236: 4c 63 ea                     	movslq	%edx, %r13
+  3a5239: 41 54                        	pushq	%r12
+  3a523b: 49 89 fc                     	movq	%rdi, %r12
+  3a523e: 4d 89 ee                     	movq	%r13, %r14
+  3a5241: 55                           	pushq	%rbp
+  3a5242: 48 89 f5                     	movq	%rsi, %rbp
+  3a5245: 53                           	pushq	%rbx
+  3a5246: 4c 89 eb                     	movq	%r13, %rbx
+  3a5249: 48 81 ec 08 01 00 00         	subq	$0x108, %rsp            # imm = 0x108
+  3a5250: 48 89 4c 24 08               	movq	%rcx, 0x8(%rsp)
+  3a5255: 64 48 8b 04 25 28 00 00 00   	movq	%fs:0x28, %rax
+  3a525e: 48 89 84 24 f8 00 00 00      	movq	%rax, 0xf8(%rsp)
+  3a5266: 31 c0                        	xorl	%eax, %eax
+  3a5268: 48 8d 3d d1 98 4d 00         	leaq	0x4d98d1(%rip), %rdi    # 0x87eb40 <_GLOBAL_OFFSET_TABLE_+0x45d8>
+  3a526f: e8 7c 59 cc ff               	callq	0x6abf0 <__tls_get_addr@plt>
+  3a5274: 66 48 0f 6e c5               	movq	%rbp, %xmm0
+  3a5279: 4c 89 6c 24 70               	movq	%r13, 0x70(%rsp)
+  3a527e: 48 c7 44 24 50 1a a0 01 00   	movq	$0x1a01a, 0x50(%rsp)    # imm = 0x1A01A
+  3a5287: 48 c7 44 24 58 00 00 00 00   	movq	$0x0, 0x58(%rsp)
+  3a5290: 0f 29 44 24 60               	movaps	%xmm0, 0x60(%rsp)
+  3a5295: 48 8b 80 40 00 00 00         	movq	0x40(%rax), %rax
+  3a529c: 48 89 44 24 38               	movq	%rax, 0x38(%rsp)
+  3a52a1: 4c 8b 7c 24 38               	movq	0x38(%rsp), %r15
+  3a52a6: e8 c5 b1 d0 ff               	callq	0xb0470 <rb_current_box>
+  3a52ab: 4d 85 e4                     	testq	%r12, %r12
+  3a52ae: 0f 85 cc 01 00 00            	jne	0x3a5480 <rb_funcallv_public+0x250>
+  3a52b4: 48 8b 15 fd a7 4d 00         	movq	0x4da7fd(%rip), %rdx    # 0x87fab8 <_GLOBAL_OFFSET_TABLE_+0x5550>
+  3a52bb: 48 8b 32                     	movq	(%rdx), %rsi
+  3a52be: 48 89 f1                     	movq	%rsi, %rcx
+  3a52c1: 48 85 c0                     	testq	%rax, %rax
+  3a52c4: 74 0d                        	je	0x3a52d3 <rb_funcallv_public+0xa3>
+  3a52c6: 80 b8 81 00 00 00 00         	cmpb	$0x0, 0x81(%rax)
+  3a52cd: 0f 85 ed 01 00 00            	jne	0x3a54c0 <rb_funcallv_public+0x290>
+  3a52d3: 48 b8 11 40 00 01 04 10 40 00	movabsq	$0x40100401004011, %rax # imm = 0x40100401004011
+  3a52dd: 48 c1 e9 03                  	shrq	$0x3, %rcx
+  3a52e1: 48 31 e9                     	xorq	%rbp, %rcx
+  3a52e4: 48 f7 e1                     	mulq	%rcx
+  3a52e7: 48 89 c8                     	movq	%rcx, %rax
+  3a52ea: 48 29 d0                     	subq	%rdx, %rax
+  3a52ed: 48 d1 e8                     	shrq	%rax
+  3a52f0: 48 01 c2                     	addq	%rax, %rdx
+  3a52f3: 48 c1 ea 09                  	shrq	$0x9, %rdx
+  3a52f7: 48 89 d0                     	movq	%rdx, %rax
+  3a52fa: 48 c1 e0 0a                  	shlq	$0xa, %rax
+  3a52fe: 48 29 d0                     	subq	%rdx, %rax
+  3a5301: 48 29 c1                     	subq	%rax, %rcx
+  3a5304: 49 8b 47 30                  	movq	0x30(%r15), %rax
+  3a5308: 89 ca                        	movl	%ecx, %edx
+  3a530a: 48 85 c0                     	testq	%rax, %rax
+  3a530d: 0f 84 79 b7 cc ff            	je	0x70a8c <rb_funcallv_public.cold>
+  3a5313: 48 8b 78 20                  	movq	0x20(%rax), %rdi
+  3a5317: 89 c9                        	movl	%ecx, %ecx
+  3a5319: 48 8b 8c cf 40 05 00 00      	movq	0x540(%rdi,%rcx,8), %rcx
+  3a5321: 48 85 c9                     	testq	%rcx, %rcx
+  3a5324: 0f 84 c6 01 00 00            	je	0x3a54f0 <rb_funcallv_public+0x2c0>
+  3a532a: 48 3b 71 08                  	cmpq	0x8(%rcx), %rsi
+  3a532e: 0f 85 bc 01 00 00            	jne	0x3a54f0 <rb_funcallv_public+0x2c0>
+  3a5334: 4c 8b 41 10                  	movq	0x10(%rcx), %r8
+  3a5338: 41 f6 40 02 20               	testb	$0x20, 0x2(%r8)
+  3a533d: 0f 85 ad 01 00 00            	jne	0x3a54f0 <rb_funcallv_public+0x2c0>
+  3a5343: 49 3b 68 18                  	cmpq	0x18(%r8), %rbp
+  3a5347: 0f 85 a3 01 00 00            	jne	0x3a54f0 <rb_funcallv_public+0x2c0>
+  3a534d: 49 8b 47 10                  	movq	0x10(%r15), %rax
+  3a5351: 4c 8b 48 18                  	movq	0x18(%rax), %r9
+  3a5355: 49 8b 50 10                  	movq	0x10(%r8), %rdx
+  3a5359: 48 85 d2                     	testq	%rdx, %rdx
+  3a535c: 0f 84 b0 01 00 00            	je	0x3a5512 <rb_funcallv_public+0x2e2>
+  3a5362: 0f b6 02                     	movzbl	(%rdx), %eax
+  3a5365: 83 e0 0f                     	andl	$0xf, %eax
+  3a5368: 3c 07                        	cmpb	$0x7, %al
+  3a536a: 0f 84 a2 01 00 00            	je	0x3a5512 <rb_funcallv_public+0x2e2>
+  3a5370: 3c 0b                        	cmpb	$0xb, %al
+  3a5372: 0f 84 e8 01 00 00            	je	0x3a5560 <rb_funcallv_public+0x330>
+  3a5378: 49 8b 00                     	movq	(%r8), %rax
+  3a537b: 48 c1 e8 10                  	shrq	$0x10, %rax
+  3a537f: 83 e0 03                     	andl	$0x3, %eax
+  3a5382: 48 83 f8 01                  	cmpq	$0x1, %rax
+  3a5386: 0f 85 64 02 00 00            	jne	0x3a55f0 <rb_funcallv_public+0x3c0>
+  3a538c: 48 8d 84 24 80 00 00 00      	leaq	0x80(%rsp), %rax
+  3a5394: 66 48 0f 6e c0               	movq	%rax, %xmm0
+  3a5399: 48 8b 41 10                  	movq	0x10(%rcx), %rax
+  3a539d: 48 8b 40 10                  	movq	0x10(%rax), %rax
+  3a53a1: f6 00 0f                     	testb	$0xf, (%rax)
+  3a53a4: 75 0c                        	jne	0x3a53b2 <rb_funcallv_public+0x182>
+  3a53a6: 81 fb 80 00 00 00            	cmpl	$0x80, %ebx
+  3a53ac: 0f 8f 06 03 00 00            	jg	0x3a56b8 <rb_funcallv_public+0x488>
+  3a53b2: 31 c0                        	xorl	%eax, %eax
+  3a53b4: 48 89 84 24 98 00 00 00      	movq	%rax, 0x98(%rsp)
+  3a53bc: 48 8d 44 24 40               	leaq	0x40(%rsp), %rax
+  3a53c1: 48 8b 54 24 08               	movq	0x8(%rsp), %rdx
+  3a53c6: 48 8d b4 24 b0 00 00 00      	leaq	0xb0(%rsp), %rsi
+  3a53ce: 48 89 84 24 b0 00 00 00      	movq	%rax, 0xb0(%rsp)
+  3a53d6: 49 8b 87 88 00 00 00         	movq	0x88(%r15), %rax
+  3a53dd: 4c 89 ff                     	movq	%r15, %rdi
+  3a53e0: 48 c7 84 24 d4 00 00 00 00 00 00 00  	movq	$0x0, 0xd4(%rsp)
+  3a53ec: c7 84 24 dc 00 00 00 00 00 00 00     	movl	$0x0, 0xdc(%rsp)
+  3a53f7: 48 89 8c 24 b8 00 00 00      	movq	%rcx, 0xb8(%rsp)
+  3a53ff: 49 c7 87 88 00 00 00 00 00 00 00     	movq	$0x0, 0x88(%r15)
+  3a540a: 48 c7 84 24 80 00 00 00 1a a0 01 00  	movq	$0x1a01a, 0x80(%rsp) # imm = 0x1A01A
+  3a5416: 48 c7 84 24 88 00 00 00 00 00 00 00  	movq	$0x0, 0x88(%rsp)
+  3a5422: 48 89 ac 24 90 00 00 00      	movq	%rbp, 0x90(%rsp)
+  3a542a: 4c 89 b4 24 a0 00 00 00      	movq	%r14, 0xa0(%rsp)
+  3a5432: 48 89 84 24 c0 00 00 00      	movq	%rax, 0xc0(%rsp)
+  3a543a: 4c 89 a4 24 c8 00 00 00      	movq	%r12, 0xc8(%rsp)
+  3a5442: 89 9c 24 d0 00 00 00         	movl	%ebx, 0xd0(%rsp)
+  3a5449: 0f 29 44 24 40               	movaps	%xmm0, 0x40(%rsp)
+  3a544e: e8 3d ab ff ff               	callq	0x39ff90 <vm_call0_body>
+  3a5453: 48 8b 94 24 f8 00 00 00      	movq	0xf8(%rsp), %rdx
+  3a545b: 64 48 2b 14 25 28 00 00 00   	subq	%fs:0x28, %rdx
+  3a5464: 0f 85 b5 02 00 00            	jne	0x3a571f <rb_funcallv_public+0x4ef>
+  3a546a: 48 81 c4 08 01 00 00         	addq	$0x108, %rsp            # imm = 0x108
+  3a5471: 5b                           	popq	%rbx
+  3a5472: 5d                           	popq	%rbp
+  3a5473: 41 5c                        	popq	%r12
+  3a5475: 41 5d                        	popq	%r13
+  3a5477: 41 5e                        	popq	%r14
+  3a5479: 41 5f                        	popq	%r15
+  3a547b: c3                           	retq
+  3a547c: 0f 1f 40 00                  	nopl	(%rax)
+  3a5480: 41 f6 c4 07                  	testb	$0x7, %r12b
+  3a5484: 74 4a                        	je	0x3a54d0 <rb_funcallv_public+0x2a0>
+  3a5486: 49 83 fc 04                  	cmpq	$0x4, %r12
+  3a548a: 0f 84 c0 00 00 00            	je	0x3a5550 <rb_funcallv_public+0x320>
+  3a5490: 49 83 fc 14                  	cmpq	$0x14, %r12
+  3a5494: 0f 84 46 01 00 00            	je	0x3a55e0 <rb_funcallv_public+0x3b0>
+  3a549a: 41 f6 c4 01                  	testb	$0x1, %r12b
+  3a549e: 0f 85 9c 00 00 00            	jne	0x3a5540 <rb_funcallv_public+0x310>
+  3a54a4: 41 80 fc 0c                  	cmpb	$0xc, %r12b
+  3a54a8: 0f 84 ca 01 00 00            	je	0x3a5678 <rb_funcallv_public+0x448>
+  3a54ae: 48 8b 15 73 99 4d 00         	movq	0x4d9973(%rip), %rdx    # 0x87ee28 <_GLOBAL_OFFSET_TABLE_+0x48c0>
+  3a54b5: 48 8b 32                     	movq	(%rdx), %rsi
+  3a54b8: e9 01 fe ff ff               	jmp	0x3a52be <rb_funcallv_public+0x8e>
+  3a54bd: 0f 1f 00                     	nopl	(%rax)
+  3a54c0: 48 33 08                     	xorq	(%rax), %rcx
+  3a54c3: e9 0b fe ff ff               	jmp	0x3a52d3 <rb_funcallv_public+0xa3>
+  3a54c8: 0f 1f 84 00 00 00 00 00      	nopl	(%rax,%rax)
+  3a54d0: 49 8b 74 24 08               	movq	0x8(%r12), %rsi
+  3a54d5: 48 85 f6                     	testq	%rsi, %rsi
+  3a54d8: 0f 85 e0 fd ff ff            	jne	0x3a52be <rb_funcallv_public+0x8e>
+  3a54de: 48 89 ee                     	movq	%rbp, %rsi
+  3a54e1: 4c 89 e7                     	movq	%r12, %rdi
+  3a54e4: e8 97 2d fe ff               	callq	0x388280 <uncallable_object>
+  3a54e9: 0f 1f 80 00 00 00 00         	nopl	(%rax)
+  3a54f0: 48 8d 4c 24 50               	leaq	0x50(%rsp), %rcx
+  3a54f5: e8 46 1a fe ff               	callq	0x386f40 <gccct_method_search_slowpath>
+  3a54fa: 48 89 c1                     	movq	%rax, %rcx
+  3a54fd: 49 8b 47 10                  	movq	0x10(%r15), %rax
+  3a5501: 4c 8b 41 10                  	movq	0x10(%rcx), %r8
+  3a5505: 4c 8b 48 18                  	movq	0x18(%rax), %r9
+  3a5509: 4d 85 c0                     	testq	%r8, %r8
+  3a550c: 0f 85 43 fe ff ff            	jne	0x3a5355 <rb_funcallv_public+0x125>
+  3a5512: 48 83 ec 08                  	subq	$0x8, %rsp
+  3a5516: 89 d9                        	movl	%ebx, %ecx
+  3a5518: 48 89 ea                     	movq	%rbp, %rdx
+  3a551b: 4c 89 e6                     	movq	%r12, %rsi
+  3a551e: 41 51                        	pushq	%r9
+  3a5520: 4c 8b 44 24 18               	movq	0x18(%rsp), %r8
+  3a5525: 45 31 c9                     	xorl	%r9d, %r9d
+  3a5528: 4c 89 ff                     	movq	%r15, %rdi
+  3a552b: e8 80 cb ff ff               	callq	0x3a20b0 <rb_call0>
+  3a5530: 5a                           	popq	%rdx
+  3a5531: 59                           	popq	%rcx
+  3a5532: e9 1c ff ff ff               	jmp	0x3a5453 <rb_funcallv_public+0x223>
+  3a5537: 66 0f 1f 84 00 00 00 00 00   	nopw	(%rax,%rax)
+  3a5540: 48 8b 15 b1 a8 4d 00         	movq	0x4da8b1(%rip), %rdx    # 0x87fdf8 <_GLOBAL_OFFSET_TABLE_+0x5890>
+  3a5547: 48 8b 32                     	movq	(%rdx), %rsi
+  3a554a: e9 6f fd ff ff               	jmp	0x3a52be <rb_funcallv_public+0x8e>
+  3a554f: 90                           	nop
+  3a5550: 48 8b 15 c9 9a 4d 00         	movq	0x4d9ac9(%rip), %rdx    # 0x87f020 <_GLOBAL_OFFSET_TABLE_+0x4ab8>
+  3a5557: 48 8b 32                     	movq	(%rdx), %rsi
+  3a555a: e9 5f fd ff ff               	jmp	0x3a52be <rb_funcallv_public+0x8e>
+  3a555f: 90                           	nop
+  3a5560: 49 8b 40 08                  	movq	0x8(%r8), %rax
+  3a5564: bf 04 00 00 00               	movl	$0x4, %edi
+  3a5569: 4c 89 c6                     	movq	%r8, %rsi
+  3a556c: 4c 89 4c 24 20               	movq	%r9, 0x20(%rsp)
+  3a5571: 48 8d 94 24 b0 00 00 00      	leaq	0xb0(%rsp), %rdx
+  3a5579: 48 89 4c 24 28               	movq	%rcx, 0x28(%rsp)
+  3a557e: 48 89 84 24 b0 00 00 00      	movq	%rax, 0xb0(%rsp)
+  3a5586: 4c 89 44 24 10               	movq	%r8, 0x10(%rsp)
+  3a558b: e8 e0 02 fd ff               	callq	0x375870 <resolve_refined_method>
+  3a5590: 4c 8b 4c 24 20               	movq	0x20(%rsp), %r9
+  3a5595: 48 85 c0                     	testq	%rax, %rax
+  3a5598: 48 89 c7                     	movq	%rax, %rdi
+  3a559b: 0f 84 71 ff ff ff            	je	0x3a5512 <rb_funcallv_public+0x2e2>
+  3a55a1: 48 83 78 08 00               	cmpq	$0x0, 0x8(%rax)
+  3a55a6: 4c 8b 44 24 10               	movq	0x10(%rsp), %r8
+  3a55ab: 48 8b 4c 24 28               	movq	0x28(%rsp), %rcx
+  3a55b0: 0f 84 da 00 00 00            	je	0x3a5690 <rb_funcallv_public+0x460>
+  3a55b6: 48 8b 57 10                  	movq	0x10(%rdi), %rdx
+  3a55ba: 48 85 d2                     	testq	%rdx, %rdx
+  3a55bd: 0f 84 4f ff ff ff            	je	0x3a5512 <rb_funcallv_public+0x2e2>
+  3a55c3: 0f b6 02                     	movzbl	(%rdx), %eax
+  3a55c6: 83 e0 0f                     	andl	$0xf, %eax
+  3a55c9: 3c 07                        	cmpb	$0x7, %al
+  3a55cb: 0f 84 41 ff ff ff            	je	0x3a5512 <rb_funcallv_public+0x2e2>
+  3a55d1: 49 89 f8                     	movq	%rdi, %r8
+  3a55d4: e9 9f fd ff ff               	jmp	0x3a5378 <rb_funcallv_public+0x148>
+  3a55d9: 0f 1f 80 00 00 00 00         	nopl	(%rax)
+  3a55e0: 48 8b 15 f9 a1 4d 00         	movq	0x4da1f9(%rip), %rdx    # 0x87f7e0 <_GLOBAL_OFFSET_TABLE_+0x5278>
+  3a55e7: 48 8b 32                     	movq	(%rdx), %rsi
+  3a55ea: e9 cf fc ff ff               	jmp	0x3a52be <rb_funcallv_public+0x8e>
+  3a55ef: 90                           	nop
+  3a55f0: 48 81 7a 20 61 0b 00 00      	cmpq	$0xb61, 0x20(%rdx)      # imm = 0xB61
+  3a55f8: 0f 84 8e fd ff ff            	je	0x3a538c <rb_funcallv_public+0x15c>
+  3a55fe: 48 83 f8 02                  	cmpq	$0x2, %rax
+  3a5602: 0f 84 0a ff ff ff            	je	0x3a5512 <rb_funcallv_public+0x2e2>
+  3a5608: 48 83 f8 03                  	cmpq	$0x3, %rax
+  3a560c: 0f 85 7a fd ff ff            	jne	0x3a538c <rb_funcallv_public+0x15c>
+  3a5612: 49 8b 70 20                  	movq	0x20(%r8), %rsi
+  3a5616: 48 85 f6                     	testq	%rsi, %rsi
+  3a5619: 74 25                        	je	0x3a5640 <rb_funcallv_public+0x410>
+  3a561b: 40 f6 c6 07                  	testb	$0x7, %sil
+  3a561f: 75 1f                        	jne	0x3a5640 <rb_funcallv_public+0x410>
+  3a5621: 48 8b 06                     	movq	(%rsi), %rax
+  3a5624: 83 e0 1f                     	andl	$0x1f, %eax
+  3a5627: 48 83 f8 1c                  	cmpq	$0x1c, %rax
+  3a562b: 75 13                        	jne	0x3a5640 <rb_funcallv_public+0x410>
+  3a562d: 48 8b 76 08                  	movq	0x8(%rsi), %rsi
+  3a5631: 0f 1f 40 00                  	nopl	(%rax)
+  3a5635: 66 66 2e 0f 1f 84 00 00 00 00 00     	nopw	%cs:(%rax,%rax)
+  3a5640: 49 83 f9 24                  	cmpq	$0x24, %r9
+  3a5644: 0f 84 c8 fe ff ff            	je	0x3a5512 <rb_funcallv_public+0x2e2>
+  3a564a: 4c 89 cf                     	movq	%r9, %rdi
+  3a564d: 4c 89 4c 24 20               	movq	%r9, 0x20(%rsp)
+  3a5652: 48 89 4c 24 10               	movq	%rcx, 0x10(%rsp)
+  3a5657: e8 fc 61 cc ff               	callq	0x6b858 <rb_obj_is_kind_of@plt>
+  3a565c: 4c 8b 4c 24 20               	movq	0x20(%rsp), %r9
+  3a5661: 48 8b 4c 24 10               	movq	0x10(%rsp), %rcx
+  3a5666: 48 85 c0                     	testq	%rax, %rax
+  3a5669: 0f 85 1d fd ff ff            	jne	0x3a538c <rb_funcallv_public+0x15c>
+  3a566f: e9 9e fe ff ff               	jmp	0x3a5512 <rb_funcallv_public+0x2e2>
+  3a5674: 0f 1f 40 00                  	nopl	(%rax)
+  3a5678: 48 8b 15 51 a9 4d 00         	movq	0x4da951(%rip), %rdx    # 0x87ffd0 <_GLOBAL_OFFSET_TABLE_+0x5a68>
+  3a567f: 48 8b 32                     	movq	(%rdx), %rsi
+  3a5682: e9 37 fc ff ff               	jmp	0x3a52be <rb_funcallv_public+0x8e>
+  3a5687: 66 0f 1f 84 00 00 00 00 00   	nopw	(%rax,%rax)
+  3a5690: 49 8b 70 18                  	movq	0x18(%r8), %rsi
+  3a5694: 48 8b 94 24 b0 00 00 00      	movq	0xb0(%rsp), %rdx
+  3a569c: 48 89 4c 24 10               	movq	%rcx, 0x10(%rsp)
+  3a56a1: e8 8a f2 fd ff               	callq	0x384930 <rb_method_entry_complement_defined_class>
+  3a56a6: 48 8b 4c 24 10               	movq	0x10(%rsp), %rcx
+  3a56ab: 4c 8b 4c 24 20               	movq	0x20(%rsp), %r9
+  3a56b0: 48 89 c7                     	movq	%rax, %rdi
+  3a56b3: e9 fe fe ff ff               	jmp	0x3a55b6 <rb_funcallv_public+0x386>
+  3a56b8: 4c 89 ef                     	movq	%r13, %rdi
+  3a56bb: 48 89 4c 24 20               	movq	%rcx, 0x20(%rsp)
+  3a56c0: 41 be 02 00 00 00            	movl	$0x2, %r14d
+  3a56c6: 0f 29 44 24 10               	movaps	%xmm0, 0x10(%rsp)
+  3a56cb: e8 80 39 cc ff               	callq	0x69050 <rb_ary_hidden_new@plt>
+  3a56d0: 48 8b 74 24 08               	movq	0x8(%rsp), %rsi
+  3a56d5: 4c 89 ea                     	movq	%r13, %rdx
+  3a56d8: 48 89 c3                     	movq	%rax, %rbx
+  3a56db: 48 89 c7                     	movq	%rax, %rdi
+  3a56de: e8 25 61 cc ff               	callq	0x6b808 <rb_ary_cat@plt>
+  3a56e3: 48 89 9c 24 e0 00 00 00      	movq	%rbx, 0xe0(%rsp)
+  3a56eb: bb 02 00 00 00               	movl	$0x2, %ebx
+  3a56f0: e8 c3 63 cc ff               	callq	0x6bab8 <rb_hash_new@plt>
+  3a56f5: 66 0f 6f 44 24 10            	movdqa	0x10(%rsp), %xmm0
+  3a56fb: 48 8b 4c 24 20               	movq	0x20(%rsp), %rcx
+  3a5700: 48 8d bc 24 e0 00 00 00      	leaq	0xe0(%rsp), %rdi
+  3a5708: 48 89 84 24 e8 00 00 00      	movq	%rax, 0xe8(%rsp)
+  3a5710: b8 41 00 00 00               	movl	$0x41, %eax
+  3a5715: 48 89 7c 24 08               	movq	%rdi, 0x8(%rsp)
+  3a571a: e9 95 fc ff ff               	jmp	0x3a53b4 <rb_funcallv_public+0x184>
+  3a571f: e8 0c 26 cc ff               	callq	0x67d30 <__stack_chk_fail@plt>
+  3a5724: 90                           	nop
+  3a5725: 66 66 2e 0f 1f 84 00 00 00 00 00     	nopw	%cs:(%rax,%rax)
+
+00000000003a5880 <rb_funcallv>:
+  3a5880: 41 57                        	pushq	%r15
+  3a5882: 41 56                        	pushq	%r14
+  3a5884: 41 55                        	pushq	%r13
+  3a5886: 4c 63 ea                     	movslq	%edx, %r13
+  3a5889: 41 54                        	pushq	%r12
+  3a588b: 49 89 fc                     	movq	%rdi, %r12
+  3a588e: 4d 89 ee                     	movq	%r13, %r14
+  3a5891: 55                           	pushq	%rbp
+  3a5892: 48 89 f5                     	movq	%rsi, %rbp
+  3a5895: 53                           	pushq	%rbx
+  3a5896: 4c 89 eb                     	movq	%r13, %rbx
+  3a5899: 48 81 ec 08 01 00 00         	subq	$0x108, %rsp            # imm = 0x108
+  3a58a0: 48 89 0c 24                  	movq	%rcx, (%rsp)
+  3a58a4: 64 48 8b 04 25 28 00 00 00   	movq	%fs:0x28, %rax
+  3a58ad: 48 89 84 24 f8 00 00 00      	movq	%rax, 0xf8(%rsp)
+  3a58b5: 31 c0                        	xorl	%eax, %eax
+  3a58b7: 48 8d 3d 82 92 4d 00         	leaq	0x4d9282(%rip), %rdi    # 0x87eb40 <_GLOBAL_OFFSET_TABLE_+0x45d8>
+  3a58be: e8 2d 53 cc ff               	callq	0x6abf0 <__tls_get_addr@plt>
+  3a58c3: 66 48 0f 6e c5               	movq	%rbp, %xmm0
+  3a58c8: 4c 89 6c 24 70               	movq	%r13, 0x70(%rsp)
+  3a58cd: 0f 16 05 7c ec 2c 00         	movhps	0x2cec7c(%rip), %xmm0   # xmm0 = xmm0[0,1],mem[0,1]
+                                                                        # 0x674550 <ruby_exec_prefix+0xf0>
+  3a58d4: 48 c7 44 24 50 1a a0 01 00   	movq	$0x1a01a, 0x50(%rsp)    # imm = 0x1A01A
+  3a58dd: 48 c7 44 24 58 00 00 00 00   	movq	$0x0, 0x58(%rsp)
+  3a58e6: 0f 29 44 24 60               	movaps	%xmm0, 0x60(%rsp)
+  3a58eb: 48 8b 80 40 00 00 00         	movq	0x40(%rax), %rax
+  3a58f2: 48 89 44 24 38               	movq	%rax, 0x38(%rsp)
+  3a58f7: 4c 8b 7c 24 38               	movq	0x38(%rsp), %r15
+  3a58fc: e8 6f ab d0 ff               	callq	0xb0470 <rb_current_box>
+  3a5901: 4d 85 e4                     	testq	%r12, %r12
+  3a5904: 0f 85 b6 01 00 00            	jne	0x3a5ac0 <rb_funcallv+0x240>
+  3a590a: 48 8b 15 a7 a1 4d 00         	movq	0x4da1a7(%rip), %rdx    # 0x87fab8 <_GLOBAL_OFFSET_TABLE_+0x5550>
+  3a5911: 48 8b 32                     	movq	(%rdx), %rsi
+  3a5914: 48 89 f1                     	movq	%rsi, %rcx
+  3a5917: 48 85 c0                     	testq	%rax, %rax
+  3a591a: 74 0d                        	je	0x3a5929 <rb_funcallv+0xa9>
+  3a591c: 80 b8 81 00 00 00 00         	cmpb	$0x0, 0x81(%rax)
+  3a5923: 0f 85 d7 01 00 00            	jne	0x3a5b00 <rb_funcallv+0x280>
+  3a5929: 48 b8 11 40 00 01 04 10 40 00	movabsq	$0x40100401004011, %rax # imm = 0x40100401004011
+  3a5933: 48 c1 e9 03                  	shrq	$0x3, %rcx
+  3a5937: 48 31 e9                     	xorq	%rbp, %rcx
+  3a593a: 48 f7 e1                     	mulq	%rcx
+  3a593d: 48 89 c8                     	movq	%rcx, %rax
+  3a5940: 48 29 d0                     	subq	%rdx, %rax
+  3a5943: 48 d1 e8                     	shrq	%rax
+  3a5946: 48 01 c2                     	addq	%rax, %rdx
+  3a5949: 48 c1 ea 09                  	shrq	$0x9, %rdx
+  3a594d: 48 89 d0                     	movq	%rdx, %rax
+  3a5950: 48 c1 e0 0a                  	shlq	$0xa, %rax
+  3a5954: 48 29 d0                     	subq	%rdx, %rax
+  3a5957: 48 29 c1                     	subq	%rax, %rcx
+  3a595a: 49 8b 47 30                  	movq	0x30(%r15), %rax
+  3a595e: 89 ca                        	movl	%ecx, %edx
+  3a5960: 48 85 c0                     	testq	%rax, %rax
+  3a5963: 0f 84 36 b1 cc ff            	je	0x70a9f <rb_funcallv.cold>
+  3a5969: 48 8b 78 20                  	movq	0x20(%rax), %rdi
+  3a596d: 89 c9                        	movl	%ecx, %ecx
+  3a596f: 48 8b 8c cf 40 05 00 00      	movq	0x540(%rdi,%rcx,8), %rcx
+  3a5977: 48 85 c9                     	testq	%rcx, %rcx
+  3a597a: 0f 84 b0 01 00 00            	je	0x3a5b30 <rb_funcallv+0x2b0>
+  3a5980: 48 3b 71 08                  	cmpq	0x8(%rcx), %rsi
+  3a5984: 0f 85 a6 01 00 00            	jne	0x3a5b30 <rb_funcallv+0x2b0>
+  3a598a: 4c 8b 41 10                  	movq	0x10(%rcx), %r8
+  3a598e: 41 f6 40 02 20               	testb	$0x20, 0x2(%r8)
+  3a5993: 0f 85 97 01 00 00            	jne	0x3a5b30 <rb_funcallv+0x2b0>
+  3a5999: 49 3b 68 18                  	cmpq	0x18(%r8), %rbp
+  3a599d: 0f 85 8d 01 00 00            	jne	0x3a5b30 <rb_funcallv+0x2b0>
+  3a59a3: 49 8b 47 10                  	movq	0x10(%r15), %rax
+  3a59a7: 4c 8b 58 18                  	movq	0x18(%rax), %r11
+  3a59ab: 49 8b 40 10                  	movq	0x10(%r8), %rax
+  3a59af: 48 85 c0                     	testq	%rax, %rax
+  3a59b2: 0f 84 9a 01 00 00            	je	0x3a5b52 <rb_funcallv+0x2d2>
+  3a59b8: 0f b6 00                     	movzbl	(%rax), %eax
+  3a59bb: 83 e0 0f                     	andl	$0xf, %eax
+  3a59be: 3c 07                        	cmpb	$0x7, %al
+  3a59c0: 0f 84 8c 01 00 00            	je	0x3a5b52 <rb_funcallv+0x2d2>
+  3a59c6: 4c 8d 8c 24 b0 00 00 00      	leaq	0xb0(%rsp), %r9
+  3a59ce: 3c 0b                        	cmpb	$0xb, %al
+  3a59d0: 0f 84 ca 01 00 00            	je	0x3a5ba0 <rb_funcallv+0x320>
+  3a59d6: 48 8d 94 24 80 00 00 00      	leaq	0x80(%rsp), %rdx
+  3a59de: 66 48 0f 6e c2               	movq	%rdx, %xmm0
+  3a59e3: 84 c0                        	testb	%al, %al
+  3a59e5: 75 0c                        	jne	0x3a59f3 <rb_funcallv+0x173>
+  3a59e7: 81 fb 80 00 00 00            	cmpl	$0x80, %ebx
+  3a59ed: 0f 8f 8a 02 00 00            	jg	0x3a5c7d <rb_funcallv+0x3fd>
+  3a59f3: 31 c0                        	xorl	%eax, %eax
+  3a59f5: 48 89 84 24 98 00 00 00      	movq	%rax, 0x98(%rsp)
+  3a59fd: 48 8d 44 24 40               	leaq	0x40(%rsp), %rax
+  3a5a02: 48 8b 14 24                  	movq	(%rsp), %rdx
+  3a5a06: 4c 89 ce                     	movq	%r9, %rsi
+  3a5a09: 48 89 84 24 b0 00 00 00      	movq	%rax, 0xb0(%rsp)
+  3a5a11: 49 8b 87 88 00 00 00         	movq	0x88(%r15), %rax
+  3a5a18: 4c 89 ff                     	movq	%r15, %rdi
+  3a5a1b: 48 c7 84 24 d4 00 00 00 00 00 00 00  	movq	$0x0, 0xd4(%rsp)
+  3a5a27: c7 84 24 dc 00 00 00 00 00 00 00     	movl	$0x0, 0xdc(%rsp)
+  3a5a32: 48 89 8c 24 b8 00 00 00      	movq	%rcx, 0xb8(%rsp)
+  3a5a3a: 49 c7 87 88 00 00 00 00 00 00 00     	movq	$0x0, 0x88(%r15)
+  3a5a45: 48 c7 84 24 80 00 00 00 1a a0 01 00  	movq	$0x1a01a, 0x80(%rsp) # imm = 0x1A01A
+  3a5a51: 48 c7 84 24 88 00 00 00 00 00 00 00  	movq	$0x0, 0x88(%rsp)
+  3a5a5d: 48 89 ac 24 90 00 00 00      	movq	%rbp, 0x90(%rsp)
+  3a5a65: 4c 89 b4 24 a0 00 00 00      	movq	%r14, 0xa0(%rsp)
+  3a5a6d: 48 89 84 24 c0 00 00 00      	movq	%rax, 0xc0(%rsp)
+  3a5a75: 4c 89 a4 24 c8 00 00 00      	movq	%r12, 0xc8(%rsp)
+  3a5a7d: 89 9c 24 d0 00 00 00         	movl	%ebx, 0xd0(%rsp)
+  3a5a84: 0f 29 44 24 40               	movaps	%xmm0, 0x40(%rsp)
+  3a5a89: e8 02 a5 ff ff               	callq	0x39ff90 <vm_call0_body>
+  3a5a8e: 48 8b 94 24 f8 00 00 00      	movq	0xf8(%rsp), %rdx
+  3a5a96: 64 48 2b 14 25 28 00 00 00   	subq	%fs:0x28, %rdx
+  3a5a9f: 0f 85 47 02 00 00            	jne	0x3a5cec <rb_funcallv+0x46c>
+  3a5aa5: 48 81 c4 08 01 00 00         	addq	$0x108, %rsp            # imm = 0x108
+  3a5aac: 5b                           	popq	%rbx
+  3a5aad: 5d                           	popq	%rbp
+  3a5aae: 41 5c                        	popq	%r12
+  3a5ab0: 41 5d                        	popq	%r13
+  3a5ab2: 41 5e                        	popq	%r14
+  3a5ab4: 41 5f                        	popq	%r15
+  3a5ab6: c3                           	retq
+  3a5ab7: 66 0f 1f 84 00 00 00 00 00   	nopw	(%rax,%rax)
+  3a5ac0: 41 f6 c4 07                  	testb	$0x7, %r12b
+  3a5ac4: 74 4a                        	je	0x3a5b10 <rb_funcallv+0x290>
+  3a5ac6: 49 83 fc 04                  	cmpq	$0x4, %r12
+  3a5aca: 0f 84 c0 00 00 00            	je	0x3a5b90 <rb_funcallv+0x310>
+  3a5ad0: 49 83 fc 14                  	cmpq	$0x14, %r12
+  3a5ad4: 0f 84 4e 01 00 00            	je	0x3a5c28 <rb_funcallv+0x3a8>
+  3a5ada: 41 f6 c4 01                  	testb	$0x1, %r12b
+  3a5ade: 0f 85 9c 00 00 00            	jne	0x3a5b80 <rb_funcallv+0x300>
+  3a5ae4: 41 80 fc 0c                  	cmpb	$0xc, %r12b
+  3a5ae8: 0f 84 52 01 00 00            	je	0x3a5c40 <rb_funcallv+0x3c0>
+  3a5aee: 48 8b 15 33 93 4d 00         	movq	0x4d9333(%rip), %rdx    # 0x87ee28 <_GLOBAL_OFFSET_TABLE_+0x48c0>
+  3a5af5: 48 8b 32                     	movq	(%rdx), %rsi
+  3a5af8: e9 17 fe ff ff               	jmp	0x3a5914 <rb_funcallv+0x94>
+  3a5afd: 0f 1f 00                     	nopl	(%rax)
+  3a5b00: 48 33 08                     	xorq	(%rax), %rcx
+  3a5b03: e9 21 fe ff ff               	jmp	0x3a5929 <rb_funcallv+0xa9>
+  3a5b08: 0f 1f 84 00 00 00 00 00      	nopl	(%rax,%rax)
+  3a5b10: 49 8b 74 24 08               	movq	0x8(%r12), %rsi
+  3a5b15: 48 85 f6                     	testq	%rsi, %rsi
+  3a5b18: 0f 85 f6 fd ff ff            	jne	0x3a5914 <rb_funcallv+0x94>
+  3a5b1e: 48 89 ee                     	movq	%rbp, %rsi
+  3a5b21: 4c 89 e7                     	movq	%r12, %rdi
+  3a5b24: e8 57 27 fe ff               	callq	0x388280 <uncallable_object>
+  3a5b29: 0f 1f 80 00 00 00 00         	nopl	(%rax)
+  3a5b30: 48 8d 4c 24 50               	leaq	0x50(%rsp), %rcx
+  3a5b35: e8 06 14 fe ff               	callq	0x386f40 <gccct_method_search_slowpath>
+  3a5b3a: 48 89 c1                     	movq	%rax, %rcx
+  3a5b3d: 49 8b 47 10                  	movq	0x10(%r15), %rax
+  3a5b41: 4c 8b 41 10                  	movq	0x10(%rcx), %r8
+  3a5b45: 4c 8b 58 18                  	movq	0x18(%rax), %r11
+  3a5b49: 4d 85 c0                     	testq	%r8, %r8
+  3a5b4c: 0f 85 59 fe ff ff            	jne	0x3a59ab <rb_funcallv+0x12b>
+  3a5b52: 48 83 ec 08                  	subq	$0x8, %rsp
+  3a5b56: 89 d9                        	movl	%ebx, %ecx
+  3a5b58: 48 89 ea                     	movq	%rbp, %rdx
+  3a5b5b: 41 b9 01 00 00 00            	movl	$0x1, %r9d
+  3a5b61: 41 53                        	pushq	%r11
+  3a5b63: 4c 8b 44 24 10               	movq	0x10(%rsp), %r8
+  3a5b68: 4c 89 e6                     	movq	%r12, %rsi
+  3a5b6b: 4c 89 ff                     	movq	%r15, %rdi
+  3a5b6e: e8 3d c5 ff ff               	callq	0x3a20b0 <rb_call0>
+  3a5b73: 5a                           	popq	%rdx
+  3a5b74: 59                           	popq	%rcx
+  3a5b75: e9 14 ff ff ff               	jmp	0x3a5a8e <rb_funcallv+0x20e>
+  3a5b7a: 66 0f 1f 44 00 00            	nopw	(%rax,%rax)
+  3a5b80: 48 8b 15 71 a2 4d 00         	movq	0x4da271(%rip), %rdx    # 0x87fdf8 <_GLOBAL_OFFSET_TABLE_+0x5890>
+  3a5b87: 48 8b 32                     	movq	(%rdx), %rsi
+  3a5b8a: e9 85 fd ff ff               	jmp	0x3a5914 <rb_funcallv+0x94>
+  3a5b8f: 90                           	nop
+  3a5b90: 48 8b 15 89 94 4d 00         	movq	0x4d9489(%rip), %rdx    # 0x87f020 <_GLOBAL_OFFSET_TABLE_+0x4ab8>
+  3a5b97: 48 8b 32                     	movq	(%rdx), %rsi
+  3a5b9a: e9 75 fd ff ff               	jmp	0x3a5914 <rb_funcallv+0x94>
+  3a5b9f: 90                           	nop
+  3a5ba0: 49 8b 40 08                  	movq	0x8(%r8), %rax
+  3a5ba4: 4c 89 ca                     	movq	%r9, %rdx
+  3a5ba7: 4c 89 c6                     	movq	%r8, %rsi
+  3a5baa: bf 04 00 00 00               	movl	$0x4, %edi
+  3a5baf: 4c 89 5c 24 08               	movq	%r11, 0x8(%rsp)
+  3a5bb4: 48 89 4c 24 28               	movq	%rcx, 0x28(%rsp)
+  3a5bb9: 48 89 84 24 b0 00 00 00      	movq	%rax, 0xb0(%rsp)
+  3a5bc1: 4c 89 4c 24 20               	movq	%r9, 0x20(%rsp)
+  3a5bc6: 4c 89 44 24 10               	movq	%r8, 0x10(%rsp)
+  3a5bcb: e8 a0 fc fc ff               	callq	0x375870 <resolve_refined_method>
+  3a5bd0: 4c 8b 5c 24 08               	movq	0x8(%rsp), %r11
+  3a5bd5: 48 85 c0                     	testq	%rax, %rax
+  3a5bd8: 0f 84 74 ff ff ff            	je	0x3a5b52 <rb_funcallv+0x2d2>
+  3a5bde: 48 83 78 08 00               	cmpq	$0x0, 0x8(%rax)
+  3a5be3: 4c 8b 44 24 10               	movq	0x10(%rsp), %r8
+  3a5be8: 4c 8b 4c 24 20               	movq	0x20(%rsp), %r9
+  3a5bed: 48 8b 4c 24 28               	movq	0x28(%rsp), %rcx
+  3a5bf2: 74 5c                        	je	0x3a5c50 <rb_funcallv+0x3d0>
+  3a5bf4: 48 8b 40 10                  	movq	0x10(%rax), %rax
+  3a5bf8: 48 85 c0                     	testq	%rax, %rax
+  3a5bfb: 0f 84 51 ff ff ff            	je	0x3a5b52 <rb_funcallv+0x2d2>
+  3a5c01: 0f b6 00                     	movzbl	(%rax), %eax
+  3a5c04: 83 e0 0f                     	andl	$0xf, %eax
+  3a5c07: 3c 07                        	cmpb	$0x7, %al
+  3a5c09: 0f 84 43 ff ff ff            	je	0x3a5b52 <rb_funcallv+0x2d2>
+  3a5c0f: 48 8b 41 10                  	movq	0x10(%rcx), %rax
+  3a5c13: 48 8b 40 10                  	movq	0x10(%rax), %rax
+  3a5c17: 0f b6 00                     	movzbl	(%rax), %eax
+  3a5c1a: 83 e0 0f                     	andl	$0xf, %eax
+  3a5c1d: e9 b4 fd ff ff               	jmp	0x3a59d6 <rb_funcallv+0x156>
+  3a5c22: 66 0f 1f 44 00 00            	nopw	(%rax,%rax)
+  3a5c28: 48 8b 15 b1 9b 4d 00         	movq	0x4d9bb1(%rip), %rdx    # 0x87f7e0 <_GLOBAL_OFFSET_TABLE_+0x5278>
+  3a5c2f: 48 8b 32                     	movq	(%rdx), %rsi
+  3a5c32: e9 dd fc ff ff               	jmp	0x3a5914 <rb_funcallv+0x94>
+  3a5c37: 66 0f 1f 84 00 00 00 00 00   	nopw	(%rax,%rax)
+  3a5c40: 48 8b 15 89 a3 4d 00         	movq	0x4da389(%rip), %rdx    # 0x87ffd0 <_GLOBAL_OFFSET_TABLE_+0x5a68>
+  3a5c47: 48 8b 32                     	movq	(%rdx), %rsi
+  3a5c4a: e9 c5 fc ff ff               	jmp	0x3a5914 <rb_funcallv+0x94>
+  3a5c4f: 90                           	nop
+  3a5c50: 49 8b 70 18                  	movq	0x18(%r8), %rsi
+  3a5c54: 48 8b 94 24 b0 00 00 00      	movq	0xb0(%rsp), %rdx
+  3a5c5c: 48 89 c7                     	movq	%rax, %rdi
+  3a5c5f: 48 89 4c 24 10               	movq	%rcx, 0x10(%rsp)
+  3a5c64: e8 c7 ec fd ff               	callq	0x384930 <rb_method_entry_complement_defined_class>
+  3a5c69: 4c 8b 4c 24 20               	movq	0x20(%rsp), %r9
+  3a5c6e: 48 8b 4c 24 10               	movq	0x10(%rsp), %rcx
+  3a5c73: 4c 8b 5c 24 08               	movq	0x8(%rsp), %r11
+  3a5c78: e9 77 ff ff ff               	jmp	0x3a5bf4 <rb_funcallv+0x374>
+  3a5c7d: 4c 89 ef                     	movq	%r13, %rdi
+  3a5c80: 4c 89 4c 24 20               	movq	%r9, 0x20(%rsp)
+  3a5c85: 41 be 02 00 00 00            	movl	$0x2, %r14d
+  3a5c8b: 48 89 4c 24 08               	movq	%rcx, 0x8(%rsp)
+  3a5c90: 0f 29 44 24 10               	movaps	%xmm0, 0x10(%rsp)
+  3a5c95: e8 b6 33 cc ff               	callq	0x69050 <rb_ary_hidden_new@plt>
+  3a5c9a: 48 8b 34 24                  	movq	(%rsp), %rsi
+  3a5c9e: 4c 89 ea                     	movq	%r13, %rdx
+  3a5ca1: 48 89 c3                     	movq	%rax, %rbx
+  3a5ca4: 48 89 c7                     	movq	%rax, %rdi
+  3a5ca7: e8 5c 5b cc ff               	callq	0x6b808 <rb_ary_cat@plt>
+  3a5cac: 48 89 9c 24 e0 00 00 00      	movq	%rbx, 0xe0(%rsp)
+  3a5cb4: bb 02 00 00 00               	movl	$0x2, %ebx
+  3a5cb9: e8 fa 5d cc ff               	callq	0x6bab8 <rb_hash_new@plt>
+  3a5cbe: 48 8b 4c 24 08               	movq	0x8(%rsp), %rcx
+  3a5cc3: 66 0f 6f 44 24 10            	movdqa	0x10(%rsp), %xmm0
+  3a5cc9: 48 8d bc 24 e0 00 00 00      	leaq	0xe0(%rsp), %rdi
+  3a5cd1: 48 89 84 24 e8 00 00 00      	movq	%rax, 0xe8(%rsp)
+  3a5cd9: 4c 8b 4c 24 20               	movq	0x20(%rsp), %r9
+  3a5cde: b8 41 00 00 00               	movl	$0x41, %eax
+  3a5ce3: 48 89 3c 24                  	movq	%rdi, (%rsp)
+  3a5ce7: e9 09 fd ff ff               	jmp	0x3a59f5 <rb_funcallv+0x175>
+  3a5cec: e8 3f 20 cc ff               	callq	0x67d30 <__stack_chk_fail@plt>
+  3a5cf1: 0f 1f 40 00                  	nopl	(%rax)
+  3a5cf5: 66 66 2e 0f 1f 84 00 00 00 00 00     	nopw	%cs:(%rax,%rax)

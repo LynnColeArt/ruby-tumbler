@@ -1,5 +1,11 @@
 # CRuby baseline
 
+The [CRuby internals study](../docs/cruby-internals.md) adds isolated public-API
+timings and untimed counts from existing compiled Rails tags. Run
+`python3 tools/cruby_internals.py source`, `build`, `api --jit yjit`,
+`api --jit off`, and `tags`, then `python3 tools/cruby_internals_audit.py`.
+These measurements identify runtime boundaries; they add no HTTP speedup claim.
+
 The [external Rails baseline](../docs/rails-baseline.md) uses a pinned, unchanged
 Rails 8.1.2 store app and its original lockfile. See
 [the fixture commands](../experiments/rails/README.md) for local Docker setup,

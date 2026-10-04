@@ -66,6 +66,14 @@ Run the same application behavior tests under CRuby and Tumbler. Report unsuppor
 
 ## Next implementation focus
 
+The [pinned CRuby investigation](cruby-internals.md) finds that our SafeBuffer guard
+materializes one ancestors Array per fused tag. A public predicate removes that
+allocation and is about 41x faster in a scoped comparison; the complete guard must
+retain root identity/autoload checks. Ordinary call APIs also reduce boundary cost
+for sends without keywords. Test these independently with existing semantic
+fixtures and matched HTTP controls. Warm constant Procs already use VM caches;
+removing their transition requires preserving lexical context and invalidation.
+
 The [lexical/entry experiment](rails-entry.md) now removes constant-only context
 bridges while keeping CRuby's live lexical lookup, and replaces per-call slot
 registration with an optional GC-visible frame owner. The selected production
