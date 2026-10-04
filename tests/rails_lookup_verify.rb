@@ -4,7 +4,7 @@ Rails.application.eager_load!
 require '/tumbler/compiler/class_loader'
 klass = ActionView::Helpers::TagHelper::TagBuilder
 original = klass.instance_method(:content_tag_string)
-Tumbler::ClassLoader.install('/tumbler/build/rails-class/tag-mismatch',
+Tumbler::ClassLoader.install(ARGV.fetch(0, '/tumbler/build/rails-class/tag-mismatch'),
   source: Gem::Specification.find_by_name('actionview').full_gem_path + '/lib/action_view/helpers/tag_helper.rb')
 builder = klass.new(ActionView::Base.empty)
 expected = original.bind_call(builder, 'a', '<unsafe>', {href: '/x?a=1&b=2'})

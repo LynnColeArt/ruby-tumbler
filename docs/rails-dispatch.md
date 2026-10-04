@@ -8,6 +8,9 @@ the dispatch mechanism, without specializing receiver types or caching a callee.
 
 The allocation improvement is consistent. CPU remains noisier, and this selected
 native Rails slice still does not beat ordinary Ruby/YJIT or save process RAM.
+The subsequent [lexical/entry experiment](rails-entry.md) removes the remaining
+constant context records and measures frame-root entry costs. This report retains
+the dispatch milestone's original controls and measurements.
 
 ## Implementation and compatibility
 

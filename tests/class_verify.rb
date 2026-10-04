@@ -5,7 +5,8 @@ require '/tumbler/tests/class_fixture'
 require '/tumbler/compiler/class_loader'
 baseline = ClassFixture.instance_methods(false).to_h { |n| [n, ClassFixture.instance_method(n)] }
 baseline.merge!(ClassFixture.private_instance_methods(false).to_h { |n| [n, ClassFixture.instance_method(n)] })
-info = Tumbler::ClassLoader.install('/tumbler/build/class-tests', source: '/tumbler/tests/class_fixture.rb')
+directory = ARGV.fetch(0, '/tumbler/build/class-tests')
+info = Tumbler::ClassLoader.install(directory, source: '/tumbler/tests/class_fixture.rb')
 checks = 0
 assert = ->(value, message) { raise message unless value; checks += 1 }
 values = [nil, false, true, 0, -1, 2**100, 'text', [], {}, Object.new]
@@ -88,14 +89,14 @@ end
 ClassFixture.define_method(:constant_value) { :changed }
 assert.call(ClassFixture.new.constant_value == :changed, 'post-install Ruby override')
 begin
-  Tumbler::ClassLoader.install('/tumbler/build/class-tests', source: '/tumbler/tests/class_fixture.rb')
+  Tumbler::ClassLoader.install(directory, source: '/tumbler/tests/class_fixture.rb')
   raise 'stale install accepted'
 rescue RuntimeError => error
   assert.call(error.message.include?('changed body/owner'), 'stale install rejects before mutations')
 end
 info[:originals].each { |name, method| ClassFixture.define_method(name, method) }
 begin
-  Tumbler::ClassLoader.install('/tumbler/build/class-tests', source: '/tumbler/tests/class_fixture.rb')
+  Tumbler::ClassLoader.install(directory, source: '/tumbler/tests/class_fixture.rb')
   raise 'repeated native unit load accepted'
 rescue RuntimeError => error
   assert.call(error.message.include?('already loaded'), 'reinstall cannot replace unit context globals')

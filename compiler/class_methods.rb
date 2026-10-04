@@ -22,8 +22,13 @@ module Tumbler
 
     def site(source, values, node, kind = nil, send: nil)
       index = @sites.length
-      @sites << {source: source, arity: values.length, line: node.location.start_line, send: send}
+      @sites << {source: source, arity: values.length, line: node.location.start_line, send: send, lexical_constant: kind == 'lexical_constant'}
       {op: 'bridge', site: index, values: values, kind: kind, line: node.location.start_line}
+    end
+
+    def lexical_constant?(node)
+      node.is_a?(Prism::ConstantReadNode) ||
+        (node.is_a?(Prism::ConstantPathNode) && (node.parent.nil? || lexical_constant?(node.parent)))
     end
 
     def expression(node)
@@ -39,7 +44,8 @@ module Tumbler
         reject(node, 'only ASCII symbols without NUL supported') unless node.unescaped.ascii_only? && !node.unescaped.include?("\0")
         {op: 'symbol', id: identifier(node.unescaped), line: node.location.start_line}
       when Prism::ConstantReadNode, Prism::ConstantPathNode
-        site(node.location.slice, [], node)
+        reject(node, 'dynamic constant paths remain in CRuby') unless lexical_constant?(node)
+        site(node.location.slice, [], node, 'lexical_constant')
       when Prism::CallNode
         reject(node, 'blocks and safe navigation remain in CRuby') if node.block || node.safe_navigation?
         reject(node, 'assignment sends remain in CRuby') if node.attribute_write? || node.name.to_s.match?(/\A(?:\w+|\[\])=\z/)
@@ -192,7 +198,7 @@ module Tumbler
   end
 
   class ClassBuild < Build
-    def compile(source, output, optimize: false, owner: nil, selected: nil, direct_calls: true)
+    def compile(source, output, optimize: false, owner: nil, selected: nil, direct_calls: true, lexical_constants: false, frame_roots: false)
       raise Unsupported, 'requires 64-bit CRuby 4.0.7' unless RUBY_ENGINE == 'ruby' && RUBY_VERSION == '4.0.7' && [0].pack('J').bytesize == 8
       front = ClassFrontend.new(source, owner: owner, selected: selected)
       methods = front.compile
@@ -232,6 +238,9 @@ module Tumbler
         static VALUE literal_values[TUMBLER_LITERAL_COUNT];
         static ID class_ids[#{[front.ids.length, 1].max}];
         static VALUE class_sites[#{[front.sites.length, 1].max}];
+        #define TUMBLER_LEXICAL_CONSTANTS #{lexical_constants ? 1 : 0}
+        #define TUMBLER_FRAME_ROOTS #{frame_roots ? 1 : 0}
+        static const int class_lexical_sites[] = {#{front.sites.empty? ? '0' : front.sites.map { |s| s[:lexical_constant] ? '1' : '0' }.join(', ')}};
         #define TUMBLER_DIRECT_CALLS #{direct_calls ? 1 : 0}
         struct class_send_site { int method, explicit_receiver, positional, keywords; int keys[16]; };
         static const struct class_send_site class_sends[] = {
@@ -256,7 +265,7 @@ module Tumbler
             struct tumbler_frame frame = {slots, #{generators[i].slot_count}, 0,
               values, #{m[:parameters].length}, positions, tumbler_body_#{i}, self};
             for (size_t j = 0; j < frame.count; j++) slots[j] = Qnil;
-            return rb_ensure(tumbler_execute, (VALUE)&frame, tumbler_cleanup, (VALUE)&frame);
+            #{frame_roots ? 'struct class_root_frame rooted = {&frame, NULL, NULL, 0}; return rb_ensure(class_root_execute, (VALUE)&rooted, class_root_cleanup, (VALUE)&rooted);' : 'return rb_ensure(tumbler_execute, (VALUE)&frame, tumbler_cleanup, (VALUE)&frame);'}
           }
         C
       end.join("\n")
@@ -284,6 +293,10 @@ module Tumbler
           rb_hash_aset(result, ID2SYM(rb_intern("fallback")), ULONG2NUM(class_fallback_count));
           rb_hash_aset(result, ID2SYM(rb_intern("direct_calls")), ULONG2NUM(class_direct_count));
           rb_hash_aset(result, ID2SYM(rb_intern("context_calls")), ULONG2NUM(class_context_count));
+          rb_hash_aset(result, ID2SYM(rb_intern("lexical_calls")), ULONG2NUM(class_lexical_count));
+          rb_hash_aset(result, ID2SYM(rb_intern("root_entries")), ULONG2NUM(class_root_entries));
+          rb_hash_aset(result, ID2SYM(rb_intern("active_frames")), ULONG2NUM(class_active_frames));
+          rb_hash_aset(result, ID2SYM(rb_intern("peak_frames")), ULONG2NUM(class_peak_frames));
           return result;
         }
         RUBY_FUNC_EXPORTED void Init_tumbler_class(void) {
@@ -291,6 +304,7 @@ module Tumbler
           #{pool}
           #{front.ids.each_with_index.map { |name, i| "class_ids[#{i}] = rb_intern(#{name.to_json});" }.join("\n")}
           class_prepare_executor();
+          class_prepare_roots();
           VALUE mod = rb_define_module("TumblerClassNative");
           rb_define_singleton_method(mod, "install", class_install, 3);
           rb_define_singleton_method(mod, "stats", class_stats, 0);
@@ -323,7 +337,8 @@ module Tumbler
         ruby_abi: [RUBY_ENGINE, RUBY_VERSION, RUBY_PATCHLEVEL, RUBY_REVISION, RUBY_PLATFORM, [0].pack('J').bytesize],
         owner: front.owner, scopes: front.scopes, methods: methods.map { |m| m.slice(:name, :line, :required, :parameters) },
         sites: front.sites, rejected: front.rejected, source_sha256: Digest::SHA256.file(source).hexdigest,
-        safe_interpolation: optimize, direct_calls: direct_calls, lookup: bridge, llvm: command('opt', '--version').lines.first.strip}) + "\n")
+        safe_interpolation: optimize, direct_calls: direct_calls, lexical_constants: lexical_constants, frame_roots: frame_roots,
+        lookup: bridge, llvm: command('opt', '--version').lines.first.strip}) + "\n")
       puts "Built #{out}/tumbler_class.so"
     end
   end
@@ -331,5 +346,6 @@ end
 
 if $PROGRAM_NAME == __FILE__
   Tumbler::ClassBuild.new.compile(ARGV.fetch(0), ARGV.fetch(1), optimize: ENV['TUMBLER_SAFE_INTERPOLATION'] == '1',
-    owner: ENV['TUMBLER_CLASS_OWNER'], selected: ENV['TUMBLER_CLASS_METHODS']&.split(','), direct_calls: ENV['TUMBLER_DIRECT_CALLS'] != '0')
+    owner: ENV['TUMBLER_CLASS_OWNER'], selected: ENV['TUMBLER_CLASS_METHODS']&.split(','), direct_calls: ENV['TUMBLER_DIRECT_CALLS'] != '0',
+    lexical_constants: ENV['TUMBLER_LEXICAL_CONSTANTS'] == '1', frame_roots: ENV['TUMBLER_FRAME_ROOTS'] == '1')
 end

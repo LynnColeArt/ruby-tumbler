@@ -1,0 +1,49 @@
+{
+  "image": "sha256:aeeb70b16a379d119ac15c63aa097e41b3b2c63f1fe27d4235f5470ae53d569e",
+  "results": {
+    "lexical": {
+      "test": {
+        "checks": 119,
+        "rooted": false,
+        "stats": {
+          "fused": 0,
+          "fallback": 0,
+          "direct_calls": 347,
+          "context_calls": 0,
+          "lexical_calls": 0,
+          "root_entries": 0,
+          "active_frames": 0,
+          "peak_frames": 0
+        },
+        "minor_collections": 31
+      },
+      "probe": {
+        "native_mark_calls": 0
+      },
+      "binary_sha256": "7af87e642637500b0af4dea29aa13bbce62eac68dd91a34787ce4980b75baaa1"
+    },
+    "rooted": {
+      "test": {
+        "checks": 119,
+        "rooted": true,
+        "stats": {
+          "fused": 0,
+          "fallback": 0,
+          "direct_calls": 347,
+          "context_calls": 0,
+          "lexical_calls": 0,
+          "root_entries": 109,
+          "active_frames": 0,
+          "peak_frames": 21
+        },
+        "minor_collections": 31
+      },
+      "probe": {
+        "native_mark_calls": 1428
+      },
+      "binary_sha256": "566731923a7a0fd2ee2d12f522215fb7b90e08717267e27402393ebf79cfce78"
+    }
+  },
+  "probe_sha256": "22585ed9df1cfdcb5c1928ed65fa892043b089140d626d1c7f15112dbbee9d8a",
+  "verify_sha256": "c161b0f2338e8f8bb17ef3217e2712b16ffbaaa13a76f062f4c94f42cb69f682"
+}

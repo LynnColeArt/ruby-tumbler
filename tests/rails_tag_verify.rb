@@ -6,6 +6,7 @@ klass = ActionView::Helpers::TagHelper::TagBuilder
 original = klass.instance_method(:content_tag_string)
 source = Gem::Specification.find_by_name('actionview').full_gem_path + '/lib/action_view/helpers/tag_helper.rb'
 checks = 0
+directory = ARGV.fetch(0, '/tumbler/build/rails-class/tag-fused')
 %w[html initialize].each do |changed|
   child = fork do
     # Matching a custom method to its own source file must not prove fusion safe.
@@ -14,7 +15,7 @@ checks = 0
       "module ActiveSupport; class SafeBuffer; def initialize(value=''); super('custom:' + value); end; end; end")
     load path
     raise 'arbitrary source accepted as proof' if Tumbler::ClassLoader.safe_candidate
-    Tumbler::ClassLoader.install('/tumbler/build/rails-class/tag-fused', source: source)
+    Tumbler::ClassLoader.install(directory, source: source)
     builder = klass.new(ActionView::Base.empty)
     raise 'initial override bypassed' unless builder.content_tag_string('a', 'value', nil, false) == original.bind_call(builder, 'a', 'value', nil, false)
     raise 'unproved fusion ran' unless TumblerClassNative.stats.slice(:fused, :fallback) == {fused: 0, fallback: 1}
@@ -24,7 +25,7 @@ checks = 0
   raise "initial #{changed} override failed" unless $?.success?
   checks += 1
 end
-Tumbler::ClassLoader.install('/tumbler/build/rails-class/tag-fused', source: source)
+Tumbler::ClassLoader.install(directory, source: source)
 builder = klass.new(ActionView::Base.empty)
 outcome = ->(&block) do
   value = block.call

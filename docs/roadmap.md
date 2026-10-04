@@ -66,6 +66,15 @@ Run the same application behavior tests under CRuby and Tumbler. Report unsuppor
 
 ## Next implementation focus
 
+The [lexical/entry experiment](rails-entry.md) now removes constant-only context
+bridges while keeping CRuby's live lexical lookup, and replaces per-call slot
+registration with an optional GC-visible frame owner. The selected production
+path allocates 1.9% fewer Ruby objects than ordinary Ruby, but remains 4–5% slower
+than YJIT in noisy medians, without an RSS win. Investigate remaining constant
+Proc calls, dynamic dispatch, SafeBuffer guard costs, and representation boundaries
+with separate controls. Broader Fiber/Ractor/GC integration is required before
+making frame roots a general deployment default.
+
 The [production dispatch experiment](rails-dispatch.md) identifies per-call
 lexical-context records and removes about 220 allocations/request with guarded
 C dispatch. The fused path's allocation overhead falls to 2.2% above Ruby, but

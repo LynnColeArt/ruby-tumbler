@@ -162,6 +162,13 @@ Reports record checksums, CPU/GC/object counters, process RSS/peak/after-GC, ext
 
 ## Production Rails class path
 
+The [lexical/entry experiment](../docs/rails-entry.md) adds independently controlled
+constant execution and frame rooting to that HTTP contract. Use
+`python3 tools/rails_entry.py build`, `semantic-check`, `upstream-test`, `verify`,
+`benchmark`, and `isolate`; `python3 tools/root_probe.py` supplies a separate
+untimed marking-callback diagnostic. The report gives the complete command
+sequence, limits, the retained additional matrix, and the audit workflow.
+
 The subsequent [dispatch experiment](../docs/rails-dispatch.md) uses the same
 production HTTP contract and compares ordinary Ruby, context/fused compilation,
 direct/generic compilation, and direct/fused compilation in balanced order.

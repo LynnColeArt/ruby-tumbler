@@ -1,0 +1,1839 @@
+{
+  "schema_version": 1,
+  "image": "sha256:aeeb70b16a379d119ac15c63aa097e41b3b2c63f1fe27d4235f5470ae53d569e",
+  "samples": [
+    {
+      "mode": "ruby",
+      "ruby": "ruby 4.0.7 (2026-09-15 revision 229531a6cf) +YJIT +PRISM [x86_64-linux-musl]",
+      "yjit": true,
+      "samples": [
+        {
+          "method": "literal",
+          "calls": 100000,
+          "cpu_seconds": 0.006968223999999995,
+          "allocated_objects": 7,
+          "imemo_snapshot_calls": 5000,
+          "retained_imemo_delta": {
+            "imemo_constcache": 1
+          }
+        },
+        {
+          "method": "own",
+          "calls": 100000,
+          "cpu_seconds": 0.006418884,
+          "allocated_objects": 0,
+          "imemo_snapshot_calls": 5000,
+          "retained_imemo_delta": {}
+        },
+        {
+          "method": "inherited",
+          "calls": 100000,
+          "cpu_seconds": 0.007004244000000007,
+          "allocated_objects": 0,
+          "imemo_snapshot_calls": 5000,
+          "retained_imemo_delta": {}
+        },
+        {
+          "method": "outer",
+          "calls": 100000,
+          "cpu_seconds": 0.0066506340000000025,
+          "allocated_objects": 0,
+          "imemo_snapshot_calls": 5000,
+          "retained_imemo_delta": {}
+        },
+        {
+          "method": "qualified",
+          "calls": 100000,
+          "cpu_seconds": 0.006462043000000001,
+          "allocated_objects": 0,
+          "imemo_snapshot_calls": 5000,
+          "retained_imemo_delta": {}
+        },
+        {
+          "method": "rooted",
+          "calls": 100000,
+          "cpu_seconds": 0.0061470230000000015,
+          "allocated_objects": 0,
+          "imemo_snapshot_calls": 5000,
+          "retained_imemo_delta": {}
+        },
+        {
+          "method": "repeated",
+          "calls": 100000,
+          "cpu_seconds": 0.008931374999999991,
+          "allocated_objects": 100000,
+          "imemo_snapshot_calls": 5000,
+          "retained_imemo_delta": {}
+        }
+      ],
+      "stats": {},
+      "repeat": 1,
+      "order_position": 1
+    },
+    {
+      "mode": "bridge",
+      "ruby": "ruby 4.0.7 (2026-09-15 revision 229531a6cf) +YJIT +PRISM [x86_64-linux-musl]",
+      "yjit": true,
+      "samples": [
+        {
+          "method": "literal",
+          "calls": 100000,
+          "cpu_seconds": 0.015800607999999994,
+          "allocated_objects": 7,
+          "imemo_snapshot_calls": 5000,
+          "retained_imemo_delta": {
+            "imemo_constcache": 1
+          }
+        },
+        {
+          "method": "own",
+          "calls": 100000,
+          "cpu_seconds": 0.02798977500000001,
+          "allocated_objects": 100000,
+          "imemo_snapshot_calls": 5000,
+          "retained_imemo_delta": {
+            "imemo_cref": 5000
+          }
+        },
+        {
+          "method": "inherited",
+          "calls": 100000,
+          "cpu_seconds": 0.028292945000000014,
+          "allocated_objects": 100000,
+          "imemo_snapshot_calls": 5000,
+          "retained_imemo_delta": {
+            "imemo_cref": 5000
+          }
+        },
+        {
+          "method": "outer",
+          "calls": 100000,
+          "cpu_seconds": 0.026177763999999992,
+          "allocated_objects": 100000,
+          "imemo_snapshot_calls": 5000,
+          "retained_imemo_delta": {
+            "imemo_cref": 5000
+          }
+        },
+        {
+          "method": "qualified",
+          "calls": 100000,
+          "cpu_seconds": 0.02696311500000001,
+          "allocated_objects": 100000,
+          "imemo_snapshot_calls": 5000,
+          "retained_imemo_delta": {
+            "imemo_cref": 5000
+          }
+        },
+        {
+          "method": "rooted",
+          "calls": 100000,
+          "cpu_seconds": 0.027033504999999985,
+          "allocated_objects": 100000,
+          "imemo_snapshot_calls": 5000,
+          "retained_imemo_delta": {
+            "imemo_cref": 5000
+          }
+        },
+        {
+          "method": "repeated",
+          "calls": 100000,
+          "cpu_seconds": 0.050031557000000004,
+          "allocated_objects": 300000,
+          "imemo_snapshot_calls": 5000,
+          "retained_imemo_delta": {
+            "imemo_cref": 10000
+          }
+        }
+      ],
+      "stats": {
+        "fused": 0,
+        "fallback": 0,
+        "direct_calls": 0,
+        "context_calls": 749000,
+        "lexical_calls": 0,
+        "root_entries": 0,
+        "active_frames": 0,
+        "peak_frames": 0
+      },
+      "repeat": 1,
+      "order_position": 2
+    },
+    {
+      "mode": "lexical",
+      "ruby": "ruby 4.0.7 (2026-09-15 revision 229531a6cf) +YJIT +PRISM [x86_64-linux-musl]",
+      "yjit": true,
+      "samples": [
+        {
+          "method": "literal",
+          "calls": 100000,
+          "cpu_seconds": 0.015696439000000006,
+          "allocated_objects": 7,
+          "imemo_snapshot_calls": 5000,
+          "retained_imemo_delta": {
+            "imemo_constcache": 1
+          }
+        },
+        {
+          "method": "own",
+          "calls": 100000,
+          "cpu_seconds": 0.018523700000000004,
+          "allocated_objects": 0,
+          "imemo_snapshot_calls": 5000,
+          "retained_imemo_delta": {}
+        },
+        {
+          "method": "inherited",
+          "calls": 100000,
+          "cpu_seconds": 0.018653611,
+          "allocated_objects": 0,
+          "imemo_snapshot_calls": 5000,
+          "retained_imemo_delta": {}
+        },
+        {
+          "method": "outer",
+          "calls": 100000,
+          "cpu_seconds": 0.018685580000000007,
+          "allocated_objects": 0,
+          "imemo_snapshot_calls": 5000,
+          "retained_imemo_delta": {}
+        },
+        {
+          "method": "qualified",
+          "calls": 100000,
+          "cpu_seconds": 0.019235070999999992,
+          "allocated_objects": 0,
+          "imemo_snapshot_calls": 5000,
+          "retained_imemo_delta": {}
+        },
+        {
+          "method": "rooted",
+          "calls": 100000,
+          "cpu_seconds": 0.019102880000000017,
+          "allocated_objects": 0,
+          "imemo_snapshot_calls": 5000,
+          "retained_imemo_delta": {}
+        },
+        {
+          "method": "repeated",
+          "calls": 100000,
+          "cpu_seconds": 0.03272581799999999,
+          "allocated_objects": 100000,
+          "imemo_snapshot_calls": 5000,
+          "retained_imemo_delta": {}
+        }
+      ],
+      "stats": {
+        "fused": 0,
+        "fallback": 0,
+        "direct_calls": 0,
+        "context_calls": 0,
+        "lexical_calls": 749000,
+        "root_entries": 0,
+        "active_frames": 0,
+        "peak_frames": 0
+      },
+      "repeat": 1,
+      "order_position": 3
+    },
+    {
+      "mode": "rooted",
+      "ruby": "ruby 4.0.7 (2026-09-15 revision 229531a6cf) +YJIT +PRISM [x86_64-linux-musl]",
+      "yjit": true,
+      "samples": [
+        {
+          "method": "literal",
+          "calls": 100000,
+          "cpu_seconds": 0.007305733999999994,
+          "allocated_objects": 7,
+          "imemo_snapshot_calls": 5000,
+          "retained_imemo_delta": {
+            "imemo_constcache": 1
+          }
+        },
+        {
+          "method": "own",
+          "calls": 100000,
+          "cpu_seconds": 0.01015121599999999,
+          "allocated_objects": 0,
+          "imemo_snapshot_calls": 5000,
+          "retained_imemo_delta": {}
+        },
+        {
+          "method": "inherited",
+          "calls": 100000,
+          "cpu_seconds": 0.009780555999999996,
+          "allocated_objects": 0,
+          "imemo_snapshot_calls": 5000,
+          "retained_imemo_delta": {}
+        },
+        {
+          "method": "outer",
+          "calls": 100000,
+          "cpu_seconds": 0.009098495000000012,
+          "allocated_objects": 0,
+          "imemo_snapshot_calls": 5000,
+          "retained_imemo_delta": {}
+        },
+        {
+          "method": "qualified",
+          "calls": 100000,
+          "cpu_seconds": 0.009198125000000001,
+          "allocated_objects": 0,
+          "imemo_snapshot_calls": 5000,
+          "retained_imemo_delta": {}
+        },
+        {
+          "method": "rooted",
+          "calls": 100000,
+          "cpu_seconds": 0.009471754999999998,
+          "allocated_objects": 0,
+          "imemo_snapshot_calls": 5000,
+          "retained_imemo_delta": {}
+        },
+        {
+          "method": "repeated",
+          "calls": 100000,
+          "cpu_seconds": 0.016095879000000007,
+          "allocated_objects": 100000,
+          "imemo_snapshot_calls": 5000,
+          "retained_imemo_delta": {}
+        }
+      ],
+      "stats": {
+        "fused": 0,
+        "fallback": 0,
+        "direct_calls": 0,
+        "context_calls": 0,
+        "lexical_calls": 749000,
+        "root_entries": 749000,
+        "active_frames": 0,
+        "peak_frames": 1
+      },
+      "repeat": 1,
+      "order_position": 4
+    },
+    {
+      "mode": "bridge",
+      "ruby": "ruby 4.0.7 (2026-09-15 revision 229531a6cf) +YJIT +PRISM [x86_64-linux-musl]",
+      "yjit": true,
+      "samples": [
+        {
+          "method": "literal",
+          "calls": 100000,
+          "cpu_seconds": 0.015334117999999994,
+          "allocated_objects": 7,
+          "imemo_snapshot_calls": 5000,
+          "retained_imemo_delta": {
+            "imemo_constcache": 1
+          }
+        },
+        {
+          "method": "own",
+          "calls": 100000,
+          "cpu_seconds": 0.027059133999999985,
+          "allocated_objects": 100000,
+          "imemo_snapshot_calls": 5000,
+          "retained_imemo_delta": {
+            "imemo_cref": 5000
+          }
+        },
+        {
+          "method": "inherited",
+          "calls": 100000,
+          "cpu_seconds": 0.027179313999999982,
+          "allocated_objects": 100000,
+          "imemo_snapshot_calls": 5000,
+          "retained_imemo_delta": {
+            "imemo_cref": 5000
+          }
+        },
+        {
+          "method": "outer",
+          "calls": 100000,
+          "cpu_seconds": 0.025982753999999997,
+          "allocated_objects": 100000,
+          "imemo_snapshot_calls": 5000,
+          "retained_imemo_delta": {
+            "imemo_cref": 5000
+          }
+        },
+        {
+          "method": "qualified",
+          "calls": 100000,
+          "cpu_seconds": 0.025558144000000005,
+          "allocated_objects": 100000,
+          "imemo_snapshot_calls": 5000,
+          "retained_imemo_delta": {
+            "imemo_cref": 5000
+          }
+        },
+        {
+          "method": "rooted",
+          "calls": 100000,
+          "cpu_seconds": 0.025676883999999983,
+          "allocated_objects": 100000,
+          "imemo_snapshot_calls": 5000,
+          "retained_imemo_delta": {
+            "imemo_cref": 5000
+          }
+        },
+        {
+          "method": "repeated",
+          "calls": 100000,
+          "cpu_seconds": 0.04852379600000001,
+          "allocated_objects": 300000,
+          "imemo_snapshot_calls": 5000,
+          "retained_imemo_delta": {
+            "imemo_cref": 10000
+          }
+        }
+      ],
+      "stats": {
+        "fused": 0,
+        "fallback": 0,
+        "direct_calls": 0,
+        "context_calls": 749000,
+        "lexical_calls": 0,
+        "root_entries": 0,
+        "active_frames": 0,
+        "peak_frames": 0
+      },
+      "repeat": 2,
+      "order_position": 1
+    },
+    {
+      "mode": "lexical",
+      "ruby": "ruby 4.0.7 (2026-09-15 revision 229531a6cf) +YJIT +PRISM [x86_64-linux-musl]",
+      "yjit": true,
+      "samples": [
+        {
+          "method": "literal",
+          "calls": 100000,
+          "cpu_seconds": 0.014737898,
+          "allocated_objects": 7,
+          "imemo_snapshot_calls": 5000,
+          "retained_imemo_delta": {
+            "imemo_constcache": 1
+          }
+        },
+        {
+          "method": "own",
+          "calls": 100000,
+          "cpu_seconds": 0.019927411000000006,
+          "allocated_objects": 0,
+          "imemo_snapshot_calls": 5000,
+          "retained_imemo_delta": {}
+        },
+        {
+          "method": "inherited",
+          "calls": 100000,
+          "cpu_seconds": 0.020102479999999992,
+          "allocated_objects": 0,
+          "imemo_snapshot_calls": 5000,
+          "retained_imemo_delta": {}
+        },
+        {
+          "method": "outer",
+          "calls": 100000,
+          "cpu_seconds": 0.019893510000000003,
+          "allocated_objects": 0,
+          "imemo_snapshot_calls": 5000,
+          "retained_imemo_delta": {}
+        },
+        {
+          "method": "qualified",
+          "calls": 100000,
+          "cpu_seconds": 0.020072751,
+          "allocated_objects": 0,
+          "imemo_snapshot_calls": 5000,
+          "retained_imemo_delta": {}
+        },
+        {
+          "method": "rooted",
+          "calls": 100000,
+          "cpu_seconds": 0.020137901000000014,
+          "allocated_objects": 0,
+          "imemo_snapshot_calls": 5000,
+          "retained_imemo_delta": {}
+        },
+        {
+          "method": "repeated",
+          "calls": 100000,
+          "cpu_seconds": 0.033692478,
+          "allocated_objects": 100000,
+          "imemo_snapshot_calls": 5000,
+          "retained_imemo_delta": {}
+        }
+      ],
+      "stats": {
+        "fused": 0,
+        "fallback": 0,
+        "direct_calls": 0,
+        "context_calls": 0,
+        "lexical_calls": 749000,
+        "root_entries": 0,
+        "active_frames": 0,
+        "peak_frames": 0
+      },
+      "repeat": 2,
+      "order_position": 2
+    },
+    {
+      "mode": "rooted",
+      "ruby": "ruby 4.0.7 (2026-09-15 revision 229531a6cf) +YJIT +PRISM [x86_64-linux-musl]",
+      "yjit": true,
+      "samples": [
+        {
+          "method": "literal",
+          "calls": 100000,
+          "cpu_seconds": 0.007212502999999995,
+          "allocated_objects": 7,
+          "imemo_snapshot_calls": 5000,
+          "retained_imemo_delta": {
+            "imemo_constcache": 1
+          }
+        },
+        {
+          "method": "own",
+          "calls": 100000,
+          "cpu_seconds": 0.008913565000000012,
+          "allocated_objects": 0,
+          "imemo_snapshot_calls": 5000,
+          "retained_imemo_delta": {}
+        },
+        {
+          "method": "inherited",
+          "calls": 100000,
+          "cpu_seconds": 0.009386995000000009,
+          "allocated_objects": 0,
+          "imemo_snapshot_calls": 5000,
+          "retained_imemo_delta": {}
+        },
+        {
+          "method": "outer",
+          "calls": 100000,
+          "cpu_seconds": 0.008335954999999992,
+          "allocated_objects": 0,
+          "imemo_snapshot_calls": 5000,
+          "retained_imemo_delta": {}
+        },
+        {
+          "method": "qualified",
+          "calls": 100000,
+          "cpu_seconds": 0.008606223999999996,
+          "allocated_objects": 0,
+          "imemo_snapshot_calls": 5000,
+          "retained_imemo_delta": {}
+        },
+        {
+          "method": "rooted",
+          "calls": 100000,
+          "cpu_seconds": 0.008560134999999996,
+          "allocated_objects": 0,
+          "imemo_snapshot_calls": 5000,
+          "retained_imemo_delta": {}
+        },
+        {
+          "method": "repeated",
+          "calls": 100000,
+          "cpu_seconds": 0.013704527000000022,
+          "allocated_objects": 100000,
+          "imemo_snapshot_calls": 5000,
+          "retained_imemo_delta": {}
+        }
+      ],
+      "stats": {
+        "fused": 0,
+        "fallback": 0,
+        "direct_calls": 0,
+        "context_calls": 0,
+        "lexical_calls": 749000,
+        "root_entries": 749000,
+        "active_frames": 0,
+        "peak_frames": 1
+      },
+      "repeat": 2,
+      "order_position": 3
+    },
+    {
+      "mode": "ruby",
+      "ruby": "ruby 4.0.7 (2026-09-15 revision 229531a6cf) +YJIT +PRISM [x86_64-linux-musl]",
+      "yjit": true,
+      "samples": [
+        {
+          "method": "literal",
+          "calls": 100000,
+          "cpu_seconds": 0.006580923000000002,
+          "allocated_objects": 7,
+          "imemo_snapshot_calls": 5000,
+          "retained_imemo_delta": {
+            "imemo_constcache": 1
+          }
+        },
+        {
+          "method": "own",
+          "calls": 100000,
+          "cpu_seconds": 0.006160282999999989,
+          "allocated_objects": 0,
+          "imemo_snapshot_calls": 5000,
+          "retained_imemo_delta": {}
+        },
+        {
+          "method": "inherited",
+          "calls": 100000,
+          "cpu_seconds": 0.006204853999999996,
+          "allocated_objects": 0,
+          "imemo_snapshot_calls": 5000,
+          "retained_imemo_delta": {}
+        },
+        {
+          "method": "outer",
+          "calls": 100000,
+          "cpu_seconds": 0.006231722999999995,
+          "allocated_objects": 0,
+          "imemo_snapshot_calls": 5000,
+          "retained_imemo_delta": {}
+        },
+        {
+          "method": "qualified",
+          "calls": 100000,
+          "cpu_seconds": 0.006236203999999995,
+          "allocated_objects": 0,
+          "imemo_snapshot_calls": 5000,
+          "retained_imemo_delta": {}
+        },
+        {
+          "method": "rooted",
+          "calls": 100000,
+          "cpu_seconds": 0.006145982999999994,
+          "allocated_objects": 0,
+          "imemo_snapshot_calls": 5000,
+          "retained_imemo_delta": {}
+        },
+        {
+          "method": "repeated",
+          "calls": 100000,
+          "cpu_seconds": 0.008769704999999989,
+          "allocated_objects": 100000,
+          "imemo_snapshot_calls": 5000,
+          "retained_imemo_delta": {}
+        }
+      ],
+      "stats": {},
+      "repeat": 2,
+      "order_position": 4
+    },
+    {
+      "mode": "lexical",
+      "ruby": "ruby 4.0.7 (2026-09-15 revision 229531a6cf) +YJIT +PRISM [x86_64-linux-musl]",
+      "yjit": true,
+      "samples": [
+        {
+          "method": "literal",
+          "calls": 100000,
+          "cpu_seconds": 0.015028937999999992,
+          "allocated_objects": 7,
+          "imemo_snapshot_calls": 5000,
+          "retained_imemo_delta": {
+            "imemo_constcache": 1
+          }
+        },
+        {
+          "method": "own",
+          "calls": 100000,
+          "cpu_seconds": 0.018426669999999992,
+          "allocated_objects": 0,
+          "imemo_snapshot_calls": 5000,
+          "retained_imemo_delta": {}
+        },
+        {
+          "method": "inherited",
+          "calls": 100000,
+          "cpu_seconds": 0.01844569999999998,
+          "allocated_objects": 0,
+          "imemo_snapshot_calls": 5000,
+          "retained_imemo_delta": {}
+        },
+        {
+          "method": "outer",
+          "calls": 100000,
+          "cpu_seconds": 0.018365240000000005,
+          "allocated_objects": 0,
+          "imemo_snapshot_calls": 5000,
+          "retained_imemo_delta": {}
+        },
+        {
+          "method": "qualified",
+          "calls": 100000,
+          "cpu_seconds": 0.018361389999999977,
+          "allocated_objects": 0,
+          "imemo_snapshot_calls": 5000,
+          "retained_imemo_delta": {}
+        },
+        {
+          "method": "rooted",
+          "calls": 100000,
+          "cpu_seconds": 0.018987300000000013,
+          "allocated_objects": 0,
+          "imemo_snapshot_calls": 5000,
+          "retained_imemo_delta": {}
+        },
+        {
+          "method": "repeated",
+          "calls": 100000,
+          "cpu_seconds": 0.03233044700000001,
+          "allocated_objects": 100000,
+          "imemo_snapshot_calls": 5000,
+          "retained_imemo_delta": {}
+        }
+      ],
+      "stats": {
+        "fused": 0,
+        "fallback": 0,
+        "direct_calls": 0,
+        "context_calls": 0,
+        "lexical_calls": 749000,
+        "root_entries": 0,
+        "active_frames": 0,
+        "peak_frames": 0
+      },
+      "repeat": 3,
+      "order_position": 1
+    },
+    {
+      "mode": "rooted",
+      "ruby": "ruby 4.0.7 (2026-09-15 revision 229531a6cf) +YJIT +PRISM [x86_64-linux-musl]",
+      "yjit": true,
+      "samples": [
+        {
+          "method": "literal",
+          "calls": 100000,
+          "cpu_seconds": 0.006641014000000001,
+          "allocated_objects": 7,
+          "imemo_snapshot_calls": 5000,
+          "retained_imemo_delta": {
+            "imemo_constcache": 1
+          }
+        },
+        {
+          "method": "own",
+          "calls": 100000,
+          "cpu_seconds": 0.008728215000000011,
+          "allocated_objects": 0,
+          "imemo_snapshot_calls": 5000,
+          "retained_imemo_delta": {}
+        },
+        {
+          "method": "inherited",
+          "calls": 100000,
+          "cpu_seconds": 0.008796823999999995,
+          "allocated_objects": 0,
+          "imemo_snapshot_calls": 5000,
+          "retained_imemo_delta": {}
+        },
+        {
+          "method": "outer",
+          "calls": 100000,
+          "cpu_seconds": 0.008328704999999992,
+          "allocated_objects": 0,
+          "imemo_snapshot_calls": 5000,
+          "retained_imemo_delta": {}
+        },
+        {
+          "method": "qualified",
+          "calls": 100000,
+          "cpu_seconds": 0.008415164000000003,
+          "allocated_objects": 0,
+          "imemo_snapshot_calls": 5000,
+          "retained_imemo_delta": {}
+        },
+        {
+          "method": "rooted",
+          "calls": 100000,
+          "cpu_seconds": 0.008978605,
+          "allocated_objects": 0,
+          "imemo_snapshot_calls": 5000,
+          "retained_imemo_delta": {}
+        },
+        {
+          "method": "repeated",
+          "calls": 100000,
+          "cpu_seconds": 0.013439607999999992,
+          "allocated_objects": 100000,
+          "imemo_snapshot_calls": 5000,
+          "retained_imemo_delta": {}
+        }
+      ],
+      "stats": {
+        "fused": 0,
+        "fallback": 0,
+        "direct_calls": 0,
+        "context_calls": 0,
+        "lexical_calls": 749000,
+        "root_entries": 749000,
+        "active_frames": 0,
+        "peak_frames": 1
+      },
+      "repeat": 3,
+      "order_position": 2
+    },
+    {
+      "mode": "ruby",
+      "ruby": "ruby 4.0.7 (2026-09-15 revision 229531a6cf) +YJIT +PRISM [x86_64-linux-musl]",
+      "yjit": true,
+      "samples": [
+        {
+          "method": "literal",
+          "calls": 100000,
+          "cpu_seconds": 0.00676669299999999,
+          "allocated_objects": 7,
+          "imemo_snapshot_calls": 5000,
+          "retained_imemo_delta": {
+            "imemo_constcache": 1
+          }
+        },
+        {
+          "method": "own",
+          "calls": 100000,
+          "cpu_seconds": 0.006198363999999998,
+          "allocated_objects": 0,
+          "imemo_snapshot_calls": 5000,
+          "retained_imemo_delta": {}
+        },
+        {
+          "method": "inherited",
+          "calls": 100000,
+          "cpu_seconds": 0.00621285299999999,
+          "allocated_objects": 0,
+          "imemo_snapshot_calls": 5000,
+          "retained_imemo_delta": {}
+        },
+        {
+          "method": "outer",
+          "calls": 100000,
+          "cpu_seconds": 0.007003003000000008,
+          "allocated_objects": 0,
+          "imemo_snapshot_calls": 5000,
+          "retained_imemo_delta": {}
+        },
+        {
+          "method": "qualified",
+          "calls": 100000,
+          "cpu_seconds": 0.006262743000000001,
+          "allocated_objects": 0,
+          "imemo_snapshot_calls": 5000,
+          "retained_imemo_delta": {}
+        },
+        {
+          "method": "rooted",
+          "calls": 100000,
+          "cpu_seconds": 0.0060809429999999914,
+          "allocated_objects": 0,
+          "imemo_snapshot_calls": 5000,
+          "retained_imemo_delta": {}
+        },
+        {
+          "method": "repeated",
+          "calls": 100000,
+          "cpu_seconds": 0.00877940499999999,
+          "allocated_objects": 100000,
+          "imemo_snapshot_calls": 5000,
+          "retained_imemo_delta": {}
+        }
+      ],
+      "stats": {},
+      "repeat": 3,
+      "order_position": 3
+    },
+    {
+      "mode": "bridge",
+      "ruby": "ruby 4.0.7 (2026-09-15 revision 229531a6cf) +YJIT +PRISM [x86_64-linux-musl]",
+      "yjit": true,
+      "samples": [
+        {
+          "method": "literal",
+          "calls": 100000,
+          "cpu_seconds": 0.015332208,
+          "allocated_objects": 7,
+          "imemo_snapshot_calls": 5000,
+          "retained_imemo_delta": {
+            "imemo_constcache": 1
+          }
+        },
+        {
+          "method": "own",
+          "calls": 100000,
+          "cpu_seconds": 0.026059283999999988,
+          "allocated_objects": 100000,
+          "imemo_snapshot_calls": 5000,
+          "retained_imemo_delta": {
+            "imemo_cref": 5000
+          }
+        },
+        {
+          "method": "inherited",
+          "calls": 100000,
+          "cpu_seconds": 0.026607594000000012,
+          "allocated_objects": 100000,
+          "imemo_snapshot_calls": 5000,
+          "retained_imemo_delta": {
+            "imemo_cref": 5000
+          }
+        },
+        {
+          "method": "outer",
+          "calls": 100000,
+          "cpu_seconds": 0.025618273999999996,
+          "allocated_objects": 100000,
+          "imemo_snapshot_calls": 5000,
+          "retained_imemo_delta": {
+            "imemo_cref": 5000
+          }
+        },
+        {
+          "method": "qualified",
+          "calls": 100000,
+          "cpu_seconds": 0.025674504000000015,
+          "allocated_objects": 100000,
+          "imemo_snapshot_calls": 5000,
+          "retained_imemo_delta": {
+            "imemo_cref": 5000
+          }
+        },
+        {
+          "method": "rooted",
+          "calls": 100000,
+          "cpu_seconds": 0.025664052999999992,
+          "allocated_objects": 100000,
+          "imemo_snapshot_calls": 5000,
+          "retained_imemo_delta": {
+            "imemo_cref": 5000
+          }
+        },
+        {
+          "method": "repeated",
+          "calls": 100000,
+          "cpu_seconds": 0.04879845700000002,
+          "allocated_objects": 300000,
+          "imemo_snapshot_calls": 5000,
+          "retained_imemo_delta": {
+            "imemo_cref": 10000
+          }
+        }
+      ],
+      "stats": {
+        "fused": 0,
+        "fallback": 0,
+        "direct_calls": 0,
+        "context_calls": 749000,
+        "lexical_calls": 0,
+        "root_entries": 0,
+        "active_frames": 0,
+        "peak_frames": 0
+      },
+      "repeat": 3,
+      "order_position": 4
+    },
+    {
+      "mode": "rooted",
+      "ruby": "ruby 4.0.7 (2026-09-15 revision 229531a6cf) +YJIT +PRISM [x86_64-linux-musl]",
+      "yjit": true,
+      "samples": [
+        {
+          "method": "literal",
+          "calls": 100000,
+          "cpu_seconds": 0.006568622999999996,
+          "allocated_objects": 7,
+          "imemo_snapshot_calls": 5000,
+          "retained_imemo_delta": {
+            "imemo_constcache": 1
+          }
+        },
+        {
+          "method": "own",
+          "calls": 100000,
+          "cpu_seconds": 0.008838935000000006,
+          "allocated_objects": 0,
+          "imemo_snapshot_calls": 5000,
+          "retained_imemo_delta": {}
+        },
+        {
+          "method": "inherited",
+          "calls": 100000,
+          "cpu_seconds": 0.008680794999999991,
+          "allocated_objects": 0,
+          "imemo_snapshot_calls": 5000,
+          "retained_imemo_delta": {}
+        },
+        {
+          "method": "outer",
+          "calls": 100000,
+          "cpu_seconds": 0.008501255,
+          "allocated_objects": 0,
+          "imemo_snapshot_calls": 5000,
+          "retained_imemo_delta": {}
+        },
+        {
+          "method": "qualified",
+          "calls": 100000,
+          "cpu_seconds": 0.008473723999999988,
+          "allocated_objects": 0,
+          "imemo_snapshot_calls": 5000,
+          "retained_imemo_delta": {}
+        },
+        {
+          "method": "rooted",
+          "calls": 100000,
+          "cpu_seconds": 0.008669114999999977,
+          "allocated_objects": 0,
+          "imemo_snapshot_calls": 5000,
+          "retained_imemo_delta": {}
+        },
+        {
+          "method": "repeated",
+          "calls": 100000,
+          "cpu_seconds": 0.013841157999999992,
+          "allocated_objects": 100000,
+          "imemo_snapshot_calls": 5000,
+          "retained_imemo_delta": {}
+        }
+      ],
+      "stats": {
+        "fused": 0,
+        "fallback": 0,
+        "direct_calls": 0,
+        "context_calls": 0,
+        "lexical_calls": 749000,
+        "root_entries": 749000,
+        "active_frames": 0,
+        "peak_frames": 1
+      },
+      "repeat": 4,
+      "order_position": 1
+    },
+    {
+      "mode": "ruby",
+      "ruby": "ruby 4.0.7 (2026-09-15 revision 229531a6cf) +YJIT +PRISM [x86_64-linux-musl]",
+      "yjit": true,
+      "samples": [
+        {
+          "method": "literal",
+          "calls": 100000,
+          "cpu_seconds": 0.006624194,
+          "allocated_objects": 7,
+          "imemo_snapshot_calls": 5000,
+          "retained_imemo_delta": {
+            "imemo_constcache": 1
+          }
+        },
+        {
+          "method": "own",
+          "calls": 100000,
+          "cpu_seconds": 0.006313514000000006,
+          "allocated_objects": 0,
+          "imemo_snapshot_calls": 5000,
+          "retained_imemo_delta": {}
+        },
+        {
+          "method": "inherited",
+          "calls": 100000,
+          "cpu_seconds": 0.006312944000000001,
+          "allocated_objects": 0,
+          "imemo_snapshot_calls": 5000,
+          "retained_imemo_delta": {}
+        },
+        {
+          "method": "outer",
+          "calls": 100000,
+          "cpu_seconds": 0.0064020440000000095,
+          "allocated_objects": 0,
+          "imemo_snapshot_calls": 5000,
+          "retained_imemo_delta": {}
+        },
+        {
+          "method": "qualified",
+          "calls": 100000,
+          "cpu_seconds": 0.006201173000000004,
+          "allocated_objects": 0,
+          "imemo_snapshot_calls": 5000,
+          "retained_imemo_delta": {}
+        },
+        {
+          "method": "rooted",
+          "calls": 100000,
+          "cpu_seconds": 0.0062415839999999945,
+          "allocated_objects": 0,
+          "imemo_snapshot_calls": 5000,
+          "retained_imemo_delta": {}
+        },
+        {
+          "method": "repeated",
+          "calls": 100000,
+          "cpu_seconds": 0.008929355,
+          "allocated_objects": 100000,
+          "imemo_snapshot_calls": 5000,
+          "retained_imemo_delta": {}
+        }
+      ],
+      "stats": {},
+      "repeat": 4,
+      "order_position": 2
+    },
+    {
+      "mode": "bridge",
+      "ruby": "ruby 4.0.7 (2026-09-15 revision 229531a6cf) +YJIT +PRISM [x86_64-linux-musl]",
+      "yjit": true,
+      "samples": [
+        {
+          "method": "literal",
+          "calls": 100000,
+          "cpu_seconds": 0.016066889,
+          "allocated_objects": 7,
+          "imemo_snapshot_calls": 5000,
+          "retained_imemo_delta": {
+            "imemo_constcache": 1
+          }
+        },
+        {
+          "method": "own",
+          "calls": 100000,
+          "cpu_seconds": 0.026623123999999984,
+          "allocated_objects": 100000,
+          "imemo_snapshot_calls": 5000,
+          "retained_imemo_delta": {
+            "imemo_cref": 5000
+          }
+        },
+        {
+          "method": "inherited",
+          "calls": 100000,
+          "cpu_seconds": 0.026793815,
+          "allocated_objects": 100000,
+          "imemo_snapshot_calls": 5000,
+          "retained_imemo_delta": {
+            "imemo_cref": 5000
+          }
+        },
+        {
+          "method": "outer",
+          "calls": 100000,
+          "cpu_seconds": 0.025782713999999984,
+          "allocated_objects": 100000,
+          "imemo_snapshot_calls": 5000,
+          "retained_imemo_delta": {
+            "imemo_cref": 5000
+          }
+        },
+        {
+          "method": "qualified",
+          "calls": 100000,
+          "cpu_seconds": 0.02580110399999999,
+          "allocated_objects": 100000,
+          "imemo_snapshot_calls": 5000,
+          "retained_imemo_delta": {
+            "imemo_cref": 5000
+          }
+        },
+        {
+          "method": "rooted",
+          "calls": 100000,
+          "cpu_seconds": 0.026791504999999965,
+          "allocated_objects": 100000,
+          "imemo_snapshot_calls": 5000,
+          "retained_imemo_delta": {
+            "imemo_cref": 5000
+          }
+        },
+        {
+          "method": "repeated",
+          "calls": 100000,
+          "cpu_seconds": 0.04870274699999999,
+          "allocated_objects": 300000,
+          "imemo_snapshot_calls": 5000,
+          "retained_imemo_delta": {
+            "imemo_cref": 10000
+          }
+        }
+      ],
+      "stats": {
+        "fused": 0,
+        "fallback": 0,
+        "direct_calls": 0,
+        "context_calls": 749000,
+        "lexical_calls": 0,
+        "root_entries": 0,
+        "active_frames": 0,
+        "peak_frames": 0
+      },
+      "repeat": 4,
+      "order_position": 3
+    },
+    {
+      "mode": "lexical",
+      "ruby": "ruby 4.0.7 (2026-09-15 revision 229531a6cf) +YJIT +PRISM [x86_64-linux-musl]",
+      "yjit": true,
+      "samples": [
+        {
+          "method": "literal",
+          "calls": 100000,
+          "cpu_seconds": 0.017215099999999997,
+          "allocated_objects": 7,
+          "imemo_snapshot_calls": 5000,
+          "retained_imemo_delta": {
+            "imemo_constcache": 1
+          }
+        },
+        {
+          "method": "own",
+          "calls": 100000,
+          "cpu_seconds": 0.021064892000000016,
+          "allocated_objects": 0,
+          "imemo_snapshot_calls": 5000,
+          "retained_imemo_delta": {}
+        },
+        {
+          "method": "inherited",
+          "calls": 100000,
+          "cpu_seconds": 0.01817200899999999,
+          "allocated_objects": 0,
+          "imemo_snapshot_calls": 5000,
+          "retained_imemo_delta": {}
+        },
+        {
+          "method": "outer",
+          "calls": 100000,
+          "cpu_seconds": 0.018301400000000023,
+          "allocated_objects": 0,
+          "imemo_snapshot_calls": 5000,
+          "retained_imemo_delta": {}
+        },
+        {
+          "method": "qualified",
+          "calls": 100000,
+          "cpu_seconds": 0.018785780000000002,
+          "allocated_objects": 0,
+          "imemo_snapshot_calls": 5000,
+          "retained_imemo_delta": {}
+        },
+        {
+          "method": "rooted",
+          "calls": 100000,
+          "cpu_seconds": 0.01925954100000002,
+          "allocated_objects": 0,
+          "imemo_snapshot_calls": 5000,
+          "retained_imemo_delta": {}
+        },
+        {
+          "method": "repeated",
+          "calls": 100000,
+          "cpu_seconds": 0.034538138000000024,
+          "allocated_objects": 100000,
+          "imemo_snapshot_calls": 5000,
+          "retained_imemo_delta": {}
+        }
+      ],
+      "stats": {
+        "fused": 0,
+        "fallback": 0,
+        "direct_calls": 0,
+        "context_calls": 0,
+        "lexical_calls": 749000,
+        "root_entries": 0,
+        "active_frames": 0,
+        "peak_frames": 0
+      },
+      "repeat": 4,
+      "order_position": 4
+    }
+  ],
+  "artifacts": {
+    "constants-bridge": {
+      "manifest": {
+        "schema_version": 1,
+        "ruby": "ruby 4.0.7 (2026-09-15 revision 229531a6cf) +PRISM [x86_64-linux-musl]",
+        "prism": "1.8.1",
+        "ruby_abi": [
+          "ruby",
+          "4.0.7",
+          0,
+          "229531a6cfbf07e3caef30dbac24a2a3f3fed482",
+          "x86_64-linux-musl",
+          8
+        ],
+        "owner": "ConstantFixtureScope::Child",
+        "scopes": [
+          [
+            "module",
+            "ConstantFixtureScope"
+          ],
+          [
+            "class",
+            "Child"
+          ]
+        ],
+        "methods": [
+          {
+            "name": "literal",
+            "line": 16,
+            "required": 0,
+            "parameters": []
+          },
+          {
+            "name": "own",
+            "line": 19,
+            "required": 0,
+            "parameters": []
+          },
+          {
+            "name": "inherited",
+            "line": 22,
+            "required": 0,
+            "parameters": []
+          },
+          {
+            "name": "outer",
+            "line": 25,
+            "required": 0,
+            "parameters": []
+          },
+          {
+            "name": "qualified",
+            "line": 28,
+            "required": 0,
+            "parameters": []
+          },
+          {
+            "name": "rooted",
+            "line": 31,
+            "required": 0,
+            "parameters": []
+          },
+          {
+            "name": "private_local",
+            "line": 34,
+            "required": 0,
+            "parameters": []
+          },
+          {
+            "name": "private_path",
+            "line": 37,
+            "required": 0,
+            "parameters": []
+          },
+          {
+            "name": "unknown",
+            "line": 40,
+            "required": 0,
+            "parameters": []
+          },
+          {
+            "name": "repeated",
+            "line": 43,
+            "required": 0,
+            "parameters": []
+          }
+        ],
+        "sites": [
+          {
+            "source": "LOCAL",
+            "arity": 0,
+            "line": 20,
+            "send": null,
+            "lexical_constant": true
+          },
+          {
+            "source": "INHERITED",
+            "arity": 0,
+            "line": 23,
+            "send": null,
+            "lexical_constant": true
+          },
+          {
+            "source": "OUTER",
+            "arity": 0,
+            "line": 26,
+            "send": null,
+            "lexical_constant": true
+          },
+          {
+            "source": "Path::PUBLIC",
+            "arity": 0,
+            "line": 29,
+            "send": null,
+            "lexical_constant": true
+          },
+          {
+            "source": "::ConstantFixtureScope::OUTER",
+            "arity": 0,
+            "line": 32,
+            "send": null,
+            "lexical_constant": true
+          },
+          {
+            "source": "PRIVATE",
+            "arity": 0,
+            "line": 35,
+            "send": null,
+            "lexical_constant": true
+          },
+          {
+            "source": "Path::PRIVATE",
+            "arity": 0,
+            "line": 38,
+            "send": null,
+            "lexical_constant": true
+          },
+          {
+            "source": "UNKNOWN",
+            "arity": 0,
+            "line": 41,
+            "send": null,
+            "lexical_constant": true
+          },
+          {
+            "source": "LOCAL",
+            "arity": 0,
+            "line": 44,
+            "send": null,
+            "lexical_constant": true
+          },
+          {
+            "source": "LOCAL",
+            "arity": 0,
+            "line": 44,
+            "send": null,
+            "lexical_constant": true
+          }
+        ],
+        "rejected": [
+          {
+            "name": "dynamic",
+            "reason": "tests/class_constants_fixture.rb:47: dynamic constant paths remain in CRuby (constant_path_node)"
+          },
+          {
+            "name": "literal_self",
+            "reason": "tests/class_constants_fixture.rb:50: dynamic constant paths remain in CRuby (constant_path_node)"
+          },
+          {
+            "name": "namespace_call",
+            "reason": "tests/class_constants_fixture.rb:53: dynamic constant paths remain in CRuby (constant_path_node)"
+          }
+        ],
+        "source_sha256": "8dc03529091fc0a9ee7f62e333dc46d2182cb194d9c00d0602693acb26b08866",
+        "safe_interpolation": false,
+        "direct_calls": true,
+        "lexical_constants": false,
+        "frame_roots": false,
+        "lookup": {
+          "available": false,
+          "reason": "no fused methods"
+        },
+        "llvm": "LLVM (http://llvm.org/):"
+      },
+      "binary_sha256": "b5ca80322429446ff6f1a510287570ef89bb3edbcdd23742ee886ea9190a985f",
+      "binary_bytes": 28488
+    },
+    "constants-lexical": {
+      "manifest": {
+        "schema_version": 1,
+        "ruby": "ruby 4.0.7 (2026-09-15 revision 229531a6cf) +PRISM [x86_64-linux-musl]",
+        "prism": "1.8.1",
+        "ruby_abi": [
+          "ruby",
+          "4.0.7",
+          0,
+          "229531a6cfbf07e3caef30dbac24a2a3f3fed482",
+          "x86_64-linux-musl",
+          8
+        ],
+        "owner": "ConstantFixtureScope::Child",
+        "scopes": [
+          [
+            "module",
+            "ConstantFixtureScope"
+          ],
+          [
+            "class",
+            "Child"
+          ]
+        ],
+        "methods": [
+          {
+            "name": "literal",
+            "line": 16,
+            "required": 0,
+            "parameters": []
+          },
+          {
+            "name": "own",
+            "line": 19,
+            "required": 0,
+            "parameters": []
+          },
+          {
+            "name": "inherited",
+            "line": 22,
+            "required": 0,
+            "parameters": []
+          },
+          {
+            "name": "outer",
+            "line": 25,
+            "required": 0,
+            "parameters": []
+          },
+          {
+            "name": "qualified",
+            "line": 28,
+            "required": 0,
+            "parameters": []
+          },
+          {
+            "name": "rooted",
+            "line": 31,
+            "required": 0,
+            "parameters": []
+          },
+          {
+            "name": "private_local",
+            "line": 34,
+            "required": 0,
+            "parameters": []
+          },
+          {
+            "name": "private_path",
+            "line": 37,
+            "required": 0,
+            "parameters": []
+          },
+          {
+            "name": "unknown",
+            "line": 40,
+            "required": 0,
+            "parameters": []
+          },
+          {
+            "name": "repeated",
+            "line": 43,
+            "required": 0,
+            "parameters": []
+          }
+        ],
+        "sites": [
+          {
+            "source": "LOCAL",
+            "arity": 0,
+            "line": 20,
+            "send": null,
+            "lexical_constant": true
+          },
+          {
+            "source": "INHERITED",
+            "arity": 0,
+            "line": 23,
+            "send": null,
+            "lexical_constant": true
+          },
+          {
+            "source": "OUTER",
+            "arity": 0,
+            "line": 26,
+            "send": null,
+            "lexical_constant": true
+          },
+          {
+            "source": "Path::PUBLIC",
+            "arity": 0,
+            "line": 29,
+            "send": null,
+            "lexical_constant": true
+          },
+          {
+            "source": "::ConstantFixtureScope::OUTER",
+            "arity": 0,
+            "line": 32,
+            "send": null,
+            "lexical_constant": true
+          },
+          {
+            "source": "PRIVATE",
+            "arity": 0,
+            "line": 35,
+            "send": null,
+            "lexical_constant": true
+          },
+          {
+            "source": "Path::PRIVATE",
+            "arity": 0,
+            "line": 38,
+            "send": null,
+            "lexical_constant": true
+          },
+          {
+            "source": "UNKNOWN",
+            "arity": 0,
+            "line": 41,
+            "send": null,
+            "lexical_constant": true
+          },
+          {
+            "source": "LOCAL",
+            "arity": 0,
+            "line": 44,
+            "send": null,
+            "lexical_constant": true
+          },
+          {
+            "source": "LOCAL",
+            "arity": 0,
+            "line": 44,
+            "send": null,
+            "lexical_constant": true
+          }
+        ],
+        "rejected": [
+          {
+            "name": "dynamic",
+            "reason": "tests/class_constants_fixture.rb:47: dynamic constant paths remain in CRuby (constant_path_node)"
+          },
+          {
+            "name": "literal_self",
+            "reason": "tests/class_constants_fixture.rb:50: dynamic constant paths remain in CRuby (constant_path_node)"
+          },
+          {
+            "name": "namespace_call",
+            "reason": "tests/class_constants_fixture.rb:53: dynamic constant paths remain in CRuby (constant_path_node)"
+          }
+        ],
+        "source_sha256": "8dc03529091fc0a9ee7f62e333dc46d2182cb194d9c00d0602693acb26b08866",
+        "safe_interpolation": false,
+        "direct_calls": true,
+        "lexical_constants": true,
+        "frame_roots": false,
+        "lookup": {
+          "available": false,
+          "reason": "no fused methods"
+        },
+        "llvm": "LLVM (http://llvm.org/):"
+      },
+      "binary_sha256": "b7993c6351823af70d8aa2f3fad091706f4ad29c1eb954b0fe95f31a7a652363",
+      "binary_bytes": 28032
+    },
+    "constants-rooted": {
+      "manifest": {
+        "schema_version": 1,
+        "ruby": "ruby 4.0.7 (2026-09-15 revision 229531a6cf) +PRISM [x86_64-linux-musl]",
+        "prism": "1.8.1",
+        "ruby_abi": [
+          "ruby",
+          "4.0.7",
+          0,
+          "229531a6cfbf07e3caef30dbac24a2a3f3fed482",
+          "x86_64-linux-musl",
+          8
+        ],
+        "owner": "ConstantFixtureScope::Child",
+        "scopes": [
+          [
+            "module",
+            "ConstantFixtureScope"
+          ],
+          [
+            "class",
+            "Child"
+          ]
+        ],
+        "methods": [
+          {
+            "name": "literal",
+            "line": 16,
+            "required": 0,
+            "parameters": []
+          },
+          {
+            "name": "own",
+            "line": 19,
+            "required": 0,
+            "parameters": []
+          },
+          {
+            "name": "inherited",
+            "line": 22,
+            "required": 0,
+            "parameters": []
+          },
+          {
+            "name": "outer",
+            "line": 25,
+            "required": 0,
+            "parameters": []
+          },
+          {
+            "name": "qualified",
+            "line": 28,
+            "required": 0,
+            "parameters": []
+          },
+          {
+            "name": "rooted",
+            "line": 31,
+            "required": 0,
+            "parameters": []
+          },
+          {
+            "name": "private_local",
+            "line": 34,
+            "required": 0,
+            "parameters": []
+          },
+          {
+            "name": "private_path",
+            "line": 37,
+            "required": 0,
+            "parameters": []
+          },
+          {
+            "name": "unknown",
+            "line": 40,
+            "required": 0,
+            "parameters": []
+          },
+          {
+            "name": "repeated",
+            "line": 43,
+            "required": 0,
+            "parameters": []
+          }
+        ],
+        "sites": [
+          {
+            "source": "LOCAL",
+            "arity": 0,
+            "line": 20,
+            "send": null,
+            "lexical_constant": true
+          },
+          {
+            "source": "INHERITED",
+            "arity": 0,
+            "line": 23,
+            "send": null,
+            "lexical_constant": true
+          },
+          {
+            "source": "OUTER",
+            "arity": 0,
+            "line": 26,
+            "send": null,
+            "lexical_constant": true
+          },
+          {
+            "source": "Path::PUBLIC",
+            "arity": 0,
+            "line": 29,
+            "send": null,
+            "lexical_constant": true
+          },
+          {
+            "source": "::ConstantFixtureScope::OUTER",
+            "arity": 0,
+            "line": 32,
+            "send": null,
+            "lexical_constant": true
+          },
+          {
+            "source": "PRIVATE",
+            "arity": 0,
+            "line": 35,
+            "send": null,
+            "lexical_constant": true
+          },
+          {
+            "source": "Path::PRIVATE",
+            "arity": 0,
+            "line": 38,
+            "send": null,
+            "lexical_constant": true
+          },
+          {
+            "source": "UNKNOWN",
+            "arity": 0,
+            "line": 41,
+            "send": null,
+            "lexical_constant": true
+          },
+          {
+            "source": "LOCAL",
+            "arity": 0,
+            "line": 44,
+            "send": null,
+            "lexical_constant": true
+          },
+          {
+            "source": "LOCAL",
+            "arity": 0,
+            "line": 44,
+            "send": null,
+            "lexical_constant": true
+          }
+        ],
+        "rejected": [
+          {
+            "name": "dynamic",
+            "reason": "tests/class_constants_fixture.rb:47: dynamic constant paths remain in CRuby (constant_path_node)"
+          },
+          {
+            "name": "literal_self",
+            "reason": "tests/class_constants_fixture.rb:50: dynamic constant paths remain in CRuby (constant_path_node)"
+          },
+          {
+            "name": "namespace_call",
+            "reason": "tests/class_constants_fixture.rb:53: dynamic constant paths remain in CRuby (constant_path_node)"
+          }
+        ],
+        "source_sha256": "8dc03529091fc0a9ee7f62e333dc46d2182cb194d9c00d0602693acb26b08866",
+        "safe_interpolation": false,
+        "direct_calls": true,
+        "lexical_constants": true,
+        "frame_roots": true,
+        "lookup": {
+          "available": false,
+          "reason": "no fused methods"
+        },
+        "llvm": "LLVM (http://llvm.org/):"
+      },
+      "binary_sha256": "fd606fd6660664acad65025f9798a575f5c1de061f2b749174a2563756319fb2",
+      "binary_bytes": 29448
+    }
+  },
+  "app": {
+    "repository": "https://github.com/mfmfuyu/store",
+    "commit": "32aa59370d4dd010ee2a5e21beea12adfc2bc9c4",
+    "license": "MIT",
+    "declared_ruby": "3.4.7",
+    "rails": "8.1.2"
+  },
+  "lock_sha256": "a8aad56caf8e887e28b9ddd24f1b274d8a07df30e84ffe4b0e24972c735ee7f2",
+  "source_sha256": {
+    "compiler/class_methods.rb": "17d87a3b278782aae93d49b208d605f2034ae6d9560b3783bd7cd2bddc64141b",
+    "compiler/class_loader.rb": "049e1bd1067dfde288d59bca2420c08fe7450bee415bfe74d25209eb4a70b53e",
+    "runtime/class_methods.c": "3dac06ebaf47a38011e07dc1fc248148cf2014e5648ec104cae039cefcd285ea",
+    "experiments/rails/production.rb": "7f2080d6bc4c60fddbbedf075b30c074fc1d7f1772c0c1ada850954ebed900d4",
+    "experiments/rails/compiled_test_boot.rb": "884ed704d65c852be0ee7bbd7ddf2e899b6b8aab70b3e4feba215a474a88ddee",
+    "experiments/class_constants.rb": "24bfe6ee7a7af615623c02ffb99a6436d2f2d4d90f5e13997aa4c4b32b27c8c6",
+    "tools/rails_entry.py": "7b6303e675c77060f2aec87f4ec0c234df3bf411ae9fd209143e15d6a1514c70"
+  },
+  "host": {
+    "kernel": "7.0.0-38-generic",
+    "architecture": "x86_64",
+    "cpu_pinned": false,
+    "cpu": "AMD Ryzen 5 5600X 6-Core Processor"
+  },
+  "measurement": {
+    "calls_per_method": 100000,
+    "warmup_calls": 2000,
+    "census_calls": 5000,
+    "driver": "same captured UnboundMethod#bind_call"
+  }
+}

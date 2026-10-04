@@ -113,7 +113,7 @@ before = stats.call
 compare.call(:nesting)
 compare.call(:evaluate, instance)
 after = stats.call
-assert.call(after[:context_calls] - before[:context_calls] == 3, 'Module constant and lexical APIs retain Ruby context')
+assert.call(after[:context_calls] - before[:context_calls] == (info[:manifest].fetch('lexical_constants', false) ? 2 : 3), 'lexical APIs retain Ruby context')
 # Incoming blocks do not get forwarded by ordinary sends.
 receiver.singleton_class.class_eval('def accept(*); block_given?; end')
 assert.call(!instance.explicit(receiver, value) { true }, 'no implicit block forwarding')

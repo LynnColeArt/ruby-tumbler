@@ -4,7 +4,73 @@ static VALUE class_safe_entries[2];
 static ID class_safe_id, class_initialize_id;
 static unsigned long class_fused_count, class_fallback_count;
 static unsigned long class_direct_count, class_context_count;
+static unsigned long class_lexical_count;
 static int (*class_public_constant)(VALUE, ID);
+
+/* One GC-visible owner per unit, with stack-resident frames. Ruby threads may
+   suspend inside calls and resume out of order: this is an intrusive list,
+   not a global LIFO stack. Mutations occur with the GVL held. */
+struct class_root_frame {
+    struct tumbler_frame *frame;
+    struct class_root_frame *previous, *next;
+    int linked;
+};
+struct class_root_state { struct class_root_frame *head; };
+static struct class_root_state class_roots;
+static VALUE class_root_keeper;
+static unsigned long class_root_entries, class_active_frames, class_peak_frames;
+
+static void class_mark_frames(void *pointer) {
+    struct class_root_state *state = pointer;
+    for (struct class_root_frame *node = state->head; node; node = node->next) {
+        struct tumbler_frame *frame = node->frame;
+        rb_gc_mark(frame->self);
+        for (size_t i = 0; i < frame->count; i++) rb_gc_mark(frame->slots[i]);
+    }
+}
+
+static size_t class_root_size(const void *pointer) { (void)pointer; return sizeof(class_roots); }
+static const rb_data_type_t class_root_type = {
+    .wrap_struct_name = "Tumbler/class-native-roots",
+    .function = {.dmark = class_mark_frames, .dsize = class_root_size},
+    /* Deliberately WB-unprotected: LLVM mutates slots without write barriers.
+       rb_gc_mark pins their referents; no movable-mark/compaction callback. */
+    .flags = 0
+};
+
+static void class_prepare_roots(void) {
+#if TUMBLER_FRAME_ROOTS
+    class_root_keeper = rb_data_typed_object_wrap(rb_cObject, &class_roots, &class_root_type);
+    rb_gc_register_address(&class_root_keeper);
+#endif
+}
+
+static VALUE class_root_execute(VALUE pointer) {
+    struct class_root_frame *node = (struct class_root_frame *)pointer;
+    struct tumbler_frame *frame = node->frame;
+    node->previous = NULL;
+    node->next = class_roots.head;
+    if (node->next) node->next->previous = node;
+    class_roots.head = node;
+    node->linked = 1;
+    class_root_entries++;
+    class_active_frames++;
+    if (class_active_frames > class_peak_frames) class_peak_frames = class_active_frames;
+    for (int i = 0; i < frame->argc; i++) frame->slots[frame->param_slots[i]] = frame->argv[i];
+    return frame->body(frame->slots, frame->self);
+}
+
+static VALUE class_root_cleanup(VALUE pointer) {
+    struct class_root_frame *node = (struct class_root_frame *)pointer;
+    if (node->linked) {
+        if (node->previous) node->previous->next = node->next;
+        else class_roots.head = node->next;
+        if (node->next) node->next->previous = node->previous;
+        node->linked = 0;
+        class_active_frames--;
+    }
+    return Qnil;
+}
 
 static int class_find_public_constant(struct dl_phdr_info *info, size_t size, void *data) {
     (void)size; (void)data;
@@ -38,6 +104,15 @@ VALUE class_ivar_set(VALUE self, int index, VALUE value) { rb_ivar_set(self, cla
 VALUE class_symbol(int index) { return ID2SYM(class_ids[index]); }
 
 VALUE class_bridge(VALUE self, int site, VALUE *slots, int count, const int *indices) {
+#if TUMBLER_LEXICAL_CONSTANTS
+    if (class_lexical_sites[site]) {
+        /* Proven syntax contains only constant names/paths. Keep the captured
+           lexical CREF and let CRuby perform live lookup, warnings, autoload,
+           and const_missing; no instance self or local argument is referenced. */
+        class_lexical_count++;
+        return rb_proc_call_with_block(class_sites[site], 0, NULL, Qnil);
+    }
+#endif
 #if TUMBLER_DIRECT_CALLS
     const struct class_send_site *send = &class_sends[site];
     if (send->method >= 0) {

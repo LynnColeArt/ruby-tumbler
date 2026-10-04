@@ -58,7 +58,9 @@ module Tumbler
         params = entry.fetch('arity').times.map { |i| "__v#{i}" }.join(', ')
         openings = manifest.fetch('scopes').map { |kind, name| "#{kind} #{name}" }
         code = (openings + ["->(#{params}) { #{entry.fetch('source')} }"] + Array.new(openings.length, 'end')).join("\n")
-        eval(code, TOPLEVEL_BINDING, source, entry.fetch('line'))
+        # Prefix namespace openers precede the Proc's constant/call expression.
+        # Map that expression to its original line, including warning messages.
+        eval(code, TOPLEVEL_BINDING, source, entry.fetch('line') - openings.length)
       end
       safe_class = safe_candidate if manifest.fetch('safe_interpolation')
       require "#{directory}/tumbler_class.so"

@@ -1,0 +1,61 @@
+
+/usr/local/lib/libruby.so.4.0:	file format elf64-x86-64
+
+Disassembly of section .text:
+
+00000000001915e0 <rb_gc_unregister_address>:
+  1915e0: 48 8d 15 71 17 70 00         	leaq	0x701771(%rip), %rdx    # 0x892d58 <ruby_current_vm_ptr>
+  1915e7: 48 89 f8                     	movq	%rdi, %rax
+  1915ea: 48 8b 12                     	movq	(%rdx), %rdx
+  1915ed: 48 8b ba 08 02 00 00         	movq	0x208(%rdx), %rdi
+  1915f4: 48 39 07                     	cmpq	%rax, (%rdi)
+  1915f7: 75 0c                        	jne	0x191605 <rb_gc_unregister_address+0x25>
+  1915f9: eb 2d                        	jmp	0x191628 <rb_gc_unregister_address+0x48>
+  1915fb: 0f 1f 44 00 00               	nopl	(%rax,%rax)
+  191600: 48 39 07                     	cmpq	%rax, (%rdi)
+  191603: 74 13                        	je	0x191618 <rb_gc_unregister_address+0x38>
+  191605: 48 89 fa                     	movq	%rdi, %rdx
+  191608: 48 8b 7f 08                  	movq	0x8(%rdi), %rdi
+  19160c: 48 85 ff                     	testq	%rdi, %rdi
+  19160f: 75 ef                        	jne	0x191600 <rb_gc_unregister_address+0x20>
+  191611: c3                           	retq
+  191612: 66 0f 1f 44 00 00            	nopw	(%rax,%rax)
+  191618: 48 8b 47 08                  	movq	0x8(%rdi), %rax
+  19161c: 48 89 42 08                  	movq	%rax, 0x8(%rdx)
+  191620: e9 e3 9f ed ff               	jmp	0x6b608 <ruby_xfree@plt>
+  191625: 0f 1f 00                     	nopl	(%rax)
+  191628: 48 8b 47 08                  	movq	0x8(%rdi), %rax
+  19162c: 48 89 82 08 02 00 00         	movq	%rax, 0x208(%rdx)
+  191633: e9 d0 9f ed ff               	jmp	0x6b608 <ruby_xfree@plt>
+  191638: 0f 1f 84 00 00 00 00 00      	nopl	(%rax,%rax)
+
+0000000000195d80 <rb_gc_register_address>:
+  195d80: 55                           	pushq	%rbp
+  195d81: 53                           	pushq	%rbx
+  195d82: 48 83 ec 28                  	subq	$0x28, %rsp
+  195d86: 48 8d 05 cb cf 6f 00         	leaq	0x6fcfcb(%rip), %rax    # 0x892d58 <ruby_current_vm_ptr>
+  195d8d: 64 48 8b 2c 25 28 00 00 00   	movq	%fs:0x28, %rbp
+  195d96: 48 89 6c 24 18               	movq	%rbp, 0x18(%rsp)
+  195d9b: 48 89 fd                     	movq	%rdi, %rbp
+  195d9e: 48 8b 18                     	movq	(%rax), %rbx
+  195da1: 48 8b 07                     	movq	(%rdi), %rax
+  195da4: bf 10 00 00 00               	movl	$0x10, %edi
+  195da9: 48 89 44 24 08               	movq	%rax, 0x8(%rsp)
+  195dae: e8 75 59 ed ff               	callq	0x6b728 <ruby_xmalloc@plt>
+  195db3: 48 8b 93 08 02 00 00         	movq	0x208(%rbx), %rdx
+  195dba: 48 89 28                     	movq	%rbp, (%rax)
+  195dbd: 48 89 50 08                  	movq	%rdx, 0x8(%rax)
+  195dc1: 48 89 83 08 02 00 00         	movq	%rax, 0x208(%rbx)
+  195dc8: 48 8d 44 24 08               	leaq	0x8(%rsp), %rax
+  195dcd: 48 89 44 24 10               	movq	%rax, 0x10(%rsp)
+  195dd2: 48 8b 44 24 08               	movq	0x8(%rsp), %rax
+  195dd7: 48 8b 44 24 18               	movq	0x18(%rsp), %rax
+  195ddc: 64 48 2b 04 25 28 00 00 00   	subq	%fs:0x28, %rax
+  195de5: 75 07                        	jne	0x195dee <rb_gc_register_address+0x6e>
+  195de7: 48 83 c4 28                  	addq	$0x28, %rsp
+  195deb: 5b                           	popq	%rbx
+  195dec: 5d                           	popq	%rbp
+  195ded: c3                           	retq
+  195dee: e8 3d 1f ed ff               	callq	0x67d30 <__stack_chk_fail@plt>
+  195df3: 66 90                        	nop
+  195df5: 66 66 2e 0f 1f 84 00 00 00 00 00     	nopw	%cs:(%rax,%rax)
