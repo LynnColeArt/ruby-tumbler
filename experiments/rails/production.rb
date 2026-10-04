@@ -7,10 +7,31 @@ require 'objspace'
 require 'digest'
 action, mode, jit, concurrency = ARGV
 concurrency = Integer(concurrency)
+steady = ENV['TUMBLER_STEADY'] == '1'
+if steady
+  require '/tumbler/experiments/rails/steady_support'
+  client_cpu = Integer(ENV.fetch('TUMBLER_CLIENT_CPU'))
+  server_cpu = Integer(ENV.fetch('TUMBLER_SERVER_CPU'))
+  raise 'server/client CPUs must differ' if client_cpu == server_cpu
+  TumblerSteady.pin(client_cpu)
+end
+profile_kind = ENV['TUMBLER_PROFILE']
+if profile_kind
+  raise 'invalid profiling mode' unless steady && %w[cpu object].include?(profile_kind)
+  require 'stackprof'
+  # YJIT stacks must be collected at a VM-safe postponed job, not in SIGPROF.
+  StackProf.use_postponed_job!
+  profiler_version = Gem.loaded_specs.fetch('stackprof').version.to_s
+  raise 'profiler version mismatch' unless profiler_version == '0.2.28'
+end
+route = ENV.fetch('TUMBLER_ROUTE', 'mix')
+raise 'invalid route selection' unless %w[mix index detail].include?(route)
+path_for = ->(i) { route == 'index' || (route == 'mix' && i.even?) ? '/products' : '/products/1' }
 reader, writer = IO.pipe
 pid = fork do
   reader.close
   begin
+    TumblerSteady.pin(server_cpu) if steady
     $stdout.reopen('/tmp/tumbler-server.log', 'w')
     $stderr.reopen($stdout)
     require File.expand_path('config/application.rb', Dir.pwd)
@@ -46,12 +67,20 @@ pid = fork do
       case env['PATH_INFO']
       when '/__tumbler/start'
         GC.start
+        affinity_before = TumblerSteady.snapshot(server_cpu) if steady
         before = {memory: memory.call, stats: stats.call, gc: GC.stat,
-                  allocated: GC.stat(:total_allocated_objects), cpu: Process.clock_gettime(Process::CLOCK_PROCESS_CPUTIME_ID)}
+                  affinity: affinity_before, allocated: GC.stat(:total_allocated_objects), cpu: Process.clock_gettime(Process::CLOCK_PROCESS_CPUTIME_ID)}
+        raise 'profiler failed to start' if profile_kind && !StackProf.start(mode: profile_kind.to_sym, interval: 1000)
         [200, {'content-type'=>'application/json'}, ['{}']]
       when '/__tumbler/stop'
         cpu = Process.clock_gettime(Process::CLOCK_PROCESS_CPUTIME_ID) - before[:cpu]
         allocated = GC.stat(:total_allocated_objects) - before[:allocated]
+        if profile_kind
+          StackProf.stop
+          data = StackProf.results
+          profile = data.slice(:version, :mode, :interval, :samples, :gc_samples, :missed_samples, :metadata)
+          profile[:frames] = data[:frames].map { |id, frame| frame.merge(id: id) }
+        end
         gc = GC.stat
         after_burst = memory.call
         GC.start
@@ -61,6 +90,10 @@ pid = fork do
                   gc_time_ms: gc[:time] - before[:gc][:time], before: before[:memory], after_burst: after_burst,
                   after_gc: memory.call, native_before: before[:stats], native_after: stats.call,
                   test_gems_loaded: %w[debug capybara selenium-webdriver].select { |name| Gem.loaded_specs.key?(name) },
+                  profiler_loaded: !!defined?(StackProf), diagnostic_only: !!profile_kind, profile: profile,
+                  profiler_version: profiler_version,
+                  profile_sampling: profile_kind ? 'postponed CPU jobs; allocation tracepoint' : nil,
+                  server_affinity_before: before[:affinity], server_affinity_after: steady ? TumblerSteady.snapshot(server_cpu) : nil,
                   yjit_code: RubyVM::YJIT.runtime_stats&.slice(:inline_code_size, :outlined_code_size, :yjit_alloc_size)}
         [200, {'content-type'=>'application/json'}, [JSON.generate(result)]]
       else
@@ -144,19 +177,23 @@ begin
   http.finish
   http = Net::HTTP.new('127.0.0.1', 9293, nil)
   http.start
-  200.times do |i|
-    response = http.get(i.even? ? '/products' : '/products/1')
+  warmup = Integer(ENV.fetch('TUMBLER_WARMUP', '200'))
+  warmup.times do |i|
+    response = http.get(path_for.call(i))
     raise 'warmup failed' unless response.code == '200'
   end
   http.get('/__tumbler/start')
-  count = action == 'benchmark' ? 500 : 20
-  rate = 250
+  count = Integer(ENV.fetch('TUMBLER_REQUESTS', action == 'benchmark' ? '500' : '20'))
+  rate = Integer(ENV.fetch('TUMBLER_RATE', '250'))
+  raise 'invalid load parameters' unless count.positive? && warmup.positive? && rate.positive?
+  client_affinity_before = TumblerSteady.snapshot(client_cpu) if steady
   jobs = Queue.new
   count.times { |i| jobs << i }
-  timings, service, lateness = [], [], []
+  timings, service, lateness, worker_affinity = [], [], [], []
   start = Process.clock_gettime(Process::CLOCK_MONOTONIC) + 0.05
   threads = concurrency.times.map do
     Thread.new do
+      worker_affinity << TumblerSteady.snapshot(client_cpu) if steady
       connection = Net::HTTP.new('127.0.0.1', 9293, nil)
       connection.read_timeout = 5
       connection.start do
@@ -166,7 +203,7 @@ begin
           now = Process.clock_gettime(Process::CLOCK_MONOTONIC)
           sleep(deadline - now) if now < deadline
           sent = Process.clock_gettime(Process::CLOCK_MONOTONIC)
-          response = connection.get(i.even? ? '/products' : '/products/1')
+          response = connection.get(path_for.call(i))
           raise 'load request failed' unless response.code == '200'
           finished = Process.clock_gettime(Process::CLOCK_MONOTONIC)
           timings << (finished - deadline) * 1000
@@ -184,6 +221,9 @@ begin
   result.merge!(checks: checks, requests: count, concurrency: concurrency, offered_rps: rate, wall_seconds: elapsed,
                 latency_ms: percentiles.call(timings), service_latency_ms: percentiles.call(service),
                 dispatch_lateness_ms: percentiles.call(lateness), content_hashes: {index: index_hash, detail: detail_hash},
+                warmup_requests: warmup, route: route,
+                client_worker_affinity: worker_affinity,
+                client_affinity_before: client_affinity_before, client_affinity_after: steady ? TumblerSteady.snapshot(client_cpu) : nil,
                 transport: 'HTTP/1.1 keep-alive over container-local TCP, client process separate from server')
   puts JSON.generate(result)
 ensure

@@ -1,5 +1,16 @@
 # CRuby baseline
 
+The [steady HTTP experiment](../docs/rails-steady.md) reuses the tested boundary
+binaries with longer warmup/load windows and verified server/client CPU affinity.
+Run `python3 tools/rails_steady.py verify`, three `benchmark` configurations
+(`--jit yjit --concurrency 1`, `--jit off --concurrency 1`, `--jit yjit --concurrency 4`),
+then `profile`, `python3 tools/rails_static_lookup.py`, and
+`python3 tools/rails_steady_audit.py`. Timings use 2,000 warmups,
+5,000 requests at 250/s, three balanced repetitions, and no profiler. Eight
+separate diagnostics profile complete index/detail routes. Default CPUs 4 and 5
+are different physical cores on the recorded host; select suitable cores on
+another host. Affinity is not exclusive core ownership.
+
 The [boundary experiment](../docs/rails-boundary.md) implements two independently
 controlled candidates and measures them through production HTTP. Use
 `python3 tools/rails_boundary.py build`, `semantic-check`, `upstream-test`,

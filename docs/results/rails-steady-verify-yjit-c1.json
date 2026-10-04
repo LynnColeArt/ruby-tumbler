@@ -1,0 +1,1053 @@
+{
+  "schema_version": 1,
+  "date": "2026-10-04",
+  "image": "sha256:aeeb70b16a379d119ac15c63aa097e41b3b2c63f1fe27d4235f5470ae53d569e",
+  "action": "verify",
+  "host": {
+    "kernel": "7.0.0-38-generic",
+    "architecture": "x86_64",
+    "cpu_pinned": true,
+    "placement": [
+      {
+        "cpu": 4,
+        "core_id": 4,
+        "package_id": 0,
+        "siblings": "4,10",
+        "governor": "performance"
+      },
+      {
+        "cpu": 5,
+        "core_id": 5,
+        "package_id": 0,
+        "siblings": "5,11",
+        "governor": "performance"
+      }
+    ],
+    "exclusive_cores": false,
+    "cpu": "AMD Ryzen 5 5600X 6-Core Processor"
+  },
+  "source_sha256": {
+    "compiler/class_methods.rb": "ade04faffc3563eb807c6a141277d6afadfbb1e7e0e6dcbf1464ba0f4eb8de7b",
+    "compiler/class_loader.rb": "049e1bd1067dfde288d59bca2420c08fe7450bee415bfe74d25209eb4a70b53e",
+    "runtime/class_methods.c": "05d2ec2a9f6ead9e5f55d7cafc4a0daab590d0e1f75ff676ef49e7b63ffb4697",
+    "runtime/native.c": "e2918ee6473eb769f5bf6ec8a7ffc4ef95f38ea6a0b1cb07b7d223a49d32e205",
+    "runtime/method_lookup.c": "76b6df1127a456dbfc3d16731cc76376f6e975609b3f305f86efc3c342c3ba87",
+    "experiments/rails/production.rb": "8125c69f19423bde0b8e12b1cd402969b64b35866f3946511471d4027ee4c93a",
+    "experiments/rails/compiled_test_boot.rb": "702a4ccba81c68376ff08ba14329c286ded62e651e079605f062935708d6008c",
+    "tools/rails_boundary.py": "a02ed918ab1f4559c578f0b5198763f61b0ce756fc176cbaade0674d9a095a79",
+    "tests/class_verify.rb": "1edd4a63c717c00be305bb3a17a9cd467f94cf3471fae5088d2ac483bbf2fb2a",
+    "tests/class_dispatch_verify.rb": "15ba1063dbe2efa8fb679cb64cf65a8a7e3c31bce271c6c205e49677c8f0e9c1",
+    "tests/class_constants_verify.rb": "bcab39439796ec11855963808ea3a853e9ec4a68d0946367d9f06c83bffc4e2a",
+    "tests/class_roots_verify.rb": "c161b0f2338e8f8bb17ef3217e2712b16ffbaaa13a76f062f4c94f42cb69f682",
+    "tests/rails_tag_verify.rb": "01a19ce08d0382166268d5a16f8d6e46679fd87ec98ad8d38e17980c331f5071",
+    "tests/rails_lookup_verify.rb": "954d70c718457e41a48f3db19dbdaa26997e914139a8f3b71f4b01a1440aa38a",
+    "experiments/rails/steady_support.rb": "606284047209d86019d553f1451be47bcbed7e6da185bb0d8d8f498fa20d71b9",
+    "tools/rails_steady.py": "eea58de6e473ff07f33743eddd05b8bc6fa3ff7b7b0a2ee28abd6eb54c22996e"
+  },
+  "binary_sha256": {
+    "controller-base": "59246dd5c5648fc3a6d7bb22fbcff3bf719306765494790f704ceefc22459a06",
+    "tag-base": "e26d5fb04d6e75139f43576f45f544d4ddf1c399c2835ff7fd0dce9dfff9d45b",
+    "controller-combined": "80bede62998116740d719a45d3a4197fd4c984200baeb00fc5bb6019b09f3726",
+    "tag-combined": "1f75c790ce5acd390e286d561c33044dab58b58616bebeab35538a3b0e2809ad"
+  },
+  "prepared_sha256": {
+    "work/rails-production/.dockerignore": "8dad33df9e450a9e42deb56a86ee6a20b559578a6f0121b3375c4cf4e32d4aac",
+    "work/rails-production/.gitattributes": "178d3a5e52684a157e7454dd3ee8c7da5c5546680067cc2f2f8796e0d6bcb3a2",
+    "work/rails-production/.github/dependabot.yml": "4a6698dbb7e88418562c06e57b9881d554487ace4060be19d3e7d20a5646a47f",
+    "work/rails-production/.github/workflows/ci.yml": "9ee784fdd731f1826c56a91918a6d9e387a2723740daa378aab0633951fe5027",
+    "work/rails-production/.gitignore": "3fa838a8e7e748d9b969dfc4e0126b146e9ef347a69a288fc25b63d9501ba539",
+    "work/rails-production/.kamal/hooks/docker-setup.sample": "40c56e29f32bdfce5dd0c662b320521f714195d046bb61b664210c924298bef6",
+    "work/rails-production/.kamal/hooks/post-app-boot.sample": "a6e48e32fe52416aa6de28a3218ec673fd378504a850dc13bae5c0ffefaf2297",
+    "work/rails-production/.kamal/hooks/post-deploy.sample": "6834a9ba30caf297ec51f16d4ec37de69ddf76ab5a9ebf708446dcf5c7f7cce6",
+    "work/rails-production/.kamal/hooks/post-proxy-reboot.sample": "ede265811b0aa1ffa76a25d894d4b2acfd32850a1750b223443f6a377d17791a",
+    "work/rails-production/.kamal/hooks/pre-app-boot.sample": "8eef4a4b7ba94e3a0716ab5a6d79929c7be2d15f1e309b5c9d264e1dc59d91a8",
+    "work/rails-production/.kamal/hooks/pre-build.sample": "6af5bdc3d93c04d04f00eede43e8311f8fe5fbc28f5598d36ca3147456d3ab5d",
+    "work/rails-production/.kamal/hooks/pre-connect.sample": "8fde93782c4ad494a837f6f9f457d2346eea5328805526d2dda2b0af44dba95b",
+    "work/rails-production/.kamal/hooks/pre-deploy.sample": "9b8075f6612bb0c896dee99b91b54042c884678f82c15422b3c94a5ad79542b5",
+    "work/rails-production/.kamal/hooks/pre-proxy-reboot.sample": "98195d7311954ce4c3db6581fcf214fab908b1e6d34254a5515026e753520053",
+    "work/rails-production/.kamal/secrets": "e2321d56e437b3914b4e7e94edb3778412dc5882e0d9a14b6b8d9ceed6bde3e3",
+    "work/rails-production/.rubocop.yml": "474497601d8ff521eed710adf606b77417a88b8d51d3d323b177097f1b74677a",
+    "work/rails-production/.ruby-version": "6e373d7a30ca81a4e58fed3b636e1a6fe81f817745d5767d716be387bf736a6f",
+    "work/rails-production/Dockerfile": "24a7ad82643cf3c05df7dacc9d9391d7e51d99b4c3804001a8d2ae5ad5a6b230",
+    "work/rails-production/Gemfile": "67a964a85bd06f84da47cf938679c6190567aca28489b7548dbd1801f9dc07d4",
+    "work/rails-production/Gemfile.lock": "a8aad56caf8e887e28b9ddd24f1b274d8a07df30e84ffe4b0e24972c735ee7f2",
+    "work/rails-production/LICENSE": "0f0306cf88f7dbe55d8bd755cf321f3bf54e0dc3649588204e8db78d5096c84d",
+    "work/rails-production/README.md": "cb08e48b7df3451e22fb32b808eee8b7c12d330b7f04be49353715fe612fa7d7",
+    "work/rails-production/Rakefile": "895c6a69d01c14f0dd437c0eb44914754006ce317807264ca7ffbd1c79a91ebf",
+    "work/rails-production/app/assets/images/.keep": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "work/rails-production/app/assets/stylesheets/application.css": "478b66b3effc220e394a0ba1a9065c367d723bd73b2036067ea87f91094b2cdf",
+    "work/rails-production/app/channels/application_cable/connection.rb": "1a64a47709032dd97d8c077c1c84530a9a5a796f66aaf266694195cd397500b0",
+    "work/rails-production/app/controllers/application_controller.rb": "9cd787143a891e7a7ada1885c2e486ab22f59aae16f598b146ec4c27fcbdd2c6",
+    "work/rails-production/app/controllers/concerns/.keep": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "work/rails-production/app/controllers/concerns/authentication.rb": "0621d25ebe1508151bda1aee35df9ae7bd162a45941011a0419e1830383efee6",
+    "work/rails-production/app/controllers/passwords_controller.rb": "675bbf6eafdcd7aabff715db89ad1ef3ab625a992666905030c2b801e77ebf53",
+    "work/rails-production/app/controllers/products_controller.rb": "07262cdcdd9f9456eb32ba37d7b08f1f268269721cb960a8f3c8669e2b2afb92",
+    "work/rails-production/app/controllers/sessions_controller.rb": "d8277c4a025b24b7e2abf744e248ec31ea5d4b329a8ff8434ffffa730479f9e4",
+    "work/rails-production/app/helpers/application_helper.rb": "f77fac5ea412dbed92c4524fe0ed180acb2b7239f84daf758da989032301f5c8",
+    "work/rails-production/app/helpers/products_helper.rb": "6730183ab05fa3193bd3bc7f830119978c6970ca8d260a2c4f8cd9db6eea4622",
+    "work/rails-production/app/javascript/application.js": "d3f3d1b31962c4112a529e1f9af3760286edaf0969a4367c7ed90a4c96647650",
+    "work/rails-production/app/javascript/controllers/application.js": "b5836315bab7b8d055ac3346bf57f933fa8aa8b37e9ea7b704cb2ae2bff129b8",
+    "work/rails-production/app/javascript/controllers/hello_controller.js": "a85435d6127f62a9dc5bece74854e75586089f18ea7759db1a9a672ef83934e5",
+    "work/rails-production/app/javascript/controllers/index.js": "a2d8f59d301f2f6ac02171ef63c930e00ea0f0bcf3b6cd8bf0c14a0733414058",
+    "work/rails-production/app/jobs/application_job.rb": "d51e125007521b0f59765422cf3cf949b59b2054cdac6567a95b4a7aeaf1d722",
+    "work/rails-production/app/mailers/application_mailer.rb": "51b58ee6215d29f50f4f35b309e849766e40f584016e48ec9ea66558ab352fa7",
+    "work/rails-production/app/mailers/passwords_mailer.rb": "181151f14d7630d7646a2c1093cf2501c7c7a765605e24706203394bea4761e1",
+    "work/rails-production/app/models/application_record.rb": "12bf7d0eaefce4d50e0719991e19b48a36a7865aeb7ac745980584806155fdc1",
+    "work/rails-production/app/models/concerns/.keep": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "work/rails-production/app/models/current.rb": "156f6bce9d586dc9f6b86d21168289c034eb30421794a2cafe10ec46031414f5",
+    "work/rails-production/app/models/product.rb": "9e23741453ad1e008edda7ec48127bf1f9afa744e8fd300694171f17762b77cf",
+    "work/rails-production/app/models/session.rb": "35cfbd4a46c96c5258df4ab38ebdc5f197d5f14de0d9482ffba84ee939e090ac",
+    "work/rails-production/app/models/user.rb": "f42fb5fce1db832095822e5604006a3f6d6dae36ead53a37792a6c3bcdd709b6",
+    "work/rails-production/app/views/layouts/application.html.erb": "e17af10c82221dbc7b83e69ac204aeaf01f5192b006a1f680a52a71e23972c24",
+    "work/rails-production/app/views/layouts/mailer.html.erb": "3be3ece9c575096f91f8ecc6a4efb0c7ffd509d2ed4b06c3461bd920201bbd37",
+    "work/rails-production/app/views/layouts/mailer.text.erb": "51353f9de3a26d4b28f7db91152bf56d31cfa9e4bd3c834680772a63cd374698",
+    "work/rails-production/app/views/passwords/edit.html.erb": "8b105594fb2080542bcf560e1a020b21c47d71c91a29ce426e387eccabb28d3f",
+    "work/rails-production/app/views/passwords/new.html.erb": "2eadb2e413072aed03b0f87b554392a1df50e780d59e33119cc37460d5754157",
+    "work/rails-production/app/views/passwords_mailer/reset.html.erb": "17bbc67e63e4b4c62eeeed1f56a8015fb4dbddc38f02a72e3a89e7721f962522",
+    "work/rails-production/app/views/passwords_mailer/reset.text.erb": "104fbba08b04f43dae37c5319ee49a0b7ab738dbe7cc6d67682947a62526f5a2",
+    "work/rails-production/app/views/products/_form.html.erb": "dd6a0fb3a57fc3287fe302269ff1fa8232c9fd0d238dc15f8e635c9992b592fb",
+    "work/rails-production/app/views/products/edit.html.erb": "8efd84f309cbafef4597755f01d8c18b444748f7a0d23b36b3c5048c2591529d",
+    "work/rails-production/app/views/products/index.html.erb": "4aea90cce46d5a07c0a24d33bcaa803bb6c9a8562b46866d6d9fd6704eb84178",
+    "work/rails-production/app/views/products/new.html.erb": "580dd1702b87700288a3bd49da7694ce7aef790e24d24482d26e17e6fd9e6d4f",
+    "work/rails-production/app/views/products/show.html.erb": "13cf3002edf01a85d53e3f0766ff9230641d380b87c33c068afb7cf5df9d7b10",
+    "work/rails-production/app/views/pwa/manifest.json.erb": "993ba5b59da5de9f690b19886fb2175e948fb629df8763c6d0c87ca604877ff7",
+    "work/rails-production/app/views/pwa/service-worker.js": "54bba97f108ac8d65af816aab152cc1860c9d9809641ba845231131db56d59bf",
+    "work/rails-production/app/views/sessions/new.html.erb": "5cfce8e072316a298c13afbd047cfd36d885b241bc1843837322c5a2833213e3",
+    "work/rails-production/bin/brakeman": "7825743df15f32a7a7a36b2098aec1dd56767031af0181d288f8a563c2c225b0",
+    "work/rails-production/bin/bundler-audit": "484ba9033e36465898620184f12f427b014bf91ac61a423d302447ea99cf378d",
+    "work/rails-production/bin/ci": "ee240fa535e83197c3b79489f56454ec9e1b24f9b7db15eb26c35fc858e12c02",
+    "work/rails-production/bin/dev": "bdf0071bfce9a25b347076aba2b678e2e90be4388e943ec8da21283b998680ca",
+    "work/rails-production/bin/docker-entrypoint": "e6f4e69ab211df5b889469d1768a86d1f176a6b3861c20704bf1fcab79578d56",
+    "work/rails-production/bin/importmap": "aaaf65c0637afc4a2cd13b04660761cfaee83d7f6e81446986a3e3aaafb84da5",
+    "work/rails-production/bin/jobs": "7b51c14b8871a220d4227a09c87634c5f20d574c5ea3cdfaeb32fa62e35fc988",
+    "work/rails-production/bin/kamal": "9d9795dd6ef45db91f28a71e185555485aab41c09e9bad44014a2a9df27b0c4c",
+    "work/rails-production/bin/rails": "0862d7bc09d5ed61785d677ef2dba10ce285387d4d5d9e3d90d97630e3f69ab6",
+    "work/rails-production/bin/rake": "5943c3811dc345727b5f330b599c4c6c45abc04816dd8f4201aeed88cf268cb3",
+    "work/rails-production/bin/rubocop": "62c9fd75681308e1d161f75e96b6af1a837a2f56c9fc9ddf641f1cebf0d7f717",
+    "work/rails-production/bin/setup": "0f5b139524ceb07af2e32cca242a2817f4df26f0ecf96c64cec402ebcfaa7294",
+    "work/rails-production/bin/thrust": "ed1176b4df355db4b2a67ee37b45ca5c6d7118255d28a07dcdcb6d0fe4ae5c4f",
+    "work/rails-production/config/application.rb": "7948091db1bd31ca41668a370154ceb868f554bb4072d61ec081be0578208889",
+    "work/rails-production/config/boot.rb": "bb5a9499136e72c70c557bc3ff4d2661cc9b05dc5b848fb720540e3fe716e4ea",
+    "work/rails-production/config/bundler-audit.yml": "cf66f718f2c84c0ab6ae50fcb0b1323751c11522de80d0c66e25e4b5680cde55",
+    "work/rails-production/config/cable.yml": "8e30a9d3e58b613f963d1ed5fb231474f88e7d290dcde6ceb9db83b83a3a8d0a",
+    "work/rails-production/config/cache.yml": "1eeacb19bab1653c4d0817e093f0ae22fd1667853ee2e580704f41f13f21331d",
+    "work/rails-production/config/ci.rb": "ac7709eb3bcfb751062fb259c3e32eb0645249286d43d6886e3a99d5ba0d76d5",
+    "work/rails-production/config/credentials.yml.enc": "4301ffec01b0fedce53dbe6e0e15cc6643031b0d8041ba1d8de71e58ff75f212",
+    "work/rails-production/config/database.yml": "81440fc26b79e802f1b2b67c5643fdea37ca41914628896bcd9bc4fac150a491",
+    "work/rails-production/config/deploy.yml": "9dcf724b678e7baf8f2cbdcd345ac07c330f10cc6cc82fdcdec735b07ca4244c",
+    "work/rails-production/config/environment.rb": "73b2e731e02cedb9dc0335e1a35c3a2b7738032e3aa7e62ac32cbb8432b43c69",
+    "work/rails-production/config/environments/development.rb": "0d8297c851e8127c69cd5c9269232f0c38dcc84e7fb3176d1fe46655e980872a",
+    "work/rails-production/config/environments/production.rb": "4e1ebb6a51314f5d504a054fb2ab1bc4876fc651eee3adfb0386331d87a2fc2d",
+    "work/rails-production/config/environments/test.rb": "b3208a3cb7383c4383dfa44d815fd0f942d03ca64ca2ca06a104aad9773403e2",
+    "work/rails-production/config/importmap.rb": "148fdf21d156d2d1274627caa734d3e2d05ce23ae60e6a371fae054933ca30be",
+    "work/rails-production/config/initializers/assets.rb": "f55d4ce66ec2b48256ff492c99c7105b7cc1726c78789dffdbee2611e193c1a6",
+    "work/rails-production/config/initializers/content_security_policy.rb": "ce826e17b3fb793bff050c64f2d515da14b0a63b77f0144368646597075fbdd5",
+    "work/rails-production/config/initializers/filter_parameter_logging.rb": "f864bd67e7bdaa63a5331b9fc15446613c410c3a314cd70d1b6a7c8b566b6120",
+    "work/rails-production/config/initializers/inflections.rb": "e2c18b803625a073b25e4ee4460677da33a8bf19bbbcad629718a8e15c58acc2",
+    "work/rails-production/config/locales/en.yml": "ad72af216ad0a67a1155c685535698fdd2a7138810c7e6dcb5eab7f0cc1c5922",
+    "work/rails-production/config/puma.rb": "be1d845c72a6c48ee64662549d55a74d3c0142cb6c6e5574a8eb1ff122f71f20",
+    "work/rails-production/config/queue.yml": "4343b6cebcfc464f6f84b993b0c60d2b229cc5d97cde4fd845aebb15871f4bac",
+    "work/rails-production/config/recurring.yml": "1b308d44c793b26502423ab52361e20713c1294a47743d65f339059311e6dbe8",
+    "work/rails-production/config/routes.rb": "8f2c436bc4a05cb7e856971098879acd9d7a8b640da1c2eb01b768162a2a6640",
+    "work/rails-production/config/storage.yml": "bb472986ec9dd77d0e30e840d8f2b21b9c435aa65e3096aa813e4bc2df658edb",
+    "work/rails-production/config.ru": "1a5090e57cf9301e8bda3fec3abe4c72fbc001f6cd4909fd80b6cd488ab531b9",
+    "work/rails-production/db/cable_schema.rb": "9e22b36e3cc6413e52eefcfd1136259853426ff32e5c31d98690dafeb6fa6ee6",
+    "work/rails-production/db/cache_schema.rb": "31d6012503419a1be4aa87c4d18b2a9a85d84b6c23851428362d9a5e7b0eb26c",
+    "work/rails-production/db/migrate/20260118071308_create_products.rb": "f292242453e06c6dfe09798736706b68e3946ff9511212b64af743a19b886259",
+    "work/rails-production/db/migrate/20260118131837_create_users.rb": "b28dc0b48ee2c5365bb21b17dba78c26831e4de76e77ef7d6b1b8401fac1e70c",
+    "work/rails-production/db/migrate/20260118131838_create_sessions.rb": "fd74dc5aa9b72b4b03d891f2e728fd5d423ddb4793e66db9b8fc53bcb612bd50",
+    "work/rails-production/db/queue_schema.rb": "36b61820b43412c196933dc6182b164b6cfd86f7d13c918debc9e6cc2e1cfc29",
+    "work/rails-production/db/schema.rb": "f3052482b84b96a3677591128724c175e12c863035ef02d73882d92bc2073446",
+    "work/rails-production/db/seeds.rb": "4f24f361a5a875f32518a44f68f2d99a6495fcee5f9c54c30f8c3d7f8614512f",
+    "work/rails-production/lib/tasks/.keep": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "work/rails-production/log/.keep": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "work/rails-production/public/400.html": "e4611b7ecd95c05bc42597702de6f2775aa5414c1bec28a8173165e143159371",
+    "work/rails-production/public/404.html": "6f48aec35400a1e5fb88b7cef034a18d55ce810653b04f93d7162e02053745d0",
+    "work/rails-production/public/406-unsupported-browser.html": "37e250b92c485478422b11e0bf4686d5bcc919f4a6877115aa2bf9e4753c1e08",
+    "work/rails-production/public/422.html": "f91269998d46c1b59f51c933cb86d8079e3155f4e48fe1566e2f1a34c946287f",
+    "work/rails-production/public/500.html": "0e135e717e9d1a5dd6db932ec70bd9524363064979cd2d8b216ee1c0300e36b5",
+    "work/rails-production/public/assets/.manifest.json": "212bdc075db9063d951cb64f7974b610feb317a0a0b2236ce61a27168d84f276",
+    "work/rails-production/public/assets/action_cable-5212cfee.js": "112297e3f1f766d2f385ef5f3c3f9c9068f72be615184c22193c6b7b0b1bc6f0",
+    "work/rails-production/public/assets/actioncable-ac25813f.js": "1a239ff96644bc8fd626f87a74175b4ee7eafd201f5034034a433c22d8c4dc3e",
+    "work/rails-production/public/assets/actioncable.esm-e0ec9819.js": "555679e44f119be7a7e54121fca0beb0a5832f2933c1a1edcd0515bbafad22e0",
+    "work/rails-production/public/assets/actiontext-c9c6c481.js": "2367b2c686d18f0e600d43f8e01b23b7e342a2911bae953fd400141c02ab7c1d",
+    "work/rails-production/public/assets/actiontext.esm-c376325e.js": "9573353c535ea6d824b0af1a860ee42773200f004b72370c919af2cbd215d852",
+    "work/rails-production/public/assets/activestorage-f9e46063.js": "561e6e0d24999cfecaef66dc7b815b72fa3353d9387251aa8ce6b1f5d565c815",
+    "work/rails-production/public/assets/activestorage.esm-81bb34bc.js": "30f138a8f0017ae30774450974d16be8af848d6b14014def8dc59aa70ff6998d",
+    "work/rails-production/public/assets/application-8b441ae0.css": "478b66b3effc220e394a0ba1a9065c367d723bd73b2036067ea87f91094b2cdf",
+    "work/rails-production/public/assets/application-bfcdf840.js": "d3f3d1b31962c4112a529e1f9af3760286edaf0969a4367c7ed90a4c96647650",
+    "work/rails-production/public/assets/controllers/application-3affb389.js": "b5836315bab7b8d055ac3346bf57f933fa8aa8b37e9ea7b704cb2ae2bff129b8",
+    "work/rails-production/public/assets/controllers/hello_controller-708796bd.js": "a85435d6127f62a9dc5bece74854e75586089f18ea7759db1a9a672ef83934e5",
+    "work/rails-production/public/assets/controllers/index-ee64e1f1.js": "a2d8f59d301f2f6ac02171ef63c930e00ea0f0bcf3b6cd8bf0c14a0733414058",
+    "work/rails-production/public/assets/rails-ujs-20eaf715.js": "89f7d2d055b9be3575363cdb34282f5086f09d8de24085c22378baee7499da67",
+    "work/rails-production/public/assets/rails-ujs.esm-e925103b.js": "b8583d8851cb8087e51985f5cd734d176d58b0627bf4c0cd72697e0686a0d985",
+    "work/rails-production/public/assets/stimulus-autoloader-9d447422.js": "55b50b7e09e5929940c07181b24735fb2c1c1edd87ea311e4db679ae5462169b",
+    "work/rails-production/public/assets/stimulus-d59b3b7f.js": "08bb1e36a8e1107f07e9e2d59ed57ec734c25fda501f20a37f71883674348659",
+    "work/rails-production/public/assets/stimulus-importmap-autoloader-64cc03e1.js": "7796430c6a502d3969a405d910de004ed31c2ca80548d801eff1826edfdee1a2",
+    "work/rails-production/public/assets/stimulus-loading-1fc53fe7.js": "6480747bf3025ea2ac4780cb4e4dda3c98b5d74911d7a07ce66c211f3247e59c",
+    "work/rails-production/public/assets/stimulus.min-2395e199.js.map": "3d0f7c81c69552e842a7a822e8ba2b65e9f9b1a72f2faf1e29a4a9e351a555c5",
+    "work/rails-production/public/assets/stimulus.min-4b1e420e.js": "65673dff8b9041eb1d415c9648f261b64e59031f8dab3fb9ed60b820a10058eb",
+    "work/rails-production/public/assets/trix-65afdb1d.css": "7a35d25d0204a594f9f89a6fef18f74321ee2dae3970da3ac11e22c4305536ac",
+    "work/rails-production/public/assets/trix-ceada207.js": "95af17ddcbadce885cb5eaa267bb3f3a01e3633c58278469df666c6921aa627d",
+    "work/rails-production/public/assets/turbo-eced32e0.js": "237adbe7d38588113c2f2df08c59fc4107ebfd1fd271498b0e13f54f99e1d9bd",
+    "work/rails-production/public/assets/turbo.min-1c2d4fbe.js": "0f54bbe0c477706eafb7b69d634b90c4490e3111bd8651d220bed0809e9c1b94",
+    "work/rails-production/public/assets/turbo.min-c0736596.js.map": "b17b019aabc54502d47258f0d390d9a57b23b32477a9f235a2a7abb02f7cc9bf",
+    "work/rails-production/public/icon.png": "2e29c62b03e514c5a15f289f8fdc0abca6e22d0e91970503c9e2b7e0552c911c",
+    "work/rails-production/public/icon.svg": "601dfb4db252852f3880ffc355bce0d4507b01afca6879189d10a65470ae6e3a",
+    "work/rails-production/public/robots.txt": "2f15987e4606501202b9d337085439339e53a374e3d194847192c12f85ba78f8",
+    "work/rails-production/script/.keep": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "work/rails-production/storage/.keep": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "work/rails-production/storage/production.sqlite3": "cd0ab90cdeb3fa94f7883412b026fc8280a4b61ac2dd61b42b942e919c19b647",
+    "work/rails-production/storage/production_cable.sqlite3": "b17920f259e69e7aaf426117c556ba55cbe8f03ad1da8d16850c5b4a30774a5a",
+    "work/rails-production/storage/production_cache.sqlite3": "67eecb97cece0e085802345fef8a1e092cc0122d8f2c883ebd6536131af39ebe",
+    "work/rails-production/storage/production_queue.sqlite3": "d91f035e0a10ded940b8dea827e2aab43a0552033608b1a0b4f04fda23da57d8",
+    "work/rails-production/test/controllers/.keep": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "work/rails-production/test/controllers/passwords_controller_test.rb": "e5a3a23706105b19717207ad446fd3c587cc24ed54fdc1c5664adf2163b7b521",
+    "work/rails-production/test/controllers/products_controller_test.rb": "9b3738c2aad0d3ccc391690759b6f9cb56c34a0146c41278bb964fb01b0f6a5d",
+    "work/rails-production/test/controllers/sessions_controller_test.rb": "e3993d070e223e9bd338801b2aed1620c2ad3983c1202320d08c7e6f6e576c84",
+    "work/rails-production/test/fixtures/files/.keep": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "work/rails-production/test/fixtures/products.yml": "b6ea92d4890c888c3b849fdb3d7bf64b8d0f3c4844bcc2838376be672cb139e5",
+    "work/rails-production/test/fixtures/users.yml": "282bfd9099dc4eb3290427576651a94af517e082131e4b53fd098334afc53ca8",
+    "work/rails-production/test/helpers/.keep": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "work/rails-production/test/integration/.keep": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "work/rails-production/test/mailers/.keep": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "work/rails-production/test/mailers/previews/passwords_mailer_preview.rb": "3e5f10cf1ec256a77c6e8747b1f1630e10b5bed6c1f82f9f8f9fbe3e254ab8fa",
+    "work/rails-production/test/models/.keep": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "work/rails-production/test/models/product_test.rb": "dc2f837dfd00df2346166166720cc4af2f538f1639303d8d2dfbc61a15e41183",
+    "work/rails-production/test/models/user_test.rb": "d2986dec5b1e65962dbbaeeb437afb1b9df34a5e965085d9b9a18a6b21ff2e83",
+    "work/rails-production/test/test_helper.rb": "9d83186978bbca7a1ebbc4b50bc6af40bae50494b0214bb29b2ea1b50c851e95",
+    "work/rails-production/test/test_helpers/session_test_helper.rb": "30e795cc8838040ff04df4a67e86f1414a7262a03dcaea74badff3d13a8e47ea",
+    "work/rails-production/tmp/.keep": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "work/rails-production/tmp/pids/.keep": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "work/rails-production/tmp/storage/.keep": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "work/rails-production/vendor/.keep": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "work/rails-production/vendor/javascript/.keep": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "metadata_sha256": {
+    "build/rails-boundary/controller-base/manifest.json": "b4fa06393f87e58ac08ba8c9e7dbb2e5978d00afb9585a0c3eaf528886a34021",
+    "build/rails-boundary/controller-base/expected.marshal": "d8fd0497827b7ef67e838c128e3fc3a65ad3ce7da06694d4f92319daaac574a6",
+    "build/rails-boundary/tag-base/manifest.json": "ed373a7aca019aefae76c82e2f5fb1b585355970f15650942322f04d24714038",
+    "build/rails-boundary/tag-base/expected.marshal": "2941bdf69500ba44711ce668d4abd3b13bdec0fc7b9cf77e8d3b2e686f881640",
+    "build/rails-boundary/controller-combined/manifest.json": "ae8887ded8dee864ae6b1164394108fe52c530c4edf1f2959445dc9a3b801b1b",
+    "build/rails-boundary/controller-combined/expected.marshal": "d8fd0497827b7ef67e838c128e3fc3a65ad3ce7da06694d4f92319daaac574a6",
+    "build/rails-boundary/tag-combined/manifest.json": "8ebf5de1c4fa5b642a556e7358f122b5e54c3ada08f2f92fbe5430d0a2885532",
+    "build/rails-boundary/tag-combined/expected.marshal": "2941bdf69500ba44711ce668d4abd3b13bdec0fc7b9cf77e8d3b2e686f881640"
+  },
+  "semantic_provenance": {
+    "commit": "469d2adee503276455790707466284eccba28b27",
+    "audit_sha256": "1ac089a0867ade198c121e8a17ecac9470597e44b0acbe60aa555f3f46fe2fbb",
+    "focused_checks": 3030,
+    "upstream_summary": "12 runs, 48 assertions, 0 failures, 0 errors, 0 skips"
+  },
+  "app": {
+    "repository": "https://github.com/mfmfuyu/store",
+    "commit": "32aa59370d4dd010ee2a5e21beea12adfc2bc9c4",
+    "license": "MIT",
+    "declared_ruby": "3.4.7",
+    "rails": "8.1.2"
+  },
+  "lock_sha256": "a8aad56caf8e887e28b9ddd24f1b274d8a07df30e84ffe4b0e24972c735ee7f2",
+  "measurement": {
+    "requests": 100,
+    "warmup_requests": 100,
+    "offered_rps": 250,
+    "products": 100
+  },
+  "samples": [
+    {
+      "ruby": "ruby 4.0.7 (2026-09-15 revision 229531a6cf) +YJIT +PRISM [x86_64-linux-musl]",
+      "rails": "8.1.2",
+      "puma": "7.1.0",
+      "yjit": true,
+      "mode": "ruby",
+      "installed": [],
+      "production": true,
+      "cpu_seconds": 0.7605146319999996,
+      "allocated_objects": 268327,
+      "gc_count": 3,
+      "gc_time_ms": 10,
+      "before": {
+        "rss_kib": 138380,
+        "peak_rss_kib": 140380,
+        "live_objects": 288019,
+        "ruby_object_bytes": 19397299
+      },
+      "after_burst": {
+        "rss_kib": 143648,
+        "peak_rss_kib": 143648,
+        "live_objects": 354307,
+        "ruby_object_bytes": 20698770
+      },
+      "after_gc": {
+        "rss_kib": 141108,
+        "peak_rss_kib": 143324,
+        "live_objects": 287738,
+        "ruby_object_bytes": 19333115
+      },
+      "native_before": {},
+      "native_after": {},
+      "test_gems_loaded": [],
+      "profiler_loaded": false,
+      "diagnostic_only": false,
+      "profile": null,
+      "profiler_version": null,
+      "profile_sampling": null,
+      "server_affinity_before": {
+        "cpu": 4,
+        "tasks": {
+          "11": {
+            "allowed": "4",
+            "voluntary_switches": 242,
+            "involuntary_switches": 0
+          },
+          "12": {
+            "allowed": "4",
+            "voluntary_switches": 4,
+            "involuntary_switches": 0
+          },
+          "13": {
+            "allowed": "4",
+            "voluntary_switches": 70,
+            "involuntary_switches": 241
+          },
+          "14": {
+            "allowed": "4",
+            "voluntary_switches": 328,
+            "involuntary_switches": 123
+          },
+          "15": {
+            "allowed": "4",
+            "voluntary_switches": 10,
+            "involuntary_switches": 2
+          },
+          "16": {
+            "allowed": "4",
+            "voluntary_switches": 1,
+            "involuntary_switches": 0
+          },
+          "17": {
+            "allowed": "4",
+            "voluntary_switches": 3,
+            "involuntary_switches": 2
+          },
+          "18": {
+            "allowed": "4",
+            "voluntary_switches": 57,
+            "involuntary_switches": 112
+          },
+          "9": {
+            "allowed": "4",
+            "voluntary_switches": 1,
+            "involuntary_switches": 108
+          }
+        },
+        "host_cpu_ticks": "cpu4 624405 237 148743 4639055 3217 0 4066 0 0 0\n",
+        "loadavg": "2.80 3.51 3.19 4/2359 18",
+        "frequency_khz": 4650179
+      },
+      "server_affinity_after": {
+        "cpu": 4,
+        "tasks": {
+          "11": {
+            "allowed": "4",
+            "voluntary_switches": 321,
+            "involuntary_switches": 0
+          },
+          "12": {
+            "allowed": "4",
+            "voluntary_switches": 4,
+            "involuntary_switches": 0
+          },
+          "13": {
+            "allowed": "4",
+            "voluntary_switches": 122,
+            "involuntary_switches": 375
+          },
+          "14": {
+            "allowed": "4",
+            "voluntary_switches": 674,
+            "involuntary_switches": 185
+          },
+          "15": {
+            "allowed": "4",
+            "voluntary_switches": 13,
+            "involuntary_switches": 2
+          },
+          "16": {
+            "allowed": "4",
+            "voluntary_switches": 1,
+            "involuntary_switches": 0
+          },
+          "17": {
+            "allowed": "4",
+            "voluntary_switches": 4,
+            "involuntary_switches": 2
+          },
+          "18": {
+            "allowed": "4",
+            "voluntary_switches": 113,
+            "involuntary_switches": 239
+          },
+          "9": {
+            "allowed": "4",
+            "voluntary_switches": 1,
+            "involuntary_switches": 108
+          }
+        },
+        "host_cpu_ticks": "cpu4 624446 237 148787 4639062 3217 0 4066 0 0 0\n",
+        "loadavg": "2.90 3.52 3.20 1/2358 19",
+        "frequency_khz": 4650165
+      },
+      "yjit_code": {
+        "inline_code_size": 2024038,
+        "outlined_code_size": 2143081,
+        "yjit_alloc_size": 13962851
+      },
+      "checks": 14,
+      "requests": 100,
+      "concurrency": 1,
+      "offered_rps": 250,
+      "wall_seconds": 0.7834726419969229,
+      "latency_ms": {
+        "p50": 443.96103900362505,
+        "p95": 522.163385998283,
+        "p99": 528.3911070000613
+      },
+      "service_latency_ms": {
+        "p50": 1.9001999971806072,
+        "p95": 18.277459996170364,
+        "p99": 124.99839500378584
+      },
+      "dispatch_lateness_ms": {
+        "p50": 439.9622089986224,
+        "p95": 518.1666759963264,
+        "p99": 524.3932569937897
+      },
+      "content_hashes": {
+        "index": "5bd6e6b84c7c5bb26a8798b9726006f312495521e2e32693e6e50999059506bf",
+        "detail": "9f9e97afaffd3d6683fd48bc8d2f9ea619903998658f596a59d2b3389cfc2bce"
+      },
+      "warmup_requests": 100,
+      "route": "mix",
+      "client_worker_affinity": [
+        {
+          "cpu": 5,
+          "tasks": {
+            "1": {
+              "allowed": "5",
+              "voluntary_switches": 144,
+              "involuntary_switches": 17
+            },
+            "10": {
+              "allowed": "5",
+              "voluntary_switches": 3,
+              "involuntary_switches": 0
+            },
+            "19": {
+              "allowed": "5",
+              "voluntary_switches": 1,
+              "involuntary_switches": 0
+            }
+          },
+          "host_cpu_ticks": "cpu5 619265 256 133766 4669143 3104 0 143 0 0 0\n",
+          "loadavg": "2.80 3.51 3.19 4/2360 19",
+          "frequency_khz": 4592789
+        }
+      ],
+      "client_affinity_before": {
+        "cpu": 5,
+        "tasks": {
+          "1": {
+            "allowed": "5",
+            "voluntary_switches": 143,
+            "involuntary_switches": 15
+          },
+          "10": {
+            "allowed": "5",
+            "voluntary_switches": 1,
+            "involuntary_switches": 0
+          }
+        },
+        "host_cpu_ticks": "cpu5 619265 256 133766 4669143 3104 0 143 0 0 0\n",
+        "loadavg": "2.80 3.51 3.19 4/2359 18",
+        "frequency_khz": 4650785
+      },
+      "client_affinity_after": {
+        "cpu": 5,
+        "tasks": {
+          "1": {
+            "allowed": "5",
+            "voluntary_switches": 145,
+            "involuntary_switches": 17
+          },
+          "10": {
+            "allowed": "5",
+            "voluntary_switches": 5,
+            "involuntary_switches": 0
+          }
+        },
+        "host_cpu_ticks": "cpu5 619291 256 133772 4669200 3104 0 143 0 0 0\n",
+        "loadavg": "2.90 3.52 3.20 2/2358 19",
+        "frequency_khz": 4649907
+      },
+      "transport": "HTTP/1.1 keep-alive over container-local TCP, client process separate from server",
+      "repeat": 1,
+      "order_position": 1
+    },
+    {
+      "ruby": "ruby 4.0.7 (2026-09-15 revision 229531a6cf) +YJIT +PRISM [x86_64-linux-musl]",
+      "rails": "8.1.2",
+      "puma": "7.1.0",
+      "yjit": true,
+      "mode": "boundary-base",
+      "installed": [
+        "ProductsController#index",
+        "ProductsController#show",
+        "ProductsController#new",
+        "ProductsController#create",
+        "ProductsController#edit",
+        "ProductsController#update",
+        "ProductsController#destroy",
+        "ProductsController#set_product",
+        "ProductsController#product_params",
+        "TagBuilder#content_tag_string"
+      ],
+      "production": true,
+      "cpu_seconds": 0.7126258640000005,
+      "allocated_objects": 263259,
+      "gc_count": 2,
+      "gc_time_ms": 9,
+      "before": {
+        "rss_kib": 138948,
+        "peak_rss_kib": 141568,
+        "live_objects": 288766,
+        "ruby_object_bytes": 19430239
+      },
+      "after_burst": {
+        "rss_kib": 144212,
+        "peak_rss_kib": 144212,
+        "live_objects": 373405,
+        "ruby_object_bytes": 30103777
+      },
+      "after_gc": {
+        "rss_kib": 141472,
+        "peak_rss_kib": 144184,
+        "live_objects": 288496,
+        "ruby_object_bytes": 19366855
+      },
+      "native_before": {
+        "fused": 5723,
+        "fallback": 0,
+        "direct_calls": 22892,
+        "context_calls": 0,
+        "lexical_calls": 11446,
+        "root_entries": 5723,
+        "active_frames": 0,
+        "peak_frames": 1,
+        "ordinary_calls": 0,
+        "keyword_api_calls": 22892,
+        "ancestor_arrays": 5723,
+        "shadow_checks": 0
+      },
+      "native_after": {
+        "fused": 11173,
+        "fallback": 0,
+        "direct_calls": 44692,
+        "context_calls": 0,
+        "lexical_calls": 22346,
+        "root_entries": 11173,
+        "active_frames": 0,
+        "peak_frames": 1,
+        "ordinary_calls": 0,
+        "keyword_api_calls": 44692,
+        "ancestor_arrays": 11173,
+        "shadow_checks": 0
+      },
+      "test_gems_loaded": [],
+      "profiler_loaded": false,
+      "diagnostic_only": false,
+      "profile": null,
+      "profiler_version": null,
+      "profile_sampling": null,
+      "server_affinity_before": {
+        "cpu": 4,
+        "tasks": {
+          "11": {
+            "allowed": "4",
+            "voluntary_switches": 229,
+            "involuntary_switches": 0
+          },
+          "12": {
+            "allowed": "4",
+            "voluntary_switches": 5,
+            "involuntary_switches": 0
+          },
+          "13": {
+            "allowed": "4",
+            "voluntary_switches": 73,
+            "involuntary_switches": 203
+          },
+          "14": {
+            "allowed": "4",
+            "voluntary_switches": 325,
+            "involuntary_switches": 133
+          },
+          "15": {
+            "allowed": "4",
+            "voluntary_switches": 10,
+            "involuntary_switches": 6
+          },
+          "16": {
+            "allowed": "4",
+            "voluntary_switches": 1,
+            "involuntary_switches": 0
+          },
+          "17": {
+            "allowed": "4",
+            "voluntary_switches": 3,
+            "involuntary_switches": 2
+          },
+          "18": {
+            "allowed": "4",
+            "voluntary_switches": 53,
+            "involuntary_switches": 92
+          },
+          "9": {
+            "allowed": "4",
+            "voluntary_switches": 1,
+            "involuntary_switches": 62
+          }
+        },
+        "host_cpu_ticks": "cpu4 624810 237 149236 4639113 3217 0 4066 0 0 0\n",
+        "loadavg": "2.99 3.53 3.20 1/2368 18",
+        "frequency_khz": 4650225
+      },
+      "server_affinity_after": {
+        "cpu": 4,
+        "tasks": {
+          "11": {
+            "allowed": "4",
+            "voluntary_switches": 309,
+            "involuntary_switches": 0
+          },
+          "12": {
+            "allowed": "4",
+            "voluntary_switches": 5,
+            "involuntary_switches": 0
+          },
+          "13": {
+            "allowed": "4",
+            "voluntary_switches": 125,
+            "involuntary_switches": 344
+          },
+          "14": {
+            "allowed": "4",
+            "voluntary_switches": 677,
+            "involuntary_switches": 191
+          },
+          "15": {
+            "allowed": "4",
+            "voluntary_switches": 10,
+            "involuntary_switches": 6
+          },
+          "16": {
+            "allowed": "4",
+            "voluntary_switches": 1,
+            "involuntary_switches": 0
+          },
+          "17": {
+            "allowed": "4",
+            "voluntary_switches": 4,
+            "involuntary_switches": 2
+          },
+          "18": {
+            "allowed": "4",
+            "voluntary_switches": 105,
+            "involuntary_switches": 215
+          },
+          "9": {
+            "allowed": "4",
+            "voluntary_switches": 1,
+            "involuntary_switches": 62
+          }
+        },
+        "host_cpu_ticks": "cpu4 624845 237 149279 4639120 3217 0 4066 0 0 0\n",
+        "loadavg": "2.91 3.50 3.19 2/2368 19",
+        "frequency_khz": 4650239
+      },
+      "yjit_code": {
+        "inline_code_size": 2029359,
+        "outlined_code_size": 2150153,
+        "yjit_alloc_size": 13991099
+      },
+      "checks": 14,
+      "requests": 100,
+      "concurrency": 1,
+      "offered_rps": 250,
+      "wall_seconds": 0.7260759330019937,
+      "latency_ms": {
+        "p50": 398.7990829991759,
+        "p95": 486.7901179968612,
+        "p99": 493.5165770002641
+      },
+      "service_latency_ms": {
+        "p50": 1.7586200046935119,
+        "p95": 17.92324199777795,
+        "p99": 116.21401199954562
+      },
+      "dispatch_lateness_ms": {
+        "p50": 394.80007300153375,
+        "p95": 482.7925680001499,
+        "p99": 489.51908700109925
+      },
+      "content_hashes": {
+        "index": "5bd6e6b84c7c5bb26a8798b9726006f312495521e2e32693e6e50999059506bf",
+        "detail": "9f9e97afaffd3d6683fd48bc8d2f9ea619903998658f596a59d2b3389cfc2bce"
+      },
+      "warmup_requests": 100,
+      "route": "mix",
+      "client_worker_affinity": [
+        {
+          "cpu": 5,
+          "tasks": {
+            "1": {
+              "allowed": "5",
+              "voluntary_switches": 140,
+              "involuntary_switches": 18
+            },
+            "10": {
+              "allowed": "5",
+              "voluntary_switches": 3,
+              "involuntary_switches": 0
+            },
+            "19": {
+              "allowed": "5",
+              "voluntary_switches": 3,
+              "involuntary_switches": 0
+            }
+          },
+          "host_cpu_ticks": "cpu5 619545 256 133824 4669742 3104 0 143 0 0 0\n",
+          "loadavg": "2.99 3.53 3.20 2/2369 19",
+          "frequency_khz": 4348518
+        }
+      ],
+      "client_affinity_before": {
+        "cpu": 5,
+        "tasks": {
+          "1": {
+            "allowed": "5",
+            "voluntary_switches": 140,
+            "involuntary_switches": 13
+          },
+          "10": {
+            "allowed": "5",
+            "voluntary_switches": 1,
+            "involuntary_switches": 0
+          }
+        },
+        "host_cpu_ticks": "cpu5 619545 256 133824 4669742 3104 0 143 0 0 0\n",
+        "loadavg": "2.99 3.53 3.20 5/2368 18",
+        "frequency_khz": 3722044
+      },
+      "client_affinity_after": {
+        "cpu": 5,
+        "tasks": {
+          "1": {
+            "allowed": "5",
+            "voluntary_switches": 143,
+            "involuntary_switches": 18
+          },
+          "10": {
+            "allowed": "5",
+            "voluntary_switches": 6,
+            "involuntary_switches": 0
+          }
+        },
+        "host_cpu_ticks": "cpu5 619552 256 133826 4669815 3104 0 143 0 0 0\n",
+        "loadavg": "2.91 3.50 3.19 1/2368 19",
+        "frequency_khz": 3859898
+      },
+      "transport": "HTTP/1.1 keep-alive over container-local TCP, client process separate from server",
+      "repeat": 1,
+      "order_position": 2
+    },
+    {
+      "ruby": "ruby 4.0.7 (2026-09-15 revision 229531a6cf) +YJIT +PRISM [x86_64-linux-musl]",
+      "rails": "8.1.2",
+      "puma": "7.1.0",
+      "yjit": true,
+      "mode": "boundary-combined",
+      "installed": [
+        "ProductsController#index",
+        "ProductsController#show",
+        "ProductsController#new",
+        "ProductsController#create",
+        "ProductsController#edit",
+        "ProductsController#update",
+        "ProductsController#destroy",
+        "ProductsController#set_product",
+        "ProductsController#product_params",
+        "TagBuilder#content_tag_string"
+      ],
+      "production": true,
+      "cpu_seconds": 0.712481983,
+      "allocated_objects": 257847,
+      "gc_count": 2,
+      "gc_time_ms": 7,
+      "before": {
+        "rss_kib": 139112,
+        "peak_rss_kib": 141236,
+        "live_objects": 288631,
+        "ruby_object_bytes": 19407407
+      },
+      "after_burst": {
+        "rss_kib": 144288,
+        "peak_rss_kib": 144288,
+        "live_objects": 371382,
+        "ruby_object_bytes": 29729665
+      },
+      "after_gc": {
+        "rss_kib": 141712,
+        "peak_rss_kib": 144288,
+        "live_objects": 288499,
+        "ruby_object_bytes": 19366959
+      },
+      "native_before": {
+        "fused": 5723,
+        "fallback": 0,
+        "direct_calls": 22892,
+        "context_calls": 0,
+        "lexical_calls": 11446,
+        "root_entries": 5723,
+        "active_frames": 0,
+        "peak_frames": 1,
+        "ordinary_calls": 22892,
+        "keyword_api_calls": 0,
+        "ancestor_arrays": 0,
+        "shadow_checks": 5723
+      },
+      "native_after": {
+        "fused": 11173,
+        "fallback": 0,
+        "direct_calls": 44692,
+        "context_calls": 0,
+        "lexical_calls": 22346,
+        "root_entries": 11173,
+        "active_frames": 0,
+        "peak_frames": 1,
+        "ordinary_calls": 44692,
+        "keyword_api_calls": 0,
+        "ancestor_arrays": 0,
+        "shadow_checks": 11173
+      },
+      "test_gems_loaded": [],
+      "profiler_loaded": false,
+      "diagnostic_only": false,
+      "profile": null,
+      "profiler_version": null,
+      "profile_sampling": null,
+      "server_affinity_before": {
+        "cpu": 4,
+        "tasks": {
+          "10": {
+            "allowed": "4",
+            "voluntary_switches": 225,
+            "involuntary_switches": 0
+          },
+          "12": {
+            "allowed": "4",
+            "voluntary_switches": 5,
+            "involuntary_switches": 0
+          },
+          "13": {
+            "allowed": "4",
+            "voluntary_switches": 71,
+            "involuntary_switches": 208
+          },
+          "14": {
+            "allowed": "4",
+            "voluntary_switches": 333,
+            "involuntary_switches": 122
+          },
+          "15": {
+            "allowed": "4",
+            "voluntary_switches": 12,
+            "involuntary_switches": 8
+          },
+          "16": {
+            "allowed": "4",
+            "voluntary_switches": 3,
+            "involuntary_switches": 0
+          },
+          "17": {
+            "allowed": "4",
+            "voluntary_switches": 4,
+            "involuntary_switches": 0
+          },
+          "18": {
+            "allowed": "4",
+            "voluntary_switches": 52,
+            "involuntary_switches": 88
+          },
+          "9": {
+            "allowed": "4",
+            "voluntary_switches": 1,
+            "involuntary_switches": 69
+          }
+        },
+        "host_cpu_ticks": "cpu4 625189 237 149728 4639155 3217 0 4066 0 0 0\n",
+        "loadavg": "2.76 3.46 3.18 2/2372 18",
+        "frequency_khz": 4650227
+      },
+      "server_affinity_after": {
+        "cpu": 4,
+        "tasks": {
+          "10": {
+            "allowed": "4",
+            "voluntary_switches": 297,
+            "involuntary_switches": 0
+          },
+          "12": {
+            "allowed": "4",
+            "voluntary_switches": 5,
+            "involuntary_switches": 0
+          },
+          "13": {
+            "allowed": "4",
+            "voluntary_switches": 123,
+            "involuntary_switches": 352
+          },
+          "14": {
+            "allowed": "4",
+            "voluntary_switches": 690,
+            "involuntary_switches": 178
+          },
+          "15": {
+            "allowed": "4",
+            "voluntary_switches": 12,
+            "involuntary_switches": 8
+          },
+          "16": {
+            "allowed": "4",
+            "voluntary_switches": 3,
+            "involuntary_switches": 0
+          },
+          "17": {
+            "allowed": "4",
+            "voluntary_switches": 5,
+            "involuntary_switches": 2
+          },
+          "18": {
+            "allowed": "4",
+            "voluntary_switches": 108,
+            "involuntary_switches": 213
+          },
+          "9": {
+            "allowed": "4",
+            "voluntary_switches": 1,
+            "involuntary_switches": 69
+          }
+        },
+        "host_cpu_ticks": "cpu4 625222 237 149775 4639159 3217 0 4066 0 0 0\n",
+        "loadavg": "2.76 3.46 3.18 1/2382 19",
+        "frequency_khz": 4650185
+      },
+      "yjit_code": {
+        "inline_code_size": 2028721,
+        "outlined_code_size": 2231546,
+        "yjit_alloc_size": 13986355
+      },
+      "checks": 14,
+      "requests": 100,
+      "concurrency": 1,
+      "offered_rps": 250,
+      "wall_seconds": 0.7240627400024096,
+      "latency_ms": {
+        "p50": 403.7351530059823,
+        "p95": 501.0015719963121,
+        "p99": 506.1735269991914
+      },
+      "service_latency_ms": {
+        "p50": 1.5319119993364438,
+        "p95": 21.491601997695398,
+        "p99": 127.03991300077178
+      },
+      "dispatch_lateness_ms": {
+        "p50": 399.73633300542133,
+        "p95": 497.0040619955398,
+        "p99": 502.17555700510275
+      },
+      "content_hashes": {
+        "index": "5bd6e6b84c7c5bb26a8798b9726006f312495521e2e32693e6e50999059506bf",
+        "detail": "9f9e97afaffd3d6683fd48bc8d2f9ea619903998658f596a59d2b3389cfc2bce"
+      },
+      "warmup_requests": 100,
+      "route": "mix",
+      "client_worker_affinity": [
+        {
+          "cpu": 5,
+          "tasks": {
+            "1": {
+              "allowed": "5",
+              "voluntary_switches": 145,
+              "involuntary_switches": 16
+            },
+            "11": {
+              "allowed": "5",
+              "voluntary_switches": 3,
+              "involuntary_switches": 0
+            },
+            "19": {
+              "allowed": "5",
+              "voluntary_switches": 1,
+              "involuntary_switches": 0
+            }
+          },
+          "host_cpu_ticks": "cpu5 619649 256 133858 4670505 3104 0 143 0 0 0\n",
+          "loadavg": "2.76 3.46 3.18 3/2374 19",
+          "frequency_khz": 4307441
+        }
+      ],
+      "client_affinity_before": {
+        "cpu": 5,
+        "tasks": {
+          "1": {
+            "allowed": "5",
+            "voluntary_switches": 144,
+            "involuntary_switches": 14
+          },
+          "11": {
+            "allowed": "5",
+            "voluntary_switches": 1,
+            "involuntary_switches": 0
+          }
+        },
+        "host_cpu_ticks": "cpu5 619649 256 133858 4670505 3104 0 143 0 0 0\n",
+        "loadavg": "2.76 3.46 3.18 4/2373 18",
+        "frequency_khz": 3719223
+      },
+      "client_affinity_after": {
+        "cpu": 5,
+        "tasks": {
+          "1": {
+            "allowed": "5",
+            "voluntary_switches": 146,
+            "involuntary_switches": 16
+          },
+          "11": {
+            "allowed": "5",
+            "voluntary_switches": 5,
+            "involuntary_switches": 0
+          }
+        },
+        "host_cpu_ticks": "cpu5 619653 256 133861 4670581 3104 0 143 0 0 0\n",
+        "loadavg": "2.76 3.46 3.18 1/2382 19",
+        "frequency_khz": 3719020
+      },
+      "transport": "HTTP/1.1 keep-alive over container-local TCP, client process separate from server",
+      "repeat": 1,
+      "order_position": 3
+    }
+  ],
+  "complete": true
+}

@@ -87,3 +87,10 @@ offered at 250 requests/second. Concurrency, scheduled/service latency, dispatch
 lateness, server CPU/GC/allocations and RSS/after-GC memory are recorded. These
 short bursts do not establish maximum sustainable throughput. See the
 [class-path report](../../docs/rails-class-path.md) for results and restrictions.
+
+The newer [steady measurements](../../docs/rails-steady.md) reuse the boundary
+units with 2,000 warmups, 5,000 requests per timing window, three rotating modes,
+and per-thread server/client CPU affinity. Use `tools/rails_steady.py` for timing
+and separate complete-route CPU/object profiles. Its selected audit verifies
+every input fingerprint, method counter, response hash, and live thread mask.
+Profiling is explicitly diagnostic and is absent from primary timing processes.

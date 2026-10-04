@@ -66,12 +66,23 @@ Run the same application behavior tests under CRuby and Tumbler. Report unsuppor
 
 ## Next implementation focus
 
+The [steady HTTP milestone](rails-steady.md) reuses the tested binaries for 135,000
+timed requests with verified server/client affinity and separate full-route profiles.
+Allocation reduction remains 3.9%, with no stable CPU gain or RSS saving. An
+untimed lookup probe confirms nine file checks for each selected dynamic path.
+Next, independently test static-file miss handling with normal asset behavior
+retained; immutable packaged assets could use a compiled manifest, while mutable
+paths require live lookup/invalidation. Then widen rendering specialization across
+the index loop's URL/link/tag/output-buffer caller. Row views are a later candidate:
+model identity, casts, callbacks, and escape need proofs. These are proposed
+experiments, not additional optimizations implemented by the profiling milestone.
+
 The [boundary experiment](rails-boundary.md) implements the direct ancestry
 predicate and ordinary dispatch as independent options. It removes about 54.5
 objects/request, putting the selected path 3.9% below ordinary Ruby's allocation
 count. CPU ranges overlap substantially and RSS does not improve. Keep these
-options opt-in. Before selecting another CPU optimization, use longer steady
-measurements with explicit CPU placement and profile complete production routes.
+options opt-in. The longer affinity/profile experiment above now supplies those
+measurements; shared-host interference remains explicit in CPU interpretation.
 
 The [pinned CRuby investigation](cruby-internals.md) finds that our SafeBuffer guard
 materializes one ancestors Array per fused tag. A public predicate removes that

@@ -1,0 +1,3565 @@
+{
+  "schema_version": 1,
+  "date": "2026-10-04",
+  "image": "sha256:aeeb70b16a379d119ac15c63aa097e41b3b2c63f1fe27d4235f5470ae53d569e",
+  "host": {
+    "kernel": "7.0.0-38-generic",
+    "architecture": "x86_64",
+    "cpu_pinned": true,
+    "placement": [
+      {
+        "cpu": 4,
+        "core_id": 4,
+        "package_id": 0,
+        "siblings": "4,10",
+        "governor": "performance"
+      },
+      {
+        "cpu": 5,
+        "core_id": 5,
+        "package_id": 0,
+        "siblings": "5,11",
+        "governor": "performance"
+      }
+    ],
+    "exclusive_cores": false,
+    "cpu": "AMD Ryzen 5 5600X 6-Core Processor"
+  },
+  "app": {
+    "repository": "https://github.com/mfmfuyu/store",
+    "commit": "32aa59370d4dd010ee2a5e21beea12adfc2bc9c4",
+    "license": "MIT",
+    "declared_ruby": "3.4.7",
+    "rails": "8.1.2"
+  },
+  "semantic_provenance": {
+    "commit": "469d2adee503276455790707466284eccba28b27",
+    "audit_sha256": "1ac089a0867ade198c121e8a17ecac9470597e44b0acbe60aa555f3f46fe2fbb",
+    "focused_checks": 3030,
+    "upstream_summary": "12 runs, 48 assertions, 0 failures, 0 errors, 0 skips"
+  },
+  "timing_samples": 27,
+  "timed_requests": 135000,
+  "timing_warmup_requests": 54000,
+  "timing_functionality_checks": 378,
+  "smoke_functionality_checks": 42,
+  "profile_requests": 16000,
+  "profile_warmup_requests": 16000,
+  "profile_functionality_checks": 112,
+  "configurations": [
+    {
+      "jit": "yjit",
+      "concurrency": 1,
+      "mode": "ruby",
+      "cpu_ms": 8583.406953000002,
+      "cpu_ms_range": [
+        7156.955949,
+        10254.717580999997
+      ],
+      "objects_per_request": 2683.1444,
+      "rss_after_gc_mib": 137.96875,
+      "peak_rss_mib": 140.41796875,
+      "ruby_object_bytes_after_gc": 18284419,
+      "p95_ms": 4.5130379949114285,
+      "p99_ms": 6.09465099114459,
+      "service_p95_ms": 3.9732270015520044,
+      "lateness_p95_ms": 1.3167769939173013,
+      "wall_seconds": 19.997574564993556,
+      "gc_count": 165,
+      "gc_time_ms": 822,
+      "host_load_1m_range": [
+        2.55,
+        12.08
+      ],
+      "server_frequency_khz_range": [
+        4364390,
+        4650247
+      ]
+    },
+    {
+      "jit": "yjit",
+      "concurrency": 1,
+      "mode": "boundary-base",
+      "cpu_ms": 8728.252415,
+      "cpu_ms_range": [
+        8168.108366000002,
+        10351.083548
+      ],
+      "objects_per_request": 2632.6346,
+      "rss_after_gc_mib": 138.6328125,
+      "peak_rss_mib": 141.2578125,
+      "ruby_object_bytes_after_gc": 18318159,
+      "p95_ms": 4.338352991908323,
+      "p99_ms": 7.498833998397458,
+      "service_p95_ms": 3.6793699982808903,
+      "lateness_p95_ms": 1.4532269924529828,
+      "wall_seconds": 19.998415691996343,
+      "gc_count": 153,
+      "gc_time_ms": 950,
+      "host_load_1m_range": [
+        3.46,
+        9.4
+      ],
+      "server_frequency_khz_range": [
+        4266029,
+        4650251
+      ]
+    },
+    {
+      "jit": "yjit",
+      "concurrency": 1,
+      "mode": "boundary-combined",
+      "cpu_ms": 8880.497606,
+      "cpu_ms_range": [
+        8186.119032999999,
+        13552.205239
+      ],
+      "objects_per_request": 2578.129,
+      "rss_after_gc_mib": 138.8125,
+      "peak_rss_mib": 141.21875,
+      "ruby_object_bytes_after_gc": 18318263,
+      "p95_ms": 5.044537007051986,
+      "p99_ms": 20.38876699953107,
+      "service_p95_ms": 3.5826199964503758,
+      "lateness_p95_ms": 1.9851990000461228,
+      "wall_seconds": 19.997931737998442,
+      "gc_count": 146,
+      "gc_time_ms": 1126,
+      "host_load_1m_range": [
+        2.47,
+        9.79
+      ],
+      "server_frequency_khz_range": [
+        4425224,
+        4650248
+      ]
+    },
+    {
+      "jit": "off",
+      "concurrency": 1,
+      "mode": "ruby",
+      "cpu_ms": 14076.890066,
+      "cpu_ms_range": [
+        13273.992667000002,
+        15124.433938
+      ],
+      "objects_per_request": 2679.082,
+      "rss_after_gc_mib": 117.46875,
+      "peak_rss_mib": 121.33203125,
+      "ruby_object_bytes_after_gc": 18277366,
+      "p95_ms": 8.966435001639184,
+      "p99_ms": 24.76835699781077,
+      "service_p95_ms": 5.545498999708798,
+      "lateness_p95_ms": 4.970825000782497,
+      "wall_seconds": 19.99865546199726,
+      "gc_count": 107,
+      "gc_time_ms": 696,
+      "host_load_1m_range": [
+        4.29,
+        7.85
+      ],
+      "server_frequency_khz_range": [
+        4650195,
+        4650258
+      ]
+    },
+    {
+      "jit": "off",
+      "concurrency": 1,
+      "mode": "boundary-base",
+      "cpu_ms": 14981.495104999998,
+      "cpu_ms_range": [
+        13565.329211000002,
+        15676.441549000001
+      ],
+      "objects_per_request": 2628.6276,
+      "rss_after_gc_mib": 117.71484375,
+      "peak_rss_mib": 122.359375,
+      "ruby_object_bytes_after_gc": 18310978,
+      "p95_ms": 14.650799996161368,
+      "p99_ms": 30.298665995360352,
+      "service_p95_ms": 5.8413570004631765,
+      "lateness_p95_ms": 10.654339988832362,
+      "wall_seconds": 20.001081550995877,
+      "gc_count": 104,
+      "gc_time_ms": 782,
+      "host_load_1m_range": [
+        4.35,
+        6.78
+      ],
+      "server_frequency_khz_range": [
+        4465364,
+        4650216
+      ]
+    },
+    {
+      "jit": "off",
+      "concurrency": 1,
+      "mode": "boundary-combined",
+      "cpu_ms": 13663.574318000003,
+      "cpu_ms_range": [
+        12856.186965,
+        14664.267702
+      ],
+      "objects_per_request": 2574.1452,
+      "rss_after_gc_mib": 123.1171875,
+      "peak_rss_mib": 131.25390625,
+      "ruby_object_bytes_after_gc": 18311042,
+      "p95_ms": 22.871008004585747,
+      "p99_ms": 37.372031998529565,
+      "service_p95_ms": 5.278490003547631,
+      "lateness_p95_ms": 18.832693000149447,
+      "wall_seconds": 20.001536198993563,
+      "gc_count": 62,
+      "gc_time_ms": 537,
+      "host_load_1m_range": [
+        4.24,
+        5.74
+      ],
+      "server_frequency_khz_range": [
+        4552887,
+        4650241
+      ]
+    },
+    {
+      "jit": "yjit",
+      "concurrency": 4,
+      "mode": "ruby",
+      "cpu_ms": 7645.205781999998,
+      "cpu_ms_range": [
+        7229.0089659999985,
+        8368.994848000002
+      ],
+      "objects_per_request": 2683.0756,
+      "rss_after_gc_mib": 138.20703125,
+      "peak_rss_mib": 140.6484375,
+      "ruby_object_bytes_after_gc": 18300499,
+      "p95_ms": 3.651016995718237,
+      "p99_ms": 4.74276199383894,
+      "service_p95_ms": 3.3402799963369034,
+      "lateness_p95_ms": 0.5665939970640466,
+      "wall_seconds": 19.997239376993093,
+      "gc_count": 158,
+      "gc_time_ms": 694,
+      "host_load_1m_range": [
+        2.51,
+        4.61
+      ],
+      "server_frequency_khz_range": [
+        4650214,
+        4650251
+      ]
+    },
+    {
+      "jit": "yjit",
+      "concurrency": 4,
+      "mode": "boundary-base",
+      "cpu_ms": 8518.832480000001,
+      "cpu_ms_range": [
+        8211.741765,
+        8634.941026999999
+      ],
+      "objects_per_request": 2632.6218,
+      "rss_after_gc_mib": 139.2265625,
+      "peak_rss_mib": 141.67578125,
+      "ruby_object_bytes_after_gc": 18334239,
+      "p95_ms": 4.119247991184238,
+      "p99_ms": 5.683506991772447,
+      "service_p95_ms": 3.7294880021363497,
+      "lateness_p95_ms": 0.4539949950412847,
+      "wall_seconds": 19.997988242997963,
+      "gc_count": 158,
+      "gc_time_ms": 826,
+      "host_load_1m_range": [
+        2.33,
+        4.38
+      ],
+      "server_frequency_khz_range": [
+        4600219,
+        4650298
+      ]
+    },
+    {
+      "jit": "yjit",
+      "concurrency": 4,
+      "mode": "boundary-combined",
+      "cpu_ms": 8269.712887999998,
+      "cpu_ms_range": [
+        7665.508215999999,
+        8842.017206
+      ],
+      "objects_per_request": 2578.065,
+      "rss_after_gc_mib": 139.1328125,
+      "peak_rss_mib": 141.84375,
+      "ruby_object_bytes_after_gc": 18334615,
+      "p95_ms": 3.937748995667789,
+      "p99_ms": 5.912655993597582,
+      "service_p95_ms": 3.743348002899438,
+      "lateness_p95_ms": 0.48017299559433013,
+      "wall_seconds": 19.997320144997502,
+      "gc_count": 147,
+      "gc_time_ms": 772,
+      "host_load_1m_range": [
+        2.58,
+        4.01
+      ],
+      "server_frequency_khz_range": [
+        4575237,
+        4650247
+      ]
+    }
+  ],
+  "comparisons": [
+    {
+      "jit": "yjit",
+      "concurrency": 1,
+      "mode": "boundary-base",
+      "cpu_vs_ruby_pct": 1.6875054718147098,
+      "cpu_vs_base_pct": 0.0,
+      "paired_cpu_vs_ruby_pct": [
+        -4.838388640711566,
+        21.95481538795203,
+        0.9397232662803789
+      ],
+      "paired_cpu_vs_ruby_median_pct": 0.9397232662803789,
+      "paired_cpu_vs_base_pct": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "paired_cpu_vs_base_median_pct": 0.0,
+      "allocations_vs_ruby_pct": -1.8824853407069853,
+      "objects_removed_per_request_vs_base": 0.0
+    },
+    {
+      "jit": "yjit",
+      "concurrency": 1,
+      "mode": "boundary-combined",
+      "cpu_vs_ruby_pct": 3.4612206391561484,
+      "cpu_vs_base_pct": 1.7442803411408914,
+      "paired_cpu_vs_ruby_pct": [
+        3.4612206391561484,
+        14.379899657532436,
+        32.15581152726828
+      ],
+      "paired_cpu_vs_ruby_median_pct": 14.379899657532436,
+      "paired_cpu_vs_base_pct": [
+        8.721593887825252,
+        -6.211247752967298,
+        30.925474383003216
+      ],
+      "paired_cpu_vs_base_median_pct": 8.721593887825252,
+      "allocations_vs_ruby_pct": -3.9138929682651535,
+      "objects_removed_per_request_vs_base": 54.50559999999996
+    },
+    {
+      "jit": "off",
+      "concurrency": 1,
+      "mode": "boundary-base",
+      "cpu_vs_ruby_pct": 6.426171084371091,
+      "cpu_vs_base_pct": 0.0,
+      "paired_cpu_vs_ruby_pct": [
+        3.6497736924427038,
+        -3.634047382635852,
+        12.863518014779075
+      ],
+      "paired_cpu_vs_ruby_median_pct": 3.6497736924427038,
+      "paired_cpu_vs_base_pct": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "paired_cpu_vs_base_median_pct": 0.0,
+      "allocations_vs_ruby_pct": -1.8832719565881173,
+      "objects_removed_per_request_vs_base": 0.0
+    },
+    {
+      "jit": "off",
+      "concurrency": 1,
+      "mode": "boundary-combined",
+      "cpu_vs_ruby_pct": -2.9361296853364083,
+      "cpu_vs_base_pct": -8.796991073074844,
+      "paired_cpu_vs_ruby_pct": [
+        -9.658937491403252,
+        4.172637800295798,
+        -3.1475510984625754
+      ],
+      "paired_cpu_vs_ruby_median_pct": -3.1475510984625754,
+      "paired_cpu_vs_base_pct": [
+        -12.840077416219497,
+        8.101082354189227,
+        -14.18622190311758
+      ],
+      "paired_cpu_vs_base_median_pct": -12.840077416219497,
+      "allocations_vs_ruby_pct": -3.9168939211267073,
+      "objects_removed_per_request_vs_base": 54.48239999999987
+    },
+    {
+      "jit": "yjit",
+      "concurrency": 4,
+      "mode": "boundary-base",
+      "cpu_vs_ruby_pct": 11.42711815628148,
+      "cpu_vs_base_pct": 0.0,
+      "paired_cpu_vs_ruby_pct": [
+        1.7903898224505,
+        12.945828709153261,
+        13.59429492510056
+      ],
+      "paired_cpu_vs_ruby_median_pct": 12.945828709153261,
+      "paired_cpu_vs_base_pct": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "paired_cpu_vs_base_median_pct": 0.0,
+      "allocations_vs_ruby_pct": -1.8804464548073163,
+      "objects_removed_per_request_vs_base": 0.0
+    },
+    {
+      "jit": "yjit",
+      "concurrency": 4,
+      "mode": "boundary-combined",
+      "cpu_vs_ruby_pct": 8.168610810586019,
+      "cpu_vs_base_pct": -2.924339603870252,
+      "paired_cpu_vs_ruby_pct": [
+        5.652080884158273,
+        8.168610810586042,
+        6.038161690668464
+      ],
+      "paired_cpu_vs_ruby_median_pct": 6.038161690668464,
+      "paired_cpu_vs_base_pct": [
+        3.793767828616823,
+        -4.229654121064552,
+        -6.651859795788429
+      ],
+      "paired_cpu_vs_base_median_pct": -4.229654121064552,
+      "allocations_vs_ruby_pct": -3.9138144299773026,
+      "objects_removed_per_request_vs_base": 54.55679999999984
+    }
+  ],
+  "profile_summaries": [
+    {
+      "mode": "ruby",
+      "route": "index",
+      "profile_kind": "cpu",
+      "requests": 2000,
+      "samples": 4383,
+      "gc_samples": 248,
+      "missed_samples": 46,
+      "frame_count": 1095,
+      "self_sample_sum": 4383,
+      "groups": [
+        {
+          "component": "Ruby/native functions",
+          "self_samples": 1671,
+          "share_pct": 38.12457221081451
+        },
+        {
+          "component": "activesupport",
+          "self_samples": 700,
+          "share_pct": 15.97079625827059
+        },
+        {
+          "component": "other Ruby/library",
+          "self_samples": 622,
+          "share_pct": 14.191193246634725
+        },
+        {
+          "component": "actionpack",
+          "self_samples": 355,
+          "share_pct": 8.0994752452658
+        },
+        {
+          "component": "actionview",
+          "self_samples": 329,
+          "share_pct": 7.506274241387178
+        },
+        {
+          "component": "GC",
+          "self_samples": 248,
+          "share_pct": 5.658224960073009
+        },
+        {
+          "component": "rack",
+          "self_samples": 225,
+          "share_pct": 5.13347022587269
+        },
+        {
+          "component": "activerecord",
+          "self_samples": 170,
+          "share_pct": 3.8786219484371434
+        },
+        {
+          "component": "puma",
+          "self_samples": 54,
+          "share_pct": 1.2320328542094456
+        },
+        {
+          "component": "propshaft",
+          "self_samples": 8,
+          "share_pct": 0.18252338580880675
+        },
+        {
+          "component": "sqlite3",
+          "self_samples": 1,
+          "share_pct": 0.022815423226100844
+        },
+        {
+          "component": "selected tag body",
+          "self_samples": 0,
+          "share_pct": 0.0
+        },
+        {
+          "component": "application views",
+          "self_samples": 0,
+          "share_pct": 0.0
+        },
+        {
+          "component": "application other",
+          "self_samples": 0,
+          "share_pct": 0.0
+        }
+      ],
+      "top_self_frames": [
+        {
+          "name": "(sweeping)",
+          "file": "",
+          "line": null,
+          "samples": 243,
+          "total_samples": 243,
+          "self_share_pct": 5.544147843942505
+        },
+        {
+          "name": "String#initialize",
+          "file": "<cfunc>",
+          "line": null,
+          "samples": 175,
+          "total_samples": 175,
+          "self_share_pct": 3.9926990645676477
+        },
+        {
+          "name": "File.file?",
+          "file": "<cfunc>",
+          "line": null,
+          "samples": 161,
+          "total_samples": 161,
+          "self_share_pct": 3.673283139402236
+        },
+        {
+          "name": "Regexp#match?",
+          "file": "<cfunc>",
+          "line": null,
+          "samples": 143,
+          "total_samples": 143,
+          "self_share_pct": 3.2626055213324205
+        },
+        {
+          "name": "BasicObject#initialize",
+          "file": "<cfunc>",
+          "line": null,
+          "samples": 119,
+          "total_samples": 119,
+          "self_share_pct": 2.7150353639060003
+        },
+        {
+          "name": "ActiveSupport::IsolatedExecutionState.[]",
+          "file": "/usr/local/bundle/gems/activesupport-8.1.2/lib/active_support/isolated_execution_state.rb",
+          "line": 31,
+          "samples": 112,
+          "total_samples": 112,
+          "self_share_pct": 2.5553274013232947
+        },
+        {
+          "name": "String#force_encoding",
+          "file": "<cfunc>",
+          "line": null,
+          "samples": 104,
+          "total_samples": 104,
+          "self_share_pct": 2.372804015514488
+        },
+        {
+          "name": "Hash#initialize_copy",
+          "file": "<cfunc>",
+          "line": null,
+          "samples": 97,
+          "total_samples": 97,
+          "self_share_pct": 2.213096052931782
+        },
+        {
+          "name": "String#blank?",
+          "file": "/usr/local/bundle/gems/activesupport-8.1.2/lib/active_support/core_ext/object/blank.rb",
+          "line": 153,
+          "samples": 83,
+          "total_samples": 195,
+          "self_share_pct": 1.89368012776637
+        },
+        {
+          "name": "block (2 levels) in generate_url_helpers",
+          "file": "/usr/local/bundle/gems/actionpack-8.1.2/lib/action_dispatch/routing/route_set.rb",
+          "line": 615,
+          "samples": 80,
+          "total_samples": 80,
+          "self_share_pct": 1.8252338580880676
+        },
+        {
+          "name": "Rack::Request::Env#get_header",
+          "file": "/usr/local/bundle/gems/rack-3.2.4/lib/rack/request.rb",
+          "line": 105,
+          "samples": 76,
+          "total_samples": 76,
+          "self_share_pct": 1.7339721651836641
+        },
+        {
+          "name": "Array#initialize_copy",
+          "file": "<cfunc>",
+          "line": null,
+          "samples": 74,
+          "total_samples": 74,
+          "self_share_pct": 1.6883413187314624
+        },
+        {
+          "name": "ActionDispatch::Journey::Format#evaluate",
+          "file": "/usr/local/bundle/gems/actionpack-8.1.2/lib/action_dispatch/journey/visitors.rb",
+          "line": 39,
+          "samples": 73,
+          "total_samples": 283,
+          "self_share_pct": 1.6655258955053616
+        },
+        {
+          "name": "Array#each",
+          "file": "<internal:array>",
+          "line": 219,
+          "samples": 69,
+          "total_samples": 3041,
+          "self_share_pct": 1.5742642026009583
+        },
+        {
+          "name": "ActionView::Helpers::TagHelper#ensure_valid_html5_tag_name",
+          "file": "/usr/local/bundle/gems/actionview-8.1.2/lib/action_view/helpers/tag_helper.rb",
+          "line": 572,
+          "samples": 69,
+          "total_samples": 83,
+          "self_share_pct": 1.5742642026009583
+        },
+        {
+          "name": "ActiveSupport::ExecutionWrapper#hook_state",
+          "file": "/usr/local/bundle/gems/activesupport-8.1.2/lib/active_support/execution_wrapper.rb",
+          "line": 146,
+          "samples": 68,
+          "total_samples": 68,
+          "self_share_pct": 1.5514487793748575
+        },
+        {
+          "name": "ActiveRecord::Result::IndexedRow#fetch",
+          "file": "/usr/local/bundle/gems/activerecord-8.1.2/lib/active_record/result.rb",
+          "line": 75,
+          "samples": 64,
+          "total_samples": 64,
+          "self_share_pct": 1.460187086470454
+        },
+        {
+          "name": "ActiveSupport::SafeBuffer#initialize",
+          "file": "/usr/local/bundle/gems/activesupport-8.1.2/lib/active_support/core_ext/string/output_safety.rb",
+          "line": 70,
+          "samples": 61,
+          "total_samples": 184,
+          "self_share_pct": 1.3917408167921514
+        },
+        {
+          "name": "Integer#times",
+          "file": "<internal:numeric>",
+          "line": 255,
+          "samples": 60,
+          "total_samples": 82,
+          "self_share_pct": 1.3689253935660506
+        },
+        {
+          "name": "ActionView::Helpers::TagHelper::TagBuilder#tag_option",
+          "file": "/usr/local/bundle/gems/actionview-8.1.2/lib/action_view/helpers/tag_helper.rb",
+          "line": 292,
+          "samples": 59,
+          "total_samples": 242,
+          "self_share_pct": 1.3461099703399497
+        },
+        {
+          "name": "Concurrent::Synchronization::Object#initialize",
+          "file": "/usr/local/bundle/gems/concurrent-ruby-1.3.6/lib/concurrent-ruby/concurrent/synchronization/object.rb",
+          "line": 28,
+          "samples": 55,
+          "total_samples": 55,
+          "self_share_pct": 1.2548482774355465
+        },
+        {
+          "name": "ERB::Util.html_escape",
+          "file": "<cfunc>",
+          "line": null,
+          "samples": 53,
+          "total_samples": 53,
+          "self_share_pct": 1.2092174309833448
+        },
+        {
+          "name": "ActiveSupport::IsolatedExecutionState.[]=",
+          "file": "/usr/local/bundle/gems/activesupport-8.1.2/lib/active_support/isolated_execution_state.rb",
+          "line": 37,
+          "samples": 52,
+          "total_samples": 52,
+          "self_share_pct": 1.186402007757244
+        },
+        {
+          "name": "SecureRandom.gen_random_urandom",
+          "file": "/usr/local/bundle/gems/securerandom-0.4.1/lib/securerandom.rb",
+          "line": 70,
+          "samples": 50,
+          "total_samples": 53,
+          "self_share_pct": 1.1407711613050422
+        },
+        {
+          "name": "Hash#key?",
+          "file": "<cfunc>",
+          "line": null,
+          "samples": 50,
+          "total_samples": 50,
+          "self_share_pct": 1.1407711613050422
+        }
+      ],
+      "tag_frames": [
+        {
+          "name": "ActionView::Helpers::TagHelper::TagBuilder#content_tag_string",
+          "file": "/usr/local/bundle/gems/actionview-8.1.2/lib/action_view/helpers/tag_helper.rb",
+          "samples": 0,
+          "total_samples": 441
+        }
+      ],
+      "focus_frames": [
+        {
+          "name": "ActionView::Helpers::TagHelper::TagBuilder#content_tag_string",
+          "file": "/usr/local/bundle/gems/actionview-8.1.2/lib/action_view/helpers/tag_helper.rb",
+          "samples": 0,
+          "total_samples": 441,
+          "self_share_pct": 0.0,
+          "inclusive_share_pct": 10.061601642710473
+        },
+        {
+          "name": "ActionView::Helpers::TagHelper#content_tag",
+          "file": "/usr/local/bundle/gems/actionview-8.1.2/lib/action_view/helpers/tag_helper.rb",
+          "samples": 1,
+          "total_samples": 501,
+          "self_share_pct": 0.022815423226100844,
+          "inclusive_share_pct": 11.430527036276523
+        },
+        {
+          "name": "ActionView::Helpers::UrlHelper#link_to",
+          "file": "/usr/local/bundle/gems/actionview-8.1.2/lib/action_view/helpers/url_helper.rb",
+          "samples": 1,
+          "total_samples": 522,
+          "self_share_pct": 0.022815423226100844,
+          "inclusive_share_pct": 11.90965092402464
+        },
+        {
+          "name": "ActionDispatch::FileHandler#find_file",
+          "file": "/usr/local/bundle/gems/actionpack-8.1.2/lib/action_dispatch/middleware/static.rb",
+          "samples": 0,
+          "total_samples": 223,
+          "self_share_pct": 0.0,
+          "inclusive_share_pct": 5.087839379420489
+        },
+        {
+          "name": "ActionDispatch::FileHandler#attempt",
+          "file": "/usr/local/bundle/gems/actionpack-8.1.2/lib/action_dispatch/middleware/static.rb",
+          "samples": 0,
+          "total_samples": 227,
+          "self_share_pct": 0.0,
+          "inclusive_share_pct": 5.179101072324892
+        },
+        {
+          "name": "File.file?",
+          "file": "<cfunc>",
+          "samples": 161,
+          "total_samples": 161,
+          "self_share_pct": 3.673283139402236,
+          "inclusive_share_pct": 3.673283139402236
+        },
+        {
+          "name": "ActiveModel::LazyAttributeSet#initialize",
+          "file": "/usr/local/bundle/gems/activemodel-8.1.2/lib/active_model/attribute_set/builder.rb",
+          "samples": 5,
+          "total_samples": 8,
+          "self_share_pct": 0.11407711613050422,
+          "inclusive_share_pct": 0.18252338580880675
+        },
+        {
+          "name": "SQLite3::Statement#step",
+          "file": "<cfunc>",
+          "samples": 1,
+          "total_samples": 1,
+          "self_share_pct": 0.022815423226100844,
+          "inclusive_share_pct": 0.022815423226100844
+        }
+      ],
+      "cpu_sample_loss_pct": 1.0386091668548205
+    },
+    {
+      "mode": "ruby",
+      "route": "index",
+      "profile_kind": "object",
+      "requests": 2000,
+      "samples": 8250,
+      "gc_samples": 0,
+      "missed_samples": 8241883,
+      "frame_count": 720,
+      "self_sample_sum": 8250,
+      "groups": [
+        {
+          "component": "Ruby/native functions",
+          "self_samples": 4633,
+          "share_pct": 56.157575757575756
+        },
+        {
+          "component": "other Ruby/library",
+          "self_samples": 1027,
+          "share_pct": 12.44848484848485
+        },
+        {
+          "component": "actionview",
+          "self_samples": 829,
+          "share_pct": 10.048484848484849
+        },
+        {
+          "component": "actionpack",
+          "self_samples": 681,
+          "share_pct": 8.254545454545454
+        },
+        {
+          "component": "activerecord",
+          "self_samples": 391,
+          "share_pct": 4.739393939393939
+        },
+        {
+          "component": "application views",
+          "self_samples": 227,
+          "share_pct": 2.7515151515151515
+        },
+        {
+          "component": "selected tag body",
+          "self_samples": 212,
+          "share_pct": 2.56969696969697
+        },
+        {
+          "component": "activesupport",
+          "self_samples": 152,
+          "share_pct": 1.8424242424242425
+        },
+        {
+          "component": "rack",
+          "self_samples": 79,
+          "share_pct": 0.9575757575757575
+        },
+        {
+          "component": "propshaft",
+          "self_samples": 11,
+          "share_pct": 0.13333333333333333
+        },
+        {
+          "component": "puma",
+          "self_samples": 5,
+          "share_pct": 0.06060606060606061
+        },
+        {
+          "component": "sqlite3",
+          "self_samples": 3,
+          "share_pct": 0.03636363636363636
+        },
+        {
+          "component": "application other",
+          "self_samples": 0,
+          "share_pct": 0.0
+        }
+      ],
+      "top_self_frames": [
+        {
+          "name": "SQLite3::Statement#step",
+          "file": "<cfunc>",
+          "line": null,
+          "samples": 809,
+          "total_samples": 809,
+          "self_share_pct": 9.806060606060607
+        },
+        {
+          "name": "Kernel#dup",
+          "file": "<cfunc>",
+          "line": null,
+          "samples": 580,
+          "total_samples": 588,
+          "self_share_pct": 7.03030303030303
+        },
+        {
+          "name": "String.new",
+          "file": "<cfunc>",
+          "line": null,
+          "samples": 529,
+          "total_samples": 796,
+          "self_share_pct": 6.412121212121212
+        },
+        {
+          "name": "ActiveModel::LazyAttributeSet#initialize",
+          "file": "/usr/local/bundle/gems/activemodel-8.1.2/lib/active_model/attribute_set/builder.rb",
+          "line": 22,
+          "samples": 424,
+          "total_samples": 424,
+          "self_share_pct": 5.13939393939394
+        },
+        {
+          "name": "String#gsub",
+          "file": "<cfunc>",
+          "line": null,
+          "samples": 421,
+          "total_samples": 421,
+          "self_share_pct": 5.1030303030303035
+        },
+        {
+          "name": "String#initialize",
+          "file": "<cfunc>",
+          "line": null,
+          "samples": 267,
+          "total_samples": 267,
+          "self_share_pct": 3.2363636363636363
+        },
+        {
+          "name": "Array#join",
+          "file": "<cfunc>",
+          "line": null,
+          "samples": 248,
+          "total_samples": 248,
+          "self_share_pct": 3.006060606060606
+        },
+        {
+          "name": "Hash#merge",
+          "file": "<cfunc>",
+          "line": null,
+          "samples": 233,
+          "total_samples": 233,
+          "self_share_pct": 2.824242424242424
+        },
+        {
+          "name": "String#chomp",
+          "file": "<cfunc>",
+          "line": null,
+          "samples": 233,
+          "total_samples": 233,
+          "self_share_pct": 2.824242424242424
+        },
+        {
+          "name": "ActionView::Helpers::TagHelper::TagBuilder#tag_option",
+          "file": "/usr/local/bundle/gems/actionview-8.1.2/lib/action_view/helpers/tag_helper.rb",
+          "line": 292,
+          "samples": 232,
+          "total_samples": 261,
+          "self_share_pct": 2.812121212121212
+        },
+        {
+          "name": "ActionDispatch::Journey::Format#evaluate",
+          "file": "/usr/local/bundle/gems/actionpack-8.1.2/lib/action_dispatch/journey/visitors.rb",
+          "line": 39,
+          "samples": 226,
+          "total_samples": 1226,
+          "self_share_pct": 2.7393939393939393
+        },
+        {
+          "name": "ActionDispatch::Routing::RouteSet::NamedRouteCollection::UrlHelper::OptimizedUrlHelper#parameterize_args",
+          "file": "/usr/local/bundle/gems/actionpack-8.1.2/lib/action_dispatch/routing/route_set.rb",
+          "line": 247,
+          "samples": 213,
+          "total_samples": 415,
+          "self_share_pct": 2.581818181818182
+        },
+        {
+          "name": "ActionView::Helpers::TagHelper::TagBuilder#content_tag_string",
+          "file": "/usr/local/bundle/gems/actionview-8.1.2/lib/action_view/helpers/tag_helper.rb",
+          "line": 226,
+          "samples": 212,
+          "total_samples": 1075,
+          "self_share_pct": 2.56969696969697
+        },
+        {
+          "name": "ActionView::Helpers::TagHelper::TagBuilder#tag_options",
+          "file": "/usr/local/bundle/gems/actionview-8.1.2/lib/action_view/helpers/tag_helper.rb",
+          "line": 235,
+          "samples": 211,
+          "total_samples": 472,
+          "self_share_pct": 2.5575757575757576
+        },
+        {
+          "name": "ActiveModel::AttributeSet::Builder#build_from_database",
+          "file": "/usr/local/bundle/gems/activemodel-8.1.2/lib/active_model/attribute_set/builder.rb",
+          "line": 15,
+          "samples": 209,
+          "total_samples": 633,
+          "self_share_pct": 2.533333333333333
+        },
+        {
+          "name": "Integer#to_s",
+          "file": "<cfunc>",
+          "line": null,
+          "samples": 206,
+          "total_samples": 206,
+          "self_share_pct": 2.496969696969697
+        },
+        {
+          "name": "ActionView::Helpers::UrlHelper#convert_options_to_data_attributes",
+          "file": "/usr/local/bundle/gems/actionview-8.1.2/lib/action_view/helpers/url_helper.rb",
+          "line": 707,
+          "samples": 202,
+          "total_samples": 202,
+          "self_share_pct": 2.4484848484848483
+        },
+        {
+          "name": "#<Class:0x0000761223738678>#_app_views_products_index_html_erb__1568891833841047659_12144",
+          "file": "/tmp/store/app/views/products/index.html.erb",
+          "line": null,
+          "samples": 197,
+          "total_samples": 5985,
+          "self_share_pct": 2.3878787878787877
+        },
+        {
+          "name": "ActiveRecord::Associations#init_internals",
+          "file": "/usr/local/bundle/gems/activerecord-8.1.2/lib/active_record/associations.rb",
+          "line": 77,
+          "samples": 184,
+          "total_samples": 184,
+          "self_share_pct": 2.2303030303030305
+        },
+        {
+          "name": "Class#allocate",
+          "file": "<cfunc>",
+          "line": null,
+          "samples": 179,
+          "total_samples": 179,
+          "self_share_pct": 2.16969696969697
+        },
+        {
+          "name": "ActiveRecord::Result#indexed_rows",
+          "file": "/usr/local/bundle/gems/activerecord-8.1.2/lib/active_record/result.rb",
+          "line": 241,
+          "samples": 168,
+          "total_samples": 172,
+          "self_share_pct": 2.036363636363636
+        },
+        {
+          "name": "String#split",
+          "file": "<cfunc>",
+          "line": null,
+          "samples": 94,
+          "total_samples": 94,
+          "self_share_pct": 1.1393939393939394
+        },
+        {
+          "name": "File.join",
+          "file": "<cfunc>",
+          "line": null,
+          "samples": 73,
+          "total_samples": 73,
+          "self_share_pct": 0.8848484848484849
+        },
+        {
+          "name": "String#downcase",
+          "file": "<cfunc>",
+          "line": null,
+          "samples": 60,
+          "total_samples": 60,
+          "self_share_pct": 0.7272727272727273
+        },
+        {
+          "name": "String#sub",
+          "file": "<cfunc>",
+          "line": null,
+          "samples": 59,
+          "total_samples": 59,
+          "self_share_pct": 0.7151515151515152
+        }
+      ],
+      "tag_frames": [
+        {
+          "name": "ActionView::Helpers::TagHelper::TagBuilder#content_tag_string",
+          "file": "/usr/local/bundle/gems/actionview-8.1.2/lib/action_view/helpers/tag_helper.rb",
+          "samples": 212,
+          "total_samples": 1075
+        }
+      ],
+      "focus_frames": [
+        {
+          "name": "SQLite3::Statement#step",
+          "file": "<cfunc>",
+          "samples": 809,
+          "total_samples": 809,
+          "self_share_pct": 9.806060606060607,
+          "inclusive_share_pct": 9.806060606060607
+        },
+        {
+          "name": "ActionView::Helpers::TagHelper::TagBuilder#content_tag_string",
+          "file": "/usr/local/bundle/gems/actionview-8.1.2/lib/action_view/helpers/tag_helper.rb",
+          "samples": 212,
+          "total_samples": 1075,
+          "self_share_pct": 2.56969696969697,
+          "inclusive_share_pct": 13.030303030303031
+        },
+        {
+          "name": "ActionView::Helpers::TagHelper#content_tag",
+          "file": "/usr/local/bundle/gems/actionview-8.1.2/lib/action_view/helpers/tag_helper.rb",
+          "samples": 0,
+          "total_samples": 1016,
+          "self_share_pct": 0.0,
+          "inclusive_share_pct": 12.315151515151515
+        },
+        {
+          "name": "ActionView::Helpers::UrlHelper#link_to",
+          "file": "/usr/local/bundle/gems/actionview-8.1.2/lib/action_view/helpers/url_helper.rb",
+          "samples": 0,
+          "total_samples": 1218,
+          "self_share_pct": 0.0,
+          "inclusive_share_pct": 14.763636363636364
+        },
+        {
+          "name": "ActiveModel::LazyAttributeSet#initialize",
+          "file": "/usr/local/bundle/gems/activemodel-8.1.2/lib/active_model/attribute_set/builder.rb",
+          "samples": 424,
+          "total_samples": 424,
+          "self_share_pct": 5.13939393939394,
+          "inclusive_share_pct": 5.13939393939394
+        },
+        {
+          "name": "ActionDispatch::FileHandler#find_file",
+          "file": "/usr/local/bundle/gems/actionpack-8.1.2/lib/action_dispatch/middleware/static.rb",
+          "samples": 0,
+          "total_samples": 210,
+          "self_share_pct": 0.0,
+          "inclusive_share_pct": 2.5454545454545454
+        },
+        {
+          "name": "ActionDispatch::FileHandler#attempt",
+          "file": "/usr/local/bundle/gems/actionpack-8.1.2/lib/action_dispatch/middleware/static.rb",
+          "samples": 0,
+          "total_samples": 226,
+          "self_share_pct": 0.0,
+          "inclusive_share_pct": 2.7393939393939393
+        },
+        {
+          "name": "File.file?",
+          "file": "<cfunc>",
+          "samples": 21,
+          "total_samples": 21,
+          "self_share_pct": 0.2545454545454545,
+          "inclusive_share_pct": 0.2545454545454545
+        }
+      ],
+      "cpu_sample_loss_pct": null
+    },
+    {
+      "mode": "ruby",
+      "route": "detail",
+      "profile_kind": "cpu",
+      "requests": 2000,
+      "samples": 2655,
+      "gc_samples": 346,
+      "missed_samples": 42,
+      "frame_count": 1180,
+      "self_sample_sum": 2655,
+      "groups": [
+        {
+          "component": "Ruby/native functions",
+          "self_samples": 873,
+          "share_pct": 32.88135593220339
+        },
+        {
+          "component": "other Ruby/library",
+          "self_samples": 496,
+          "share_pct": 18.681732580037664
+        },
+        {
+          "component": "activesupport",
+          "self_samples": 352,
+          "share_pct": 13.258003766478343
+        },
+        {
+          "component": "GC",
+          "self_samples": 346,
+          "share_pct": 13.03201506591337
+        },
+        {
+          "component": "actionpack",
+          "self_samples": 213,
+          "share_pct": 8.022598870056497
+        },
+        {
+          "component": "activerecord",
+          "self_samples": 171,
+          "share_pct": 6.440677966101695
+        },
+        {
+          "component": "rack",
+          "self_samples": 89,
+          "share_pct": 3.352165725047081
+        },
+        {
+          "component": "puma",
+          "self_samples": 52,
+          "share_pct": 1.9585687382297552
+        },
+        {
+          "component": "actionview",
+          "self_samples": 45,
+          "share_pct": 1.694915254237288
+        },
+        {
+          "component": "sqlite3",
+          "self_samples": 8,
+          "share_pct": 0.3013182674199623
+        },
+        {
+          "component": "propshaft",
+          "self_samples": 7,
+          "share_pct": 0.263653483992467
+        },
+        {
+          "component": "application other",
+          "self_samples": 3,
+          "share_pct": 0.11299435028248588
+        },
+        {
+          "component": "application views",
+          "self_samples": 0,
+          "share_pct": 0.0
+        },
+        {
+          "component": "selected tag body",
+          "self_samples": 0,
+          "share_pct": 0.0
+        }
+      ],
+      "top_self_frames": [
+        {
+          "name": "(marking)",
+          "file": "",
+          "line": null,
+          "samples": 221,
+          "total_samples": 221,
+          "self_share_pct": 8.32391713747646
+        },
+        {
+          "name": "(sweeping)",
+          "file": "",
+          "line": null,
+          "samples": 125,
+          "total_samples": 125,
+          "self_share_pct": 4.708097928436912
+        },
+        {
+          "name": "SQLite3::Statement#done?",
+          "file": "<cfunc>",
+          "line": null,
+          "samples": 93,
+          "total_samples": 93,
+          "self_share_pct": 3.5028248587570623
+        },
+        {
+          "name": "ActiveSupport::IsolatedExecutionState.[]",
+          "file": "/usr/local/bundle/gems/activesupport-8.1.2/lib/active_support/isolated_execution_state.rb",
+          "line": 31,
+          "samples": 87,
+          "total_samples": 87,
+          "self_share_pct": 3.2768361581920904
+        },
+        {
+          "name": "Array#each",
+          "file": "<internal:array>",
+          "line": 219,
+          "samples": 72,
+          "total_samples": 1922,
+          "self_share_pct": 2.711864406779661
+        },
+        {
+          "name": "Regexp#match?",
+          "file": "<cfunc>",
+          "line": null,
+          "samples": 54,
+          "total_samples": 54,
+          "self_share_pct": 2.0338983050847457
+        },
+        {
+          "name": "Hash#fetch",
+          "file": "<cfunc>",
+          "line": null,
+          "samples": 46,
+          "total_samples": 217,
+          "self_share_pct": 1.7325800376647835
+        },
+        {
+          "name": "ActiveModel::Type::Value#hash",
+          "file": "/usr/local/bundle/gems/activemodel-8.1.2/lib/active_model/type/value.rb",
+          "line": 129,
+          "samples": 46,
+          "total_samples": 46,
+          "self_share_pct": 1.7325800376647835
+        },
+        {
+          "name": "String#include?",
+          "file": "<cfunc>",
+          "line": null,
+          "samples": 44,
+          "total_samples": 44,
+          "self_share_pct": 1.6572504708097928
+        },
+        {
+          "name": "block in redefine",
+          "file": "/usr/local/bundle/gems/activesupport-8.1.2/lib/active_support/class_attribute.rb",
+          "line": 15,
+          "samples": 43,
+          "total_samples": 43,
+          "self_share_pct": 1.6195856873822976
+        },
+        {
+          "name": "block (2 levels) in replace_require",
+          "file": "/usr/local/lib/ruby/4.0.0/bundled_gems.rb",
+          "line": 56,
+          "samples": 40,
+          "total_samples": 75,
+          "self_share_pct": 1.5065913370998116
+        },
+        {
+          "name": "Array#hash",
+          "file": "<cfunc>",
+          "line": null,
+          "samples": 37,
+          "total_samples": 125,
+          "self_share_pct": 1.393596986817326
+        },
+        {
+          "name": "BasicObject#initialize",
+          "file": "<cfunc>",
+          "line": null,
+          "samples": 36,
+          "total_samples": 36,
+          "self_share_pct": 1.3559322033898304
+        },
+        {
+          "name": "Regexp#match",
+          "file": "<cfunc>",
+          "line": null,
+          "samples": 35,
+          "total_samples": 35,
+          "self_share_pct": 1.3182674199623352
+        },
+        {
+          "name": "Rack::Request::Env#get_header",
+          "file": "/usr/local/bundle/gems/rack-3.2.4/lib/rack/request.rb",
+          "line": 105,
+          "samples": 31,
+          "total_samples": 31,
+          "self_share_pct": 1.167608286252354
+        },
+        {
+          "name": "String#blank?",
+          "file": "/usr/local/bundle/gems/activesupport-8.1.2/lib/active_support/core_ext/object/blank.rb",
+          "line": 153,
+          "samples": 28,
+          "total_samples": 44,
+          "self_share_pct": 1.054613935969868
+        },
+        {
+          "name": "File.file?",
+          "file": "<cfunc>",
+          "line": null,
+          "samples": 26,
+          "total_samples": 26,
+          "self_share_pct": 0.9792843691148776
+        },
+        {
+          "name": "ActiveRecord::ConnectionAdapters::DatabaseStatements#arel_from_relation",
+          "file": "/usr/local/bundle/gems/activerecord-8.1.2/lib/active_record/connection_adapters/abstract/database_statements.rb",
+          "line": 747,
+          "samples": 26,
+          "total_samples": 26,
+          "self_share_pct": 0.9792843691148776
+        },
+        {
+          "name": "ActiveModel::Attribute#value",
+          "file": "/usr/local/bundle/gems/activemodel-8.1.2/lib/active_model/attribute.rb",
+          "line": 41,
+          "samples": 26,
+          "total_samples": 26,
+          "self_share_pct": 0.9792843691148776
+        },
+        {
+          "name": "Array#initialize_copy",
+          "file": "<cfunc>",
+          "line": null,
+          "samples": 26,
+          "total_samples": 26,
+          "self_share_pct": 0.9792843691148776
+        },
+        {
+          "name": "ActionController::Base#raise_on_missing_callback_actions",
+          "file": "/usr/local/bundle/gems/actionpack-8.1.2/lib/abstract_controller/callbacks.rb",
+          "line": 38,
+          "samples": 25,
+          "total_samples": 25,
+          "self_share_pct": 0.9416195856873822
+        },
+        {
+          "name": "ActionDispatch::Request#request_method",
+          "file": "/usr/local/bundle/gems/actionpack-8.1.2/lib/action_dispatch/http/request.rb",
+          "line": 151,
+          "samples": 25,
+          "total_samples": 25,
+          "self_share_pct": 0.9416195856873822
+        },
+        {
+          "name": "UserAgent::Version#initialize",
+          "file": "/usr/local/bundle/gems/useragent-0.16.11/lib/user_agent/version.rb",
+          "line": 18,
+          "samples": 25,
+          "total_samples": 25,
+          "self_share_pct": 0.9416195856873822
+        },
+        {
+          "name": "Array#eql?",
+          "file": "<cfunc>",
+          "line": null,
+          "samples": 21,
+          "total_samples": 21,
+          "self_share_pct": 0.7909604519774012
+        },
+        {
+          "name": "Symbol#end_with?",
+          "file": "<cfunc>",
+          "line": null,
+          "samples": 19,
+          "total_samples": 19,
+          "self_share_pct": 0.7156308851224106
+        }
+      ],
+      "tag_frames": [
+        {
+          "name": "ActionView::Helpers::TagHelper::TagBuilder#content_tag_string",
+          "file": "/usr/local/bundle/gems/actionview-8.1.2/lib/action_view/helpers/tag_helper.rb",
+          "samples": 0,
+          "total_samples": 12
+        }
+      ],
+      "focus_frames": [
+        {
+          "name": "File.file?",
+          "file": "<cfunc>",
+          "samples": 26,
+          "total_samples": 26,
+          "self_share_pct": 0.9792843691148776,
+          "inclusive_share_pct": 0.9792843691148776
+        },
+        {
+          "name": "ActionDispatch::FileHandler#find_file",
+          "file": "/usr/local/bundle/gems/actionpack-8.1.2/lib/action_dispatch/middleware/static.rb",
+          "samples": 0,
+          "total_samples": 38,
+          "self_share_pct": 0.0,
+          "inclusive_share_pct": 1.4312617702448212
+        },
+        {
+          "name": "ActionDispatch::FileHandler#attempt",
+          "file": "/usr/local/bundle/gems/actionpack-8.1.2/lib/action_dispatch/middleware/static.rb",
+          "samples": 0,
+          "total_samples": 48,
+          "self_share_pct": 0.0,
+          "inclusive_share_pct": 1.807909604519774
+        },
+        {
+          "name": "ActionView::Helpers::TagHelper::TagBuilder#content_tag_string",
+          "file": "/usr/local/bundle/gems/actionview-8.1.2/lib/action_view/helpers/tag_helper.rb",
+          "samples": 0,
+          "total_samples": 12,
+          "self_share_pct": 0.0,
+          "inclusive_share_pct": 0.4519774011299435
+        },
+        {
+          "name": "ActionView::Helpers::UrlHelper#link_to",
+          "file": "/usr/local/bundle/gems/actionview-8.1.2/lib/action_view/helpers/url_helper.rb",
+          "samples": 0,
+          "total_samples": 7,
+          "self_share_pct": 0.0,
+          "inclusive_share_pct": 0.263653483992467
+        },
+        {
+          "name": "ActiveModel::LazyAttributeSet#initialize",
+          "file": "/usr/local/bundle/gems/activemodel-8.1.2/lib/active_model/attribute_set/builder.rb",
+          "samples": 0,
+          "total_samples": 1,
+          "self_share_pct": 0.0,
+          "inclusive_share_pct": 0.03766478342749529
+        },
+        {
+          "name": "ActionView::Helpers::TagHelper#content_tag",
+          "file": "/usr/local/bundle/gems/actionview-8.1.2/lib/action_view/helpers/tag_helper.rb",
+          "samples": 0,
+          "total_samples": 6,
+          "self_share_pct": 0.0,
+          "inclusive_share_pct": 0.22598870056497175
+        },
+        {
+          "name": "SQLite3::Statement#step",
+          "file": "<cfunc>",
+          "samples": 1,
+          "total_samples": 1,
+          "self_share_pct": 0.03766478342749529,
+          "inclusive_share_pct": 0.03766478342749529
+        }
+      ],
+      "cpu_sample_loss_pct": 1.557285873192436
+    },
+    {
+      "mode": "ruby",
+      "route": "detail",
+      "profile_kind": "object",
+      "requests": 2000,
+      "samples": 2482,
+      "gc_samples": 0,
+      "missed_samples": 2479782,
+      "frame_count": 735,
+      "self_sample_sum": 2482,
+      "groups": [
+        {
+          "component": "Ruby/native functions",
+          "self_samples": 1206,
+          "share_pct": 48.58984689766317
+        },
+        {
+          "component": "other Ruby/library",
+          "self_samples": 334,
+          "share_pct": 13.456889605157132
+        },
+        {
+          "component": "actionpack",
+          "self_samples": 288,
+          "share_pct": 11.603545527800161
+        },
+        {
+          "component": "actionview",
+          "self_samples": 271,
+          "share_pct": 10.918614020950846
+        },
+        {
+          "component": "activesupport",
+          "self_samples": 192,
+          "share_pct": 7.735697018533441
+        },
+        {
+          "component": "rack",
+          "self_samples": 80,
+          "share_pct": 3.2232070910556003
+        },
+        {
+          "component": "activerecord",
+          "self_samples": 45,
+          "share_pct": 1.813053988718775
+        },
+        {
+          "component": "application views",
+          "self_samples": 34,
+          "share_pct": 1.36986301369863
+        },
+        {
+          "component": "puma",
+          "self_samples": 13,
+          "share_pct": 0.523771152296535
+        },
+        {
+          "component": "propshaft",
+          "self_samples": 11,
+          "share_pct": 0.44319097502014504
+        },
+        {
+          "component": "selected tag body",
+          "self_samples": 7,
+          "share_pct": 0.28203062046736505
+        },
+        {
+          "component": "application other",
+          "self_samples": 1,
+          "share_pct": 0.040290088638195005
+        },
+        {
+          "component": "sqlite3",
+          "self_samples": 0,
+          "share_pct": 0.0
+        }
+      ],
+      "top_self_frames": [
+        {
+          "name": "String#split",
+          "file": "<cfunc>",
+          "line": null,
+          "samples": 157,
+          "total_samples": 157,
+          "self_share_pct": 6.325543916196616
+        },
+        {
+          "name": "String.new",
+          "file": "<cfunc>",
+          "line": null,
+          "samples": 69,
+          "total_samples": 119,
+          "self_share_pct": 2.7800161160354553
+        },
+        {
+          "name": "String#downcase",
+          "file": "<cfunc>",
+          "line": null,
+          "samples": 54,
+          "total_samples": 54,
+          "self_share_pct": 2.17566478646253
+        },
+        {
+          "name": "Regexp#=~",
+          "file": "<cfunc>",
+          "line": null,
+          "samples": 52,
+          "total_samples": 52,
+          "self_share_pct": 2.09508460918614
+        },
+        {
+          "name": "ActionView::Helpers::TagHelper::TagBuilder#tag_option",
+          "file": "/usr/local/bundle/gems/actionview-8.1.2/lib/action_view/helpers/tag_helper.rb",
+          "line": 292,
+          "samples": 51,
+          "total_samples": 87,
+          "self_share_pct": 2.0547945205479454
+        },
+        {
+          "name": "String#initialize",
+          "file": "<cfunc>",
+          "line": null,
+          "samples": 50,
+          "total_samples": 50,
+          "self_share_pct": 2.0145044319097503
+        },
+        {
+          "name": "File.join",
+          "file": "<cfunc>",
+          "line": null,
+          "samples": 48,
+          "total_samples": 48,
+          "self_share_pct": 1.9339242546333602
+        },
+        {
+          "name": "String#sub",
+          "file": "<cfunc>",
+          "line": null,
+          "samples": 47,
+          "total_samples": 47,
+          "self_share_pct": 1.8936341659951652
+        },
+        {
+          "name": "RubyVM::FrozenCore.lambda",
+          "file": "<cfunc>",
+          "line": null,
+          "samples": 41,
+          "total_samples": 41,
+          "self_share_pct": 1.651893634165995
+        },
+        {
+          "name": "Kernel#dup",
+          "file": "<cfunc>",
+          "line": null,
+          "samples": 41,
+          "total_samples": 41,
+          "self_share_pct": 1.651893634165995
+        },
+        {
+          "name": "Array#join",
+          "file": "<cfunc>",
+          "line": null,
+          "samples": 39,
+          "total_samples": 42,
+          "self_share_pct": 1.5713134568896052
+        },
+        {
+          "name": "String#gsub!",
+          "file": "<cfunc>",
+          "line": null,
+          "samples": 38,
+          "total_samples": 38,
+          "self_share_pct": 1.53102336825141
+        },
+        {
+          "name": "Array#map",
+          "file": "<internal:array>",
+          "line": 237,
+          "samples": 34,
+          "total_samples": 149,
+          "self_share_pct": 1.36986301369863
+        },
+        {
+          "name": "ERB::Util.xml_name_escape",
+          "file": "/usr/local/bundle/gems/activesupport-8.1.2/lib/active_support/core_ext/erb/util.rb",
+          "line": 142,
+          "samples": 34,
+          "total_samples": 34,
+          "self_share_pct": 1.36986301369863
+        },
+        {
+          "name": "Regexp#match",
+          "file": "<cfunc>",
+          "line": null,
+          "samples": 33,
+          "total_samples": 33,
+          "self_share_pct": 1.3295729250604351
+        },
+        {
+          "name": "Importmap::ImportmapTagsHelper#_generate_preload_tags",
+          "file": "/usr/local/bundle/gems/importmap-rails-2.2.3/app/helpers/importmap/importmap_tags_helper.rb",
+          "line": 39,
+          "samples": 31,
+          "total_samples": 202,
+          "self_share_pct": 1.2489927477840452
+        },
+        {
+          "name": "#<Class:0x0000711b7f862278>#_app_views_layouts_application_html_erb___1093892827294887187_12224",
+          "file": "/tmp/store/app/views/layouts/application.html.erb",
+          "line": null,
+          "samples": 29,
+          "total_samples": 783,
+          "self_share_pct": 1.1684125705076551
+        },
+        {
+          "name": "ActionView::Helpers::TagHelper::TagBuilder#tag_options",
+          "file": "/usr/local/bundle/gems/actionview-8.1.2/lib/action_view/helpers/tag_helper.rb",
+          "line": 235,
+          "samples": 29,
+          "total_samples": 116,
+          "self_share_pct": 1.1684125705076551
+        },
+        {
+          "name": "Importmap::ImportmapTagsHelper#javascript_importmap_module_preload_tags",
+          "file": "/usr/local/bundle/gems/importmap-rails-2.2.3/app/helpers/importmap/importmap_tags_helper.rb",
+          "line": 27,
+          "samples": 26,
+          "total_samples": 202,
+          "self_share_pct": 1.04754230459307
+        },
+        {
+          "name": "ActionView::Helpers::TagHelper::TagBuilder#self_closing_tag_string",
+          "file": "/usr/local/bundle/gems/actionview-8.1.2/lib/action_view/helpers/tag_helper.rb",
+          "line": 284,
+          "samples": 25,
+          "total_samples": 111,
+          "self_share_pct": 1.0072522159548751
+        },
+        {
+          "name": "String#=~",
+          "file": "<cfunc>",
+          "line": null,
+          "samples": 24,
+          "total_samples": 24,
+          "self_share_pct": 0.9669621273166801
+        },
+        {
+          "name": "ActionDispatch::FileHandler#each_precompressed_filepath",
+          "file": "/usr/local/bundle/gems/actionpack-8.1.2/lib/action_dispatch/middleware/static.rb",
+          "line": 153,
+          "samples": 21,
+          "total_samples": 96,
+          "self_share_pct": 0.8460918614020951
+        },
+        {
+          "name": "File.file?",
+          "file": "<cfunc>",
+          "line": null,
+          "samples": 20,
+          "total_samples": 20,
+          "self_share_pct": 0.8058017727639001
+        },
+        {
+          "name": "MatchData#[]",
+          "file": "<cfunc>",
+          "line": null,
+          "samples": 20,
+          "total_samples": 20,
+          "self_share_pct": 0.8058017727639001
+        },
+        {
+          "name": "Hash#to_a",
+          "file": "<cfunc>",
+          "line": null,
+          "samples": 20,
+          "total_samples": 20,
+          "self_share_pct": 0.8058017727639001
+        }
+      ],
+      "tag_frames": [
+        {
+          "name": "ActionView::Helpers::TagHelper::TagBuilder#content_tag_string",
+          "file": "/usr/local/bundle/gems/actionview-8.1.2/lib/action_view/helpers/tag_helper.rb",
+          "samples": 7,
+          "total_samples": 55
+        }
+      ],
+      "focus_frames": [
+        {
+          "name": "ActionView::Helpers::TagHelper::TagBuilder#content_tag_string",
+          "file": "/usr/local/bundle/gems/actionview-8.1.2/lib/action_view/helpers/tag_helper.rb",
+          "samples": 7,
+          "total_samples": 55,
+          "self_share_pct": 0.28203062046736505,
+          "inclusive_share_pct": 2.215954875100725
+        },
+        {
+          "name": "ActionView::Helpers::TagHelper#content_tag",
+          "file": "/usr/local/bundle/gems/actionview-8.1.2/lib/action_view/helpers/tag_helper.rb",
+          "samples": 0,
+          "total_samples": 30,
+          "self_share_pct": 0.0,
+          "inclusive_share_pct": 1.20870265914585
+        },
+        {
+          "name": "ActionView::Helpers::UrlHelper#link_to",
+          "file": "/usr/local/bundle/gems/actionview-8.1.2/lib/action_view/helpers/url_helper.rb",
+          "samples": 0,
+          "total_samples": 39,
+          "self_share_pct": 0.0,
+          "inclusive_share_pct": 1.5713134568896052
+        },
+        {
+          "name": "ActionDispatch::FileHandler#attempt",
+          "file": "/usr/local/bundle/gems/actionpack-8.1.2/lib/action_dispatch/middleware/static.rb",
+          "samples": 1,
+          "total_samples": 186,
+          "self_share_pct": 0.040290088638195005,
+          "inclusive_share_pct": 7.4939564867042705
+        },
+        {
+          "name": "ActionDispatch::FileHandler#find_file",
+          "file": "/usr/local/bundle/gems/actionpack-8.1.2/lib/action_dispatch/middleware/static.rb",
+          "samples": 0,
+          "total_samples": 133,
+          "self_share_pct": 0.0,
+          "inclusive_share_pct": 5.358581788879936
+        },
+        {
+          "name": "SQLite3::Statement#step",
+          "file": "<cfunc>",
+          "samples": 11,
+          "total_samples": 11,
+          "self_share_pct": 0.44319097502014504,
+          "inclusive_share_pct": 0.44319097502014504
+        },
+        {
+          "name": "File.file?",
+          "file": "<cfunc>",
+          "samples": 20,
+          "total_samples": 20,
+          "self_share_pct": 0.8058017727639001,
+          "inclusive_share_pct": 0.8058017727639001
+        },
+        {
+          "name": "ActiveModel::LazyAttributeSet#initialize",
+          "file": "/usr/local/bundle/gems/activemodel-8.1.2/lib/active_model/attribute_set/builder.rb",
+          "samples": 5,
+          "total_samples": 5,
+          "self_share_pct": 0.20145044319097502,
+          "inclusive_share_pct": 0.20145044319097502
+        }
+      ],
+      "cpu_sample_loss_pct": null
+    },
+    {
+      "mode": "boundary-combined",
+      "route": "index",
+      "profile_kind": "cpu",
+      "requests": 2000,
+      "samples": 4656,
+      "gc_samples": 394,
+      "missed_samples": 62,
+      "frame_count": 1041,
+      "self_sample_sum": 4656,
+      "groups": [
+        {
+          "component": "Ruby/native functions",
+          "self_samples": 2282,
+          "share_pct": 49.012027491408936
+        },
+        {
+          "component": "actionview",
+          "self_samples": 510,
+          "share_pct": 10.95360824742268
+        },
+        {
+          "component": "other Ruby/library",
+          "self_samples": 418,
+          "share_pct": 8.97766323024055
+        },
+        {
+          "component": "GC",
+          "self_samples": 394,
+          "share_pct": 8.462199312714777
+        },
+        {
+          "component": "activesupport",
+          "self_samples": 383,
+          "share_pct": 8.22594501718213
+        },
+        {
+          "component": "actionpack",
+          "self_samples": 269,
+          "share_pct": 5.777491408934708
+        },
+        {
+          "component": "activerecord",
+          "self_samples": 167,
+          "share_pct": 3.586769759450172
+        },
+        {
+          "component": "rack",
+          "self_samples": 159,
+          "share_pct": 3.4149484536082473
+        },
+        {
+          "component": "puma",
+          "self_samples": 62,
+          "share_pct": 1.331615120274914
+        },
+        {
+          "component": "propshaft",
+          "self_samples": 8,
+          "share_pct": 0.1718213058419244
+        },
+        {
+          "component": "application other",
+          "self_samples": 2,
+          "share_pct": 0.0429553264604811
+        },
+        {
+          "component": "application views",
+          "self_samples": 1,
+          "share_pct": 0.02147766323024055
+        },
+        {
+          "component": "sqlite3",
+          "self_samples": 1,
+          "share_pct": 0.02147766323024055
+        },
+        {
+          "component": "selected tag body",
+          "self_samples": 0,
+          "share_pct": 0.0
+        }
+      ],
+      "top_self_frames": [
+        {
+          "name": "File.file?",
+          "file": "<cfunc>",
+          "line": null,
+          "samples": 851,
+          "total_samples": 851,
+          "self_share_pct": 18.277491408934708
+        },
+        {
+          "name": "(sweeping)",
+          "file": "",
+          "line": null,
+          "samples": 356,
+          "total_samples": 356,
+          "self_share_pct": 7.646048109965636
+        },
+        {
+          "name": "Regexp#match?",
+          "file": "<cfunc>",
+          "line": null,
+          "samples": 197,
+          "total_samples": 197,
+          "self_share_pct": 4.231099656357388
+        },
+        {
+          "name": "ActionView::Helpers::TagHelper#content_tag",
+          "file": "/usr/local/bundle/gems/actionview-8.1.2/lib/action_view/helpers/tag_helper.rb",
+          "line": 513,
+          "samples": 188,
+          "total_samples": 691,
+          "self_share_pct": 4.037800687285223
+        },
+        {
+          "name": "String#force_encoding",
+          "file": "<cfunc>",
+          "line": null,
+          "samples": 130,
+          "total_samples": 130,
+          "self_share_pct": 2.7920962199312713
+        },
+        {
+          "name": "Hash#initialize_copy",
+          "file": "<cfunc>",
+          "line": null,
+          "samples": 104,
+          "total_samples": 104,
+          "self_share_pct": 2.2336769759450172
+        },
+        {
+          "name": "Array#initialize_copy",
+          "file": "<cfunc>",
+          "line": null,
+          "samples": 95,
+          "total_samples": 95,
+          "self_share_pct": 2.040378006872852
+        },
+        {
+          "name": "block (2 levels) in generate_url_helpers",
+          "file": "/usr/local/bundle/gems/actionpack-8.1.2/lib/action_dispatch/routing/route_set.rb",
+          "line": 615,
+          "samples": 92,
+          "total_samples": 92,
+          "self_share_pct": 1.9759450171821307
+        },
+        {
+          "name": "Integer#times",
+          "file": "<internal:numeric>",
+          "line": 255,
+          "samples": 87,
+          "total_samples": 117,
+          "self_share_pct": 1.8685567010309279
+        },
+        {
+          "name": "ActiveRecord::Result::IndexedRow#fetch",
+          "file": "/usr/local/bundle/gems/activerecord-8.1.2/lib/active_record/result.rb",
+          "line": 75,
+          "samples": 78,
+          "total_samples": 78,
+          "self_share_pct": 1.675257731958763
+        },
+        {
+          "name": "String#initialize",
+          "file": "<cfunc>",
+          "line": null,
+          "samples": 75,
+          "total_samples": 75,
+          "self_share_pct": 1.6108247422680413
+        },
+        {
+          "name": "Array#each",
+          "file": "<internal:array>",
+          "line": 219,
+          "samples": 74,
+          "total_samples": 3508,
+          "self_share_pct": 1.5893470790378006
+        },
+        {
+          "name": "ActionView::Helpers::TagHelper::TagBuilder#tag_option",
+          "file": "/usr/local/bundle/gems/actionview-8.1.2/lib/action_view/helpers/tag_helper.rb",
+          "line": 292,
+          "samples": 71,
+          "total_samples": 284,
+          "self_share_pct": 1.524914089347079
+        },
+        {
+          "name": "ActiveSupport::IsolatedExecutionState.[]=",
+          "file": "/usr/local/bundle/gems/activesupport-8.1.2/lib/active_support/isolated_execution_state.rb",
+          "line": 37,
+          "samples": 69,
+          "total_samples": 69,
+          "self_share_pct": 1.481958762886598
+        },
+        {
+          "name": "ActionView::Helpers::TagHelper#ensure_valid_html5_tag_name",
+          "file": "/usr/local/bundle/gems/actionview-8.1.2/lib/action_view/helpers/tag_helper.rb",
+          "line": 572,
+          "samples": 68,
+          "total_samples": 84,
+          "self_share_pct": 1.4604810996563573
+        },
+        {
+          "name": "ActionDispatch::Journey::Format#evaluate",
+          "file": "/usr/local/bundle/gems/actionpack-8.1.2/lib/action_dispatch/journey/visitors.rb",
+          "line": 39,
+          "samples": 67,
+          "total_samples": 328,
+          "self_share_pct": 1.4390034364261168
+        },
+        {
+          "name": "ERB::Util.html_escape",
+          "file": "<cfunc>",
+          "line": null,
+          "samples": 65,
+          "total_samples": 65,
+          "self_share_pct": 1.3960481099656357
+        },
+        {
+          "name": "String#blank?",
+          "file": "/usr/local/bundle/gems/activesupport-8.1.2/lib/active_support/core_ext/object/blank.rb",
+          "line": 153,
+          "samples": 58,
+          "total_samples": 205,
+          "self_share_pct": 1.245704467353952
+        },
+        {
+          "name": "Symbol#end_with?",
+          "file": "<cfunc>",
+          "line": null,
+          "samples": 55,
+          "total_samples": 55,
+          "self_share_pct": 1.1812714776632303
+        },
+        {
+          "name": "ActiveSupport::ExecutionWrapper#hook_state",
+          "file": "/usr/local/bundle/gems/activesupport-8.1.2/lib/active_support/execution_wrapper.rb",
+          "line": 146,
+          "samples": 55,
+          "total_samples": 55,
+          "self_share_pct": 1.1812714776632303
+        },
+        {
+          "name": "Hash#key?",
+          "file": "<cfunc>",
+          "line": null,
+          "samples": 54,
+          "total_samples": 54,
+          "self_share_pct": 1.1597938144329898
+        },
+        {
+          "name": "String#b",
+          "file": "<cfunc>",
+          "line": null,
+          "samples": 53,
+          "total_samples": 53,
+          "self_share_pct": 1.138316151202749
+        },
+        {
+          "name": "BasicObject#initialize",
+          "file": "<cfunc>",
+          "line": null,
+          "samples": 49,
+          "total_samples": 49,
+          "self_share_pct": 1.052405498281787
+        },
+        {
+          "name": "ActionView::Helpers::TagHelper::TagBuilder#tag_options",
+          "file": "/usr/local/bundle/gems/actionview-8.1.2/lib/action_view/helpers/tag_helper.rb",
+          "line": 235,
+          "samples": 44,
+          "total_samples": 328,
+          "self_share_pct": 0.9450171821305842
+        },
+        {
+          "name": "Rack::Request::Env#get_header",
+          "file": "/usr/local/bundle/gems/rack-3.2.4/lib/rack/request.rb",
+          "line": 105,
+          "samples": 43,
+          "total_samples": 43,
+          "self_share_pct": 0.9235395189003437
+        }
+      ],
+      "tag_frames": [
+        {
+          "name": "ActionView::Helpers::TagHelper::TagBuilder#content_tag_string",
+          "file": "<cfunc>",
+          "samples": 0,
+          "total_samples": 424
+        }
+      ],
+      "focus_frames": [
+        {
+          "name": "ActionView::Helpers::TagHelper::TagBuilder#content_tag_string",
+          "file": "<cfunc>",
+          "samples": 0,
+          "total_samples": 424,
+          "self_share_pct": 0.0,
+          "inclusive_share_pct": 9.106529209621993
+        },
+        {
+          "name": "ActionView::Helpers::TagHelper#content_tag",
+          "file": "/usr/local/bundle/gems/actionview-8.1.2/lib/action_view/helpers/tag_helper.rb",
+          "samples": 188,
+          "total_samples": 691,
+          "self_share_pct": 4.037800687285223,
+          "inclusive_share_pct": 14.84106529209622
+        },
+        {
+          "name": "ActionView::Helpers::UrlHelper#link_to",
+          "file": "/usr/local/bundle/gems/actionview-8.1.2/lib/action_view/helpers/url_helper.rb",
+          "samples": 0,
+          "total_samples": 706,
+          "self_share_pct": 0.0,
+          "inclusive_share_pct": 15.163230240549828
+        },
+        {
+          "name": "File.file?",
+          "file": "<cfunc>",
+          "samples": 851,
+          "total_samples": 851,
+          "self_share_pct": 18.277491408934708,
+          "inclusive_share_pct": 18.277491408934708
+        },
+        {
+          "name": "ActionDispatch::FileHandler#find_file",
+          "file": "/usr/local/bundle/gems/actionpack-8.1.2/lib/action_dispatch/middleware/static.rb",
+          "samples": 3,
+          "total_samples": 1108,
+          "self_share_pct": 0.06443298969072164,
+          "inclusive_share_pct": 23.79725085910653
+        },
+        {
+          "name": "ActionDispatch::FileHandler#attempt",
+          "file": "/usr/local/bundle/gems/actionpack-8.1.2/lib/action_dispatch/middleware/static.rb",
+          "samples": 1,
+          "total_samples": 1166,
+          "self_share_pct": 0.02147766323024055,
+          "inclusive_share_pct": 25.042955326460483
+        },
+        {
+          "name": "ActiveModel::LazyAttributeSet#initialize",
+          "file": "/usr/local/bundle/gems/activemodel-8.1.2/lib/active_model/attribute_set/builder.rb",
+          "samples": 1,
+          "total_samples": 11,
+          "self_share_pct": 0.02147766323024055,
+          "inclusive_share_pct": 0.23625429553264604
+        }
+      ],
+      "cpu_sample_loss_pct": 1.3141161509114032
+    },
+    {
+      "mode": "boundary-combined",
+      "route": "index",
+      "profile_kind": "object",
+      "requests": 2000,
+      "samples": 7842,
+      "gc_samples": 0,
+      "missed_samples": 7834643,
+      "frame_count": 763,
+      "self_sample_sum": 7842,
+      "groups": [
+        {
+          "component": "Ruby/native functions",
+          "self_samples": 4182,
+          "share_pct": 53.32823259372609
+        },
+        {
+          "component": "other Ruby/library",
+          "self_samples": 941,
+          "share_pct": 11.999489926039276
+        },
+        {
+          "component": "actionview",
+          "self_samples": 841,
+          "share_pct": 10.724305024228514
+        },
+        {
+          "component": "actionpack",
+          "self_samples": 667,
+          "share_pct": 8.505483295077786
+        },
+        {
+          "component": "activerecord",
+          "self_samples": 460,
+          "share_pct": 5.865850548329508
+        },
+        {
+          "component": "application views",
+          "self_samples": 241,
+          "share_pct": 3.073195613363938
+        },
+        {
+          "component": "selected tag body",
+          "self_samples": 203,
+          "share_pct": 2.588625350675848
+        },
+        {
+          "component": "activesupport",
+          "self_samples": 199,
+          "share_pct": 2.5376179546034177
+        },
+        {
+          "component": "rack",
+          "self_samples": 78,
+          "share_pct": 0.9946442234123948
+        },
+        {
+          "component": "propshaft",
+          "self_samples": 15,
+          "share_pct": 0.19127773527161437
+        },
+        {
+          "component": "puma",
+          "self_samples": 13,
+          "share_pct": 0.16577403723539913
+        },
+        {
+          "component": "sqlite3",
+          "self_samples": 2,
+          "share_pct": 0.02550369803621525
+        },
+        {
+          "component": "application other",
+          "self_samples": 0,
+          "share_pct": 0.0
+        }
+      ],
+      "top_self_frames": [
+        {
+          "name": "SQLite3::Statement#step",
+          "file": "<cfunc>",
+          "line": null,
+          "samples": 791,
+          "total_samples": 791,
+          "self_share_pct": 10.086712573323132
+        },
+        {
+          "name": "Kernel#dup",
+          "file": "<cfunc>",
+          "line": null,
+          "samples": 589,
+          "total_samples": 592,
+          "self_share_pct": 7.510839071665392
+        },
+        {
+          "name": "String#gsub",
+          "file": "<cfunc>",
+          "line": null,
+          "samples": 438,
+          "total_samples": 438,
+          "self_share_pct": 5.58530986993114
+        },
+        {
+          "name": "ActiveModel::LazyAttributeSet#initialize",
+          "file": "/usr/local/bundle/gems/activemodel-8.1.2/lib/active_model/attribute_set/builder.rb",
+          "line": 22,
+          "samples": 405,
+          "total_samples": 405,
+          "self_share_pct": 5.164498852333589
+        },
+        {
+          "name": "String.new",
+          "file": "<cfunc>",
+          "line": null,
+          "samples": 261,
+          "total_samples": 308,
+          "self_share_pct": 3.3282325937260904
+        },
+        {
+          "name": "Array#join",
+          "file": "<cfunc>",
+          "line": null,
+          "samples": 260,
+          "total_samples": 264,
+          "self_share_pct": 3.315480744707983
+        },
+        {
+          "name": "ActionView::Helpers::TagHelper::TagBuilder#tag_option",
+          "file": "/usr/local/bundle/gems/actionview-8.1.2/lib/action_view/helpers/tag_helper.rb",
+          "line": 292,
+          "samples": 247,
+          "total_samples": 296,
+          "self_share_pct": 3.1497067074725837
+        },
+        {
+          "name": "ActionView::Helpers::TagHelper::TagBuilder#tag_options",
+          "file": "/usr/local/bundle/gems/actionview-8.1.2/lib/action_view/helpers/tag_helper.rb",
+          "line": 235,
+          "samples": 231,
+          "total_samples": 527,
+          "self_share_pct": 2.9456771231828616
+        },
+        {
+          "name": "ActionDispatch::Routing::RouteSet::NamedRouteCollection::UrlHelper::OptimizedUrlHelper#parameterize_args",
+          "file": "/usr/local/bundle/gems/actionpack-8.1.2/lib/action_dispatch/routing/route_set.rb",
+          "line": 247,
+          "samples": 226,
+          "total_samples": 414,
+          "self_share_pct": 2.8819178780923234
+        },
+        {
+          "name": "#<Class:0x00007ff322fe03e0>#_app_views_products_index_html_erb__4175112173398315088_12144",
+          "file": "/tmp/store/app/views/products/index.html.erb",
+          "line": null,
+          "samples": 215,
+          "total_samples": 5591,
+          "self_share_pct": 2.7416475388931394
+        },
+        {
+          "name": "ActiveModel::AttributeSet::Builder#build_from_database",
+          "file": "/usr/local/bundle/gems/activemodel-8.1.2/lib/active_model/attribute_set/builder.rb",
+          "line": 15,
+          "samples": 215,
+          "total_samples": 620,
+          "self_share_pct": 2.7416475388931394
+        },
+        {
+          "name": "ActionView::Helpers::TagHelper::TagBuilder#content_tag_string",
+          "file": "<cfunc>",
+          "line": null,
+          "samples": 203,
+          "total_samples": 642,
+          "self_share_pct": 2.588625350675848
+        },
+        {
+          "name": "ActiveRecord::Result#indexed_rows",
+          "file": "/usr/local/bundle/gems/activerecord-8.1.2/lib/active_record/result.rb",
+          "line": 241,
+          "samples": 202,
+          "total_samples": 205,
+          "self_share_pct": 2.5758735016577403
+        },
+        {
+          "name": "ActionDispatch::Journey::Format#evaluate",
+          "file": "/usr/local/bundle/gems/actionpack-8.1.2/lib/action_dispatch/journey/visitors.rb",
+          "line": 39,
+          "samples": 201,
+          "total_samples": 1215,
+          "self_share_pct": 2.5631216526396328
+        },
+        {
+          "name": "ActionView::Helpers::UrlHelper#convert_options_to_data_attributes",
+          "file": "/usr/local/bundle/gems/actionview-8.1.2/lib/action_view/helpers/url_helper.rb",
+          "line": 707,
+          "samples": 201,
+          "total_samples": 201,
+          "self_share_pct": 2.5631216526396328
+        },
+        {
+          "name": "Class#allocate",
+          "file": "<cfunc>",
+          "line": null,
+          "samples": 198,
+          "total_samples": 198,
+          "self_share_pct": 2.5248661055853097
+        },
+        {
+          "name": "String#chomp",
+          "file": "<cfunc>",
+          "line": null,
+          "samples": 196,
+          "total_samples": 196,
+          "self_share_pct": 2.4993624075490946
+        },
+        {
+          "name": "Hash#merge",
+          "file": "<cfunc>",
+          "line": null,
+          "samples": 195,
+          "total_samples": 195,
+          "self_share_pct": 2.486610558530987
+        },
+        {
+          "name": "Integer#to_s",
+          "file": "<cfunc>",
+          "line": null,
+          "samples": 194,
+          "total_samples": 194,
+          "self_share_pct": 2.4738587095128795
+        },
+        {
+          "name": "ActiveRecord::Associations#init_internals",
+          "file": "/usr/local/bundle/gems/activerecord-8.1.2/lib/active_record/associations.rb",
+          "line": 77,
+          "samples": 178,
+          "total_samples": 178,
+          "self_share_pct": 2.2698291252231573
+        },
+        {
+          "name": "String#split",
+          "file": "<cfunc>",
+          "line": null,
+          "samples": 139,
+          "total_samples": 139,
+          "self_share_pct": 1.77250701351696
+        },
+        {
+          "name": "String#downcase",
+          "file": "<cfunc>",
+          "line": null,
+          "samples": 65,
+          "total_samples": 65,
+          "self_share_pct": 0.8288701861769957
+        },
+        {
+          "name": "Regexp#=~",
+          "file": "<cfunc>",
+          "line": null,
+          "samples": 54,
+          "total_samples": 54,
+          "self_share_pct": 0.6885998469778117
+        },
+        {
+          "name": "ERB::Util.xml_name_escape",
+          "file": "/usr/local/bundle/gems/activesupport-8.1.2/lib/active_support/core_ext/erb/util.rb",
+          "line": 142,
+          "samples": 48,
+          "total_samples": 48,
+          "self_share_pct": 0.612088752869166
+        },
+        {
+          "name": "String#initialize",
+          "file": "<cfunc>",
+          "line": null,
+          "samples": 45,
+          "total_samples": 45,
+          "self_share_pct": 0.5738332058148432
+        }
+      ],
+      "tag_frames": [
+        {
+          "name": "ActionView::Helpers::TagHelper::TagBuilder#content_tag_string",
+          "file": "<cfunc>",
+          "samples": 203,
+          "total_samples": 642
+        }
+      ],
+      "focus_frames": [
+        {
+          "name": "SQLite3::Statement#step",
+          "file": "<cfunc>",
+          "samples": 791,
+          "total_samples": 791,
+          "self_share_pct": 10.086712573323132,
+          "inclusive_share_pct": 10.086712573323132
+        },
+        {
+          "name": "ActionView::Helpers::TagHelper::TagBuilder#content_tag_string",
+          "file": "<cfunc>",
+          "samples": 203,
+          "total_samples": 642,
+          "self_share_pct": 2.588625350675848,
+          "inclusive_share_pct": 8.186687069625096
+        },
+        {
+          "name": "ActionView::Helpers::TagHelper#content_tag",
+          "file": "/usr/local/bundle/gems/actionview-8.1.2/lib/action_view/helpers/tag_helper.rb",
+          "samples": 0,
+          "total_samples": 617,
+          "self_share_pct": 0.0,
+          "inclusive_share_pct": 7.867890844172405
+        },
+        {
+          "name": "ActionView::Helpers::UrlHelper#link_to",
+          "file": "/usr/local/bundle/gems/actionview-8.1.2/lib/action_view/helpers/url_helper.rb",
+          "samples": 0,
+          "total_samples": 818,
+          "self_share_pct": 0.0,
+          "inclusive_share_pct": 10.431012496812038
+        },
+        {
+          "name": "ActionDispatch::FileHandler#find_file",
+          "file": "/usr/local/bundle/gems/actionpack-8.1.2/lib/action_dispatch/middleware/static.rb",
+          "samples": 0,
+          "total_samples": 136,
+          "self_share_pct": 0.0,
+          "inclusive_share_pct": 1.7342514664626372
+        },
+        {
+          "name": "ActionDispatch::FileHandler#attempt",
+          "file": "/usr/local/bundle/gems/actionpack-8.1.2/lib/action_dispatch/middleware/static.rb",
+          "samples": 3,
+          "total_samples": 185,
+          "self_share_pct": 0.03825554705432287,
+          "inclusive_share_pct": 2.3590920683499106
+        },
+        {
+          "name": "ActiveModel::LazyAttributeSet#initialize",
+          "file": "/usr/local/bundle/gems/activemodel-8.1.2/lib/active_model/attribute_set/builder.rb",
+          "samples": 405,
+          "total_samples": 405,
+          "self_share_pct": 5.164498852333589,
+          "inclusive_share_pct": 5.164498852333589
+        },
+        {
+          "name": "File.file?",
+          "file": "<cfunc>",
+          "samples": 13,
+          "total_samples": 13,
+          "self_share_pct": 0.16577403723539913,
+          "inclusive_share_pct": 0.16577403723539913
+        }
+      ],
+      "cpu_sample_loss_pct": null
+    },
+    {
+      "mode": "boundary-combined",
+      "route": "detail",
+      "profile_kind": "cpu",
+      "requests": 2000,
+      "samples": 2463,
+      "gc_samples": 394,
+      "missed_samples": 42,
+      "frame_count": 1063,
+      "self_sample_sum": 2463,
+      "groups": [
+        {
+          "component": "Ruby/native functions",
+          "self_samples": 847,
+          "share_pct": 34.38895655704425
+        },
+        {
+          "component": "GC",
+          "self_samples": 394,
+          "share_pct": 15.996751928542428
+        },
+        {
+          "component": "other Ruby/library",
+          "self_samples": 309,
+          "share_pct": 12.545676004872107
+        },
+        {
+          "component": "activesupport",
+          "self_samples": 259,
+          "share_pct": 10.515631343889565
+        },
+        {
+          "component": "rack",
+          "self_samples": 173,
+          "share_pct": 7.023954526999594
+        },
+        {
+          "component": "actionview",
+          "self_samples": 171,
+          "share_pct": 6.942752740560293
+        },
+        {
+          "component": "actionpack",
+          "self_samples": 141,
+          "share_pct": 5.724725943970768
+        },
+        {
+          "component": "puma",
+          "self_samples": 139,
+          "share_pct": 5.643524157531465
+        },
+        {
+          "component": "activerecord",
+          "self_samples": 16,
+          "share_pct": 0.6496142915144133
+        },
+        {
+          "component": "propshaft",
+          "self_samples": 11,
+          "share_pct": 0.4466098254161592
+        },
+        {
+          "component": "sqlite3",
+          "self_samples": 2,
+          "share_pct": 0.08120178643930166
+        },
+        {
+          "component": "application other",
+          "self_samples": 1,
+          "share_pct": 0.04060089321965083
+        },
+        {
+          "component": "application views",
+          "self_samples": 0,
+          "share_pct": 0.0
+        },
+        {
+          "component": "selected tag body",
+          "self_samples": 0,
+          "share_pct": 0.0
+        }
+      ],
+      "top_self_frames": [
+        {
+          "name": "(marking)",
+          "file": "",
+          "line": null,
+          "samples": 233,
+          "total_samples": 233,
+          "self_share_pct": 9.460008120178644
+        },
+        {
+          "name": "(sweeping)",
+          "file": "",
+          "line": null,
+          "samples": 161,
+          "total_samples": 161,
+          "self_share_pct": 6.536743808363784
+        },
+        {
+          "name": "String#force_encoding",
+          "file": "<cfunc>",
+          "line": null,
+          "samples": 121,
+          "total_samples": 121,
+          "self_share_pct": 4.912708079577751
+        },
+        {
+          "name": "Regexp#match?",
+          "file": "<cfunc>",
+          "line": null,
+          "samples": 63,
+          "total_samples": 63,
+          "self_share_pct": 2.5578562728380025
+        },
+        {
+          "name": "Array#each",
+          "file": "<internal:array>",
+          "line": 219,
+          "samples": 54,
+          "total_samples": 1173,
+          "self_share_pct": 2.192448233861145
+        },
+        {
+          "name": "Hash#symbolize_keys!",
+          "file": "/usr/local/bundle/gems/activesupport-8.1.2/lib/active_support/core_ext/hash/keys.rb",
+          "line": 34,
+          "samples": 54,
+          "total_samples": 54,
+          "self_share_pct": 2.192448233861145
+        },
+        {
+          "name": "String#unpack",
+          "file": "<internal:pack>",
+          "line": 25,
+          "samples": 46,
+          "total_samples": 46,
+          "self_share_pct": 1.8676410881039383
+        },
+        {
+          "name": "Rack::Request::Env#get_header",
+          "file": "/usr/local/bundle/gems/rack-3.2.4/lib/rack/request.rb",
+          "line": 105,
+          "samples": 42,
+          "total_samples": 42,
+          "self_share_pct": 1.705237515225335
+        },
+        {
+          "name": "ActionView::Helpers::TagHelper::TagBuilder#tag_option",
+          "file": "/usr/local/bundle/gems/actionview-8.1.2/lib/action_view/helpers/tag_helper.rb",
+          "line": 292,
+          "samples": 41,
+          "total_samples": 117,
+          "self_share_pct": 1.664636622005684
+        },
+        {
+          "name": "OpenSSL::HMAC#update",
+          "file": "<cfunc>",
+          "line": null,
+          "samples": 39,
+          "total_samples": 39,
+          "self_share_pct": 1.5834348355663825
+        },
+        {
+          "name": "String#initialize",
+          "file": "<cfunc>",
+          "line": null,
+          "samples": 36,
+          "total_samples": 36,
+          "self_share_pct": 1.46163215590743
+        },
+        {
+          "name": "String#split",
+          "file": "<cfunc>",
+          "line": null,
+          "samples": 34,
+          "total_samples": 34,
+          "self_share_pct": 1.3804303694681284
+        },
+        {
+          "name": "Rack::ETag#digest_body",
+          "file": "/usr/local/bundle/gems/rack-3.2.4/lib/rack/etag.rb",
+          "line": 61,
+          "samples": 32,
+          "total_samples": 45,
+          "self_share_pct": 1.2992285830288266
+        },
+        {
+          "name": "Puma::Request#illegal_header_value?",
+          "file": "/usr/local/bundle/gems/puma-7.1.0/lib/puma/request.rb",
+          "line": 504,
+          "samples": 29,
+          "total_samples": 29,
+          "self_share_pct": 1.1774259033698742
+        },
+        {
+          "name": "ActiveSupport::IsolatedExecutionState.[]",
+          "file": "/usr/local/bundle/gems/activesupport-8.1.2/lib/active_support/isolated_execution_state.rb",
+          "line": 31,
+          "samples": 28,
+          "total_samples": 28,
+          "self_share_pct": 1.1368250101502233
+        },
+        {
+          "name": "Puma::Request#str_headers",
+          "file": "/usr/local/bundle/gems/puma-7.1.0/lib/puma/request.rb",
+          "line": 601,
+          "samples": 28,
+          "total_samples": 150,
+          "self_share_pct": 1.1368250101502233
+        },
+        {
+          "name": "Puma::Server#uncork_socket",
+          "file": "/usr/local/bundle/gems/puma-7.1.0/lib/puma/server.rb",
+          "line": 188,
+          "samples": 28,
+          "total_samples": 28,
+          "self_share_pct": 1.1368250101502233
+        },
+        {
+          "name": "Puma::Request#illegal_header_key?",
+          "file": "/usr/local/bundle/gems/puma-7.1.0/lib/puma/request.rb",
+          "line": 497,
+          "samples": 23,
+          "total_samples": 23,
+          "self_share_pct": 0.9338205440519691
+        },
+        {
+          "name": "Rack::BodyProxy#initialize",
+          "file": "/usr/local/bundle/gems/rack-3.2.4/lib/rack/body_proxy.rb",
+          "line": 10,
+          "samples": 22,
+          "total_samples": 22,
+          "self_share_pct": 0.8932196508323184
+        },
+        {
+          "name": "ActiveSupport::MessageEncryptor#new_cipher",
+          "file": "/usr/local/bundle/gems/activesupport-8.1.2/lib/active_support/message_encryptor.rb",
+          "line": 367,
+          "samples": 21,
+          "total_samples": 22,
+          "self_share_pct": 0.8526187576126675
+        },
+        {
+          "name": "Hash#key?",
+          "file": "<cfunc>",
+          "line": null,
+          "samples": 20,
+          "total_samples": 20,
+          "self_share_pct": 0.8120178643930166
+        },
+        {
+          "name": "MatchData#[]",
+          "file": "<cfunc>",
+          "line": null,
+          "samples": 20,
+          "total_samples": 20,
+          "self_share_pct": 0.8120178643930166
+        },
+        {
+          "name": "OpenSSL::Cipher#iv=",
+          "file": "<cfunc>",
+          "line": null,
+          "samples": 20,
+          "total_samples": 20,
+          "self_share_pct": 0.8120178643930166
+        },
+        {
+          "name": "ERB::Util.html_escape",
+          "file": "<cfunc>",
+          "line": null,
+          "samples": 19,
+          "total_samples": 19,
+          "self_share_pct": 0.7714169711733658
+        },
+        {
+          "name": "ActionView::Helpers::TagHelper::TagBuilder#tag_options",
+          "file": "/usr/local/bundle/gems/actionview-8.1.2/lib/action_view/helpers/tag_helper.rb",
+          "line": 235,
+          "samples": 19,
+          "total_samples": 136,
+          "self_share_pct": 0.7714169711733658
+        }
+      ],
+      "tag_frames": [
+        {
+          "name": "ActionView::Helpers::TagHelper::TagBuilder#content_tag_string",
+          "file": "<cfunc>",
+          "samples": 0,
+          "total_samples": 52
+        }
+      ],
+      "focus_frames": [
+        {
+          "name": "ActionView::Helpers::TagHelper::TagBuilder#content_tag_string",
+          "file": "<cfunc>",
+          "samples": 0,
+          "total_samples": 52,
+          "self_share_pct": 0.0,
+          "inclusive_share_pct": 2.111246447421843
+        },
+        {
+          "name": "ActionView::Helpers::TagHelper#content_tag",
+          "file": "/usr/local/bundle/gems/actionview-8.1.2/lib/action_view/helpers/tag_helper.rb",
+          "samples": 14,
+          "total_samples": 48,
+          "self_share_pct": 0.5684125050751117,
+          "inclusive_share_pct": 1.94884287454324
+        },
+        {
+          "name": "ActionView::Helpers::UrlHelper#link_to",
+          "file": "/usr/local/bundle/gems/actionview-8.1.2/lib/action_view/helpers/url_helper.rb",
+          "samples": 0,
+          "total_samples": 51,
+          "self_share_pct": 0.0,
+          "inclusive_share_pct": 2.0706455542021924
+        },
+        {
+          "name": "File.file?",
+          "file": "<cfunc>",
+          "samples": 4,
+          "total_samples": 4,
+          "self_share_pct": 0.16240357287860333,
+          "inclusive_share_pct": 0.16240357287860333
+        },
+        {
+          "name": "ActionDispatch::FileHandler#find_file",
+          "file": "/usr/local/bundle/gems/actionpack-8.1.2/lib/action_dispatch/middleware/static.rb",
+          "samples": 0,
+          "total_samples": 8,
+          "self_share_pct": 0.0,
+          "inclusive_share_pct": 0.32480714575720665
+        },
+        {
+          "name": "ActionDispatch::FileHandler#attempt",
+          "file": "/usr/local/bundle/gems/actionpack-8.1.2/lib/action_dispatch/middleware/static.rb",
+          "samples": 0,
+          "total_samples": 10,
+          "self_share_pct": 0.0,
+          "inclusive_share_pct": 0.4060089321965083
+        }
+      ],
+      "cpu_sample_loss_pct": 1.6766467065868262
+    },
+    {
+      "mode": "boundary-combined",
+      "route": "detail",
+      "profile_kind": "object",
+      "requests": 2000,
+      "samples": 2470,
+      "gc_samples": 0,
+      "missed_samples": 2467739,
+      "frame_count": 720,
+      "self_sample_sum": 2470,
+      "groups": [
+        {
+          "component": "Ruby/native functions",
+          "self_samples": 1194,
+          "share_pct": 48.340080971659916
+        },
+        {
+          "component": "other Ruby/library",
+          "self_samples": 335,
+          "share_pct": 13.562753036437247
+        },
+        {
+          "component": "actionview",
+          "self_samples": 281,
+          "share_pct": 11.376518218623481
+        },
+        {
+          "component": "actionpack",
+          "self_samples": 264,
+          "share_pct": 10.68825910931174
+        },
+        {
+          "component": "activesupport",
+          "self_samples": 203,
+          "share_pct": 8.218623481781377
+        },
+        {
+          "component": "rack",
+          "self_samples": 91,
+          "share_pct": 3.6842105263157894
+        },
+        {
+          "component": "activerecord",
+          "self_samples": 49,
+          "share_pct": 1.9838056680161944
+        },
+        {
+          "component": "application views",
+          "self_samples": 25,
+          "share_pct": 1.0121457489878543
+        },
+        {
+          "component": "puma",
+          "self_samples": 10,
+          "share_pct": 0.4048582995951417
+        },
+        {
+          "component": "propshaft",
+          "self_samples": 10,
+          "share_pct": 0.4048582995951417
+        },
+        {
+          "component": "selected tag body",
+          "self_samples": 8,
+          "share_pct": 0.32388663967611336
+        },
+        {
+          "component": "application other",
+          "self_samples": 0,
+          "share_pct": 0.0
+        },
+        {
+          "component": "sqlite3",
+          "self_samples": 0,
+          "share_pct": 0.0
+        }
+      ],
+      "top_self_frames": [
+        {
+          "name": "String#split",
+          "file": "<cfunc>",
+          "line": null,
+          "samples": 161,
+          "total_samples": 161,
+          "self_share_pct": 6.518218623481781
+        },
+        {
+          "name": "String.new",
+          "file": "<cfunc>",
+          "line": null,
+          "samples": 72,
+          "total_samples": 104,
+          "self_share_pct": 2.91497975708502
+        },
+        {
+          "name": "ActionView::Helpers::TagHelper::TagBuilder#tag_option",
+          "file": "/usr/local/bundle/gems/actionview-8.1.2/lib/action_view/helpers/tag_helper.rb",
+          "line": 292,
+          "samples": 68,
+          "total_samples": 108,
+          "self_share_pct": 2.7530364372469633
+        },
+        {
+          "name": "Regexp#=~",
+          "file": "<cfunc>",
+          "line": null,
+          "samples": 60,
+          "total_samples": 60,
+          "self_share_pct": 2.42914979757085
+        },
+        {
+          "name": "String#downcase",
+          "file": "<cfunc>",
+          "line": null,
+          "samples": 53,
+          "total_samples": 53,
+          "self_share_pct": 2.145748987854251
+        },
+        {
+          "name": "File.join",
+          "file": "<cfunc>",
+          "line": null,
+          "samples": 45,
+          "total_samples": 45,
+          "self_share_pct": 1.8218623481781377
+        },
+        {
+          "name": "Array#join",
+          "file": "<cfunc>",
+          "line": null,
+          "samples": 42,
+          "total_samples": 44,
+          "self_share_pct": 1.7004048582995952
+        },
+        {
+          "name": "ERB::Util.xml_name_escape",
+          "file": "/usr/local/bundle/gems/activesupport-8.1.2/lib/active_support/core_ext/erb/util.rb",
+          "line": 142,
+          "samples": 40,
+          "total_samples": 40,
+          "self_share_pct": 1.6194331983805668
+        },
+        {
+          "name": "String#sub",
+          "file": "<cfunc>",
+          "line": null,
+          "samples": 38,
+          "total_samples": 38,
+          "self_share_pct": 1.5384615384615385
+        },
+        {
+          "name": "String#gsub!",
+          "file": "<cfunc>",
+          "line": null,
+          "samples": 36,
+          "total_samples": 36,
+          "self_share_pct": 1.45748987854251
+        },
+        {
+          "name": "Kernel#dup",
+          "file": "<cfunc>",
+          "line": null,
+          "samples": 36,
+          "total_samples": 36,
+          "self_share_pct": 1.45748987854251
+        },
+        {
+          "name": "RubyVM::FrozenCore.lambda",
+          "file": "<cfunc>",
+          "line": null,
+          "samples": 36,
+          "total_samples": 36,
+          "self_share_pct": 1.45748987854251
+        },
+        {
+          "name": "String#initialize",
+          "file": "<cfunc>",
+          "line": null,
+          "samples": 32,
+          "total_samples": 32,
+          "self_share_pct": 1.2955465587044535
+        },
+        {
+          "name": "ActionView::Helpers::TagHelper::TagBuilder#tag_options",
+          "file": "/usr/local/bundle/gems/actionview-8.1.2/lib/action_view/helpers/tag_helper.rb",
+          "line": 235,
+          "samples": 31,
+          "total_samples": 139,
+          "self_share_pct": 1.2550607287449393
+        },
+        {
+          "name": "Regexp#match",
+          "file": "<cfunc>",
+          "line": null,
+          "samples": 28,
+          "total_samples": 28,
+          "self_share_pct": 1.1336032388663968
+        },
+        {
+          "name": "Importmap::ImportmapTagsHelper#javascript_importmap_module_preload_tags",
+          "file": "/usr/local/bundle/gems/importmap-rails-2.2.3/app/helpers/importmap/importmap_tags_helper.rb",
+          "line": 27,
+          "samples": 28,
+          "total_samples": 193,
+          "self_share_pct": 1.1336032388663968
+        },
+        {
+          "name": "Array#map",
+          "file": "<internal:array>",
+          "line": 237,
+          "samples": 28,
+          "total_samples": 150,
+          "self_share_pct": 1.1336032388663968
+        },
+        {
+          "name": "Importmap::ImportmapTagsHelper#_generate_preload_tags",
+          "file": "/usr/local/bundle/gems/importmap-rails-2.2.3/app/helpers/importmap/importmap_tags_helper.rb",
+          "line": 39,
+          "samples": 26,
+          "total_samples": 193,
+          "self_share_pct": 1.0526315789473684
+        },
+        {
+          "name": "String#=~",
+          "file": "<cfunc>",
+          "line": null,
+          "samples": 26,
+          "total_samples": 26,
+          "self_share_pct": 1.0526315789473684
+        },
+        {
+          "name": "Enumerable#map",
+          "file": "<cfunc>",
+          "line": null,
+          "samples": 23,
+          "total_samples": 26,
+          "self_share_pct": 0.9311740890688259
+        },
+        {
+          "name": "Proc.new",
+          "file": "<cfunc>",
+          "line": null,
+          "samples": 22,
+          "total_samples": 22,
+          "self_share_pct": 0.8906882591093117
+        },
+        {
+          "name": "#<Class:0x0000755d490ba790>#_app_views_layouts_application_html_erb__2090152406435050070_12224",
+          "file": "/tmp/store/app/views/layouts/application.html.erb",
+          "line": null,
+          "samples": 21,
+          "total_samples": 771,
+          "self_share_pct": 0.8502024291497976
+        },
+        {
+          "name": "Pathname#plus",
+          "file": "<internal:pathname_builtin>",
+          "line": 671,
+          "samples": 20,
+          "total_samples": 61,
+          "self_share_pct": 0.8097165991902834
+        },
+        {
+          "name": "File.basename",
+          "file": "<cfunc>",
+          "line": null,
+          "samples": 20,
+          "total_samples": 20,
+          "self_share_pct": 0.8097165991902834
+        },
+        {
+          "name": "Hash#merge",
+          "file": "<cfunc>",
+          "line": null,
+          "samples": 20,
+          "total_samples": 20,
+          "self_share_pct": 0.8097165991902834
+        }
+      ],
+      "tag_frames": [
+        {
+          "name": "ActionView::Helpers::TagHelper::TagBuilder#content_tag_string",
+          "file": "<cfunc>",
+          "samples": 8,
+          "total_samples": 47
+        }
+      ],
+      "focus_frames": [
+        {
+          "name": "ActionView::Helpers::TagHelper::TagBuilder#content_tag_string",
+          "file": "<cfunc>",
+          "samples": 8,
+          "total_samples": 47,
+          "self_share_pct": 0.32388663967611336,
+          "inclusive_share_pct": 1.902834008097166
+        },
+        {
+          "name": "ActionDispatch::FileHandler#find_file",
+          "file": "/usr/local/bundle/gems/actionpack-8.1.2/lib/action_dispatch/middleware/static.rb",
+          "samples": 0,
+          "total_samples": 135,
+          "self_share_pct": 0.0,
+          "inclusive_share_pct": 5.465587044534413
+        },
+        {
+          "name": "ActionDispatch::FileHandler#attempt",
+          "file": "/usr/local/bundle/gems/actionpack-8.1.2/lib/action_dispatch/middleware/static.rb",
+          "samples": 4,
+          "total_samples": 185,
+          "self_share_pct": 0.16194331983805668,
+          "inclusive_share_pct": 7.489878542510121
+        },
+        {
+          "name": "ActionView::Helpers::TagHelper#content_tag",
+          "file": "/usr/local/bundle/gems/actionview-8.1.2/lib/action_view/helpers/tag_helper.rb",
+          "samples": 0,
+          "total_samples": 24,
+          "self_share_pct": 0.0,
+          "inclusive_share_pct": 0.97165991902834
+        },
+        {
+          "name": "ActionView::Helpers::UrlHelper#link_to",
+          "file": "/usr/local/bundle/gems/actionview-8.1.2/lib/action_view/helpers/url_helper.rb",
+          "samples": 0,
+          "total_samples": 32,
+          "self_share_pct": 0.0,
+          "inclusive_share_pct": 1.2955465587044535
+        },
+        {
+          "name": "SQLite3::Statement#step",
+          "file": "<cfunc>",
+          "samples": 12,
+          "total_samples": 12,
+          "self_share_pct": 0.48582995951417,
+          "inclusive_share_pct": 0.48582995951417
+        },
+        {
+          "name": "File.file?",
+          "file": "<cfunc>",
+          "samples": 15,
+          "total_samples": 15,
+          "self_share_pct": 0.6072874493927125,
+          "inclusive_share_pct": 0.6072874493927125
+        },
+        {
+          "name": "ActiveModel::LazyAttributeSet#initialize",
+          "file": "/usr/local/bundle/gems/activemodel-8.1.2/lib/active_model/attribute_set/builder.rb",
+          "samples": 5,
+          "total_samples": 5,
+          "self_share_pct": 0.20242914979757085,
+          "inclusive_share_pct": 0.20242914979757085
+        }
+      ],
+      "cpu_sample_loss_pct": null
+    }
+  ],
+  "static_lookup_checks": 8,
+  "static_lookup": {
+    "ruby": "ruby 4.0.7 (2026-09-15 revision 229531a6cf) +YJIT +PRISM [x86_64-linux-musl]",
+    "rails": "8.1.2",
+    "checks": 8,
+    "diagnostic_only": true,
+    "scope": "FileHandler lookup only; no HTTP or CPU comparison",
+    "results": {
+      "/products": {
+        "file_checks": 9,
+        "paths": [
+          "/products.br",
+          "/products.gz",
+          "/products",
+          "/products.html.br",
+          "/products.html.gz",
+          "/products.html",
+          "/products/index.html.br",
+          "/products/index.html.gz",
+          "/products/index.html"
+        ],
+        "found": null
+      },
+      "/products/1": {
+        "file_checks": 9,
+        "paths": [
+          "/products/1.br",
+          "/products/1.gz",
+          "/products/1",
+          "/products/1.html.br",
+          "/products/1.html.gz",
+          "/products/1.html",
+          "/products/1/index.html.br",
+          "/products/1/index.html.gz",
+          "/products/1/index.html"
+        ],
+        "found": null
+      },
+      "/icon.png": {
+        "file_checks": 1,
+        "paths": [
+          "/icon.png"
+        ],
+        "found": [
+          "/icon.png",
+          {
+            "content-type": "image/png"
+          }
+        ]
+      },
+      "/missing.css": {
+        "file_checks": 3,
+        "paths": [
+          "/missing.css.br",
+          "/missing.css.gz",
+          "/missing.css"
+        ],
+        "found": null
+      }
+    },
+    "date": "2026-10-04",
+    "image": "sha256:aeeb70b16a379d119ac15c63aa097e41b3b2c63f1fe27d4235f5470ae53d569e",
+    "probe_sha256": "c11dc36e0e549b2067d58d1194170981b9ed7a28b9639d46f6bf844187ef7a89",
+    "runner_sha256": "ba1209ff1a2f7b37d1c00b6ad746cf85a3ac489fd75b9f962a4f7147d82ca4e0",
+    "library_source": {
+      "path": "/usr/local/bundle/gems/actionpack-8.1.2/lib/action_dispatch/middleware/static.rb",
+      "sha256": "ee806e53c0b008e5f73f17747d6d2933e8f54af442ac91d33513e63747260bc9"
+    }
+  },
+  "legacy_default_functionality_checks": 28,
+  "source_sha256": {
+    "compiler/class_methods.rb": "ade04faffc3563eb807c6a141277d6afadfbb1e7e0e6dcbf1464ba0f4eb8de7b",
+    "compiler/class_loader.rb": "049e1bd1067dfde288d59bca2420c08fe7450bee415bfe74d25209eb4a70b53e",
+    "runtime/class_methods.c": "05d2ec2a9f6ead9e5f55d7cafc4a0daab590d0e1f75ff676ef49e7b63ffb4697",
+    "runtime/native.c": "e2918ee6473eb769f5bf6ec8a7ffc4ef95f38ea6a0b1cb07b7d223a49d32e205",
+    "runtime/method_lookup.c": "76b6df1127a456dbfc3d16731cc76376f6e975609b3f305f86efc3c342c3ba87",
+    "experiments/rails/production.rb": "8125c69f19423bde0b8e12b1cd402969b64b35866f3946511471d4027ee4c93a",
+    "experiments/rails/compiled_test_boot.rb": "702a4ccba81c68376ff08ba14329c286ded62e651e079605f062935708d6008c",
+    "tools/rails_boundary.py": "a02ed918ab1f4559c578f0b5198763f61b0ce756fc176cbaade0674d9a095a79",
+    "tests/class_verify.rb": "1edd4a63c717c00be305bb3a17a9cd467f94cf3471fae5088d2ac483bbf2fb2a",
+    "tests/class_dispatch_verify.rb": "15ba1063dbe2efa8fb679cb64cf65a8a7e3c31bce271c6c205e49677c8f0e9c1",
+    "tests/class_constants_verify.rb": "bcab39439796ec11855963808ea3a853e9ec4a68d0946367d9f06c83bffc4e2a",
+    "tests/class_roots_verify.rb": "c161b0f2338e8f8bb17ef3217e2712b16ffbaaa13a76f062f4c94f42cb69f682",
+    "tests/rails_tag_verify.rb": "01a19ce08d0382166268d5a16f8d6e46679fd87ec98ad8d38e17980c331f5071",
+    "tests/rails_lookup_verify.rb": "954d70c718457e41a48f3db19dbdaa26997e914139a8f3b71f4b01a1440aa38a",
+    "experiments/rails/steady_support.rb": "606284047209d86019d553f1451be47bcbed7e6da185bb0d8d8f498fa20d71b9",
+    "tools/rails_steady.py": "eea58de6e473ff07f33743eddd05b8bc6fa3ff7b7b0a2ee28abd6eb54c22996e"
+  },
+  "binary_sha256": {
+    "controller-base": "59246dd5c5648fc3a6d7bb22fbcff3bf719306765494790f704ceefc22459a06",
+    "tag-base": "e26d5fb04d6e75139f43576f45f544d4ddf1c399c2835ff7fd0dce9dfff9d45b",
+    "controller-combined": "80bede62998116740d719a45d3a4197fd4c984200baeb00fc5bb6019b09f3726",
+    "tag-combined": "1f75c790ce5acd390e286d561c33044dab58b58616bebeab35538a3b0e2809ad"
+  },
+  "audit_source_sha256": "8511897bbf5f24ac46e027e52f61f6b1f3a565a29d9eb9ca38c03419079d67e1",
+  "prepared_sha256": {
+    "work/rails-production/.dockerignore": "8dad33df9e450a9e42deb56a86ee6a20b559578a6f0121b3375c4cf4e32d4aac",
+    "work/rails-production/.gitattributes": "178d3a5e52684a157e7454dd3ee8c7da5c5546680067cc2f2f8796e0d6bcb3a2",
+    "work/rails-production/.github/dependabot.yml": "4a6698dbb7e88418562c06e57b9881d554487ace4060be19d3e7d20a5646a47f",
+    "work/rails-production/.github/workflows/ci.yml": "9ee784fdd731f1826c56a91918a6d9e387a2723740daa378aab0633951fe5027",
+    "work/rails-production/.gitignore": "3fa838a8e7e748d9b969dfc4e0126b146e9ef347a69a288fc25b63d9501ba539",
+    "work/rails-production/.kamal/hooks/docker-setup.sample": "40c56e29f32bdfce5dd0c662b320521f714195d046bb61b664210c924298bef6",
+    "work/rails-production/.kamal/hooks/post-app-boot.sample": "a6e48e32fe52416aa6de28a3218ec673fd378504a850dc13bae5c0ffefaf2297",
+    "work/rails-production/.kamal/hooks/post-deploy.sample": "6834a9ba30caf297ec51f16d4ec37de69ddf76ab5a9ebf708446dcf5c7f7cce6",
+    "work/rails-production/.kamal/hooks/post-proxy-reboot.sample": "ede265811b0aa1ffa76a25d894d4b2acfd32850a1750b223443f6a377d17791a",
+    "work/rails-production/.kamal/hooks/pre-app-boot.sample": "8eef4a4b7ba94e3a0716ab5a6d79929c7be2d15f1e309b5c9d264e1dc59d91a8",
+    "work/rails-production/.kamal/hooks/pre-build.sample": "6af5bdc3d93c04d04f00eede43e8311f8fe5fbc28f5598d36ca3147456d3ab5d",
+    "work/rails-production/.kamal/hooks/pre-connect.sample": "8fde93782c4ad494a837f6f9f457d2346eea5328805526d2dda2b0af44dba95b",
+    "work/rails-production/.kamal/hooks/pre-deploy.sample": "9b8075f6612bb0c896dee99b91b54042c884678f82c15422b3c94a5ad79542b5",
+    "work/rails-production/.kamal/hooks/pre-proxy-reboot.sample": "98195d7311954ce4c3db6581fcf214fab908b1e6d34254a5515026e753520053",
+    "work/rails-production/.kamal/secrets": "e2321d56e437b3914b4e7e94edb3778412dc5882e0d9a14b6b8d9ceed6bde3e3",
+    "work/rails-production/.rubocop.yml": "474497601d8ff521eed710adf606b77417a88b8d51d3d323b177097f1b74677a",
+    "work/rails-production/.ruby-version": "6e373d7a30ca81a4e58fed3b636e1a6fe81f817745d5767d716be387bf736a6f",
+    "work/rails-production/Dockerfile": "24a7ad82643cf3c05df7dacc9d9391d7e51d99b4c3804001a8d2ae5ad5a6b230",
+    "work/rails-production/Gemfile": "67a964a85bd06f84da47cf938679c6190567aca28489b7548dbd1801f9dc07d4",
+    "work/rails-production/Gemfile.lock": "a8aad56caf8e887e28b9ddd24f1b274d8a07df30e84ffe4b0e24972c735ee7f2",
+    "work/rails-production/LICENSE": "0f0306cf88f7dbe55d8bd755cf321f3bf54e0dc3649588204e8db78d5096c84d",
+    "work/rails-production/README.md": "cb08e48b7df3451e22fb32b808eee8b7c12d330b7f04be49353715fe612fa7d7",
+    "work/rails-production/Rakefile": "895c6a69d01c14f0dd437c0eb44914754006ce317807264ca7ffbd1c79a91ebf",
+    "work/rails-production/app/assets/images/.keep": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "work/rails-production/app/assets/stylesheets/application.css": "478b66b3effc220e394a0ba1a9065c367d723bd73b2036067ea87f91094b2cdf",
+    "work/rails-production/app/channels/application_cable/connection.rb": "1a64a47709032dd97d8c077c1c84530a9a5a796f66aaf266694195cd397500b0",
+    "work/rails-production/app/controllers/application_controller.rb": "9cd787143a891e7a7ada1885c2e486ab22f59aae16f598b146ec4c27fcbdd2c6",
+    "work/rails-production/app/controllers/concerns/.keep": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "work/rails-production/app/controllers/concerns/authentication.rb": "0621d25ebe1508151bda1aee35df9ae7bd162a45941011a0419e1830383efee6",
+    "work/rails-production/app/controllers/passwords_controller.rb": "675bbf6eafdcd7aabff715db89ad1ef3ab625a992666905030c2b801e77ebf53",
+    "work/rails-production/app/controllers/products_controller.rb": "07262cdcdd9f9456eb32ba37d7b08f1f268269721cb960a8f3c8669e2b2afb92",
+    "work/rails-production/app/controllers/sessions_controller.rb": "d8277c4a025b24b7e2abf744e248ec31ea5d4b329a8ff8434ffffa730479f9e4",
+    "work/rails-production/app/helpers/application_helper.rb": "f77fac5ea412dbed92c4524fe0ed180acb2b7239f84daf758da989032301f5c8",
+    "work/rails-production/app/helpers/products_helper.rb": "6730183ab05fa3193bd3bc7f830119978c6970ca8d260a2c4f8cd9db6eea4622",
+    "work/rails-production/app/javascript/application.js": "d3f3d1b31962c4112a529e1f9af3760286edaf0969a4367c7ed90a4c96647650",
+    "work/rails-production/app/javascript/controllers/application.js": "b5836315bab7b8d055ac3346bf57f933fa8aa8b37e9ea7b704cb2ae2bff129b8",
+    "work/rails-production/app/javascript/controllers/hello_controller.js": "a85435d6127f62a9dc5bece74854e75586089f18ea7759db1a9a672ef83934e5",
+    "work/rails-production/app/javascript/controllers/index.js": "a2d8f59d301f2f6ac02171ef63c930e00ea0f0bcf3b6cd8bf0c14a0733414058",
+    "work/rails-production/app/jobs/application_job.rb": "d51e125007521b0f59765422cf3cf949b59b2054cdac6567a95b4a7aeaf1d722",
+    "work/rails-production/app/mailers/application_mailer.rb": "51b58ee6215d29f50f4f35b309e849766e40f584016e48ec9ea66558ab352fa7",
+    "work/rails-production/app/mailers/passwords_mailer.rb": "181151f14d7630d7646a2c1093cf2501c7c7a765605e24706203394bea4761e1",
+    "work/rails-production/app/models/application_record.rb": "12bf7d0eaefce4d50e0719991e19b48a36a7865aeb7ac745980584806155fdc1",
+    "work/rails-production/app/models/concerns/.keep": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "work/rails-production/app/models/current.rb": "156f6bce9d586dc9f6b86d21168289c034eb30421794a2cafe10ec46031414f5",
+    "work/rails-production/app/models/product.rb": "9e23741453ad1e008edda7ec48127bf1f9afa744e8fd300694171f17762b77cf",
+    "work/rails-production/app/models/session.rb": "35cfbd4a46c96c5258df4ab38ebdc5f197d5f14de0d9482ffba84ee939e090ac",
+    "work/rails-production/app/models/user.rb": "f42fb5fce1db832095822e5604006a3f6d6dae36ead53a37792a6c3bcdd709b6",
+    "work/rails-production/app/views/layouts/application.html.erb": "e17af10c82221dbc7b83e69ac204aeaf01f5192b006a1f680a52a71e23972c24",
+    "work/rails-production/app/views/layouts/mailer.html.erb": "3be3ece9c575096f91f8ecc6a4efb0c7ffd509d2ed4b06c3461bd920201bbd37",
+    "work/rails-production/app/views/layouts/mailer.text.erb": "51353f9de3a26d4b28f7db91152bf56d31cfa9e4bd3c834680772a63cd374698",
+    "work/rails-production/app/views/passwords/edit.html.erb": "8b105594fb2080542bcf560e1a020b21c47d71c91a29ce426e387eccabb28d3f",
+    "work/rails-production/app/views/passwords/new.html.erb": "2eadb2e413072aed03b0f87b554392a1df50e780d59e33119cc37460d5754157",
+    "work/rails-production/app/views/passwords_mailer/reset.html.erb": "17bbc67e63e4b4c62eeeed1f56a8015fb4dbddc38f02a72e3a89e7721f962522",
+    "work/rails-production/app/views/passwords_mailer/reset.text.erb": "104fbba08b04f43dae37c5319ee49a0b7ab738dbe7cc6d67682947a62526f5a2",
+    "work/rails-production/app/views/products/_form.html.erb": "dd6a0fb3a57fc3287fe302269ff1fa8232c9fd0d238dc15f8e635c9992b592fb",
+    "work/rails-production/app/views/products/edit.html.erb": "8efd84f309cbafef4597755f01d8c18b444748f7a0d23b36b3c5048c2591529d",
+    "work/rails-production/app/views/products/index.html.erb": "4aea90cce46d5a07c0a24d33bcaa803bb6c9a8562b46866d6d9fd6704eb84178",
+    "work/rails-production/app/views/products/new.html.erb": "580dd1702b87700288a3bd49da7694ce7aef790e24d24482d26e17e6fd9e6d4f",
+    "work/rails-production/app/views/products/show.html.erb": "13cf3002edf01a85d53e3f0766ff9230641d380b87c33c068afb7cf5df9d7b10",
+    "work/rails-production/app/views/pwa/manifest.json.erb": "993ba5b59da5de9f690b19886fb2175e948fb629df8763c6d0c87ca604877ff7",
+    "work/rails-production/app/views/pwa/service-worker.js": "54bba97f108ac8d65af816aab152cc1860c9d9809641ba845231131db56d59bf",
+    "work/rails-production/app/views/sessions/new.html.erb": "5cfce8e072316a298c13afbd047cfd36d885b241bc1843837322c5a2833213e3",
+    "work/rails-production/bin/brakeman": "7825743df15f32a7a7a36b2098aec1dd56767031af0181d288f8a563c2c225b0",
+    "work/rails-production/bin/bundler-audit": "484ba9033e36465898620184f12f427b014bf91ac61a423d302447ea99cf378d",
+    "work/rails-production/bin/ci": "ee240fa535e83197c3b79489f56454ec9e1b24f9b7db15eb26c35fc858e12c02",
+    "work/rails-production/bin/dev": "bdf0071bfce9a25b347076aba2b678e2e90be4388e943ec8da21283b998680ca",
+    "work/rails-production/bin/docker-entrypoint": "e6f4e69ab211df5b889469d1768a86d1f176a6b3861c20704bf1fcab79578d56",
+    "work/rails-production/bin/importmap": "aaaf65c0637afc4a2cd13b04660761cfaee83d7f6e81446986a3e3aaafb84da5",
+    "work/rails-production/bin/jobs": "7b51c14b8871a220d4227a09c87634c5f20d574c5ea3cdfaeb32fa62e35fc988",
+    "work/rails-production/bin/kamal": "9d9795dd6ef45db91f28a71e185555485aab41c09e9bad44014a2a9df27b0c4c",
+    "work/rails-production/bin/rails": "0862d7bc09d5ed61785d677ef2dba10ce285387d4d5d9e3d90d97630e3f69ab6",
+    "work/rails-production/bin/rake": "5943c3811dc345727b5f330b599c4c6c45abc04816dd8f4201aeed88cf268cb3",
+    "work/rails-production/bin/rubocop": "62c9fd75681308e1d161f75e96b6af1a837a2f56c9fc9ddf641f1cebf0d7f717",
+    "work/rails-production/bin/setup": "0f5b139524ceb07af2e32cca242a2817f4df26f0ecf96c64cec402ebcfaa7294",
+    "work/rails-production/bin/thrust": "ed1176b4df355db4b2a67ee37b45ca5c6d7118255d28a07dcdcb6d0fe4ae5c4f",
+    "work/rails-production/config/application.rb": "7948091db1bd31ca41668a370154ceb868f554bb4072d61ec081be0578208889",
+    "work/rails-production/config/boot.rb": "bb5a9499136e72c70c557bc3ff4d2661cc9b05dc5b848fb720540e3fe716e4ea",
+    "work/rails-production/config/bundler-audit.yml": "cf66f718f2c84c0ab6ae50fcb0b1323751c11522de80d0c66e25e4b5680cde55",
+    "work/rails-production/config/cable.yml": "8e30a9d3e58b613f963d1ed5fb231474f88e7d290dcde6ceb9db83b83a3a8d0a",
+    "work/rails-production/config/cache.yml": "1eeacb19bab1653c4d0817e093f0ae22fd1667853ee2e580704f41f13f21331d",
+    "work/rails-production/config/ci.rb": "ac7709eb3bcfb751062fb259c3e32eb0645249286d43d6886e3a99d5ba0d76d5",
+    "work/rails-production/config/credentials.yml.enc": "4301ffec01b0fedce53dbe6e0e15cc6643031b0d8041ba1d8de71e58ff75f212",
+    "work/rails-production/config/database.yml": "81440fc26b79e802f1b2b67c5643fdea37ca41914628896bcd9bc4fac150a491",
+    "work/rails-production/config/deploy.yml": "9dcf724b678e7baf8f2cbdcd345ac07c330f10cc6cc82fdcdec735b07ca4244c",
+    "work/rails-production/config/environment.rb": "73b2e731e02cedb9dc0335e1a35c3a2b7738032e3aa7e62ac32cbb8432b43c69",
+    "work/rails-production/config/environments/development.rb": "0d8297c851e8127c69cd5c9269232f0c38dcc84e7fb3176d1fe46655e980872a",
+    "work/rails-production/config/environments/production.rb": "4e1ebb6a51314f5d504a054fb2ab1bc4876fc651eee3adfb0386331d87a2fc2d",
+    "work/rails-production/config/environments/test.rb": "b3208a3cb7383c4383dfa44d815fd0f942d03ca64ca2ca06a104aad9773403e2",
+    "work/rails-production/config/importmap.rb": "148fdf21d156d2d1274627caa734d3e2d05ce23ae60e6a371fae054933ca30be",
+    "work/rails-production/config/initializers/assets.rb": "f55d4ce66ec2b48256ff492c99c7105b7cc1726c78789dffdbee2611e193c1a6",
+    "work/rails-production/config/initializers/content_security_policy.rb": "ce826e17b3fb793bff050c64f2d515da14b0a63b77f0144368646597075fbdd5",
+    "work/rails-production/config/initializers/filter_parameter_logging.rb": "f864bd67e7bdaa63a5331b9fc15446613c410c3a314cd70d1b6a7c8b566b6120",
+    "work/rails-production/config/initializers/inflections.rb": "e2c18b803625a073b25e4ee4460677da33a8bf19bbbcad629718a8e15c58acc2",
+    "work/rails-production/config/locales/en.yml": "ad72af216ad0a67a1155c685535698fdd2a7138810c7e6dcb5eab7f0cc1c5922",
+    "work/rails-production/config/puma.rb": "be1d845c72a6c48ee64662549d55a74d3c0142cb6c6e5574a8eb1ff122f71f20",
+    "work/rails-production/config/queue.yml": "4343b6cebcfc464f6f84b993b0c60d2b229cc5d97cde4fd845aebb15871f4bac",
+    "work/rails-production/config/recurring.yml": "1b308d44c793b26502423ab52361e20713c1294a47743d65f339059311e6dbe8",
+    "work/rails-production/config/routes.rb": "8f2c436bc4a05cb7e856971098879acd9d7a8b640da1c2eb01b768162a2a6640",
+    "work/rails-production/config/storage.yml": "bb472986ec9dd77d0e30e840d8f2b21b9c435aa65e3096aa813e4bc2df658edb",
+    "work/rails-production/config.ru": "1a5090e57cf9301e8bda3fec3abe4c72fbc001f6cd4909fd80b6cd488ab531b9",
+    "work/rails-production/db/cable_schema.rb": "9e22b36e3cc6413e52eefcfd1136259853426ff32e5c31d98690dafeb6fa6ee6",
+    "work/rails-production/db/cache_schema.rb": "31d6012503419a1be4aa87c4d18b2a9a85d84b6c23851428362d9a5e7b0eb26c",
+    "work/rails-production/db/migrate/20260118071308_create_products.rb": "f292242453e06c6dfe09798736706b68e3946ff9511212b64af743a19b886259",
+    "work/rails-production/db/migrate/20260118131837_create_users.rb": "b28dc0b48ee2c5365bb21b17dba78c26831e4de76e77ef7d6b1b8401fac1e70c",
+    "work/rails-production/db/migrate/20260118131838_create_sessions.rb": "fd74dc5aa9b72b4b03d891f2e728fd5d423ddb4793e66db9b8fc53bcb612bd50",
+    "work/rails-production/db/queue_schema.rb": "36b61820b43412c196933dc6182b164b6cfd86f7d13c918debc9e6cc2e1cfc29",
+    "work/rails-production/db/schema.rb": "f3052482b84b96a3677591128724c175e12c863035ef02d73882d92bc2073446",
+    "work/rails-production/db/seeds.rb": "4f24f361a5a875f32518a44f68f2d99a6495fcee5f9c54c30f8c3d7f8614512f",
+    "work/rails-production/lib/tasks/.keep": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "work/rails-production/log/.keep": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "work/rails-production/public/400.html": "e4611b7ecd95c05bc42597702de6f2775aa5414c1bec28a8173165e143159371",
+    "work/rails-production/public/404.html": "6f48aec35400a1e5fb88b7cef034a18d55ce810653b04f93d7162e02053745d0",
+    "work/rails-production/public/406-unsupported-browser.html": "37e250b92c485478422b11e0bf4686d5bcc919f4a6877115aa2bf9e4753c1e08",
+    "work/rails-production/public/422.html": "f91269998d46c1b59f51c933cb86d8079e3155f4e48fe1566e2f1a34c946287f",
+    "work/rails-production/public/500.html": "0e135e717e9d1a5dd6db932ec70bd9524363064979cd2d8b216ee1c0300e36b5",
+    "work/rails-production/public/assets/.manifest.json": "212bdc075db9063d951cb64f7974b610feb317a0a0b2236ce61a27168d84f276",
+    "work/rails-production/public/assets/action_cable-5212cfee.js": "112297e3f1f766d2f385ef5f3c3f9c9068f72be615184c22193c6b7b0b1bc6f0",
+    "work/rails-production/public/assets/actioncable-ac25813f.js": "1a239ff96644bc8fd626f87a74175b4ee7eafd201f5034034a433c22d8c4dc3e",
+    "work/rails-production/public/assets/actioncable.esm-e0ec9819.js": "555679e44f119be7a7e54121fca0beb0a5832f2933c1a1edcd0515bbafad22e0",
+    "work/rails-production/public/assets/actiontext-c9c6c481.js": "2367b2c686d18f0e600d43f8e01b23b7e342a2911bae953fd400141c02ab7c1d",
+    "work/rails-production/public/assets/actiontext.esm-c376325e.js": "9573353c535ea6d824b0af1a860ee42773200f004b72370c919af2cbd215d852",
+    "work/rails-production/public/assets/activestorage-f9e46063.js": "561e6e0d24999cfecaef66dc7b815b72fa3353d9387251aa8ce6b1f5d565c815",
+    "work/rails-production/public/assets/activestorage.esm-81bb34bc.js": "30f138a8f0017ae30774450974d16be8af848d6b14014def8dc59aa70ff6998d",
+    "work/rails-production/public/assets/application-8b441ae0.css": "478b66b3effc220e394a0ba1a9065c367d723bd73b2036067ea87f91094b2cdf",
+    "work/rails-production/public/assets/application-bfcdf840.js": "d3f3d1b31962c4112a529e1f9af3760286edaf0969a4367c7ed90a4c96647650",
+    "work/rails-production/public/assets/controllers/application-3affb389.js": "b5836315bab7b8d055ac3346bf57f933fa8aa8b37e9ea7b704cb2ae2bff129b8",
+    "work/rails-production/public/assets/controllers/hello_controller-708796bd.js": "a85435d6127f62a9dc5bece74854e75586089f18ea7759db1a9a672ef83934e5",
+    "work/rails-production/public/assets/controllers/index-ee64e1f1.js": "a2d8f59d301f2f6ac02171ef63c930e00ea0f0bcf3b6cd8bf0c14a0733414058",
+    "work/rails-production/public/assets/rails-ujs-20eaf715.js": "89f7d2d055b9be3575363cdb34282f5086f09d8de24085c22378baee7499da67",
+    "work/rails-production/public/assets/rails-ujs.esm-e925103b.js": "b8583d8851cb8087e51985f5cd734d176d58b0627bf4c0cd72697e0686a0d985",
+    "work/rails-production/public/assets/stimulus-autoloader-9d447422.js": "55b50b7e09e5929940c07181b24735fb2c1c1edd87ea311e4db679ae5462169b",
+    "work/rails-production/public/assets/stimulus-d59b3b7f.js": "08bb1e36a8e1107f07e9e2d59ed57ec734c25fda501f20a37f71883674348659",
+    "work/rails-production/public/assets/stimulus-importmap-autoloader-64cc03e1.js": "7796430c6a502d3969a405d910de004ed31c2ca80548d801eff1826edfdee1a2",
+    "work/rails-production/public/assets/stimulus-loading-1fc53fe7.js": "6480747bf3025ea2ac4780cb4e4dda3c98b5d74911d7a07ce66c211f3247e59c",
+    "work/rails-production/public/assets/stimulus.min-2395e199.js.map": "3d0f7c81c69552e842a7a822e8ba2b65e9f9b1a72f2faf1e29a4a9e351a555c5",
+    "work/rails-production/public/assets/stimulus.min-4b1e420e.js": "65673dff8b9041eb1d415c9648f261b64e59031f8dab3fb9ed60b820a10058eb",
+    "work/rails-production/public/assets/trix-65afdb1d.css": "7a35d25d0204a594f9f89a6fef18f74321ee2dae3970da3ac11e22c4305536ac",
+    "work/rails-production/public/assets/trix-ceada207.js": "95af17ddcbadce885cb5eaa267bb3f3a01e3633c58278469df666c6921aa627d",
+    "work/rails-production/public/assets/turbo-eced32e0.js": "237adbe7d38588113c2f2df08c59fc4107ebfd1fd271498b0e13f54f99e1d9bd",
+    "work/rails-production/public/assets/turbo.min-1c2d4fbe.js": "0f54bbe0c477706eafb7b69d634b90c4490e3111bd8651d220bed0809e9c1b94",
+    "work/rails-production/public/assets/turbo.min-c0736596.js.map": "b17b019aabc54502d47258f0d390d9a57b23b32477a9f235a2a7abb02f7cc9bf",
+    "work/rails-production/public/icon.png": "2e29c62b03e514c5a15f289f8fdc0abca6e22d0e91970503c9e2b7e0552c911c",
+    "work/rails-production/public/icon.svg": "601dfb4db252852f3880ffc355bce0d4507b01afca6879189d10a65470ae6e3a",
+    "work/rails-production/public/robots.txt": "2f15987e4606501202b9d337085439339e53a374e3d194847192c12f85ba78f8",
+    "work/rails-production/script/.keep": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "work/rails-production/storage/.keep": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "work/rails-production/storage/production.sqlite3": "cd0ab90cdeb3fa94f7883412b026fc8280a4b61ac2dd61b42b942e919c19b647",
+    "work/rails-production/storage/production_cable.sqlite3": "b17920f259e69e7aaf426117c556ba55cbe8f03ad1da8d16850c5b4a30774a5a",
+    "work/rails-production/storage/production_cache.sqlite3": "67eecb97cece0e085802345fef8a1e092cc0122d8f2c883ebd6536131af39ebe",
+    "work/rails-production/storage/production_queue.sqlite3": "d91f035e0a10ded940b8dea827e2aab43a0552033608b1a0b4f04fda23da57d8",
+    "work/rails-production/test/controllers/.keep": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "work/rails-production/test/controllers/passwords_controller_test.rb": "e5a3a23706105b19717207ad446fd3c587cc24ed54fdc1c5664adf2163b7b521",
+    "work/rails-production/test/controllers/products_controller_test.rb": "9b3738c2aad0d3ccc391690759b6f9cb56c34a0146c41278bb964fb01b0f6a5d",
+    "work/rails-production/test/controllers/sessions_controller_test.rb": "e3993d070e223e9bd338801b2aed1620c2ad3983c1202320d08c7e6f6e576c84",
+    "work/rails-production/test/fixtures/files/.keep": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "work/rails-production/test/fixtures/products.yml": "b6ea92d4890c888c3b849fdb3d7bf64b8d0f3c4844bcc2838376be672cb139e5",
+    "work/rails-production/test/fixtures/users.yml": "282bfd9099dc4eb3290427576651a94af517e082131e4b53fd098334afc53ca8",
+    "work/rails-production/test/helpers/.keep": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "work/rails-production/test/integration/.keep": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "work/rails-production/test/mailers/.keep": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "work/rails-production/test/mailers/previews/passwords_mailer_preview.rb": "3e5f10cf1ec256a77c6e8747b1f1630e10b5bed6c1f82f9f8f9fbe3e254ab8fa",
+    "work/rails-production/test/models/.keep": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "work/rails-production/test/models/product_test.rb": "dc2f837dfd00df2346166166720cc4af2f538f1639303d8d2dfbc61a15e41183",
+    "work/rails-production/test/models/user_test.rb": "d2986dec5b1e65962dbbaeeb437afb1b9df34a5e965085d9b9a18a6b21ff2e83",
+    "work/rails-production/test/test_helper.rb": "9d83186978bbca7a1ebbc4b50bc6af40bae50494b0214bb29b2ea1b50c851e95",
+    "work/rails-production/test/test_helpers/session_test_helper.rb": "30e795cc8838040ff04df4a67e86f1414a7262a03dcaea74badff3d13a8e47ea",
+    "work/rails-production/tmp/.keep": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "work/rails-production/tmp/pids/.keep": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "work/rails-production/tmp/storage/.keep": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "work/rails-production/vendor/.keep": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "work/rails-production/vendor/javascript/.keep": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "metadata_sha256": {
+    "build/rails-boundary/controller-base/manifest.json": "b4fa06393f87e58ac08ba8c9e7dbb2e5978d00afb9585a0c3eaf528886a34021",
+    "build/rails-boundary/controller-base/expected.marshal": "d8fd0497827b7ef67e838c128e3fc3a65ad3ce7da06694d4f92319daaac574a6",
+    "build/rails-boundary/tag-base/manifest.json": "ed373a7aca019aefae76c82e2f5fb1b585355970f15650942322f04d24714038",
+    "build/rails-boundary/tag-base/expected.marshal": "2941bdf69500ba44711ce668d4abd3b13bdec0fc7b9cf77e8d3b2e686f881640",
+    "build/rails-boundary/controller-combined/manifest.json": "ae8887ded8dee864ae6b1164394108fe52c530c4edf1f2959445dc9a3b801b1b",
+    "build/rails-boundary/controller-combined/expected.marshal": "d8fd0497827b7ef67e838c128e3fc3a65ad3ce7da06694d4f92319daaac574a6",
+    "build/rails-boundary/tag-combined/manifest.json": "8ebf5de1c4fa5b642a556e7358f122b5e54c3ada08f2f92fbe5430d0a2885532",
+    "build/rails-boundary/tag-combined/expected.marshal": "2941bdf69500ba44711ce668d4abd3b13bdec0fc7b9cf77e8d3b2e686f881640"
+  },
+  "raw_evidence_sha256": {
+    "rails-steady-benchmark-yjit-c1.json": "3eeaf95db694483de567c088c27cfd599f68c43f6d4d498f4906b053187b3828",
+    "rails-steady-benchmark-off-c1.json": "b9fa3c99753016ad5f0c6b165cfb828b0dbba33e7cf4ff75853f35a9b65ac94c",
+    "rails-steady-benchmark-yjit-c4.json": "50866ecf390195693c27b8d8b31337066500c10503b7386a513995b4b25ac064",
+    "rails-steady-verify-yjit-c1.json": "2dd50f95dfc01a84bbb3c815840cdf6161686f17e3d846ac73459771ed7bea81",
+    "rails-steady-profile-yjit-c1.json": "33164add734e6931edd777b94e836ae4043cb0782e09db2752d5b758d80baed0",
+    "rails-steady-static-lookup.json": "56b16c9b525e81cb67eb5def15d0abe72d4a09521fb0c30567b1245b1896e6da",
+    "rails-steady-default-verify.json": "3bf41f6f624997cc93dacb68cb8a9d9bf434e3c616b1e080e247f975d00f71b5"
+  }
+}

@@ -1,0 +1,68 @@
+{
+  "ruby": "ruby 4.0.7 (2026-09-15 revision 229531a6cf) +YJIT +PRISM [x86_64-linux-musl]",
+  "rails": "8.1.2",
+  "checks": 8,
+  "diagnostic_only": true,
+  "scope": "FileHandler lookup only; no HTTP or CPU comparison",
+  "results": {
+    "/products": {
+      "file_checks": 9,
+      "paths": [
+        "/products.br",
+        "/products.gz",
+        "/products",
+        "/products.html.br",
+        "/products.html.gz",
+        "/products.html",
+        "/products/index.html.br",
+        "/products/index.html.gz",
+        "/products/index.html"
+      ],
+      "found": null
+    },
+    "/products/1": {
+      "file_checks": 9,
+      "paths": [
+        "/products/1.br",
+        "/products/1.gz",
+        "/products/1",
+        "/products/1.html.br",
+        "/products/1.html.gz",
+        "/products/1.html",
+        "/products/1/index.html.br",
+        "/products/1/index.html.gz",
+        "/products/1/index.html"
+      ],
+      "found": null
+    },
+    "/icon.png": {
+      "file_checks": 1,
+      "paths": [
+        "/icon.png"
+      ],
+      "found": [
+        "/icon.png",
+        {
+          "content-type": "image/png"
+        }
+      ]
+    },
+    "/missing.css": {
+      "file_checks": 3,
+      "paths": [
+        "/missing.css.br",
+        "/missing.css.gz",
+        "/missing.css"
+      ],
+      "found": null
+    }
+  },
+  "date": "2026-10-04",
+  "image": "sha256:aeeb70b16a379d119ac15c63aa097e41b3b2c63f1fe27d4235f5470ae53d569e",
+  "probe_sha256": "c11dc36e0e549b2067d58d1194170981b9ed7a28b9639d46f6bf844187ef7a89",
+  "runner_sha256": "ba1209ff1a2f7b37d1c00b6ad746cf85a3ac489fd75b9f962a4f7147d82ca4e0",
+  "library_source": {
+    "path": "/usr/local/bundle/gems/actionpack-8.1.2/lib/action_dispatch/middleware/static.rb",
+    "sha256": "ee806e53c0b008e5f73f17747d6d2933e8f54af442ac91d33513e63747260bc9"
+  }
+}
