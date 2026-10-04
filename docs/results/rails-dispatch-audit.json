@@ -1,0 +1,647 @@
+{
+  "schema_version": 1,
+  "date": "2026-10-03",
+  "image": "sha256:aeeb70b16a379d119ac15c63aa097e41b3b2c63f1fe27d4235f5470ae53d569e",
+  "app": {
+    "repository": "https://github.com/mfmfuyu/store",
+    "commit": "32aa59370d4dd010ee2a5e21beea12adfc2bc9c4",
+    "license": "MIT",
+    "declared_ruby": "3.4.7",
+    "rails": "8.1.2"
+  },
+  "app_patches": [],
+  "host": {
+    "kernel": "7.0.0-38-generic",
+    "architecture": "x86_64",
+    "cpu_pinned": false,
+    "cpu": "AMD Ryzen 5 5600X 6-Core Processor"
+  },
+  "toolchain": {
+    "ruby": "4.0.7",
+    "prism": "1.8.1",
+    "llvm": "22.1.3",
+    "clang": "22.1.3",
+    "rails": "8.1.2",
+    "sqlite": "2.9.0",
+    "puma": "7.1.0"
+  },
+  "timing_samples": 48,
+  "timed_requests": 24000,
+  "focused_checks": 640,
+  "upstream_summary": "12 runs, 48 assertions, 0 failures, 0 errors, 0 skips",
+  "production_verify_checks": 56,
+  "benchmark_functionality_checks": 672,
+  "content_hashes": {
+    "index": "5bd6e6b84c7c5bb26a8798b9726006f312495521e2e32693e6e50999059506bf",
+    "detail": "9f9e97afaffd3d6683fd48bc8d2f9ea619903998658f596a59d2b3389cfc2bce"
+  },
+  "rebuilt_binaries_match_measured_hashes": {
+    "controller-context": "9ba99e67fc58f1effc7070dc6654c2ce5ba12fed58ef28df43d323c113d6fbf4",
+    "controller-direct": "1a75b6128a0f417fcb336e5f2754732bbc16609952eaec2bc07f08cf7d6e297b",
+    "tag-context": "6932fee32a6b393c9a8fb68a2a7c25016f384871272e1435d7109e446047d24d",
+    "tag-direct": "74b3c8e0d24d25f1c4fbfd78c12990fbe1180cc24dc01bae678f6a3cdb9aa6a6",
+    "tag-fused-direct": "7759ac80a93dd6eb005d4c52f8ff7d8a123839726de1510ca5fa0f67e2a8dd86"
+  },
+  "source_sha256": {
+    "compiler/class_methods.rb": "436c888a2f2b8e4f84db06e753770b4151759f42b5488f6cbbf6179b940e242b",
+    "compiler/class_loader.rb": "40aa1aec48ea1dab38a62c35e4674e2e46d044ea9efd9355f077ff027b0d1431",
+    "runtime/class_methods.c": "3e238d62d9a7a7e8a73256eafc8b8f2f4102f9a07927fbe7a931aee68aa8c510",
+    "tools/rails_dispatch.py": "558b4db5dce0a2932a9df9f08bbe07a9e7f2e46503e41e5c262fd764a051e092",
+    "tools/rails_dispatch_audit.py": "524377547114111243c53e336fc6c8c32b7167d7261268e07f6b1c5b808b66a4",
+    "experiments/class_dispatch.rb": "fb68ef4255de1dbd9e7f122ed69aeb0263a237250a5c3d3d971d20e0aa1bcdde",
+    "experiments/rails/production.rb": "e5c3c11236267068a00b0870118ca3349769efac7cd3993e4dbf7365705bc38b",
+    "experiments/rails/compiled_test_boot.rb": "c45e055e1515201c98a6501cc4334751bb4cd44bca8e4d706d6e47a2f7e8ab94",
+    "tests/class_dispatch_fixture.rb": "5c1a9aef56c8a4215bc6dd109e8b45dc3a14066509d9373817dd4c461e4a22d4",
+    "tests/class_dispatch_verify.rb": "7dc9dd5b63afe31d2573d61eef858e4b6bbeb897ccda54d63ecff2bc5e6b0174",
+    "tests/class_verify.rb": "7e31e8e91e18363b4efd5796b48468dbeb908972990a221a3d59f737167e4a14",
+    "tests/rails_tag_verify.rb": "d6a08dea5d74c948f63f85f74e57cadcee6ea9e39e0b95979e0eb11a88666781",
+    "tests/rails_lookup_verify.rb": "45a2ca207af29c3c167da2eb01585c0dd4554abcf3cb30da1be322860d9b629a"
+  },
+  "binary_bytes": {
+    "controller-context": 31856,
+    "controller-direct": 34920,
+    "tag-context": 30896,
+    "tag-direct": 27416,
+    "tag-fused-direct": 32168
+  },
+  "configurations": [
+    {
+      "jit": "yjit",
+      "concurrency": 1,
+      "mode": "ruby",
+      "cpu_ms": 823.1657805000001,
+      "cpu_ms_range": [
+        816.5593070000003,
+        855.5658130000002
+      ],
+      "objects_per_request": 2683.361,
+      "rss_before_mib": 139.990234375,
+      "rss_after_gc_mib": 140.71484375,
+      "peak_rss_mib": 144.056640625,
+      "ruby_object_bytes_after_gc": 19295874.0,
+      "p95_ms": 11.04917899647262,
+      "p99_ms": 17.205067499162396,
+      "service_p95_ms": 2.9700115010200534,
+      "dispatch_lateness_p95_ms": 7.289964498340851,
+      "gc_count": 11.0,
+      "gc_time_ms": 129.5
+    },
+    {
+      "jit": "yjit",
+      "concurrency": 1,
+      "mode": "context",
+      "cpu_ms": 948.8313219999993,
+      "cpu_ms_range": [
+        903.1316389999997,
+        979.4813680000001
+      ],
+      "objects_per_request": 2962.712,
+      "rss_before_mib": 140.322265625,
+      "rss_after_gc_mib": 141.15625,
+      "peak_rss_mib": 144.619140625,
+      "ruby_object_bytes_after_gc": 19327638.0,
+      "p95_ms": 14.587142995878821,
+      "p99_ms": 20.27512649874552,
+      "service_p95_ms": 3.315394002129324,
+      "dispatch_lateness_p95_ms": 10.864350999327144,
+      "gc_count": 12.0,
+      "gc_time_ms": 144.5,
+      "direct_calls_per_batch": 0,
+      "context_calls_per_batch": 163500,
+      "fused_per_batch": 27250,
+      "fallback_per_batch": 0
+    },
+    {
+      "jit": "yjit",
+      "concurrency": 1,
+      "mode": "direct",
+      "cpu_ms": 899.8051264999996,
+      "cpu_ms_range": [
+        884.6314359999994,
+        920.9500389999992
+      ],
+      "objects_per_request": 2797.135,
+      "rss_before_mib": 140.123046875,
+      "rss_after_gc_mib": 141.01953125,
+      "peak_rss_mib": 144.404296875,
+      "ruby_object_bytes_after_gc": 19324702.0,
+      "p95_ms": 12.04427199991187,
+      "p99_ms": 18.56996450078441,
+      "service_p95_ms": 3.033520497410791,
+      "dispatch_lateness_p95_ms": 8.46354299574159,
+      "gc_count": 11.5,
+      "gc_time_ms": 131.5,
+      "direct_calls_per_batch": 136250,
+      "context_calls_per_batch": 54500,
+      "fused_per_batch": 0,
+      "fallback_per_batch": 0
+    },
+    {
+      "jit": "yjit",
+      "concurrency": 1,
+      "mode": "fused-direct",
+      "cpu_ms": 924.4354939999998,
+      "cpu_ms_range": [
+        872.2570730000001,
+        956.4126510000008
+      ],
+      "objects_per_request": 2742.7560000000003,
+      "rss_before_mib": 140.58203125,
+      "rss_after_gc_mib": 141.427734375,
+      "peak_rss_mib": 144.91796875,
+      "ruby_object_bytes_after_gc": 19327690.0,
+      "p95_ms": 11.126824498205679,
+      "p99_ms": 18.311525996978162,
+      "service_p95_ms": 3.0633109963673633,
+      "dispatch_lateness_p95_ms": 7.371189494733699,
+      "gc_count": 11.0,
+      "gc_time_ms": 124.5,
+      "direct_calls_per_batch": 109000,
+      "context_calls_per_batch": 54500,
+      "fused_per_batch": 27250,
+      "fallback_per_batch": 0
+    },
+    {
+      "jit": "off",
+      "concurrency": 1,
+      "mode": "ruby",
+      "cpu_ms": 1206.997962,
+      "cpu_ms_range": [
+        1189.721004,
+        1290.2113270000002
+      ],
+      "objects_per_request": 2679.221,
+      "rss_before_mib": 115.30078125,
+      "rss_after_gc_mib": 115.56640625,
+      "peak_rss_mib": 119.2109375,
+      "ruby_object_bytes_after_gc": 19308579.0,
+      "p95_ms": 10.736990996520035,
+      "p99_ms": 19.06240149764926,
+      "service_p95_ms": 3.7072709965286776,
+      "dispatch_lateness_p95_ms": 6.7389459945843555,
+      "gc_count": 12.0,
+      "gc_time_ms": 117.5
+    },
+    {
+      "jit": "off",
+      "concurrency": 1,
+      "mode": "context",
+      "cpu_ms": 1345.7391794999996,
+      "cpu_ms_range": [
+        1330.2782690000004,
+        1387.5455929999996
+      ],
+      "objects_per_request": 2958.844,
+      "rss_before_mib": 115.349609375,
+      "rss_after_gc_mib": 115.833984375,
+      "peak_rss_mib": 119.853515625,
+      "ruby_object_bytes_after_gc": 19319493.0,
+      "p95_ms": 15.412421500514029,
+      "p99_ms": 24.431542999082012,
+      "service_p95_ms": 4.329036997660296,
+      "dispatch_lateness_p95_ms": 11.41449650094728,
+      "gc_count": 12.0,
+      "gc_time_ms": 130.0,
+      "direct_calls_per_batch": 0,
+      "context_calls_per_batch": 163500,
+      "fused_per_batch": 27250,
+      "fallback_per_batch": 0
+    },
+    {
+      "jit": "off",
+      "concurrency": 1,
+      "mode": "direct",
+      "cpu_ms": 1293.3807460000003,
+      "cpu_ms_range": [
+        1277.558194,
+        1408.0706919999996
+      ],
+      "objects_per_request": 2793.364,
+      "rss_before_mib": 115.232421875,
+      "rss_after_gc_mib": 115.845703125,
+      "peak_rss_mib": 118.861328125,
+      "ruby_object_bytes_after_gc": 19318313.0,
+      "p95_ms": 13.626238996948814,
+      "p99_ms": 22.84966949810041,
+      "service_p95_ms": 4.10931349688326,
+      "dispatch_lateness_p95_ms": 9.62817400068161,
+      "gc_count": 12.0,
+      "gc_time_ms": 119.0,
+      "direct_calls_per_batch": 136250,
+      "context_calls_per_batch": 54500,
+      "fused_per_batch": 0,
+      "fallback_per_batch": 0
+    },
+    {
+      "jit": "off",
+      "concurrency": 1,
+      "mode": "fused-direct",
+      "cpu_ms": 1303.1068495,
+      "cpu_ms_range": [
+        1274.7668689999996,
+        1419.0715560000006
+      ],
+      "objects_per_request": 2738.854,
+      "rss_before_mib": 115.404296875,
+      "rss_after_gc_mib": 115.80859375,
+      "peak_rss_mib": 120.140625,
+      "ruby_object_bytes_after_gc": 19306541.0,
+      "p95_ms": 4.712520996690728,
+      "p99_ms": 16.894831496756524,
+      "service_p95_ms": 4.2264380026608706,
+      "dispatch_lateness_p95_ms": 0.7161059947975446,
+      "gc_count": 11.0,
+      "gc_time_ms": 94.0,
+      "direct_calls_per_batch": 109000,
+      "context_calls_per_batch": 54500,
+      "fused_per_batch": 27250,
+      "fallback_per_batch": 0
+    },
+    {
+      "jit": "yjit",
+      "concurrency": 4,
+      "mode": "ruby",
+      "cpu_ms": 885.8696755000004,
+      "cpu_ms_range": [
+        863.8166109999989,
+        911.0608039999998
+      ],
+      "objects_per_request": 2683.447,
+      "rss_before_mib": 139.990234375,
+      "rss_after_gc_mib": 141.046875,
+      "peak_rss_mib": 144.416015625,
+      "ruby_object_bytes_after_gc": 19322362.0,
+      "p95_ms": 11.128756999823963,
+      "p99_ms": 19.164731998898787,
+      "service_p95_ms": 10.01544500104501,
+      "dispatch_lateness_p95_ms": 0.06396049866452813,
+      "gc_count": 11.5,
+      "gc_time_ms": 134.0
+    },
+    {
+      "jit": "yjit",
+      "concurrency": 4,
+      "mode": "context",
+      "cpu_ms": 961.1883200000007,
+      "cpu_ms_range": [
+        893.3805800000006,
+        975.7417109999996
+      ],
+      "objects_per_request": 2962.94,
+      "rss_before_mib": 140.359375,
+      "rss_after_gc_mib": 141.35546875,
+      "peak_rss_mib": 144.94140625,
+      "ruby_object_bytes_after_gc": 19343758.0,
+      "p95_ms": 11.258934493525885,
+      "p99_ms": 21.346975496271625,
+      "service_p95_ms": 9.997425000619842,
+      "dispatch_lateness_p95_ms": 0.06438499622163363,
+      "gc_count": 12.0,
+      "gc_time_ms": 143.0,
+      "direct_calls_per_batch": 0,
+      "context_calls_per_batch": 163500,
+      "fused_per_batch": 27250,
+      "fallback_per_batch": 0
+    },
+    {
+      "jit": "yjit",
+      "concurrency": 4,
+      "mode": "direct",
+      "cpu_ms": 924.5495044999998,
+      "cpu_ms_range": [
+        854.8860569999998,
+        956.7022940000012
+      ],
+      "objects_per_request": 2797.5119999999997,
+      "rss_before_mib": 139.974609375,
+      "rss_after_gc_mib": 141.109375,
+      "peak_rss_mib": 144.4375,
+      "ruby_object_bytes_after_gc": 19343328.0,
+      "p95_ms": 11.418196998420171,
+      "p99_ms": 20.227860499289818,
+      "service_p95_ms": 9.863681505521527,
+      "dispatch_lateness_p95_ms": 0.06491699969046749,
+      "gc_count": 12.0,
+      "gc_time_ms": 133.5,
+      "direct_calls_per_batch": 136250,
+      "context_calls_per_batch": 54500,
+      "fused_per_batch": 0,
+      "fallback_per_batch": 0
+    },
+    {
+      "jit": "yjit",
+      "concurrency": 4,
+      "mode": "fused-direct",
+      "cpu_ms": 974.2069354999999,
+      "cpu_ms_range": [
+        958.2380069999986,
+        1001.3564610000003
+      ],
+      "objects_per_request": 2743.005,
+      "rss_before_mib": 140.46484375,
+      "rss_after_gc_mib": 141.568359375,
+      "peak_rss_mib": 145.205078125,
+      "ruby_object_bytes_after_gc": 19343750.0,
+      "p95_ms": 11.174381495948182,
+      "p99_ms": 19.358637498953613,
+      "service_p95_ms": 10.048264502984239,
+      "dispatch_lateness_p95_ms": 0.06432499867514707,
+      "gc_count": 11.0,
+      "gc_time_ms": 144.0,
+      "direct_calls_per_batch": 109000,
+      "context_calls_per_batch": 54500,
+      "fused_per_batch": 27250,
+      "fallback_per_batch": 0
+    }
+  ],
+  "isolation": [
+    {
+      "jit": "yjit",
+      "mode": "ruby",
+      "method": "explicit",
+      "objects_per_call": 7e-05,
+      "cpu_ms_per_100000": 11.618675999999994,
+      "imemo_crefs_per_5000": 0
+    },
+    {
+      "jit": "yjit",
+      "mode": "ruby",
+      "method": "implicit",
+      "objects_per_call": 0.0,
+      "cpu_ms_per_100000": 7.2494740000000055,
+      "imemo_crefs_per_5000": 0
+    },
+    {
+      "jit": "yjit",
+      "mode": "ruby",
+      "method": "literal_self",
+      "objects_per_call": 0.0,
+      "cpu_ms_per_100000": 7.314334000000006,
+      "imemo_crefs_per_5000": 0
+    },
+    {
+      "jit": "yjit",
+      "mode": "ruby",
+      "method": "keyword",
+      "objects_per_call": 0.0,
+      "cpu_ms_per_100000": 11.346746000000005,
+      "imemo_crefs_per_5000": 0
+    },
+    {
+      "jit": "yjit",
+      "mode": "ruby",
+      "method": "zero",
+      "objects_per_call": 0.0,
+      "cpu_ms_per_100000": 10.899855999999986,
+      "imemo_crefs_per_5000": 0
+    },
+    {
+      "jit": "yjit",
+      "mode": "ruby",
+      "method": "nesting",
+      "objects_per_call": 1.0,
+      "cpu_ms_per_100000": 10.701585999999985,
+      "imemo_crefs_per_5000": 0
+    },
+    {
+      "jit": "yjit",
+      "mode": "context",
+      "method": "explicit",
+      "objects_per_call": 1.00007,
+      "cpu_ms_per_100000": 52.199208,
+      "imemo_crefs_per_5000": 5000
+    },
+    {
+      "jit": "yjit",
+      "mode": "context",
+      "method": "implicit",
+      "objects_per_call": 1.0,
+      "cpu_ms_per_100000": 56.79320099999999,
+      "imemo_crefs_per_5000": 5000
+    },
+    {
+      "jit": "yjit",
+      "mode": "context",
+      "method": "literal_self",
+      "objects_per_call": 1.0,
+      "cpu_ms_per_100000": 57.51133099999997,
+      "imemo_crefs_per_5000": 5000
+    },
+    {
+      "jit": "yjit",
+      "mode": "context",
+      "method": "keyword",
+      "objects_per_call": 2.0,
+      "cpu_ms_per_100000": 64.357404,
+      "imemo_crefs_per_5000": 5000
+    },
+    {
+      "jit": "yjit",
+      "mode": "context",
+      "method": "zero",
+      "objects_per_call": 1.0,
+      "cpu_ms_per_100000": 42.712442999999986,
+      "imemo_crefs_per_5000": 5000
+    },
+    {
+      "jit": "yjit",
+      "mode": "context",
+      "method": "nesting",
+      "objects_per_call": 3.0,
+      "cpu_ms_per_100000": 47.66404600000001,
+      "imemo_crefs_per_5000": 10000
+    },
+    {
+      "jit": "yjit",
+      "mode": "direct",
+      "method": "explicit",
+      "objects_per_call": 7e-05,
+      "cpu_ms_per_100000": 42.60921299999999,
+      "imemo_crefs_per_5000": 0
+    },
+    {
+      "jit": "yjit",
+      "mode": "direct",
+      "method": "implicit",
+      "objects_per_call": 0.0,
+      "cpu_ms_per_100000": 46.79819600000001,
+      "imemo_crefs_per_5000": 0
+    },
+    {
+      "jit": "yjit",
+      "mode": "direct",
+      "method": "literal_self",
+      "objects_per_call": 0.0,
+      "cpu_ms_per_100000": 46.94148500000001,
+      "imemo_crefs_per_5000": 0
+    },
+    {
+      "jit": "yjit",
+      "mode": "direct",
+      "method": "keyword",
+      "objects_per_call": 1.0,
+      "cpu_ms_per_100000": 58.247840999999994,
+      "imemo_crefs_per_5000": 0
+    },
+    {
+      "jit": "yjit",
+      "mode": "direct",
+      "method": "zero",
+      "objects_per_call": 0.0,
+      "cpu_ms_per_100000": 34.13063799999999,
+      "imemo_crefs_per_5000": 0
+    },
+    {
+      "jit": "yjit",
+      "mode": "direct",
+      "method": "nesting",
+      "objects_per_call": 3.0,
+      "cpu_ms_per_100000": 45.969545000000004,
+      "imemo_crefs_per_5000": 10000
+    },
+    {
+      "jit": "off",
+      "mode": "ruby",
+      "method": "explicit",
+      "objects_per_call": 7e-05,
+      "cpu_ms_per_100000": 12.172046000000005,
+      "imemo_crefs_per_5000": 0
+    },
+    {
+      "jit": "off",
+      "mode": "ruby",
+      "method": "implicit",
+      "objects_per_call": 0.0,
+      "cpu_ms_per_100000": 10.449686,
+      "imemo_crefs_per_5000": 0
+    },
+    {
+      "jit": "off",
+      "mode": "ruby",
+      "method": "literal_self",
+      "objects_per_call": 0.0,
+      "cpu_ms_per_100000": 10.538656000000007,
+      "imemo_crefs_per_5000": 0
+    },
+    {
+      "jit": "off",
+      "mode": "ruby",
+      "method": "keyword",
+      "objects_per_call": 0.0,
+      "cpu_ms_per_100000": 12.797196999999997,
+      "imemo_crefs_per_5000": 0
+    },
+    {
+      "jit": "off",
+      "mode": "ruby",
+      "method": "zero",
+      "objects_per_call": 0.0,
+      "cpu_ms_per_100000": 12.38035699999998,
+      "imemo_crefs_per_5000": 0
+    },
+    {
+      "jit": "off",
+      "mode": "ruby",
+      "method": "nesting",
+      "objects_per_call": 1.0,
+      "cpu_ms_per_100000": 13.623857999999988,
+      "imemo_crefs_per_5000": 0
+    },
+    {
+      "jit": "off",
+      "mode": "context",
+      "method": "explicit",
+      "objects_per_call": 1.00007,
+      "cpu_ms_per_100000": 54.873349000000005,
+      "imemo_crefs_per_5000": 5000
+    },
+    {
+      "jit": "off",
+      "mode": "context",
+      "method": "implicit",
+      "objects_per_call": 1.0,
+      "cpu_ms_per_100000": 59.78536199999998,
+      "imemo_crefs_per_5000": 5000
+    },
+    {
+      "jit": "off",
+      "mode": "context",
+      "method": "literal_self",
+      "objects_per_call": 1.0,
+      "cpu_ms_per_100000": 58.68768199999997,
+      "imemo_crefs_per_5000": 5000
+    },
+    {
+      "jit": "off",
+      "mode": "context",
+      "method": "keyword",
+      "objects_per_call": 2.0,
+      "cpu_ms_per_100000": 67.21098600000003,
+      "imemo_crefs_per_5000": 5000
+    },
+    {
+      "jit": "off",
+      "mode": "context",
+      "method": "zero",
+      "objects_per_call": 1.0,
+      "cpu_ms_per_100000": 45.23019500000003,
+      "imemo_crefs_per_5000": 5000
+    },
+    {
+      "jit": "off",
+      "mode": "context",
+      "method": "nesting",
+      "objects_per_call": 3.0,
+      "cpu_ms_per_100000": 51.43762800000001,
+      "imemo_crefs_per_5000": 10000
+    },
+    {
+      "jit": "off",
+      "mode": "direct",
+      "method": "explicit",
+      "objects_per_call": 7e-05,
+      "cpu_ms_per_100000": 44.03259299999999,
+      "imemo_crefs_per_5000": 0
+    },
+    {
+      "jit": "off",
+      "mode": "direct",
+      "method": "implicit",
+      "objects_per_call": 0.0,
+      "cpu_ms_per_100000": 48.521865999999996,
+      "imemo_crefs_per_5000": 0
+    },
+    {
+      "jit": "off",
+      "mode": "direct",
+      "method": "literal_self",
+      "objects_per_call": 0.0,
+      "cpu_ms_per_100000": 48.79330599999998,
+      "imemo_crefs_per_5000": 0
+    },
+    {
+      "jit": "off",
+      "mode": "direct",
+      "method": "keyword",
+      "objects_per_call": 1.0,
+      "cpu_ms_per_100000": 57.502180999999986,
+      "imemo_crefs_per_5000": 0
+    },
+    {
+      "jit": "off",
+      "mode": "direct",
+      "method": "zero",
+      "objects_per_call": 0.0,
+      "cpu_ms_per_100000": 36.969699999999996,
+      "imemo_crefs_per_5000": 0
+    },
+    {
+      "jit": "off",
+      "mode": "direct",
+      "method": "nesting",
+      "objects_per_call": 3.0,
+      "cpu_ms_per_100000": 51.228076999999985,
+      "imemo_crefs_per_5000": 10000
+    }
+  ]
+}

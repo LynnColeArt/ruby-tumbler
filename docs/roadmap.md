@@ -66,6 +66,13 @@ Run the same application behavior tests under CRuby and Tumbler. Report unsuppor
 
 ## Next implementation focus
 
+The [production dispatch experiment](rails-dispatch.md) identifies per-call
+lexical-context records and removes about 220 allocations/request with guarded
+C dispatch. The fused path's allocation overhead falls to 2.2% above Ruby, but
+CPU still loses and RSS does not improve. Two lexical-constant bridges per tag,
+root entry/exit, and SafeBuffer guard costs remain separate investigation targets.
+Preserve the production HTTP controls while measuring each change independently.
+
 The [bounded deferred String pass](deferred-string-pass.md) fuses private fragments across straight-line local assignments, and the [byte-length consumer](bytesize-consumer.md) uses virtual pieces without allocating a String. [Scalar propagation and a Rack fixture](scalar-and-rack.md) now extend that benefit through arithmetic, comparisons, and bounded scalar branches, and measure request CPU, allocations, process memory, and in-process percentiles. Immutable literal metadata caching has a focused A/B measurement. That earlier fixture kept routing, headers, and body lifetime in Ruby. The newer response graph compiles headers/arrays too; routing/body lifetime remain Ruby, and there is no network server or sustained-load measurement yet.
 
 [Guarded caller fusion](call-fusion.md) now inlines same-receiver methods, shares virtual byte lengths and construction checks, and materializes nested response Arrays/Hashes with decimal header values. Method lookup changes and callbacks select the original dynamically dispatched body. A pinned ELF adapter supplies opaque method identities; replacing it with a supported runtime integration remains necessary. The complete response boundary avoids an intermediate packet allocation. Fusion improves the identical generic native caller by 1.35–1.47x with YJIT, but complete requests stay close to the earlier optimized kernels and the manual Ruby control remains faster.

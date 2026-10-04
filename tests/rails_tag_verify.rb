@@ -17,7 +17,7 @@ checks = 0
     Tumbler::ClassLoader.install('/tumbler/build/rails-class/tag-fused', source: source)
     builder = klass.new(ActionView::Base.empty)
     raise 'initial override bypassed' unless builder.content_tag_string('a', 'value', nil, false) == original.bind_call(builder, 'a', 'value', nil, false)
-    raise 'unproved fusion ran' unless TumblerClassNative.stats == {fused: 0, fallback: 1}
+    raise 'unproved fusion ran' unless TumblerClassNative.stats.slice(:fused, :fallback) == {fused: 0, fallback: 1}
     exit! 0
   end
   Process.wait(child)

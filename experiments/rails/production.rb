@@ -21,12 +21,15 @@ pid = fork do
     installed = []
     if mode != 'ruby'
       require '/tumbler/compiler/class_loader'
-      info = Tumbler::ClassLoader.install('/tumbler/build/rails-class/controller', source: Rails.root.join('app/controllers/products_controller.rb').to_s)
+      dispatch = %w[context direct fused-direct].include?(mode)
+      controller = dispatch ? "/tumbler/build/rails-dispatch/controller-#{mode == 'context' ? 'context' : 'direct'}" : '/tumbler/build/rails-class/controller'
+      info = Tumbler::ClassLoader.install(controller, source: Rails.root.join('app/controllers/products_controller.rb').to_s)
       installed.concat(info[:manifest]['methods'].map { |m| "ProductsController##{m['name']}" })
       raise 'private callback visibility lost' unless ProductsController.private_method_defined?(:set_product)
-      if %w[generic fused].include?(mode)
+      if dispatch || %w[generic fused].include?(mode)
         source = Gem::Specification.find_by_name('actionview').full_gem_path + '/lib/action_view/helpers/tag_helper.rb'
-        info = Tumbler::ClassLoader.install("/tumbler/build/rails-class/tag-#{mode == 'fused' ? 'fused' : 'generic'}", source: source)
+        directory = dispatch ? "/tumbler/build/rails-dispatch/tag-#{mode}" : "/tumbler/build/rails-class/tag-#{mode == 'fused' ? 'fused' : 'generic'}"
+        info = Tumbler::ClassLoader.install(directory, source: source)
         installed.concat(info[:manifest]['methods'].map { |m| "TagBuilder##{m['name']}" })
         stats = TumblerClassNative.method(:stats)
       end

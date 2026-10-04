@@ -10,5 +10,5 @@ builder = klass.new(ActionView::Base.empty)
 expected = original.bind_call(builder, 'a', '<unsafe>', {href: '/x?a=1&b=2'})
 actual = builder.content_tag_string('a', '<unsafe>', {href: '/x?a=1&b=2'})
 raise 'lookup mismatch changed result' unless actual == expected && actual.class == expected.class && actual.html_safe?
-raise 'mismatched ELF enabled fusion' unless TumblerClassNative.stats == {fused: 0, fallback: 1}
+raise 'mismatched ELF enabled fusion' unless TumblerClassNative.stats.slice(:fused, :fallback) == {fused: 0, fallback: 1}
 puts JSON.generate(checks: 2, stats: TumblerClassNative.stats)

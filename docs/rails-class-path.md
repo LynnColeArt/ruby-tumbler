@@ -7,6 +7,9 @@ A guarded transformation constructs the returned SafeBuffer directly, removing
 an intermediate String and its terminal Ruby call bridge.
 
 This completes the native class-path and production measurement milestone.
+The subsequent [dispatch experiment](rails-dispatch.md) reduces the bridge's
+allocation cost; the figures in this report remain the original milestone's
+context-bridge measurements.
 It does **not** establish an application performance or memory win. With YJIT at
 one client, the fused path uses **9.5% more CPU** and **10.4% more allocations**
 than ordinary Ruby. Fusion saves about **109 allocations/request (3.54%)** versus

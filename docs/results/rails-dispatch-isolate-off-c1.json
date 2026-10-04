@@ -1,0 +1,1236 @@
+{
+  "schema_version": 1,
+  "image": "sha256:aeeb70b16a379d119ac15c63aa097e41b3b2c63f1fe27d4235f5470ae53d569e",
+  "samples": [
+    {
+      "mode": "ruby",
+      "ruby": "ruby 4.0.7 (2026-09-15 revision 229531a6cf) +PRISM [x86_64-linux-musl]",
+      "yjit": false,
+      "samples": [
+        {
+          "method": "explicit",
+          "calls": 100000,
+          "allocated_objects": 7,
+          "cpu_seconds": 0.012149015999999999,
+          "imemo_snapshot_calls": 5000,
+          "retained_imemo_delta": {
+            "imemo_constcache": 1
+          }
+        },
+        {
+          "method": "implicit",
+          "calls": 100000,
+          "allocated_objects": 0,
+          "cpu_seconds": 0.010332864999999997,
+          "imemo_snapshot_calls": 5000,
+          "retained_imemo_delta": {}
+        },
+        {
+          "method": "literal_self",
+          "calls": 100000,
+          "allocated_objects": 0,
+          "cpu_seconds": 0.010439535,
+          "imemo_snapshot_calls": 5000,
+          "retained_imemo_delta": {}
+        },
+        {
+          "method": "keyword",
+          "calls": 100000,
+          "allocated_objects": 0,
+          "cpu_seconds": 0.012654316999999984,
+          "imemo_snapshot_calls": 5000,
+          "retained_imemo_delta": {}
+        },
+        {
+          "method": "zero",
+          "calls": 100000,
+          "allocated_objects": 0,
+          "cpu_seconds": 0.01238035699999998,
+          "imemo_snapshot_calls": 5000,
+          "retained_imemo_delta": {}
+        },
+        {
+          "method": "nesting",
+          "calls": 100000,
+          "allocated_objects": 100000,
+          "cpu_seconds": 0.013623857999999989,
+          "imemo_snapshot_calls": 5000,
+          "retained_imemo_delta": {}
+        }
+      ],
+      "stats": {},
+      "repeat": 1,
+      "order_position": 1
+    },
+    {
+      "mode": "context",
+      "ruby": "ruby 4.0.7 (2026-09-15 revision 229531a6cf) +PRISM [x86_64-linux-musl]",
+      "yjit": false,
+      "samples": [
+        {
+          "method": "explicit",
+          "calls": 100000,
+          "allocated_objects": 100007,
+          "cpu_seconds": 0.054873349,
+          "imemo_snapshot_calls": 5000,
+          "retained_imemo_delta": {
+            "imemo_constcache": 1,
+            "imemo_cref": 5000
+          }
+        },
+        {
+          "method": "implicit",
+          "calls": 100000,
+          "allocated_objects": 100000,
+          "cpu_seconds": 0.05978536199999998,
+          "imemo_snapshot_calls": 5000,
+          "retained_imemo_delta": {
+            "imemo_cref": 5000
+          }
+        },
+        {
+          "method": "literal_self",
+          "calls": 100000,
+          "allocated_objects": 100000,
+          "cpu_seconds": 0.05868768199999996,
+          "imemo_snapshot_calls": 5000,
+          "retained_imemo_delta": {
+            "imemo_cref": 5000
+          }
+        },
+        {
+          "method": "keyword",
+          "calls": 100000,
+          "allocated_objects": 200000,
+          "cpu_seconds": 0.06721098600000003,
+          "imemo_snapshot_calls": 5000,
+          "retained_imemo_delta": {
+            "imemo_cref": 5000
+          }
+        },
+        {
+          "method": "zero",
+          "calls": 100000,
+          "allocated_objects": 100000,
+          "cpu_seconds": 0.04523019500000003,
+          "imemo_snapshot_calls": 5000,
+          "retained_imemo_delta": {
+            "imemo_cref": 5000
+          }
+        },
+        {
+          "method": "nesting",
+          "calls": 100000,
+          "allocated_objects": 300000,
+          "cpu_seconds": 0.05143762800000001,
+          "imemo_snapshot_calls": 5000,
+          "retained_imemo_delta": {
+            "imemo_cref": 10000
+          }
+        }
+      ],
+      "stats": {
+        "fused": 0,
+        "fallback": 0,
+        "direct_calls": 0,
+        "context_calls": 749000
+      },
+      "repeat": 1,
+      "order_position": 2
+    },
+    {
+      "mode": "direct",
+      "ruby": "ruby 4.0.7 (2026-09-15 revision 229531a6cf) +PRISM [x86_64-linux-musl]",
+      "yjit": false,
+      "samples": [
+        {
+          "method": "explicit",
+          "calls": 100000,
+          "allocated_objects": 7,
+          "cpu_seconds": 0.043720414,
+          "imemo_snapshot_calls": 5000,
+          "retained_imemo_delta": {
+            "imemo_constcache": 1
+          }
+        },
+        {
+          "method": "implicit",
+          "calls": 100000,
+          "allocated_objects": 0,
+          "cpu_seconds": 0.048521866,
+          "imemo_snapshot_calls": 5000,
+          "retained_imemo_delta": {}
+        },
+        {
+          "method": "literal_self",
+          "calls": 100000,
+          "allocated_objects": 0,
+          "cpu_seconds": 0.04879330599999998,
+          "imemo_snapshot_calls": 5000,
+          "retained_imemo_delta": {}
+        },
+        {
+          "method": "keyword",
+          "calls": 100000,
+          "allocated_objects": 100000,
+          "cpu_seconds": 0.05747978100000001,
+          "imemo_snapshot_calls": 5000,
+          "retained_imemo_delta": {}
+        },
+        {
+          "method": "zero",
+          "calls": 100000,
+          "allocated_objects": 0,
+          "cpu_seconds": 0.036991019999999986,
+          "imemo_snapshot_calls": 5000,
+          "retained_imemo_delta": {}
+        },
+        {
+          "method": "nesting",
+          "calls": 100000,
+          "allocated_objects": 300000,
+          "cpu_seconds": 0.048966746000000005,
+          "imemo_snapshot_calls": 5000,
+          "retained_imemo_delta": {
+            "imemo_cref": 10000
+          }
+        }
+      ],
+      "stats": {
+        "fused": 0,
+        "fallback": 0,
+        "direct_calls": 535000,
+        "context_calls": 214000
+      },
+      "repeat": 1,
+      "order_position": 3
+    },
+    {
+      "mode": "context",
+      "ruby": "ruby 4.0.7 (2026-09-15 revision 229531a6cf) +PRISM [x86_64-linux-musl]",
+      "yjit": false,
+      "samples": [
+        {
+          "method": "explicit",
+          "calls": 100000,
+          "allocated_objects": 100007,
+          "cpu_seconds": 0.05588444000000001,
+          "imemo_snapshot_calls": 5000,
+          "retained_imemo_delta": {
+            "imemo_constcache": 1,
+            "imemo_cref": 5000
+          }
+        },
+        {
+          "method": "implicit",
+          "calls": 100000,
+          "allocated_objects": 100000,
+          "cpu_seconds": 0.06194223400000001,
+          "imemo_snapshot_calls": 5000,
+          "retained_imemo_delta": {
+            "imemo_cref": 5000
+          }
+        },
+        {
+          "method": "literal_self",
+          "calls": 100000,
+          "allocated_objects": 100000,
+          "cpu_seconds": 0.061635563999999976,
+          "imemo_snapshot_calls": 5000,
+          "retained_imemo_delta": {
+            "imemo_cref": 5000
+          }
+        },
+        {
+          "method": "keyword",
+          "calls": 100000,
+          "allocated_objects": 200000,
+          "cpu_seconds": 0.068277166,
+          "imemo_snapshot_calls": 5000,
+          "retained_imemo_delta": {
+            "imemo_cref": 5000
+          }
+        },
+        {
+          "method": "zero",
+          "calls": 100000,
+          "allocated_objects": 100000,
+          "cpu_seconds": 0.04591895500000004,
+          "imemo_snapshot_calls": 5000,
+          "retained_imemo_delta": {
+            "imemo_cref": 5000
+          }
+        },
+        {
+          "method": "nesting",
+          "calls": 100000,
+          "allocated_objects": 300000,
+          "cpu_seconds": 0.05211994800000003,
+          "imemo_snapshot_calls": 5000,
+          "retained_imemo_delta": {
+            "imemo_cref": 10000
+          }
+        }
+      ],
+      "stats": {
+        "fused": 0,
+        "fallback": 0,
+        "direct_calls": 0,
+        "context_calls": 749000
+      },
+      "repeat": 2,
+      "order_position": 1
+    },
+    {
+      "mode": "direct",
+      "ruby": "ruby 4.0.7 (2026-09-15 revision 229531a6cf) +PRISM [x86_64-linux-musl]",
+      "yjit": false,
+      "samples": [
+        {
+          "method": "explicit",
+          "calls": 100000,
+          "allocated_objects": 7,
+          "cpu_seconds": 0.04624209500000001,
+          "imemo_snapshot_calls": 5000,
+          "retained_imemo_delta": {
+            "imemo_constcache": 1
+          }
+        },
+        {
+          "method": "implicit",
+          "calls": 100000,
+          "allocated_objects": 0,
+          "cpu_seconds": 0.04930224700000002,
+          "imemo_snapshot_calls": 5000,
+          "retained_imemo_delta": {}
+        },
+        {
+          "method": "literal_self",
+          "calls": 100000,
+          "allocated_objects": 0,
+          "cpu_seconds": 0.05042882699999998,
+          "imemo_snapshot_calls": 5000,
+          "retained_imemo_delta": {}
+        },
+        {
+          "method": "keyword",
+          "calls": 100000,
+          "allocated_objects": 100000,
+          "cpu_seconds": 0.060767863000000005,
+          "imemo_snapshot_calls": 5000,
+          "retained_imemo_delta": {}
+        },
+        {
+          "method": "zero",
+          "calls": 100000,
+          "allocated_objects": 0,
+          "cpu_seconds": 0.036969699999999994,
+          "imemo_snapshot_calls": 5000,
+          "retained_imemo_delta": {}
+        },
+        {
+          "method": "nesting",
+          "calls": 100000,
+          "allocated_objects": 300000,
+          "cpu_seconds": 0.05273043899999996,
+          "imemo_snapshot_calls": 5000,
+          "retained_imemo_delta": {
+            "imemo_cref": 10000
+          }
+        }
+      ],
+      "stats": {
+        "fused": 0,
+        "fallback": 0,
+        "direct_calls": 535000,
+        "context_calls": 214000
+      },
+      "repeat": 2,
+      "order_position": 2
+    },
+    {
+      "mode": "ruby",
+      "ruby": "ruby 4.0.7 (2026-09-15 revision 229531a6cf) +PRISM [x86_64-linux-musl]",
+      "yjit": false,
+      "samples": [
+        {
+          "method": "explicit",
+          "calls": 100000,
+          "allocated_objects": 7,
+          "cpu_seconds": 0.012172046000000006,
+          "imemo_snapshot_calls": 5000,
+          "retained_imemo_delta": {
+            "imemo_constcache": 1
+          }
+        },
+        {
+          "method": "implicit",
+          "calls": 100000,
+          "allocated_objects": 0,
+          "cpu_seconds": 0.010502775000000006,
+          "imemo_snapshot_calls": 5000,
+          "retained_imemo_delta": {}
+        },
+        {
+          "method": "literal_self",
+          "calls": 100000,
+          "allocated_objects": 0,
+          "cpu_seconds": 0.010538656000000007,
+          "imemo_snapshot_calls": 5000,
+          "retained_imemo_delta": {}
+        },
+        {
+          "method": "keyword",
+          "calls": 100000,
+          "allocated_objects": 0,
+          "cpu_seconds": 0.012797196999999996,
+          "imemo_snapshot_calls": 5000,
+          "retained_imemo_delta": {}
+        },
+        {
+          "method": "zero",
+          "calls": 100000,
+          "allocated_objects": 0,
+          "cpu_seconds": 0.012262197000000002,
+          "imemo_snapshot_calls": 5000,
+          "retained_imemo_delta": {}
+        },
+        {
+          "method": "nesting",
+          "calls": 100000,
+          "allocated_objects": 100000,
+          "cpu_seconds": 0.013545568000000008,
+          "imemo_snapshot_calls": 5000,
+          "retained_imemo_delta": {}
+        }
+      ],
+      "stats": {},
+      "repeat": 2,
+      "order_position": 3
+    },
+    {
+      "mode": "direct",
+      "ruby": "ruby 4.0.7 (2026-09-15 revision 229531a6cf) +PRISM [x86_64-linux-musl]",
+      "yjit": false,
+      "samples": [
+        {
+          "method": "explicit",
+          "calls": 100000,
+          "allocated_objects": 7,
+          "cpu_seconds": 0.044032592999999995,
+          "imemo_snapshot_calls": 5000,
+          "retained_imemo_delta": {
+            "imemo_constcache": 1
+          }
+        },
+        {
+          "method": "implicit",
+          "calls": 100000,
+          "allocated_objects": 0,
+          "cpu_seconds": 0.047512675999999976,
+          "imemo_snapshot_calls": 5000,
+          "retained_imemo_delta": {}
+        },
+        {
+          "method": "literal_self",
+          "calls": 100000,
+          "allocated_objects": 0,
+          "cpu_seconds": 0.047988696,
+          "imemo_snapshot_calls": 5000,
+          "retained_imemo_delta": {}
+        },
+        {
+          "method": "keyword",
+          "calls": 100000,
+          "allocated_objects": 100000,
+          "cpu_seconds": 0.057502180999999986,
+          "imemo_snapshot_calls": 5000,
+          "retained_imemo_delta": {}
+        },
+        {
+          "method": "zero",
+          "calls": 100000,
+          "allocated_objects": 0,
+          "cpu_seconds": 0.03573732900000004,
+          "imemo_snapshot_calls": 5000,
+          "retained_imemo_delta": {}
+        },
+        {
+          "method": "nesting",
+          "calls": 100000,
+          "allocated_objects": 300000,
+          "cpu_seconds": 0.05122807699999998,
+          "imemo_snapshot_calls": 5000,
+          "retained_imemo_delta": {
+            "imemo_cref": 10000
+          }
+        }
+      ],
+      "stats": {
+        "fused": 0,
+        "fallback": 0,
+        "direct_calls": 535000,
+        "context_calls": 214000
+      },
+      "repeat": 3,
+      "order_position": 1
+    },
+    {
+      "mode": "ruby",
+      "ruby": "ruby 4.0.7 (2026-09-15 revision 229531a6cf) +PRISM [x86_64-linux-musl]",
+      "yjit": false,
+      "samples": [
+        {
+          "method": "explicit",
+          "calls": 100000,
+          "allocated_objects": 7,
+          "cpu_seconds": 0.012240917000000004,
+          "imemo_snapshot_calls": 5000,
+          "retained_imemo_delta": {
+            "imemo_constcache": 1
+          }
+        },
+        {
+          "method": "implicit",
+          "calls": 100000,
+          "allocated_objects": 0,
+          "cpu_seconds": 0.010449686,
+          "imemo_snapshot_calls": 5000,
+          "retained_imemo_delta": {}
+        },
+        {
+          "method": "literal_self",
+          "calls": 100000,
+          "allocated_objects": 0,
+          "cpu_seconds": 0.010807755999999988,
+          "imemo_snapshot_calls": 5000,
+          "retained_imemo_delta": {}
+        },
+        {
+          "method": "keyword",
+          "calls": 100000,
+          "allocated_objects": 0,
+          "cpu_seconds": 0.013387987000000004,
+          "imemo_snapshot_calls": 5000,
+          "retained_imemo_delta": {}
+        },
+        {
+          "method": "zero",
+          "calls": 100000,
+          "allocated_objects": 0,
+          "cpu_seconds": 0.012812597000000009,
+          "imemo_snapshot_calls": 5000,
+          "retained_imemo_delta": {}
+        },
+        {
+          "method": "nesting",
+          "calls": 100000,
+          "allocated_objects": 100000,
+          "cpu_seconds": 0.013890068000000005,
+          "imemo_snapshot_calls": 5000,
+          "retained_imemo_delta": {}
+        }
+      ],
+      "stats": {},
+      "repeat": 3,
+      "order_position": 2
+    },
+    {
+      "mode": "context",
+      "ruby": "ruby 4.0.7 (2026-09-15 revision 229531a6cf) +PRISM [x86_64-linux-musl]",
+      "yjit": false,
+      "samples": [
+        {
+          "method": "explicit",
+          "calls": 100000,
+          "allocated_objects": 100007,
+          "cpu_seconds": 0.05478980900000001,
+          "imemo_snapshot_calls": 5000,
+          "retained_imemo_delta": {
+            "imemo_constcache": 1,
+            "imemo_cref": 5000
+          }
+        },
+        {
+          "method": "implicit",
+          "calls": 100000,
+          "allocated_objects": 100000,
+          "cpu_seconds": 0.05959846200000002,
+          "imemo_snapshot_calls": 5000,
+          "retained_imemo_delta": {
+            "imemo_cref": 5000
+          }
+        },
+        {
+          "method": "literal_self",
+          "calls": 100000,
+          "allocated_objects": 100000,
+          "cpu_seconds": 0.05823931099999999,
+          "imemo_snapshot_calls": 5000,
+          "retained_imemo_delta": {
+            "imemo_cref": 5000
+          }
+        },
+        {
+          "method": "keyword",
+          "calls": 100000,
+          "allocated_objects": 200000,
+          "cpu_seconds": 0.06533089599999997,
+          "imemo_snapshot_calls": 5000,
+          "retained_imemo_delta": {
+            "imemo_cref": 5000
+          }
+        },
+        {
+          "method": "zero",
+          "calls": 100000,
+          "allocated_objects": 100000,
+          "cpu_seconds": 0.043130422,
+          "imemo_snapshot_calls": 5000,
+          "retained_imemo_delta": {
+            "imemo_cref": 5000
+          }
+        },
+        {
+          "method": "nesting",
+          "calls": 100000,
+          "allocated_objects": 300000,
+          "cpu_seconds": 0.050189417000000014,
+          "imemo_snapshot_calls": 5000,
+          "retained_imemo_delta": {
+            "imemo_cref": 10000
+          }
+        }
+      ],
+      "stats": {
+        "fused": 0,
+        "fallback": 0,
+        "direct_calls": 0,
+        "context_calls": 749000
+      },
+      "repeat": 3,
+      "order_position": 3
+    }
+  ],
+  "artifacts": {
+    "context": {
+      "manifest": {
+        "schema_version": 1,
+        "ruby": "ruby 4.0.7 (2026-09-15 revision 229531a6cf) +PRISM [x86_64-linux-musl]",
+        "prism": "1.8.1",
+        "ruby_abi": [
+          "ruby",
+          "4.0.7",
+          0,
+          "229531a6cfbf07e3caef30dbac24a2a3f3fed482",
+          "x86_64-linux-musl",
+          8
+        ],
+        "owner": "DispatchFixture",
+        "scopes": [
+          [
+            "class",
+            "DispatchFixture"
+          ]
+        ],
+        "methods": [
+          {
+            "name": "explicit",
+            "line": 4,
+            "required": 2,
+            "parameters": [
+              "receiver",
+              "value"
+            ]
+          },
+          {
+            "name": "implicit",
+            "line": 7,
+            "required": 1,
+            "parameters": [
+              "value"
+            ]
+          },
+          {
+            "name": "literal_self",
+            "line": 10,
+            "required": 1,
+            "parameters": [
+              "value"
+            ]
+          },
+          {
+            "name": "bare_missing",
+            "line": 13,
+            "required": 0,
+            "parameters": []
+          },
+          {
+            "name": "call_missing",
+            "line": 16,
+            "required": 0,
+            "parameters": []
+          },
+          {
+            "name": "external_missing",
+            "line": 19,
+            "required": 2,
+            "parameters": [
+              "receiver",
+              "value"
+            ]
+          },
+          {
+            "name": "keyword",
+            "line": 22,
+            "required": 2,
+            "parameters": [
+              "receiver",
+              "value"
+            ]
+          },
+          {
+            "name": "mixed",
+            "line": 25,
+            "required": 2,
+            "parameters": [
+              "receiver",
+              "value"
+            ]
+          },
+          {
+            "name": "zero",
+            "line": 28,
+            "required": 1,
+            "parameters": [
+              "receiver"
+            ]
+          },
+          {
+            "name": "ordered",
+            "line": 31,
+            "required": 1,
+            "parameters": [
+              "receiver"
+            ]
+          },
+          {
+            "name": "nesting",
+            "line": 34,
+            "required": 0,
+            "parameters": []
+          },
+          {
+            "name": "evaluate",
+            "line": 37,
+            "required": 1,
+            "parameters": [
+              "receiver"
+            ]
+          },
+          {
+            "name": "accept",
+            "line": 40,
+            "required": 0,
+            "parameters": [
+              "value",
+              "amount"
+            ]
+          }
+        ],
+        "sites": [
+          {
+            "source": "__v0.accept(__v1)",
+            "arity": 2,
+            "line": 5,
+            "send": {
+              "method": 0,
+              "explicit_receiver": true,
+              "positional": 1,
+              "keywords": []
+            }
+          },
+          {
+            "source": "accept(__v0)",
+            "arity": 1,
+            "line": 8,
+            "send": {
+              "method": 0,
+              "explicit_receiver": false,
+              "positional": 1,
+              "keywords": []
+            }
+          },
+          {
+            "source": "self.accept(__v0)",
+            "arity": 1,
+            "line": 11,
+            "send": {
+              "method": 0,
+              "explicit_receiver": false,
+              "positional": 1,
+              "keywords": []
+            }
+          },
+          {
+            "source": "nonexistent",
+            "arity": 0,
+            "line": 14,
+            "send": {
+              "method": 1,
+              "explicit_receiver": false,
+              "positional": 0,
+              "keywords": []
+            }
+          },
+          {
+            "source": "nonexistent()",
+            "arity": 0,
+            "line": 17,
+            "send": {
+              "method": 1,
+              "explicit_receiver": false,
+              "positional": 0,
+              "keywords": []
+            }
+          },
+          {
+            "source": "__v0.nonexistent(__v1, **{:amount => __v2})",
+            "arity": 3,
+            "line": 20,
+            "send": {
+              "method": 1,
+              "explicit_receiver": true,
+              "positional": 1,
+              "keywords": [
+                2
+              ]
+            }
+          },
+          {
+            "source": "__v0.accept(__v1, **{:amount => __v2})",
+            "arity": 3,
+            "line": 23,
+            "send": {
+              "method": 0,
+              "explicit_receiver": true,
+              "positional": 1,
+              "keywords": [
+                2
+              ]
+            }
+          },
+          {
+            "source": "__v0.accept(__v1, **{:amount => __v2})",
+            "arity": 3,
+            "line": 26,
+            "send": {
+              "method": 0,
+              "explicit_receiver": true,
+              "positional": 1,
+              "keywords": [
+                2
+              ]
+            }
+          },
+          {
+            "source": "__v0.accept()",
+            "arity": 1,
+            "line": 29,
+            "send": {
+              "method": 0,
+              "explicit_receiver": true,
+              "positional": 0,
+              "keywords": []
+            }
+          },
+          {
+            "source": "__v0.first()",
+            "arity": 1,
+            "line": 32,
+            "send": {
+              "method": 3,
+              "explicit_receiver": true,
+              "positional": 0,
+              "keywords": []
+            }
+          },
+          {
+            "source": "__v0.second()",
+            "arity": 1,
+            "line": 32,
+            "send": {
+              "method": 4,
+              "explicit_receiver": true,
+              "positional": 0,
+              "keywords": []
+            }
+          },
+          {
+            "source": "__v0.accept(__v1, **{:amount => __v2})",
+            "arity": 3,
+            "line": 32,
+            "send": {
+              "method": 0,
+              "explicit_receiver": true,
+              "positional": 1,
+              "keywords": [
+                2
+              ]
+            }
+          },
+          {
+            "source": "Module",
+            "arity": 0,
+            "line": 35,
+            "send": null
+          },
+          {
+            "source": "__v0.nesting()",
+            "arity": 1,
+            "line": 35,
+            "send": null
+          },
+          {
+            "source": "__v0.instance_eval(__v1)",
+            "arity": 2,
+            "line": 38,
+            "send": null
+          }
+        ],
+        "rejected": [],
+        "source_sha256": "5c1a9aef56c8a4215bc6dd109e8b45dc3a14066509d9373817dd4c461e4a22d4",
+        "safe_interpolation": false,
+        "direct_calls": false,
+        "lookup": {
+          "available": false,
+          "reason": "no fused methods"
+        },
+        "llvm": "LLVM (http://llvm.org/):"
+      },
+      "binary_sha256": "055bc0186015c16a5153359ee5b0fcc0e62bb71fe73ab5fd3a3c72f276a95491",
+      "binary_bytes": 31776
+    },
+    "direct": {
+      "manifest": {
+        "schema_version": 1,
+        "ruby": "ruby 4.0.7 (2026-09-15 revision 229531a6cf) +PRISM [x86_64-linux-musl]",
+        "prism": "1.8.1",
+        "ruby_abi": [
+          "ruby",
+          "4.0.7",
+          0,
+          "229531a6cfbf07e3caef30dbac24a2a3f3fed482",
+          "x86_64-linux-musl",
+          8
+        ],
+        "owner": "DispatchFixture",
+        "scopes": [
+          [
+            "class",
+            "DispatchFixture"
+          ]
+        ],
+        "methods": [
+          {
+            "name": "explicit",
+            "line": 4,
+            "required": 2,
+            "parameters": [
+              "receiver",
+              "value"
+            ]
+          },
+          {
+            "name": "implicit",
+            "line": 7,
+            "required": 1,
+            "parameters": [
+              "value"
+            ]
+          },
+          {
+            "name": "literal_self",
+            "line": 10,
+            "required": 1,
+            "parameters": [
+              "value"
+            ]
+          },
+          {
+            "name": "bare_missing",
+            "line": 13,
+            "required": 0,
+            "parameters": []
+          },
+          {
+            "name": "call_missing",
+            "line": 16,
+            "required": 0,
+            "parameters": []
+          },
+          {
+            "name": "external_missing",
+            "line": 19,
+            "required": 2,
+            "parameters": [
+              "receiver",
+              "value"
+            ]
+          },
+          {
+            "name": "keyword",
+            "line": 22,
+            "required": 2,
+            "parameters": [
+              "receiver",
+              "value"
+            ]
+          },
+          {
+            "name": "mixed",
+            "line": 25,
+            "required": 2,
+            "parameters": [
+              "receiver",
+              "value"
+            ]
+          },
+          {
+            "name": "zero",
+            "line": 28,
+            "required": 1,
+            "parameters": [
+              "receiver"
+            ]
+          },
+          {
+            "name": "ordered",
+            "line": 31,
+            "required": 1,
+            "parameters": [
+              "receiver"
+            ]
+          },
+          {
+            "name": "nesting",
+            "line": 34,
+            "required": 0,
+            "parameters": []
+          },
+          {
+            "name": "evaluate",
+            "line": 37,
+            "required": 1,
+            "parameters": [
+              "receiver"
+            ]
+          },
+          {
+            "name": "accept",
+            "line": 40,
+            "required": 0,
+            "parameters": [
+              "value",
+              "amount"
+            ]
+          }
+        ],
+        "sites": [
+          {
+            "source": "__v0.accept(__v1)",
+            "arity": 2,
+            "line": 5,
+            "send": {
+              "method": 0,
+              "explicit_receiver": true,
+              "positional": 1,
+              "keywords": []
+            }
+          },
+          {
+            "source": "accept(__v0)",
+            "arity": 1,
+            "line": 8,
+            "send": {
+              "method": 0,
+              "explicit_receiver": false,
+              "positional": 1,
+              "keywords": []
+            }
+          },
+          {
+            "source": "self.accept(__v0)",
+            "arity": 1,
+            "line": 11,
+            "send": {
+              "method": 0,
+              "explicit_receiver": false,
+              "positional": 1,
+              "keywords": []
+            }
+          },
+          {
+            "source": "nonexistent",
+            "arity": 0,
+            "line": 14,
+            "send": {
+              "method": 1,
+              "explicit_receiver": false,
+              "positional": 0,
+              "keywords": []
+            }
+          },
+          {
+            "source": "nonexistent()",
+            "arity": 0,
+            "line": 17,
+            "send": {
+              "method": 1,
+              "explicit_receiver": false,
+              "positional": 0,
+              "keywords": []
+            }
+          },
+          {
+            "source": "__v0.nonexistent(__v1, **{:amount => __v2})",
+            "arity": 3,
+            "line": 20,
+            "send": {
+              "method": 1,
+              "explicit_receiver": true,
+              "positional": 1,
+              "keywords": [
+                2
+              ]
+            }
+          },
+          {
+            "source": "__v0.accept(__v1, **{:amount => __v2})",
+            "arity": 3,
+            "line": 23,
+            "send": {
+              "method": 0,
+              "explicit_receiver": true,
+              "positional": 1,
+              "keywords": [
+                2
+              ]
+            }
+          },
+          {
+            "source": "__v0.accept(__v1, **{:amount => __v2})",
+            "arity": 3,
+            "line": 26,
+            "send": {
+              "method": 0,
+              "explicit_receiver": true,
+              "positional": 1,
+              "keywords": [
+                2
+              ]
+            }
+          },
+          {
+            "source": "__v0.accept()",
+            "arity": 1,
+            "line": 29,
+            "send": {
+              "method": 0,
+              "explicit_receiver": true,
+              "positional": 0,
+              "keywords": []
+            }
+          },
+          {
+            "source": "__v0.first()",
+            "arity": 1,
+            "line": 32,
+            "send": {
+              "method": 3,
+              "explicit_receiver": true,
+              "positional": 0,
+              "keywords": []
+            }
+          },
+          {
+            "source": "__v0.second()",
+            "arity": 1,
+            "line": 32,
+            "send": {
+              "method": 4,
+              "explicit_receiver": true,
+              "positional": 0,
+              "keywords": []
+            }
+          },
+          {
+            "source": "__v0.accept(__v1, **{:amount => __v2})",
+            "arity": 3,
+            "line": 32,
+            "send": {
+              "method": 0,
+              "explicit_receiver": true,
+              "positional": 1,
+              "keywords": [
+                2
+              ]
+            }
+          },
+          {
+            "source": "Module",
+            "arity": 0,
+            "line": 35,
+            "send": null
+          },
+          {
+            "source": "__v0.nesting()",
+            "arity": 1,
+            "line": 35,
+            "send": null
+          },
+          {
+            "source": "__v0.instance_eval(__v1)",
+            "arity": 2,
+            "line": 38,
+            "send": null
+          }
+        ],
+        "rejected": [],
+        "source_sha256": "5c1a9aef56c8a4215bc6dd109e8b45dc3a14066509d9373817dd4c461e4a22d4",
+        "safe_interpolation": false,
+        "direct_calls": true,
+        "lookup": {
+          "available": false,
+          "reason": "no fused methods"
+        },
+        "llvm": "LLVM (http://llvm.org/):"
+      },
+      "binary_sha256": "f222d52d818894cfa3c56a88cee4688325d48c26ef19543b27ce63f8dd4d3bca",
+      "binary_bytes": 34272
+    }
+  },
+  "app": {
+    "repository": "https://github.com/mfmfuyu/store",
+    "commit": "32aa59370d4dd010ee2a5e21beea12adfc2bc9c4",
+    "license": "MIT",
+    "declared_ruby": "3.4.7",
+    "rails": "8.1.2"
+  },
+  "lock_sha256": "a8aad56caf8e887e28b9ddd24f1b274d8a07df30e84ffe4b0e24972c735ee7f2",
+  "probe_sha256": "fb68ef4255de1dbd9e7f122ed69aeb0263a237250a5c3d3d971d20e0aa1bcdde",
+  "loader_sha256": "40aa1aec48ea1dab38a62c35e4674e2e46d044ea9efd9355f077ff027b0d1431",
+  "compiler_sha256": "436c888a2f2b8e4f84db06e753770b4151759f42b5488f6cbbf6179b940e242b",
+  "runtime_sha256": "3e238d62d9a7a7e8a73256eafc8b8f2f4102f9a07927fbe7a931aee68aa8c510",
+  "host": {
+    "kernel": "7.0.0-38-generic",
+    "architecture": "x86_64",
+    "cpu_pinned": false,
+    "cpu": "AMD Ryzen 5 5600X 6-Core Processor"
+  },
+  "isolation": {
+    "calls_per_method": 100000,
+    "warmup_calls_per_method": 2000,
+    "driver": "captured UnboundMethod#bind_call with the same positional argument Array"
+  }
+}

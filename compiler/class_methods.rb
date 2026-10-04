@@ -5,6 +5,9 @@ module Tumbler
   # Compile selected instance-method bodies; CRuby still loads the original class.
   # Ruby call-site blocks retain its lexical scope and dispatch/keyword semantics.
   class ClassFrontend < Frontend
+    # These core APIs can inspect the calling Ruby lexical/frame context.
+    # Keep their call-site Proc even when a target method exists.
+    CONTEXT_SENDS = %i[nesting constants class_eval module_eval instance_eval instance_exec].freeze
     attr_reader :sites, :ids, :rejected
 
     def initialize(path, owner: nil, selected: nil)
@@ -17,9 +20,9 @@ module Tumbler
       @ids.index(name.to_s) || (@ids << name.to_s).length - 1
     end
 
-    def site(source, values, node, kind = nil)
+    def site(source, values, node, kind = nil, send: nil)
       index = @sites.length
-      @sites << {source: source, arity: values.length, line: node.location.start_line}
+      @sites << {source: source, arity: values.length, line: node.location.start_line, send: send}
       {op: 'bridge', site: index, values: values, kind: kind, line: node.location.start_line}
     end
 
@@ -41,7 +44,8 @@ module Tumbler
         reject(node, 'blocks and safe navigation remain in CRuby') if node.block || node.safe_navigation?
         reject(node, 'assignment sends remain in CRuby') if node.attribute_write? || node.name.to_s.match?(/\A(?:\w+|\[\])=\z/)
         reject(node, 'frame-dependent/dynamic call remains in CRuby') if %i[binding eval __method__ __callee__ caller caller_locations local_variables require_relative super block_given? proc lambda last_match send public_send __send__].include?(node.name)
-        values, arguments = [], []
+        values, arguments, keywords = [], [], []
+        positional = 0
         if node.receiver.is_a?(Prism::SelfNode)
           receiver = 'self.'
         elsif node.receiver
@@ -56,22 +60,27 @@ module Tumbler
               reject(pair, 'keyword splats/dynamic keys remain in CRuby') unless pair.is_a?(Prism::AssocNode) && pair.key.is_a?(Prism::SymbolNode)
               reject(pair, 'only ASCII keyword names without NUL supported') unless pair.key.unescaped.ascii_only? && !pair.key.unescaped.include?("\0")
               arguments << "#{pair.key.unescaped.to_sym.inspect} => __v#{values.length}"
+              keywords << identifier(pair.key.unescaped)
               values << expression(pair.value)
             end
           else
             arguments << "__v#{values.length}"
             values << expression(arg)
+            positional += 1
           end
         end
         # Ruby syntax supplies the actual keyword flag; use ** only for kw pairs.
         if (node.arguments&.arguments || []).any? { |arg| arg.is_a?(Prism::KeywordHashNode) }
-          positional = arguments.reject { |arg| arg.include?(' => ') }
-          keywords = arguments.select { |arg| arg.include?(' => ') }
-          arguments = positional + ["**{#{keywords.join(', ')}}"]
+          positional_arguments = arguments.reject { |arg| arg.include?(' => ') }
+          keyword_arguments = arguments.select { |arg| arg.include?(' => ') }
+          arguments = positional_arguments + ["**{#{keyword_arguments.join(', ')}}"]
         end
         reject(node, 'call sites limited to 16 values') if values.length > 16
-        site("#{receiver}#{node.name}(#{arguments.join(', ')})", values, node,
-             node.name == :html_safe && node.receiver ? 'html_safe' : nil)
+        source = node.variable_call? ? node.name.to_s : "#{receiver}#{node.name}(#{arguments.join(', ')})"
+        site(source, values, node, node.name == :html_safe && node.receiver ? 'html_safe' : nil,
+             send: CONTEXT_SENDS.include?(node.name) ? nil :
+               {method: identifier(node.name), explicit_receiver: !node.receiver.nil? && !node.receiver.is_a?(Prism::SelfNode),
+                positional: positional, keywords: keywords})
       else
         super
       end
@@ -183,7 +192,7 @@ module Tumbler
   end
 
   class ClassBuild < Build
-    def compile(source, output, optimize: false, owner: nil, selected: nil)
+    def compile(source, output, optimize: false, owner: nil, selected: nil, direct_calls: true)
       raise Unsupported, 'requires 64-bit CRuby 4.0.7' unless RUBY_ENGINE == 'ruby' && RUBY_VERSION == '4.0.7' && [0].pack('J').bytesize == 8
       front = ClassFrontend.new(source, owner: owner, selected: selected)
       methods = front.compile
@@ -223,6 +232,11 @@ module Tumbler
         static VALUE literal_values[TUMBLER_LITERAL_COUNT];
         static ID class_ids[#{[front.ids.length, 1].max}];
         static VALUE class_sites[#{[front.sites.length, 1].max}];
+        #define TUMBLER_DIRECT_CALLS #{direct_calls ? 1 : 0}
+        struct class_send_site { int method, explicit_receiver, positional, keywords; int keys[16]; };
+        static const struct class_send_site class_sends[] = {
+          #{front.sites.map { |s| d = s[:send]; d ? "{#{d[:method]}, #{d[:explicit_receiver] ? 1 : 0}, #{d[:positional]}, #{d[:keywords].length}, {#{d[:keywords].empty? ? '0' : d[:keywords].join(', ')}}}" : '{-1, 0, 0, 0, {0}}' }.join(",\n")}
+        };
       C
       wrappers = methods.each_with_index.map do |m, i|
         param_slots = m[:parameters].map { |name| m[:locals].index(name) }
@@ -268,6 +282,8 @@ module Tumbler
           VALUE result = rb_hash_new();
           rb_hash_aset(result, ID2SYM(rb_intern("fused")), ULONG2NUM(class_fused_count));
           rb_hash_aset(result, ID2SYM(rb_intern("fallback")), ULONG2NUM(class_fallback_count));
+          rb_hash_aset(result, ID2SYM(rb_intern("direct_calls")), ULONG2NUM(class_direct_count));
+          rb_hash_aset(result, ID2SYM(rb_intern("context_calls")), ULONG2NUM(class_context_count));
           return result;
         }
         RUBY_FUNC_EXPORTED void Init_tumbler_class(void) {
@@ -307,7 +323,7 @@ module Tumbler
         ruby_abi: [RUBY_ENGINE, RUBY_VERSION, RUBY_PATCHLEVEL, RUBY_REVISION, RUBY_PLATFORM, [0].pack('J').bytesize],
         owner: front.owner, scopes: front.scopes, methods: methods.map { |m| m.slice(:name, :line, :required, :parameters) },
         sites: front.sites, rejected: front.rejected, source_sha256: Digest::SHA256.file(source).hexdigest,
-        safe_interpolation: optimize, lookup: bridge, llvm: command('opt', '--version').lines.first.strip}) + "\n")
+        safe_interpolation: optimize, direct_calls: direct_calls, lookup: bridge, llvm: command('opt', '--version').lines.first.strip}) + "\n")
       puts "Built #{out}/tumbler_class.so"
     end
   end
@@ -315,5 +331,5 @@ end
 
 if $PROGRAM_NAME == __FILE__
   Tumbler::ClassBuild.new.compile(ARGV.fetch(0), ARGV.fetch(1), optimize: ENV['TUMBLER_SAFE_INTERPOLATION'] == '1',
-    owner: ENV['TUMBLER_CLASS_OWNER'], selected: ENV['TUMBLER_CLASS_METHODS']&.split(','))
+    owner: ENV['TUMBLER_CLASS_OWNER'], selected: ENV['TUMBLER_CLASS_METHODS']&.split(','), direct_calls: ENV['TUMBLER_DIRECT_CALLS'] != '0')
 end

@@ -3,6 +3,7 @@ static VALUE class_executor, class_safe = Qnil, class_support = Qnil;
 static VALUE class_safe_entries[2];
 static ID class_safe_id, class_initialize_id;
 static unsigned long class_fused_count, class_fallback_count;
+static unsigned long class_direct_count, class_context_count;
 static int (*class_public_constant)(VALUE, ID);
 
 static int class_find_public_constant(struct dl_phdr_info *info, size_t size, void *data) {
@@ -37,6 +38,40 @@ VALUE class_ivar_set(VALUE self, int index, VALUE value) { rb_ivar_set(self, cla
 VALUE class_symbol(int index) { return ID2SYM(class_ids[index]); }
 
 VALUE class_bridge(VALUE self, int site, VALUE *slots, int count, const int *indices) {
+#if TUMBLER_DIRECT_CALLS
+    const struct class_send_site *send = &class_sends[site];
+    if (send->method >= 0) {
+        int offset = send->explicit_receiver;
+        VALUE receiver = offset ? slots[indices[0]] : self;
+        ID method = class_ids[send->method];
+        /* Missing calls retain the Ruby call-site flags. Protected explicit sends
+           need its real caller context. No Ruby respond_to? hook is executed. */
+        int visibility = offset ? 3 : 0;
+        if (rb_method_boundp(CLASS_OF(receiver), method, visibility) == 1) {
+            VALUE argv[17];
+            int argc = send->positional;
+            for (int i = 0; i < argc; i++) argv[i] = slots[indices[offset + i]];
+            volatile VALUE keywords = Qnil;
+            if (send->keywords) {
+                keywords = rb_hash_new();
+                for (int i = 0; i < send->keywords; i++)
+                    rb_hash_aset(keywords, ID2SYM(class_ids[send->keys[i]]), slots[indices[offset + argc + i]]);
+                argv[argc++] = keywords;
+            }
+            /* A keyword Hash allocation can run GC: check visibility again
+               after the last allocation before dispatch. Never cache a target. */
+            if (!send->keywords || rb_method_boundp(CLASS_OF(receiver), method, visibility) == 1) {
+                class_direct_count++;
+                VALUE result = offset ? rb_funcallv_public_kw(receiver, method, argc, argv, send->keywords ? RB_PASS_KEYWORDS : RB_NO_KEYWORDS)
+                                      : rb_funcallv_kw(receiver, method, argc, argv, send->keywords ? RB_PASS_KEYWORDS : RB_NO_KEYWORDS);
+                RB_GC_GUARD(keywords);
+                return result;
+            }
+            RB_GC_GUARD(keywords);
+        }
+    }
+#endif
+    class_context_count++;
     VALUE values[17];
     values[0] = self;
     for (int i = 0; i < count; i++) values[i + 1] = slots[indices[i]];

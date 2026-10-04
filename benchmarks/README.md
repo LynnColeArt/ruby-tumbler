@@ -162,6 +162,16 @@ Reports record checksums, CPU/GC/object counters, process RSS/peak/after-GC, ext
 
 ## Production Rails class path
 
+The subsequent [dispatch experiment](../docs/rails-dispatch.md) uses the same
+production HTTP contract and compares ordinary Ruby, context/fused compilation,
+direct/generic compilation, and direct/fused compilation in balanced order.
+`python3 tools/rails_dispatch.py build`, `semantic-check`, `upstream-test`,
+`isolate`, `verify`, and `benchmark` reproduce that experiment; the report gives
+the full command sequence. `python3 tools/rails_dispatch_audit.py` checks current
+hashes, rebuilt binaries, active paths, functionality, and order before preserving
+evidence. The allocation census is separate from timing and counts internal VM
+objects with collection briefly disabled.
+
 ```sh
 python3 tools/rails_milestone.py build
 python3 tools/rails_milestone.py prepare

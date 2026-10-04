@@ -1,0 +1,27 @@
+{
+  "image": "sha256:aeeb70b16a379d119ac15c63aa097e41b3b2c63f1fe27d4235f5470ae53d569e",
+  "results": {
+    "context": {
+      "checks": 67,
+      "direct": false,
+      "stats": {
+        "fused": 0,
+        "fallback": 0,
+        "direct_calls": 0,
+        "context_calls": 70
+      }
+    },
+    "direct": {
+      "checks": 67,
+      "direct": true,
+      "stats": {
+        "fused": 0,
+        "fallback": 0,
+        "direct_calls": 50,
+        "context_calls": 20
+      }
+    }
+  },
+  "fixture_sha256": "5c1a9aef56c8a4215bc6dd109e8b45dc3a14066509d9373817dd4c461e4a22d4",
+  "verify_sha256": "7dc9dd5b63afe31d2573d61eef858e4b6bbeb897ccda54d63ecff2bc5e6b0174"
+}
