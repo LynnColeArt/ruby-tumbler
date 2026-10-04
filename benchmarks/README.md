@@ -159,3 +159,34 @@ Both benchmark actions build identical source into generic/typed-noinline/typed-
 The main matrix has four cases, six implementations, six rotating fresh-process repetitions: 144 samples per JIT setting. Chain/branch batches have 1,000,000 calls, while folds have 20,000/4,000 calls with 32/512 iterations. A longer native-only comparison has 200,000 calls at 512 iterations, three implementations, six repetitions, and 18 samples per JIT setting. Each sample warms 1,000 calls; all interfaces use `Method#call` and reused arguments. Timing excludes compilation/container startup/reporting. There is no HTTP or application load.
 
 Reports record checksums, CPU/GC/object counters, process RSS/peak/after-GC, extension bytes, manifests, runtime flags, and environments. All tested kernels already use immediate Ruby values and allocate no heap objects; their timed intervals include 15 fixed instrumentation objects. The [typed-call report](../docs/typed-calls.md) explains the positive loop result, slower tiny callers, code-size increase, and runtime-adapter limits. Selected measurements live under `docs/results/`; reruns remain ignored under `benchmarks/results/`.
+
+## Production Rails class path
+
+```sh
+python3 tools/rails_milestone.py build
+python3 tools/rails_milestone.py prepare
+python3 tools/rails_milestone.py semantic-check
+python3 tools/rails_milestone.py upstream-test
+python3 tools/rails_milestone.py verify
+python3 tools/rails_milestone.py benchmark --jit yjit --concurrency 1 --repeat 4
+python3 tools/rails_milestone.py benchmark --jit off --concurrency 1 --repeat 4
+python3 tools/rails_milestone.py benchmark --jit yjit --concurrency 4 --repeat 4
+```
+
+Use the pinned fixture/images in `experiments/rails/README.md`. The four controls
+are unchanged Ruby, compiled product-controller bodies, that controller plus a
+generic compiled tag method, and the same with guarded SafeBuffer fusion. Each
+matrix has 16 fresh-process samples with balanced rotating order; each sample
+passes 14 production functionality checks and warms 200 requests before timing
+500 alternating index/detail requests at offered 250 RPS. Client concurrency is
+one or four; Puma uses a maximum of four threads. Production assets are prepared
+before timing, and the database snapshot has 100 products.
+
+Server CPU and memory exclude the separate-process HTTP client. Scheduled latency
+includes dispatch lateness; service latency is also saved. Process memory, Ruby
+object storage, allocations and GC are separate metrics. JIT settings, image ID,
+source/lock hashes, compiled manifests/binary bytes and hashes, host, request
+counts and content hashes accompany raw results. This experiment uses local TCP
+and short load bursts, not a throughput ceiling or long-running retention test.
+Selected results are preserved under `docs/results/`; the
+[class-path report](../docs/rails-class-path.md) records gains and regressions.

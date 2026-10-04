@@ -1,5 +1,10 @@
 # A functional external Rails baseline
 
+This report records the earlier baseline and frontend audit. The subsequent
+[compiled class-path milestone](rails-class-path.md) adds useful native controller
+and tag bodies and production HTTP measurements; the measurements here retain
+their original test-environment boundary.
+
 ## Decision and outcome
 
 Use a small external Rails app before searching broadly for CRuby inefficiencies.

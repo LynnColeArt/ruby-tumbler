@@ -1,0 +1,82 @@
+# frozen_string_literal: true
+require 'json'
+require 'digest'
+
+module Tumbler
+  module ClassLoader
+    # The reviewed Rails 8.1.2 definitions are SafeBuffer#initialize(_str="")
+    # forwarding to String, and String#html_safe constructing that SafeBuffer.
+    # Matching an arbitrary redefinition to its own source is not a proof.
+    SAFE_SOURCE_SHA256 = '9b8aca9981b4cf9d96aa959ffbdbdd37e15e258c12e393e662444793b3fe7aad'
+    module_function
+
+    def vm_body(method)
+      RubyVM::InstructionSequence.of(method)&.to_a&.[](10..13)
+    end
+
+    def source_bodies(path)
+      results = []
+      visit = ->(value) do
+        if value.is_a?(Array)
+          results << value if value[0] == 'YARVInstructionSequence/SimpleDataFormat' && value[9] == :method
+          value.each { |child| visit.call(child) }
+        elsif value.is_a?(Hash)
+          value.each_value { |child| visit.call(child) }
+        end
+      end
+      visit.call(RubyVM::InstructionSequence.compile_file(path).to_a)
+      results
+    end
+
+    def original_body?(method)
+      path, line = method.source_location
+      return false unless path && File.file?(path)
+      return false unless Digest::SHA256.file(path).hexdigest == SAFE_SOURCE_SHA256
+      candidates = source_bodies(path).select { |body| body[5] == method.name.to_s && body[8] == line }
+      candidates.length == 1 && candidates[0][10..13] == vm_body(method)
+    end
+
+    def install(directory, source:)
+      directory = File.expand_path(directory)
+      manifest = JSON.parse(File.read("#{directory}/manifest.json"))
+      abi = [RUBY_ENGINE, RUBY_VERSION, RUBY_PATCHLEVEL, RUBY_REVISION, RUBY_PLATFORM, [0].pack('J').bytesize]
+      raise 'runtime mismatch' unless abi == manifest.fetch('ruby_abi')
+      raise 'source hash mismatch' unless Digest::SHA256.file(source).hexdigest == manifest.fetch('source_sha256')
+      owner = manifest.fetch('owner').split('::').inject(Object) { |scope, name| scope.const_get(name, false) }
+      expected = Marshal.load(File.binread("#{directory}/expected.marshal"))
+      originals, visibility = {}, {}
+      manifest.fetch('methods').each do |entry|
+        name = entry.fetch('name')
+        method = owner.instance_method(name)
+        raise "changed body/owner: #{name}" unless method.owner == owner && vm_body(method) == expected.fetch(name)
+        originals[name] = method
+        visibility[name] = owner.private_method_defined?(name) ? :private : owner.protected_method_defined?(name) ? :protected : :public
+      end
+      @loaded_units ||= {}
+      raise 'native unit already loaded; use a fresh process' if @loaded_units.key?(directory)
+      sites = manifest.fetch('sites').map do |entry|
+        params = entry.fetch('arity').times.map { |i| "__v#{i}" }.join(', ')
+        openings = manifest.fetch('scopes').map { |kind, name| "#{kind} #{name}" }
+        code = (openings + ["->(#{params}) { #{entry.fetch('source')} }"] + Array.new(openings.length, 'end')).join("\n")
+        eval(code, TOPLEVEL_BINDING, source, entry.fetch('line'))
+      end
+      safe_class = safe_candidate if manifest.fetch('safe_interpolation')
+      require "#{directory}/tumbler_class.so"
+      installer = TumblerClassNative.method(:install)
+      @loaded_units[directory] = installer
+      installer.call(owner, sites, safe_class)
+      visibility.each { |name, mode| owner.send(mode, name) }
+      {owner: owner, originals: originals, manifest: manifest}
+    end
+
+    def safe_candidate
+      return unless defined?(ActiveSupport::SafeBuffer)
+      html = String.instance_method(:html_safe)
+      initialize = ActiveSupport::SafeBuffer.instance_method(:initialize)
+      ActiveSupport::SafeBuffer if html.owner == String && initialize.owner == ActiveSupport::SafeBuffer &&
+                                  original_body?(html) && original_body?(initialize)
+    rescue NameError
+      nil
+    end
+  end
+end

@@ -1,0 +1,1594 @@
+{
+  "schema_version": 1,
+  "image": "sha256:aeeb70b16a379d119ac15c63aa097e41b3b2c63f1fe27d4235f5470ae53d569e",
+  "samples": [
+    {
+      "ruby": "ruby 4.0.7 (2026-09-15 revision 229531a6cf) +PRISM [x86_64-linux-musl]",
+      "rails": "8.1.2",
+      "puma": "7.1.0",
+      "yjit": false,
+      "mode": "ruby",
+      "installed": [],
+      "production": true,
+      "cpu_seconds": 1.202702666,
+      "allocated_objects": 1339663,
+      "gc_count": 11,
+      "gc_time_ms": 85,
+      "before": {
+        "rss_kib": 118288,
+        "peak_rss_kib": 121660,
+        "live_objects": 287902,
+        "ruby_object_bytes": 19304366
+      },
+      "after_burst": {
+        "rss_kib": 121804,
+        "peak_rss_kib": 122168,
+        "live_objects": 389269,
+        "ruby_object_bytes": 31744403
+      },
+      "after_gc": {
+        "rss_kib": 118516,
+        "peak_rss_kib": 122168,
+        "live_objects": 287797,
+        "ruby_object_bytes": 19288877
+      },
+      "native_before": {},
+      "native_after": {},
+      "test_gems_loaded": [],
+      "yjit_code": null,
+      "checks": 14,
+      "requests": 500,
+      "concurrency": 1,
+      "offered_rps": 250,
+      "wall_seconds": 1.9977685249978094,
+      "latency_ms": {
+        "p50": 2.9118739985278808,
+        "p95": 4.329952003899962,
+        "p99": 17.660339006397408
+      },
+      "service_latency_ms": {
+        "p50": 2.7755359988077544,
+        "p95": 3.711751000082586,
+        "p99": 5.0286249970667996
+      },
+      "dispatch_lateness_ms": {
+        "p50": 0.05782000516774133,
+        "p95": 0.3321719996165484,
+        "p99": 13.663119003467727
+      },
+      "content_hashes": {
+        "index": "5bd6e6b84c7c5bb26a8798b9726006f312495521e2e32693e6e50999059506bf",
+        "detail": "9f9e97afaffd3d6683fd48bc8d2f9ea619903998658f596a59d2b3389cfc2bce"
+      },
+      "transport": "HTTP/1.1 keep-alive over container-local TCP, client process separate from server",
+      "repeat": 1,
+      "order_position": 1
+    },
+    {
+      "ruby": "ruby 4.0.7 (2026-09-15 revision 229531a6cf) +PRISM [x86_64-linux-musl]",
+      "rails": "8.1.2",
+      "puma": "7.1.0",
+      "yjit": false,
+      "mode": "controller",
+      "installed": [
+        "ProductsController#index",
+        "ProductsController#show",
+        "ProductsController#new",
+        "ProductsController#create",
+        "ProductsController#edit",
+        "ProductsController#update",
+        "ProductsController#destroy",
+        "ProductsController#set_product",
+        "ProductsController#product_params"
+      ],
+      "production": true,
+      "cpu_seconds": 1.18728511,
+      "allocated_objects": 1341170,
+      "gc_count": 12,
+      "gc_time_ms": 85,
+      "before": {
+        "rss_kib": 117656,
+        "peak_rss_kib": 120876,
+        "live_objects": 288356,
+        "ruby_object_bytes": 19310047
+      },
+      "after_burst": {
+        "rss_kib": 120776,
+        "peak_rss_kib": 120880,
+        "live_objects": 368368,
+        "ruby_object_bytes": 29148728
+      },
+      "after_gc": {
+        "rss_kib": 117720,
+        "peak_rss_kib": 120880,
+        "live_objects": 288245,
+        "ruby_object_bytes": 19293838
+      },
+      "native_before": {},
+      "native_after": {},
+      "test_gems_loaded": [],
+      "yjit_code": null,
+      "checks": 14,
+      "requests": 500,
+      "concurrency": 1,
+      "offered_rps": 250,
+      "wall_seconds": 1.9974971640040167,
+      "latency_ms": {
+        "p50": 2.9708610018133186,
+        "p95": 3.9785190019756556,
+        "p99": 15.267633003531955
+      },
+      "service_latency_ms": {
+        "p50": 2.755574998445809,
+        "p95": 3.719681000802666,
+        "p99": 5.248563000350259
+      },
+      "dispatch_lateness_ms": {
+        "p50": 0.05807400157209486,
+        "p95": 0.06472299719462171,
+        "p99": 11.269383001490496
+      },
+      "content_hashes": {
+        "index": "5bd6e6b84c7c5bb26a8798b9726006f312495521e2e32693e6e50999059506bf",
+        "detail": "9f9e97afaffd3d6683fd48bc8d2f9ea619903998658f596a59d2b3389cfc2bce"
+      },
+      "transport": "HTTP/1.1 keep-alive over container-local TCP, client process separate from server",
+      "repeat": 1,
+      "order_position": 2
+    },
+    {
+      "ruby": "ruby 4.0.7 (2026-09-15 revision 229531a6cf) +PRISM [x86_64-linux-musl]",
+      "rails": "8.1.2",
+      "puma": "7.1.0",
+      "yjit": false,
+      "mode": "generic",
+      "installed": [
+        "ProductsController#index",
+        "ProductsController#show",
+        "ProductsController#new",
+        "ProductsController#create",
+        "ProductsController#edit",
+        "ProductsController#update",
+        "ProductsController#destroy",
+        "ProductsController#set_product",
+        "ProductsController#product_params",
+        "TagBuilder#content_tag_string"
+      ],
+      "production": true,
+      "cpu_seconds": 1.299347085,
+      "allocated_objects": 1533858,
+      "gc_count": 12,
+      "gc_time_ms": 117,
+      "before": {
+        "rss_kib": 118280,
+        "peak_rss_kib": 121228,
+        "live_objects": 288447,
+        "ruby_object_bytes": 19311056
+      },
+      "after_burst": {
+        "rss_kib": 121812,
+        "peak_rss_kib": 122236,
+        "live_objects": 369383,
+        "ruby_object_bytes": 24540162
+      },
+      "after_gc": {
+        "rss_kib": 118964,
+        "peak_rss_kib": 122236,
+        "live_objects": 288485,
+        "ruby_object_bytes": 19317401
+      },
+      "native_before": {
+        "fused": 0,
+        "fallback": 0
+      },
+      "native_after": {
+        "fused": 0,
+        "fallback": 0
+      },
+      "test_gems_loaded": [],
+      "yjit_code": null,
+      "checks": 14,
+      "requests": 500,
+      "concurrency": 1,
+      "offered_rps": 250,
+      "wall_seconds": 1.9974754819995724,
+      "latency_ms": {
+        "p50": 3.2651170040480793,
+        "p95": 12.69827299984172,
+        "p99": 21.500681003089994
+      },
+      "service_latency_ms": {
+        "p50": 3.0897150063537993,
+        "p95": 4.155428003286943,
+        "p99": 9.098103997530416
+      },
+      "dispatch_lateness_ms": {
+        "p50": 0.058214995078742504,
+        "p95": 8.700173006218392,
+        "p99": 17.50260100379819
+      },
+      "content_hashes": {
+        "index": "5bd6e6b84c7c5bb26a8798b9726006f312495521e2e32693e6e50999059506bf",
+        "detail": "9f9e97afaffd3d6683fd48bc8d2f9ea619903998658f596a59d2b3389cfc2bce"
+      },
+      "transport": "HTTP/1.1 keep-alive over container-local TCP, client process separate from server",
+      "repeat": 1,
+      "order_position": 3
+    },
+    {
+      "ruby": "ruby 4.0.7 (2026-09-15 revision 229531a6cf) +PRISM [x86_64-linux-musl]",
+      "rails": "8.1.2",
+      "puma": "7.1.0",
+      "yjit": false,
+      "mode": "fused",
+      "installed": [
+        "ProductsController#index",
+        "ProductsController#show",
+        "ProductsController#new",
+        "ProductsController#create",
+        "ProductsController#edit",
+        "ProductsController#update",
+        "ProductsController#destroy",
+        "ProductsController#set_product",
+        "ProductsController#product_params",
+        "TagBuilder#content_tag_string"
+      ],
+      "production": true,
+      "cpu_seconds": 1.3120738099999998,
+      "allocated_objects": 1479370,
+      "gc_count": 12,
+      "gc_time_ms": 123,
+      "before": {
+        "rss_kib": 118176,
+        "peak_rss_kib": 122200,
+        "live_objects": 288638,
+        "ruby_object_bytes": 19336522
+      },
+      "after_burst": {
+        "rss_kib": 122580,
+        "peak_rss_kib": 122580,
+        "live_objects": 372843,
+        "ruby_object_bytes": 23486733
+      },
+      "after_gc": {
+        "rss_kib": 118588,
+        "peak_rss_kib": 122312,
+        "live_objects": 288527,
+        "ruby_object_bytes": 19320273
+      },
+      "native_before": {
+        "fused": 11173,
+        "fallback": 0
+      },
+      "native_after": {
+        "fused": 38423,
+        "fallback": 0
+      },
+      "test_gems_loaded": [],
+      "yjit_code": null,
+      "checks": 14,
+      "requests": 500,
+      "concurrency": 1,
+      "offered_rps": 250,
+      "wall_seconds": 2.013071699991997,
+      "latency_ms": {
+        "p50": 3.2850409916136414,
+        "p95": 12.621301990293432,
+        "p99": 22.66323299409123
+      },
+      "service_latency_ms": {
+        "p50": 3.1192749956971966,
+        "p95": 4.254428000422195,
+        "p99": 8.934625002439134
+      },
+      "dispatch_lateness_ms": {
+        "p50": 0.05817999772261828,
+        "p95": 7.98904199473327,
+        "p99": 18.665812989638653
+      },
+      "content_hashes": {
+        "index": "5bd6e6b84c7c5bb26a8798b9726006f312495521e2e32693e6e50999059506bf",
+        "detail": "9f9e97afaffd3d6683fd48bc8d2f9ea619903998658f596a59d2b3389cfc2bce"
+      },
+      "transport": "HTTP/1.1 keep-alive over container-local TCP, client process separate from server",
+      "repeat": 1,
+      "order_position": 4
+    },
+    {
+      "ruby": "ruby 4.0.7 (2026-09-15 revision 229531a6cf) +PRISM [x86_64-linux-musl]",
+      "rails": "8.1.2",
+      "puma": "7.1.0",
+      "yjit": false,
+      "mode": "controller",
+      "installed": [
+        "ProductsController#index",
+        "ProductsController#show",
+        "ProductsController#new",
+        "ProductsController#create",
+        "ProductsController#edit",
+        "ProductsController#update",
+        "ProductsController#destroy",
+        "ProductsController#set_product",
+        "ProductsController#product_params"
+      ],
+      "production": true,
+      "cpu_seconds": 1.2028351959999997,
+      "allocated_objects": 1341077,
+      "gc_count": 12,
+      "gc_time_ms": 114,
+      "before": {
+        "rss_kib": 118116,
+        "peak_rss_kib": 121376,
+        "live_objects": 288418,
+        "ruby_object_bytes": 19336055
+      },
+      "after_burst": {
+        "rss_kib": 122176,
+        "peak_rss_kib": 122176,
+        "live_objects": 364553,
+        "ruby_object_bytes": 22675690
+      },
+      "after_gc": {
+        "rss_kib": 118476,
+        "peak_rss_kib": 121636,
+        "live_objects": 288306,
+        "ruby_object_bytes": 19319806
+      },
+      "native_before": {},
+      "native_after": {},
+      "test_gems_loaded": [],
+      "yjit_code": null,
+      "checks": 14,
+      "requests": 500,
+      "concurrency": 1,
+      "offered_rps": 250,
+      "wall_seconds": 1.9974413769959938,
+      "latency_ms": {
+        "p50": 2.939791993412655,
+        "p95": 10.352914992836304,
+        "p99": 19.0647649942548
+      },
+      "service_latency_ms": {
+        "p50": 2.793045998259913,
+        "p95": 3.6093410017201677,
+        "p99": 8.282076996692922
+      },
+      "dispatch_lateness_ms": {
+        "p50": 0.057956996897701174,
+        "p95": 6.354513992846478,
+        "p99": 15.06775499728974
+      },
+      "content_hashes": {
+        "index": "5bd6e6b84c7c5bb26a8798b9726006f312495521e2e32693e6e50999059506bf",
+        "detail": "9f9e97afaffd3d6683fd48bc8d2f9ea619903998658f596a59d2b3389cfc2bce"
+      },
+      "transport": "HTTP/1.1 keep-alive over container-local TCP, client process separate from server",
+      "repeat": 2,
+      "order_position": 1
+    },
+    {
+      "ruby": "ruby 4.0.7 (2026-09-15 revision 229531a6cf) +PRISM [x86_64-linux-musl]",
+      "rails": "8.1.2",
+      "puma": "7.1.0",
+      "yjit": false,
+      "mode": "generic",
+      "installed": [
+        "ProductsController#index",
+        "ProductsController#show",
+        "ProductsController#new",
+        "ProductsController#create",
+        "ProductsController#edit",
+        "ProductsController#update",
+        "ProductsController#destroy",
+        "ProductsController#set_product",
+        "ProductsController#product_params",
+        "TagBuilder#content_tag_string"
+      ],
+      "production": true,
+      "cpu_seconds": 1.285043676,
+      "allocated_objects": 1533995,
+      "gc_count": 12,
+      "gc_time_ms": 119,
+      "before": {
+        "rss_kib": 117764,
+        "peak_rss_kib": 121132,
+        "live_objects": 288539,
+        "ruby_object_bytes": 19308794
+      },
+      "after_burst": {
+        "rss_kib": 121124,
+        "peak_rss_kib": 121504,
+        "live_objects": 380192,
+        "ruby_object_bytes": 29178619
+      },
+      "after_gc": {
+        "rss_kib": 118332,
+        "peak_rss_kib": 121504,
+        "live_objects": 288487,
+        "ruby_object_bytes": 19317305
+      },
+      "native_before": {
+        "fused": 0,
+        "fallback": 0
+      },
+      "native_after": {
+        "fused": 0,
+        "fallback": 0
+      },
+      "test_gems_loaded": [],
+      "yjit_code": null,
+      "checks": 14,
+      "requests": 500,
+      "concurrency": 1,
+      "offered_rps": 250,
+      "wall_seconds": 1.997671683995577,
+      "latency_ms": {
+        "p50": 3.214994998415932,
+        "p95": 14.511631001369096,
+        "p99": 25.974848002078943
+      },
+      "service_latency_ms": {
+        "p50": 3.082493996771518,
+        "p95": 3.975220002757851,
+        "p99": 8.73470499936957
+      },
+      "dispatch_lateness_ms": {
+        "p50": 0.05840700032422319,
+        "p95": 10.515531001146883,
+        "p99": 21.97704799618805
+      },
+      "content_hashes": {
+        "index": "5bd6e6b84c7c5bb26a8798b9726006f312495521e2e32693e6e50999059506bf",
+        "detail": "9f9e97afaffd3d6683fd48bc8d2f9ea619903998658f596a59d2b3389cfc2bce"
+      },
+      "transport": "HTTP/1.1 keep-alive over container-local TCP, client process separate from server",
+      "repeat": 2,
+      "order_position": 2
+    },
+    {
+      "ruby": "ruby 4.0.7 (2026-09-15 revision 229531a6cf) +PRISM [x86_64-linux-musl]",
+      "rails": "8.1.2",
+      "puma": "7.1.0",
+      "yjit": false,
+      "mode": "fused",
+      "installed": [
+        "ProductsController#index",
+        "ProductsController#show",
+        "ProductsController#new",
+        "ProductsController#create",
+        "ProductsController#edit",
+        "ProductsController#update",
+        "ProductsController#destroy",
+        "ProductsController#set_product",
+        "ProductsController#product_params",
+        "TagBuilder#content_tag_string"
+      ],
+      "production": true,
+      "cpu_seconds": 1.313613649,
+      "allocated_objects": 1479331,
+      "gc_count": 12,
+      "gc_time_ms": 126,
+      "before": {
+        "rss_kib": 118020,
+        "peak_rss_kib": 121740,
+        "live_objects": 288579,
+        "ruby_object_bytes": 19311706
+      },
+      "after_burst": {
+        "rss_kib": 122004,
+        "peak_rss_kib": 122224,
+        "live_objects": 364356,
+        "ruby_object_bytes": 23956796
+      },
+      "after_gc": {
+        "rss_kib": 118392,
+        "peak_rss_kib": 122224,
+        "live_objects": 288468,
+        "ruby_object_bytes": 19295457
+      },
+      "native_before": {
+        "fused": 11173,
+        "fallback": 0
+      },
+      "native_after": {
+        "fused": 38423,
+        "fallback": 0
+      },
+      "test_gems_loaded": [],
+      "yjit_code": null,
+      "checks": 14,
+      "requests": 500,
+      "concurrency": 1,
+      "offered_rps": 250,
+      "wall_seconds": 1.9977052309986902,
+      "latency_ms": {
+        "p50": 3.3225509978365153,
+        "p95": 10.553477004577871,
+        "p99": 19.864126996253617
+      },
+      "service_latency_ms": {
+        "p50": 3.0904039958841167,
+        "p95": 4.455556998436805,
+        "p99": 8.543666001060046
+      },
+      "dispatch_lateness_ms": {
+        "p50": 0.0582450011279434,
+        "p95": 6.55508699856,
+        "p99": 15.865986999415327
+      },
+      "content_hashes": {
+        "index": "5bd6e6b84c7c5bb26a8798b9726006f312495521e2e32693e6e50999059506bf",
+        "detail": "9f9e97afaffd3d6683fd48bc8d2f9ea619903998658f596a59d2b3389cfc2bce"
+      },
+      "transport": "HTTP/1.1 keep-alive over container-local TCP, client process separate from server",
+      "repeat": 2,
+      "order_position": 3
+    },
+    {
+      "ruby": "ruby 4.0.7 (2026-09-15 revision 229531a6cf) +PRISM [x86_64-linux-musl]",
+      "rails": "8.1.2",
+      "puma": "7.1.0",
+      "yjit": false,
+      "mode": "ruby",
+      "installed": [],
+      "production": true,
+      "cpu_seconds": 1.1845673570000002,
+      "allocated_objects": 1339651,
+      "gc_count": 11,
+      "gc_time_ms": 113,
+      "before": {
+        "rss_kib": 117880,
+        "peak_rss_kib": 121236,
+        "live_objects": 287845,
+        "ruby_object_bytes": 19279774
+      },
+      "after_burst": {
+        "rss_kib": 122584,
+        "peak_rss_kib": 122584,
+        "live_objects": 400003,
+        "ruby_object_bytes": 33053625
+      },
+      "after_gc": {
+        "rss_kib": 118772,
+        "peak_rss_kib": 122516,
+        "live_objects": 287797,
+        "ruby_object_bytes": 19289061
+      },
+      "native_before": {},
+      "native_after": {},
+      "test_gems_loaded": [],
+      "yjit_code": null,
+      "checks": 14,
+      "requests": 500,
+      "concurrency": 1,
+      "offered_rps": 250,
+      "wall_seconds": 1.9975297809942276,
+      "latency_ms": {
+        "p50": 2.9001509974477813,
+        "p95": 9.595832991180941,
+        "p99": 20.124195994867478
+      },
+      "service_latency_ms": {
+        "p50": 2.7629360047285445,
+        "p95": 3.7294310022844,
+        "p99": 7.80038999801036
+      },
+      "dispatch_lateness_ms": {
+        "p50": 0.058045996411237866,
+        "p95": 5.598152994934935,
+        "p99": 16.126535992952995
+      },
+      "content_hashes": {
+        "index": "5bd6e6b84c7c5bb26a8798b9726006f312495521e2e32693e6e50999059506bf",
+        "detail": "9f9e97afaffd3d6683fd48bc8d2f9ea619903998658f596a59d2b3389cfc2bce"
+      },
+      "transport": "HTTP/1.1 keep-alive over container-local TCP, client process separate from server",
+      "repeat": 2,
+      "order_position": 4
+    },
+    {
+      "ruby": "ruby 4.0.7 (2026-09-15 revision 229531a6cf) +PRISM [x86_64-linux-musl]",
+      "rails": "8.1.2",
+      "puma": "7.1.0",
+      "yjit": false,
+      "mode": "generic",
+      "installed": [
+        "ProductsController#index",
+        "ProductsController#show",
+        "ProductsController#new",
+        "ProductsController#create",
+        "ProductsController#edit",
+        "ProductsController#update",
+        "ProductsController#destroy",
+        "ProductsController#set_product",
+        "ProductsController#product_params",
+        "TagBuilder#content_tag_string"
+      ],
+      "production": true,
+      "cpu_seconds": 1.282334031,
+      "allocated_objects": 1533786,
+      "gc_count": 12,
+      "gc_time_ms": 115,
+      "before": {
+        "rss_kib": 117868,
+        "peak_rss_kib": 121448,
+        "live_objects": 288536,
+        "ruby_object_bytes": 19308794
+      },
+      "after_burst": {
+        "rss_kib": 120692,
+        "peak_rss_kib": 121880,
+        "live_objects": 369070,
+        "ruby_object_bytes": 28031369
+      },
+      "after_gc": {
+        "rss_kib": 118064,
+        "peak_rss_kib": 121880,
+        "live_objects": 288426,
+        "ruby_object_bytes": 19292585
+      },
+      "native_before": {
+        "fused": 0,
+        "fallback": 0
+      },
+      "native_after": {
+        "fused": 0,
+        "fallback": 0
+      },
+      "test_gems_loaded": [],
+      "yjit_code": null,
+      "checks": 14,
+      "requests": 500,
+      "concurrency": 1,
+      "offered_rps": 250,
+      "wall_seconds": 1.99750563899579,
+      "latency_ms": {
+        "p50": 3.2747980003478006,
+        "p95": 11.682514996209648,
+        "p99": 22.40310599154327
+      },
+      "service_latency_ms": {
+        "p50": 3.1003339972812682,
+        "p95": 4.192359003354795,
+        "p99": 8.905454000341706
+      },
+      "dispatch_lateness_ms": {
+        "p50": 0.05819500074721873,
+        "p95": 7.685425000090618,
+        "p99": 18.40497499506455
+      },
+      "content_hashes": {
+        "index": "5bd6e6b84c7c5bb26a8798b9726006f312495521e2e32693e6e50999059506bf",
+        "detail": "9f9e97afaffd3d6683fd48bc8d2f9ea619903998658f596a59d2b3389cfc2bce"
+      },
+      "transport": "HTTP/1.1 keep-alive over container-local TCP, client process separate from server",
+      "repeat": 3,
+      "order_position": 1
+    },
+    {
+      "ruby": "ruby 4.0.7 (2026-09-15 revision 229531a6cf) +PRISM [x86_64-linux-musl]",
+      "rails": "8.1.2",
+      "puma": "7.1.0",
+      "yjit": false,
+      "mode": "fused",
+      "installed": [
+        "ProductsController#index",
+        "ProductsController#show",
+        "ProductsController#new",
+        "ProductsController#create",
+        "ProductsController#edit",
+        "ProductsController#update",
+        "ProductsController#destroy",
+        "ProductsController#set_product",
+        "ProductsController#product_params",
+        "TagBuilder#content_tag_string"
+      ],
+      "production": true,
+      "cpu_seconds": 1.323087916,
+      "allocated_objects": 1479459,
+      "gc_count": 12,
+      "gc_time_ms": 127,
+      "before": {
+        "rss_kib": 118068,
+        "peak_rss_kib": 121176,
+        "live_objects": 288639,
+        "ruby_object_bytes": 19336522
+      },
+      "after_burst": {
+        "rss_kib": 122028,
+        "peak_rss_kib": 122028,
+        "live_objects": 368643,
+        "ruby_object_bytes": 23277046
+      },
+      "after_gc": {
+        "rss_kib": 118400,
+        "peak_rss_kib": 121876,
+        "live_objects": 288678,
+        "ruby_object_bytes": 19342867
+      },
+      "native_before": {
+        "fused": 11173,
+        "fallback": 0
+      },
+      "native_after": {
+        "fused": 38423,
+        "fallback": 0
+      },
+      "test_gems_loaded": [],
+      "yjit_code": null,
+      "checks": 14,
+      "requests": 500,
+      "concurrency": 1,
+      "offered_rps": 250,
+      "wall_seconds": 1.998192293001921,
+      "latency_ms": {
+        "p50": 3.331141000671778,
+        "p95": 14.060966997931246,
+        "p99": 23.60876600141637
+      },
+      "service_latency_ms": {
+        "p50": 3.1636429994250648,
+        "p95": 4.337208003562409,
+        "p99": 9.064413003216032
+      },
+      "dispatch_lateness_ms": {
+        "p50": 0.05813699681311846,
+        "p95": 10.062647001177538,
+        "p99": 19.611076000728644
+      },
+      "content_hashes": {
+        "index": "5bd6e6b84c7c5bb26a8798b9726006f312495521e2e32693e6e50999059506bf",
+        "detail": "9f9e97afaffd3d6683fd48bc8d2f9ea619903998658f596a59d2b3389cfc2bce"
+      },
+      "transport": "HTTP/1.1 keep-alive over container-local TCP, client process separate from server",
+      "repeat": 3,
+      "order_position": 2
+    },
+    {
+      "ruby": "ruby 4.0.7 (2026-09-15 revision 229531a6cf) +PRISM [x86_64-linux-musl]",
+      "rails": "8.1.2",
+      "puma": "7.1.0",
+      "yjit": false,
+      "mode": "ruby",
+      "installed": [],
+      "production": true,
+      "cpu_seconds": 1.211038581,
+      "allocated_objects": 1339569,
+      "gc_count": 12,
+      "gc_time_ms": 115,
+      "before": {
+        "rss_kib": 118044,
+        "peak_rss_kib": 120744,
+        "live_objects": 287905,
+        "ruby_object_bytes": 19305654
+      },
+      "after_burst": {
+        "rss_kib": 121756,
+        "peak_rss_kib": 121756,
+        "live_objects": 364851,
+        "ruby_object_bytes": 23958473
+      },
+      "after_gc": {
+        "rss_kib": 118328,
+        "peak_rss_kib": 121068,
+        "live_objects": 287943,
+        "ruby_object_bytes": 19311999
+      },
+      "native_before": {},
+      "native_after": {},
+      "test_gems_loaded": [],
+      "yjit_code": null,
+      "checks": 14,
+      "requests": 500,
+      "concurrency": 1,
+      "offered_rps": 250,
+      "wall_seconds": 1.9979271939955652,
+      "latency_ms": {
+        "p50": 2.9488779982784763,
+        "p95": 10.269990998494904,
+        "p99": 20.042933996592183
+      },
+      "service_latency_ms": {
+        "p50": 2.8639150041271932,
+        "p95": 3.6607020010706037,
+        "p99": 8.008158998563886
+      },
+      "dispatch_lateness_ms": {
+        "p50": 0.05804099782835692,
+        "p95": 6.271910999203101,
+        "p99": 16.045023992774077
+      },
+      "content_hashes": {
+        "index": "5bd6e6b84c7c5bb26a8798b9726006f312495521e2e32693e6e50999059506bf",
+        "detail": "9f9e97afaffd3d6683fd48bc8d2f9ea619903998658f596a59d2b3389cfc2bce"
+      },
+      "transport": "HTTP/1.1 keep-alive over container-local TCP, client process separate from server",
+      "repeat": 3,
+      "order_position": 3
+    },
+    {
+      "ruby": "ruby 4.0.7 (2026-09-15 revision 229531a6cf) +PRISM [x86_64-linux-musl]",
+      "rails": "8.1.2",
+      "puma": "7.1.0",
+      "yjit": false,
+      "mode": "controller",
+      "installed": [
+        "ProductsController#index",
+        "ProductsController#show",
+        "ProductsController#new",
+        "ProductsController#create",
+        "ProductsController#edit",
+        "ProductsController#update",
+        "ProductsController#destroy",
+        "ProductsController#set_product",
+        "ProductsController#product_params"
+      ],
+      "production": true,
+      "cpu_seconds": 1.214895545,
+      "allocated_objects": 1341154,
+      "gc_count": 11,
+      "gc_time_ms": 111,
+      "before": {
+        "rss_kib": 117748,
+        "peak_rss_kib": 121060,
+        "live_objects": 288415,
+        "ruby_object_bytes": 19332047
+      },
+      "after_burst": {
+        "rss_kib": 122008,
+        "peak_rss_kib": 122008,
+        "live_objects": 405718,
+        "ruby_object_bytes": 33691059
+      },
+      "after_gc": {
+        "rss_kib": 118204,
+        "peak_rss_kib": 122112,
+        "live_objects": 288453,
+        "ruby_object_bytes": 19338392
+      },
+      "native_before": {},
+      "native_after": {},
+      "test_gems_loaded": [],
+      "yjit_code": null,
+      "checks": 14,
+      "requests": 500,
+      "concurrency": 1,
+      "offered_rps": 250,
+      "wall_seconds": 1.9976021049951669,
+      "latency_ms": {
+        "p50": 2.961563994176686,
+        "p95": 11.050131994124968,
+        "p99": 21.101203994476236
+      },
+      "service_latency_ms": {
+        "p50": 2.8403750038705766,
+        "p95": 3.6766909979633056,
+        "p99": 8.292928003356792
+      },
+      "dispatch_lateness_ms": {
+        "p50": 0.05812399467686191,
+        "p95": 7.051691995002329,
+        "p99": 17.103363992646337
+      },
+      "content_hashes": {
+        "index": "5bd6e6b84c7c5bb26a8798b9726006f312495521e2e32693e6e50999059506bf",
+        "detail": "9f9e97afaffd3d6683fd48bc8d2f9ea619903998658f596a59d2b3389cfc2bce"
+      },
+      "transport": "HTTP/1.1 keep-alive over container-local TCP, client process separate from server",
+      "repeat": 3,
+      "order_position": 4
+    },
+    {
+      "ruby": "ruby 4.0.7 (2026-09-15 revision 229531a6cf) +PRISM [x86_64-linux-musl]",
+      "rails": "8.1.2",
+      "puma": "7.1.0",
+      "yjit": false,
+      "mode": "fused",
+      "installed": [
+        "ProductsController#index",
+        "ProductsController#show",
+        "ProductsController#new",
+        "ProductsController#create",
+        "ProductsController#edit",
+        "ProductsController#update",
+        "ProductsController#destroy",
+        "ProductsController#set_product",
+        "ProductsController#product_params",
+        "TagBuilder#content_tag_string"
+      ],
+      "production": true,
+      "cpu_seconds": 1.3239296440000001,
+      "allocated_objects": 1479291,
+      "gc_count": 12,
+      "gc_time_ms": 126,
+      "before": {
+        "rss_kib": 118140,
+        "peak_rss_kib": 121500,
+        "live_objects": 288635,
+        "ruby_object_bytes": 19336482
+      },
+      "after_burst": {
+        "rss_kib": 122236,
+        "peak_rss_kib": 122368,
+        "live_objects": 368983,
+        "ruby_object_bytes": 22671520
+      },
+      "after_gc": {
+        "rss_kib": 118468,
+        "peak_rss_kib": 122368,
+        "live_objects": 288525,
+        "ruby_object_bytes": 19320273
+      },
+      "native_before": {
+        "fused": 11173,
+        "fallback": 0
+      },
+      "native_after": {
+        "fused": 38423,
+        "fallback": 0
+      },
+      "test_gems_loaded": [],
+      "yjit_code": null,
+      "checks": 14,
+      "requests": 500,
+      "concurrency": 1,
+      "offered_rps": 250,
+      "wall_seconds": 1.9982187089990475,
+      "latency_ms": {
+        "p50": 3.3123149987659417,
+        "p95": 13.404112003627233,
+        "p99": 23.731016997771803
+      },
+      "service_latency_ms": {
+        "p50": 3.100724999967497,
+        "p95": 4.350197996245697,
+        "p99": 9.044623999216128
+      },
+      "dispatch_lateness_ms": {
+        "p50": 0.058311001339461654,
+        "p95": 9.40614200226264,
+        "p99": 19.733796994842123
+      },
+      "content_hashes": {
+        "index": "5bd6e6b84c7c5bb26a8798b9726006f312495521e2e32693e6e50999059506bf",
+        "detail": "9f9e97afaffd3d6683fd48bc8d2f9ea619903998658f596a59d2b3389cfc2bce"
+      },
+      "transport": "HTTP/1.1 keep-alive over container-local TCP, client process separate from server",
+      "repeat": 4,
+      "order_position": 1
+    },
+    {
+      "ruby": "ruby 4.0.7 (2026-09-15 revision 229531a6cf) +PRISM [x86_64-linux-musl]",
+      "rails": "8.1.2",
+      "puma": "7.1.0",
+      "yjit": false,
+      "mode": "ruby",
+      "installed": [],
+      "production": true,
+      "cpu_seconds": 1.2030560179999998,
+      "allocated_objects": 1339557,
+      "gc_count": 12,
+      "gc_time_ms": 116,
+      "before": {
+        "rss_kib": 117700,
+        "peak_rss_kib": 120892,
+        "live_objects": 287702,
+        "ruby_object_bytes": 19258964
+      },
+      "after_burst": {
+        "rss_kib": 121824,
+        "peak_rss_kib": 121824,
+        "live_objects": 363702,
+        "ruby_object_bytes": 23260648
+      },
+      "after_gc": {
+        "rss_kib": 118124,
+        "peak_rss_kib": 121300,
+        "live_objects": 287741,
+        "ruby_object_bytes": 19265349
+      },
+      "native_before": {},
+      "native_after": {},
+      "test_gems_loaded": [],
+      "yjit_code": null,
+      "checks": 14,
+      "requests": 500,
+      "concurrency": 1,
+      "offered_rps": 250,
+      "wall_seconds": 1.9976382109962287,
+      "latency_ms": {
+        "p50": 2.912183990702033,
+        "p95": 10.679101993446238,
+        "p99": 20.93243599665584
+      },
+      "service_latency_ms": {
+        "p50": 2.7479159980430268,
+        "p95": 3.854200003843289,
+        "p99": 8.097887999610975
+      },
+      "dispatch_lateness_ms": {
+        "p50": 0.058007994084618986,
+        "p95": 6.680801991024055,
+        "p99": 16.934215993387625
+      },
+      "content_hashes": {
+        "index": "5bd6e6b84c7c5bb26a8798b9726006f312495521e2e32693e6e50999059506bf",
+        "detail": "9f9e97afaffd3d6683fd48bc8d2f9ea619903998658f596a59d2b3389cfc2bce"
+      },
+      "transport": "HTTP/1.1 keep-alive over container-local TCP, client process separate from server",
+      "repeat": 4,
+      "order_position": 2
+    },
+    {
+      "ruby": "ruby 4.0.7 (2026-09-15 revision 229531a6cf) +PRISM [x86_64-linux-musl]",
+      "rails": "8.1.2",
+      "puma": "7.1.0",
+      "yjit": false,
+      "mode": "controller",
+      "installed": [
+        "ProductsController#index",
+        "ProductsController#show",
+        "ProductsController#new",
+        "ProductsController#create",
+        "ProductsController#edit",
+        "ProductsController#update",
+        "ProductsController#destroy",
+        "ProductsController#set_product",
+        "ProductsController#product_params"
+      ],
+      "production": true,
+      "cpu_seconds": 1.193118531,
+      "allocated_objects": 1341292,
+      "gc_count": 12,
+      "gc_time_ms": 113,
+      "before": {
+        "rss_kib": 117684,
+        "peak_rss_kib": 121124,
+        "live_objects": 288209,
+        "ruby_object_bytes": 19288645
+      },
+      "after_burst": {
+        "rss_kib": 122200,
+        "peak_rss_kib": 122404,
+        "live_objects": 386084,
+        "ruby_object_bytes": 20731413
+      },
+      "after_gc": {
+        "rss_kib": 118380,
+        "peak_rss_kib": 122404,
+        "live_objects": 288305,
+        "ruby_object_bytes": 19319806
+      },
+      "native_before": {},
+      "native_after": {},
+      "test_gems_loaded": [],
+      "yjit_code": null,
+      "checks": 14,
+      "requests": 500,
+      "concurrency": 1,
+      "offered_rps": 250,
+      "wall_seconds": 1.9976835199995548,
+      "latency_ms": {
+        "p50": 2.874421996239107,
+        "p95": 8.890657998563256,
+        "p99": 19.180727998900693
+      },
+      "service_latency_ms": {
+        "p50": 2.7480749995447695,
+        "p95": 3.7751010022475384,
+        "p99": 8.021229004953057
+      },
+      "dispatch_lateness_ms": {
+        "p50": 0.03491400275379419,
+        "p95": 4.892678000032902,
+        "p99": 15.18253799440572
+      },
+      "content_hashes": {
+        "index": "5bd6e6b84c7c5bb26a8798b9726006f312495521e2e32693e6e50999059506bf",
+        "detail": "9f9e97afaffd3d6683fd48bc8d2f9ea619903998658f596a59d2b3389cfc2bce"
+      },
+      "transport": "HTTP/1.1 keep-alive over container-local TCP, client process separate from server",
+      "repeat": 4,
+      "order_position": 3
+    },
+    {
+      "ruby": "ruby 4.0.7 (2026-09-15 revision 229531a6cf) +PRISM [x86_64-linux-musl]",
+      "rails": "8.1.2",
+      "puma": "7.1.0",
+      "yjit": false,
+      "mode": "generic",
+      "installed": [
+        "ProductsController#index",
+        "ProductsController#show",
+        "ProductsController#new",
+        "ProductsController#create",
+        "ProductsController#edit",
+        "ProductsController#update",
+        "ProductsController#destroy",
+        "ProductsController#set_product",
+        "ProductsController#product_params",
+        "TagBuilder#content_tag_string"
+      ],
+      "production": true,
+      "cpu_seconds": 1.301425955,
+      "allocated_objects": 1533971,
+      "gc_count": 12,
+      "gc_time_ms": 118,
+      "before": {
+        "rss_kib": 118024,
+        "peak_rss_kib": 120952,
+        "live_objects": 288537,
+        "ruby_object_bytes": 19308834
+      },
+      "after_burst": {
+        "rss_kib": 120864,
+        "peak_rss_kib": 121800,
+        "live_objects": 361834,
+        "ruby_object_bytes": 27227133
+      },
+      "after_gc": {
+        "rss_kib": 118556,
+        "peak_rss_kib": 121800,
+        "live_objects": 288484,
+        "ruby_object_bytes": 19317305
+      },
+      "native_before": {
+        "fused": 0,
+        "fallback": 0
+      },
+      "native_after": {
+        "fused": 0,
+        "fallback": 0
+      },
+      "test_gems_loaded": [],
+      "yjit_code": null,
+      "checks": 14,
+      "requests": 500,
+      "concurrency": 1,
+      "offered_rps": 250,
+      "wall_seconds": 1.9977397190014017,
+      "latency_ms": {
+        "p50": 3.2403660006821156,
+        "p95": 15.382664998469409,
+        "p99": 24.925349993281998
+      },
+      "service_latency_ms": {
+        "p50": 3.0883040017215535,
+        "p95": 4.200128001684789,
+        "p99": 9.193502999551129
+      },
+      "dispatch_lateness_ms": {
+        "p50": 0.05805499677080661,
+        "p95": 11.384514997189399,
+        "p99": 20.92686900141416
+      },
+      "content_hashes": {
+        "index": "5bd6e6b84c7c5bb26a8798b9726006f312495521e2e32693e6e50999059506bf",
+        "detail": "9f9e97afaffd3d6683fd48bc8d2f9ea619903998658f596a59d2b3389cfc2bce"
+      },
+      "transport": "HTTP/1.1 keep-alive over container-local TCP, client process separate from server",
+      "repeat": 4,
+      "order_position": 4
+    }
+  ],
+  "app": {
+    "repository": "https://github.com/mfmfuyu/store",
+    "commit": "32aa59370d4dd010ee2a5e21beea12adfc2bc9c4",
+    "license": "MIT",
+    "declared_ruby": "3.4.7",
+    "rails": "8.1.2"
+  },
+  "lock_sha256": "a8aad56caf8e887e28b9ddd24f1b274d8a07df30e84ffe4b0e24972c735ee7f2",
+  "probe_sha256": "63a855237f46e653bf02a5b80b6b1f08c1daf5dfeba2926192c83c08cf322864",
+  "loader_sha256": "40aa1aec48ea1dab38a62c35e4674e2e46d044ea9efd9355f077ff027b0d1431",
+  "warmup_requests": 200,
+  "products": 100,
+  "artifacts": {
+    "controller": {
+      "manifest": {
+        "schema_version": 1,
+        "ruby": "ruby 4.0.7 (2026-09-15 revision 229531a6cf) +PRISM [x86_64-linux-musl]",
+        "prism": "1.8.1",
+        "ruby_abi": [
+          "ruby",
+          "4.0.7",
+          0,
+          "229531a6cfbf07e3caef30dbac24a2a3f3fed482",
+          "x86_64-linux-musl",
+          8
+        ],
+        "owner": "ProductsController",
+        "scopes": [
+          [
+            "class",
+            "ProductsController"
+          ]
+        ],
+        "methods": [
+          {
+            "name": "index",
+            "line": 5,
+            "required": 0,
+            "parameters": []
+          },
+          {
+            "name": "show",
+            "line": 9,
+            "required": 0,
+            "parameters": []
+          },
+          {
+            "name": "new",
+            "line": 12,
+            "required": 0,
+            "parameters": []
+          },
+          {
+            "name": "create",
+            "line": 16,
+            "required": 0,
+            "parameters": []
+          },
+          {
+            "name": "edit",
+            "line": 25,
+            "required": 0,
+            "parameters": []
+          },
+          {
+            "name": "update",
+            "line": 28,
+            "required": 0,
+            "parameters": []
+          },
+          {
+            "name": "destroy",
+            "line": 36,
+            "required": 0,
+            "parameters": []
+          },
+          {
+            "name": "set_product",
+            "line": 42,
+            "required": 0,
+            "parameters": []
+          },
+          {
+            "name": "product_params",
+            "line": 46,
+            "required": 0,
+            "parameters": []
+          }
+        ],
+        "sites": [
+          {
+            "source": "Product",
+            "arity": 0,
+            "line": 6
+          },
+          {
+            "source": "__v0.all()",
+            "arity": 1,
+            "line": 6
+          },
+          {
+            "source": "Product",
+            "arity": 0,
+            "line": 13
+          },
+          {
+            "source": "__v0.new()",
+            "arity": 1,
+            "line": 13
+          },
+          {
+            "source": "Product",
+            "arity": 0,
+            "line": 17
+          },
+          {
+            "source": "product_params()",
+            "arity": 0,
+            "line": 17
+          },
+          {
+            "source": "__v0.new(__v1)",
+            "arity": 2,
+            "line": 17
+          },
+          {
+            "source": "__v0.save()",
+            "arity": 1,
+            "line": 18
+          },
+          {
+            "source": "redirect_to(__v0)",
+            "arity": 1,
+            "line": 19
+          },
+          {
+            "source": "render(__v0, **{:status => __v1})",
+            "arity": 2,
+            "line": 21
+          },
+          {
+            "source": "product_params()",
+            "arity": 0,
+            "line": 29
+          },
+          {
+            "source": "__v0.update(__v1)",
+            "arity": 2,
+            "line": 29
+          },
+          {
+            "source": "redirect_to(__v0)",
+            "arity": 1,
+            "line": 30
+          },
+          {
+            "source": "render(__v0, **{:status => __v1})",
+            "arity": 2,
+            "line": 32
+          },
+          {
+            "source": "__v0.destroy()",
+            "arity": 1,
+            "line": 37
+          },
+          {
+            "source": "products_path()",
+            "arity": 0,
+            "line": 38
+          },
+          {
+            "source": "redirect_to(__v0)",
+            "arity": 1,
+            "line": 38
+          },
+          {
+            "source": "Product",
+            "arity": 0,
+            "line": 43
+          },
+          {
+            "source": "params()",
+            "arity": 0,
+            "line": 43
+          },
+          {
+            "source": "__v0.[](__v1)",
+            "arity": 2,
+            "line": 43
+          },
+          {
+            "source": "__v0.find(__v1)",
+            "arity": 2,
+            "line": 43
+          },
+          {
+            "source": "params()",
+            "arity": 0,
+            "line": 47
+          },
+          {
+            "source": "__v0.expect(**{:product => __v1})",
+            "arity": 2,
+            "line": 47
+          }
+        ],
+        "rejected": [],
+        "source_sha256": "07262cdcdd9f9456eb32ba37d7b08f1f268269721cb960a8f3c8669e2b2afb92",
+        "safe_interpolation": false,
+        "lookup": {
+          "available": false,
+          "reason": "no fused methods"
+        },
+        "llvm": "LLVM (http://llvm.org/):"
+      },
+      "binary_sha256": "8ef83221c39ea0009d00db8cf7f50625f0e2029fc310b1501b18b62e7cd660a2",
+      "binary_bytes": 29520
+    },
+    "tag-generic": {
+      "manifest": {
+        "schema_version": 1,
+        "ruby": "ruby 4.0.7 (2026-09-15 revision 229531a6cf) +PRISM [x86_64-linux-musl]",
+        "prism": "1.8.1",
+        "ruby_abi": [
+          "ruby",
+          "4.0.7",
+          0,
+          "229531a6cfbf07e3caef30dbac24a2a3f3fed482",
+          "x86_64-linux-musl",
+          8
+        ],
+        "owner": "ActionView::Helpers::TagHelper::TagBuilder",
+        "scopes": [
+          [
+            "module",
+            "ActionView"
+          ],
+          [
+            "module",
+            "Helpers"
+          ],
+          [
+            "module",
+            "TagHelper"
+          ],
+          [
+            "class",
+            "TagBuilder"
+          ]
+        ],
+        "methods": [
+          {
+            "name": "content_tag_string",
+            "line": 226,
+            "required": 3,
+            "parameters": [
+              "name",
+              "content",
+              "options",
+              "escape"
+            ]
+          }
+        ],
+        "sites": [
+          {
+            "source": "tag_options(__v0, __v1)",
+            "arity": 2,
+            "line": 227
+          },
+          {
+            "source": "__v0.present?()",
+            "arity": 1,
+            "line": 229
+          },
+          {
+            "source": "ERB::Util",
+            "arity": 0,
+            "line": 230
+          },
+          {
+            "source": "__v0.unwrapped_html_escape(__v1)",
+            "arity": 2,
+            "line": 230
+          },
+          {
+            "source": "PRE_CONTENT_STRINGS",
+            "arity": 0,
+            "line": 232
+          },
+          {
+            "source": "__v0.[](__v1)",
+            "arity": 2,
+            "line": 232
+          },
+          {
+            "source": "__v0.html_safe()",
+            "arity": 1,
+            "line": 232
+          }
+        ],
+        "rejected": [],
+        "source_sha256": "288d9d14a4ad23077d998f80a4ab88f609373b5f73f6d278b750c65170e11b4f",
+        "safe_interpolation": false,
+        "lookup": {
+          "available": false,
+          "reason": "no fused methods"
+        },
+        "llvm": "LLVM (http://llvm.org/):"
+      },
+      "binary_sha256": "f7dc2b6df00208e89df439a83bd937cd17469a178e7ee3724d454fdbf4239280",
+      "binary_bytes": 24536
+    },
+    "tag-fused": {
+      "manifest": {
+        "schema_version": 1,
+        "ruby": "ruby 4.0.7 (2026-09-15 revision 229531a6cf) +PRISM [x86_64-linux-musl]",
+        "prism": "1.8.1",
+        "ruby_abi": [
+          "ruby",
+          "4.0.7",
+          0,
+          "229531a6cfbf07e3caef30dbac24a2a3f3fed482",
+          "x86_64-linux-musl",
+          8
+        ],
+        "owner": "ActionView::Helpers::TagHelper::TagBuilder",
+        "scopes": [
+          [
+            "module",
+            "ActionView"
+          ],
+          [
+            "module",
+            "Helpers"
+          ],
+          [
+            "module",
+            "TagHelper"
+          ],
+          [
+            "class",
+            "TagBuilder"
+          ]
+        ],
+        "methods": [
+          {
+            "name": "content_tag_string",
+            "line": 226,
+            "required": 3,
+            "parameters": [
+              "name",
+              "content",
+              "options",
+              "escape"
+            ]
+          }
+        ],
+        "sites": [
+          {
+            "source": "tag_options(__v0, __v1)",
+            "arity": 2,
+            "line": 227
+          },
+          {
+            "source": "__v0.present?()",
+            "arity": 1,
+            "line": 229
+          },
+          {
+            "source": "ERB::Util",
+            "arity": 0,
+            "line": 230
+          },
+          {
+            "source": "__v0.unwrapped_html_escape(__v1)",
+            "arity": 2,
+            "line": 230
+          },
+          {
+            "source": "PRE_CONTENT_STRINGS",
+            "arity": 0,
+            "line": 232
+          },
+          {
+            "source": "__v0.[](__v1)",
+            "arity": 2,
+            "line": 232
+          },
+          {
+            "source": "__v0.html_safe()",
+            "arity": 1,
+            "line": 232
+          }
+        ],
+        "rejected": [],
+        "source_sha256": "288d9d14a4ad23077d998f80a4ab88f609373b5f73f6d278b750c65170e11b4f",
+        "safe_interpolation": true,
+        "lookup": {
+          "available": true,
+          "library_sha256": "99a0f56297c9b5f39b0fc75119e74842e49685a370aaa9acaa5399cb51d675f0",
+          "build_id": "60b2a06380df9b7f6f3cf63712fcf9c9b0fb289d",
+          "expected_build_id": "60b2a06380df9b7f6f3cf63712fcf9c9b0fb289d",
+          "offsets": {
+            "rb_method_entry": 3700176,
+            "rb_method_boundp": 3701040,
+            "rb_public_const_defined_from": 3598528
+          }
+        },
+        "llvm": "LLVM (http://llvm.org/):"
+      },
+      "binary_sha256": "620f1318c6f71df3e566e8ab8be964f4170116eebd0a3fb28182ef99a65687dd",
+      "binary_bytes": 29792
+    }
+  },
+  "host": {
+    "kernel": "7.0.0-38-generic",
+    "architecture": "x86_64",
+    "cpu": "AMD Ryzen 5 5600X 6-Core Processor",
+    "cpu_pinned": false
+  }
+}

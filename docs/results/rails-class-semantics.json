@@ -1,0 +1,86 @@
+{
+  "image": "sha256:aeeb70b16a379d119ac15c63aa097e41b3b2c63f1fe27d4235f5470ae53d569e",
+  "results": {
+    "class": {
+      "checks": 191,
+      "compiled": [
+        "initialize",
+        "set_read",
+        "constant_value",
+        "forward",
+        "positional_hash",
+        "ordered",
+        "and_value",
+        "or_value",
+        "self_private",
+        "implicit_private",
+        "external_private",
+        "external_protected",
+        "literal",
+        "loop_until",
+        "protected_value",
+        "secret"
+      ],
+      "rejected": [
+        {
+          "name": "fallback",
+          "reason": "tests/class_fixture.rb:52: blocks and safe navigation remain in CRuby (call_node)"
+        },
+        {
+          "name": "frame_fallback",
+          "reason": "tests/class_fixture.rb:55: frame-dependent/dynamic call remains in CRuby (call_node)"
+        },
+        {
+          "name": "assignment_fallback",
+          "reason": "tests/class_fixture.rb:58: assignment sends remain in CRuby (call_node)"
+        },
+        {
+          "name": "symbol_fallback",
+          "reason": "tests/class_fixture.rb:61: only ASCII symbols without NUL supported (symbol_node)"
+        },
+        {
+          "name": "indirect_frame_fallback",
+          "reason": "tests/class_fixture.rb:64: frame-dependent/dynamic call remains in CRuby (call_node)"
+        },
+        {
+          "name": "regexp_fallback",
+          "reason": "tests/class_fixture.rb:68: frame-dependent/dynamic call remains in CRuby (call_node)"
+        },
+        {
+          "name": "destructured_fallback",
+          "reason": "tests/class_fixture.rb:70: destructured parameters remain in CRuby (multi_target_node)"
+        }
+      ]
+    },
+    "tag": {
+      "checks": 313,
+      "stats": {
+        "fused": 275,
+        "fallback": 0
+      },
+      "independently_verified_fallbacks": [
+        "String#html_safe",
+        "SafeBuffer.new",
+        "private String#html_safe",
+        "conversion callback",
+        "SafeBuffer#initialize",
+        "String#initialize",
+        "SafeBuffer constant",
+        "String lexical shadow",
+        "String ancestor shadow",
+        "private SafeBuffer constant",
+        "autoload changes dispatch",
+        "prepended html_safe"
+      ],
+      "fused_gc_stress_calls": 10,
+      "ruby": "ruby 4.0.7 (2026-09-15 revision 229531a6cf) +YJIT +PRISM [x86_64-linux-musl]"
+    },
+    "lookup_mismatch": {
+      "checks": 2,
+      "stats": {
+        "fused": 0,
+        "fallback": 1
+      }
+    }
+  }
+}

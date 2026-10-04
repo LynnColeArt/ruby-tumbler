@@ -4,7 +4,9 @@ An experimental ahead-of-time Ruby application compiler, aimed at running existi
 
 The proposed output is a native executable containing application code, its required runtime and resources, and an embedded HTTP server. Ruby remains Ruby: no new type annotations, ownership syntax, or silent changes to language behavior.
 
-**Current status:** the bounded Ruby/Prism compiler produces native CRuby extensions. Inferred primitive signatures now propagate across guarded calls, keeping Integer/boolean/nil values unboxed between methods. The loop fixture is 3.47x faster than its original Ruby with YJIT; a longer native comparison shows 1.43–1.44x from callee inlining and performance close to manually flattened native code. Tiny callers remain slower than Ruby/YJIT, allocation counts do not improve, and the extension grows about 23% in this unit. This milestone passes 22,697 checks. See the [typed-call report](docs/typed-calls.md).
+**Current status:** Tumbler installs nine native instance-method bodies into an unchanged Rails controller and compiles a real Rails tag-construction method. Production Puma requests pass authentication, CRUD, escaping, and CSRF checks. Guarded SafeBuffer fusion removes allocations from the generic compiled path, but conservative execution overhead still prevents an application performance or memory win. See the [class-path milestone](docs/rails-class-path.md) for matched HTTP measurements and compatibility limits. The output remains CRuby extensions; an application executable and embedded server are future work.
+
+Inferred primitive signatures propagate across guarded calls, keeping Integer/boolean/nil values unboxed between methods. The loop fixture is 3.47x faster than its original Ruby with YJIT; a longer native comparison shows 1.43–1.44x from callee inlining and performance close to manually flattened native code. Tiny callers remain slower than Ruby/YJIT, allocation counts do not improve, and the extension grows about 23% in this unit. That milestone passes 22,697 checks. See the [typed-call report](docs/typed-calls.md).
 
 [Derived byte views](docs/derived-byte-views.md) eliminate intermediate slice Strings and prove a narrow checksum accumulator safe enough for SIMD. The longer checksum kernel is 3.90–3.96x faster than the scalar compiled control, with no Ruby allocations in its selected region. Escaping String cases did not improve.
 
@@ -12,7 +14,8 @@ Earlier [guarded call fusion](docs/call-fusion.md) shares virtual String facts a
 
 ## Start here
 
-- [External Rails baseline](docs/rails-baseline.md): an unchanged, pinned Rails 8.1.2 store passes ordinary CRuby functionality checks on Ruby 3.4.7 and 4.0.7. Request CPU/allocation/memory profiles expose real framework costs; Tumbler accepts only five empty isolated actions and compiles no useful work from it yet.
+- [Compiled Rails class path](docs/rails-class-path.md): native controller bodies, guarded tag allocation removal, production assets/Puma/CSRF, and matched CPU/allocation/memory/latency controls.
+- [External Rails baseline](docs/rails-baseline.md): the original ordinary-CRuby functionality/coverage audit and request profiles on Ruby 3.4.7 and 4.0.7, before the separate class frontend.
 - [Inferred signatures and unboxed calls](docs/typed-calls.md): specialize primitive callees, propagate return types, preserve guards/fallback, and measure CPU/code-size tradeoffs.
 - [Derived byte views](docs/derived-byte-views.md): allocation-free byte windows, whole-loop range proofs, SIMD, shared reductions, and backend layout/retention controls.
 - [Architecture](docs/architecture.md): compilation boundaries, dynamic Ruby, memory, and deployment.

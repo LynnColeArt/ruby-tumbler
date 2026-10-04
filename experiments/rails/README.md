@@ -57,3 +57,33 @@ Before running, the harness checks the pinned commit, source cleanliness, and
 identical dependency snapshots. If an app bug appears, preserve the original
 baseline, record a separate patch and its behavior test, and make the fixed
 baseline explicit before attributing any failure to Tumbler.
+
+## Compiled class path and production HTTP
+
+The separate class frontend now compiles the original product controller bodies
+and Rails' tag-construction method. It runs the original prepared app through
+ordinary Puma and CRuby; no packaged Tumbler executable/server exists yet.
+
+```sh
+python3 tools/rails_milestone.py build
+python3 tools/rails_milestone.py prepare
+python3 tools/rails_milestone.py semantic-check
+python3 tools/rails_milestone.py upstream-test
+python3 tools/rails_milestone.py verify
+python3 tools/rails_milestone.py benchmark --jit yjit --concurrency 1 --repeat 4
+python3 tools/rails_milestone.py benchmark --jit off --concurrency 1 --repeat 4
+python3 tools/rails_milestone.py benchmark --jit yjit --concurrency 4 --repeat 4
+```
+
+`prepare` replaces only the ignored production snapshot, creates its SQLite
+schemas, precompiles assets, and seeds one fixture user and 100 products. Each run
+copies that snapshot into a disposable container. Production checks use real
+CSRF tokens and include an invalid-token rejection. Development/test gems are
+excluded; the upstream-test action loads test dependencies separately.
+
+The local TCP client and Puma server run in separate processes. Four modes rotate
+through four repetitions, with 200 warmups then 500 mixed index/detail requests
+offered at 250 requests/second. Concurrency, scheduled/service latency, dispatch
+lateness, server CPU/GC/allocations and RSS/after-GC memory are recorded. These
+short bursts do not establish maximum sustainable throughput. See the
+[class-path report](../../docs/rails-class-path.md) for results and restrictions.

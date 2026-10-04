@@ -1,0 +1,8 @@
+{
+  "byte_identical": true,
+  "binary_sha256": {
+    "controller": "8ef83221c39ea0009d00db8cf7f50625f0e2029fc310b1501b18b62e7cd660a2",
+    "tag-generic": "f7dc2b6df00208e89df439a83bd937cd17469a178e7ee3724d454fdbf4239280",
+    "tag-fused": "620f1318c6f71df3e566e8ab8be964f4170116eebd0a3fb28182ef99a65687dd"
+  }
+}

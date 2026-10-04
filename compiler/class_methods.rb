@@ -1,0 +1,319 @@
+# frozen_string_literal: true
+require_relative 'tumbler'
+
+module Tumbler
+  # Compile selected instance-method bodies; CRuby still loads the original class.
+  # Ruby call-site blocks retain its lexical scope and dispatch/keyword semantics.
+  class ClassFrontend < Frontend
+    attr_reader :sites, :ids, :rejected
+
+    def initialize(path, owner: nil, selected: nil)
+      super(path)
+      @sites, @ids, @rejected = [], [], []
+      @wanted_owner, @selected = owner, selected
+    end
+
+    def identifier(name)
+      @ids.index(name.to_s) || (@ids << name.to_s).length - 1
+    end
+
+    def site(source, values, node, kind = nil)
+      index = @sites.length
+      @sites << {source: source, arity: values.length, line: node.location.start_line}
+      {op: 'bridge', site: index, values: values, kind: kind, line: node.location.start_line}
+    end
+
+    def expression(node)
+      return super unless node
+      case node
+      when Prism::AndNode, Prism::OrNode
+        {op: 'logical', kind: node.is_a?(Prism::AndNode) ? 'and' : 'or', left: expression(node.left), right: expression(node.right), line: node.location.start_line}
+      when Prism::InstanceVariableReadNode
+        {op: 'ivar_read', id: identifier(node.name), line: node.location.start_line}
+      when Prism::InstanceVariableWriteNode
+        {op: 'ivar_write', id: identifier(node.name), value: expression(node.value), line: node.location.start_line}
+      when Prism::SymbolNode
+        reject(node, 'only ASCII symbols without NUL supported') unless node.unescaped.ascii_only? && !node.unescaped.include?("\0")
+        {op: 'symbol', id: identifier(node.unescaped), line: node.location.start_line}
+      when Prism::ConstantReadNode, Prism::ConstantPathNode
+        site(node.location.slice, [], node)
+      when Prism::CallNode
+        reject(node, 'blocks and safe navigation remain in CRuby') if node.block || node.safe_navigation?
+        reject(node, 'assignment sends remain in CRuby') if node.attribute_write? || node.name.to_s.match?(/\A(?:\w+|\[\])=\z/)
+        reject(node, 'frame-dependent/dynamic call remains in CRuby') if %i[binding eval __method__ __callee__ caller caller_locations local_variables require_relative super block_given? proc lambda last_match send public_send __send__].include?(node.name)
+        values, arguments = [], []
+        if node.receiver.is_a?(Prism::SelfNode)
+          receiver = 'self.'
+        elsif node.receiver
+          values << expression(node.receiver)
+          receiver = '__v0.'
+        else
+          receiver = ''
+        end
+        (node.arguments&.arguments || []).each do |arg|
+          if arg.is_a?(Prism::KeywordHashNode)
+            arg.elements.each do |pair|
+              reject(pair, 'keyword splats/dynamic keys remain in CRuby') unless pair.is_a?(Prism::AssocNode) && pair.key.is_a?(Prism::SymbolNode)
+              reject(pair, 'only ASCII keyword names without NUL supported') unless pair.key.unescaped.ascii_only? && !pair.key.unescaped.include?("\0")
+              arguments << "#{pair.key.unescaped.to_sym.inspect} => __v#{values.length}"
+              values << expression(pair.value)
+            end
+          else
+            arguments << "__v#{values.length}"
+            values << expression(arg)
+          end
+        end
+        # Ruby syntax supplies the actual keyword flag; use ** only for kw pairs.
+        if (node.arguments&.arguments || []).any? { |arg| arg.is_a?(Prism::KeywordHashNode) }
+          positional = arguments.reject { |arg| arg.include?(' => ') }
+          keywords = arguments.select { |arg| arg.include?(' => ') }
+          arguments = positional + ["**{#{keywords.join(', ')}}"]
+        end
+        reject(node, 'call sites limited to 16 values') if values.length > 16
+        site("#{receiver}#{node.name}(#{arguments.join(', ')})", values, node,
+             node.name == :html_safe && node.receiver ? 'html_safe' : nil)
+      else
+        super
+      end
+    end
+
+    def compile
+      parsed = Prism.parse_file(@path)
+      raise Unsupported, 'source parse failed' unless parsed.success?
+      @encoding = parsed.source.encoding
+      classes = []
+      visit = ->(node, scopes) do
+        if node.is_a?(Prism::ClassNode) || node.is_a?(Prism::ModuleNode)
+          path = node.constant_path
+          reject(node, 'only simple lexical class/module nesting supported') unless path.is_a?(Prism::ConstantReadNode)
+          scopes += [[node.is_a?(Prism::ClassNode) ? 'class' : 'module', path.name.to_s]]
+          classes << [node, scopes] if node.is_a?(Prism::ClassNode)
+          (node.body&.body || []).each { |child| visit.call(child, scopes) }
+        end
+      end
+      parsed.value.statements.body.each { |node| visit.call(node, []) }
+      classes.select! { |_, scopes| scopes.map(&:last).join('::') == @wanted_owner } if @wanted_owner
+      raise Unsupported, 'select exactly one named lexical class' unless classes.length == 1
+      klass, @scopes = classes[0]
+      @owner = @scopes.map(&:last).join('::')
+      methods = []
+      definitions = (klass.body&.body || []).grep(Prism::DefNode)
+      raise Unsupported, 'duplicate method definitions remain in CRuby' unless definitions.map(&:name).uniq.length == definitions.length
+      definitions.each do |node|
+        next if @selected && !@selected.include?(node.name.to_s)
+        begin
+          reject(node, 'singleton method remains in CRuby') if node.receiver
+          parameters = node.parameters
+          if parameters && (parameters.rest || !parameters.posts.empty? || !parameters.keywords.empty? || parameters.keyword_rest || parameters.block)
+            reject(node, 'only required/optional positional parameters supported')
+          end
+          required = parameters&.requireds || []
+          optional = parameters&.optionals || []
+          required.each { |p| reject(p, 'destructured parameters remain in CRuby') unless p.is_a?(Prism::RequiredParameterNode) }
+          defaults = optional.map do |p|
+            value = expression(p.value)
+            reject(p, 'only immediate positional defaults supported') unless %w[nil boolean integer].include?(value[:op])
+            value
+          end
+          methods << {name: node.name.to_s, parameters: (required + optional).map { |p| p.name.to_s },
+                      required: required.length, defaults: defaults, locals: node.locals.map(&:to_s),
+                      body: expression(node.body), line: node.location.start_line}
+        rescue Unsupported => e
+          @rejected << {name: node.name.to_s, reason: e.message}
+        end
+      end
+      raise Unsupported, 'no supported method bodies' if methods.empty?
+      methods
+    end
+
+    attr_reader :owner, :scopes
+  end
+
+  class ClassLLVM < LLVM
+    def initialize(method, index, optimize)
+      super(method, index)
+      @optimize = optimize
+    end
+
+    def self_used?(_value) = true
+
+    def expression(node)
+      case node[:op]
+      when 'logical'
+        result = allocate
+        left = expression(node[:left])
+        store(result, load(left))
+        truth, bit = temp, temp
+        emit "#{truth} = call i32 @tumbler_truthy(i64 #{load(left)})"
+        emit "#{bit} = icmp ne i32 #{truth}, 0"
+        release(left)
+        rhs, done = label, label
+        targets = node[:kind] == 'and' ? [rhs, done] : [done, rhs]
+        emit "br i1 #{bit}, label %#{targets[0]}, label %#{targets[1]}"
+        block(rhs)
+        right = expression(node[:right])
+        store(result, load(right))
+        release(right)
+        emit "br label %#{done}"
+        block(done)
+        result
+      when 'ivar_read'
+        helper('class_ivar_get', "i64 #{load(@self_slot)}, i32 #{node[:id]}")
+      when 'ivar_write'
+        value = expression(node[:value])
+        result = helper('class_ivar_set', "i64 #{load(@self_slot)}, i32 #{node[:id]}, i64 #{load(value)}")
+        release(value)
+        result
+      when 'symbol'
+        helper('class_symbol', "i32 #{node[:id]}")
+      when 'bridge'
+        fused = @optimize && node[:kind] == 'html_safe' && node[:values].length == 1 && node[:values][0][:op] == 'interpolate'
+        children = fused ? node[:values][0][:parts] : node[:values]
+        arguments = children.map { |child| expression(child) }
+        name = "@class_args_#{@index}_#{@constants.length}"
+        @constants << "#{name} = private constant [#{[arguments.length, 1].max} x i32] [#{(arguments.empty? ? [0] : arguments).map { |s| "i32 #{s}" }.join(', ')}]"
+        result = helper(fused ? 'class_safe_interpolate' : 'class_bridge',
+                        "i64 #{load(@self_slot)}, i32 #{node[:site]}, ptr %slots, i32 #{arguments.length}, ptr #{name}")
+        arguments.each { |arg| release(arg) }
+        result
+      else
+        super
+      end
+    end
+  end
+
+  class ClassBuild < Build
+    def compile(source, output, optimize: false, owner: nil, selected: nil)
+      raise Unsupported, 'requires 64-bit CRuby 4.0.7' unless RUBY_ENGINE == 'ruby' && RUBY_VERSION == '4.0.7' && [0].pack('J').bytesize == 8
+      front = ClassFrontend.new(source, owner: owner, selected: selected)
+      methods = front.compile
+      generators = methods.each_with_index.map { |m, i| ClassLLVM.new(m, i, optimize) }
+      bridge = native_lookup_bridge(optimize)
+      if bridge[:available]
+        library = File.realpath(File.join(RbConfig::CONFIG.fetch('libdir'), RbConfig::CONFIG.fetch('LIBRUBY_SO')))
+        symbol = /^([0-9a-f]+) [Tt] rb_public_const_defined_from$/.match(command('nm', library))
+        if symbol
+          bridge[:offsets]['rb_public_const_defined_from'] = symbol[1].to_i(16)
+        else
+          bridge = {available: false, reason: 'runtime has no public-constant visibility probe'}
+        end
+      end
+      out = File.expand_path(output)
+      FileUtils.mkdir_p(out)
+      declarations = DECLARATIONS + <<~LLVM
+        declare i64 @class_ivar_get(i64, i32)
+        declare i64 @class_ivar_set(i64, i32, i64)
+        declare i64 @class_symbol(i32)
+        declare i64 @class_bridge(i64, i32, ptr, i32, ptr)
+        declare i64 @class_safe_interpolate(i64, i32, ptr, i32, ptr)
+      LLVM
+      File.write("#{out}/methods.ll", declarations + generators.map(&:compile).join("\n"))
+      bytes = bridge.fetch(:expected_build_id, '00' * 20).scan(/../).map { |b| "0x#{b}" }.join(', ')
+      prefix = <<~C
+        #define _GNU_SOURCE
+        #include <ruby.h>
+        #define TUMBLER_LITERAL_COUNT #{[front.literals.length, 1].max}
+        #define TUMBLER_METHOD_COUNT #{methods.length}
+        #define TUMBLER_CALL_COUNT 1
+        #define TUMBLER_LOOKUP_ENABLED #{bridge[:available] ? 1 : 0}
+        #define TUMBLER_LOOKUP_OFFSET #{bridge.dig(:offsets, 'rb_method_entry') || 0}UL
+        #define TUMBLER_LOOKUP_ANCHOR #{bridge.dig(:offsets, 'rb_method_boundp') || 0}UL
+        #define TUMBLER_PUBLIC_CONST_OFFSET #{bridge.dig(:offsets, 'rb_public_const_defined_from') || 0}UL
+        static const unsigned char tumbler_expected_build_id[] = {#{bytes}};
+        static VALUE literal_values[TUMBLER_LITERAL_COUNT];
+        static ID class_ids[#{[front.ids.length, 1].max}];
+        static VALUE class_sites[#{[front.sites.length, 1].max}];
+      C
+      wrappers = methods.each_with_index.map do |m, i|
+        param_slots = m[:parameters].map { |name| m[:locals].index(name) }
+        defaults = m[:defaults].each_with_index.map do |d, j|
+          value = d[:op] == 'nil' ? 'Qnil' : d[:op] == 'boolean' ? (d[:value] ? 'Qtrue' : 'Qfalse') : "LL2NUM(#{d[:value]})"
+          "if (argc <= #{m[:required] + j}) values[#{m[:required] + j}] = #{value};"
+        end.join("\n")
+        <<~C
+          extern VALUE tumbler_body_#{i}(VALUE *, VALUE);
+          static VALUE entry_#{i}(int argc, VALUE *argv, VALUE self) {
+            rb_check_arity(argc, #{m[:required]}, #{m[:parameters].length});
+            VALUE values[#{[m[:parameters].length, 1].max}];
+            for (int j = 0; j < argc; j++) values[j] = argv[j];
+            #{defaults}
+            VALUE slots[#{[generators[i].slot_count, 1].max}];
+            static const size_t positions[] = {#{param_slots.empty? ? '0' : param_slots.join(', ')}};
+            struct tumbler_frame frame = {slots, #{generators[i].slot_count}, 0,
+              values, #{m[:parameters].length}, positions, tumbler_body_#{i}, self};
+            for (size_t j = 0; j < frame.count; j++) slots[j] = Qnil;
+            return rb_ensure(tumbler_execute, (VALUE)&frame, tumbler_cleanup, (VALUE)&frame);
+          }
+        C
+      end.join("\n")
+      install = methods.each_with_index.map { |m, i| "rb_define_method(owner, #{m[:name].to_json}, entry_#{i}, -1);" }.join("\n")
+      pool = front.literals.each_with_index.map do |literal, i|
+        escaped = literal[:bytes].map { |b| "\\%03o" % b }.join
+        "literal_values[#{i}] = rb_str_to_interned_str(rb_enc_str_new(\"#{escaped}\", #{literal[:bytes].length}, rb_enc_find(#{literal[:encoding].to_json}))); rb_gc_register_address(&literal_values[#{i}]);"
+      end.join("\n")
+      runtime = prefix + File.read(File.expand_path('../runtime/native.c', __dir__)) +
+                File.read(File.expand_path('../runtime/method_lookup.c', __dir__)) +
+                File.read(File.expand_path('../runtime/class_methods.c', __dir__)) + wrappers + <<~C
+        static VALUE class_install(VALUE mod, VALUE owner, VALUE sites, VALUE safe_class) {
+          (void)mod;
+          Check_Type(sites, T_ARRAY);
+          if (RARRAY_LEN(sites) != #{front.sites.length}) rb_raise(rb_eArgError, "site count mismatch");
+          for (int i = 0; i < #{front.sites.length}; i++) { class_sites[i] = rb_ary_entry(sites, i); rb_gc_register_address(&class_sites[i]); }
+          class_prepare_safe(safe_class);
+          #{install}
+          return owner;
+        }
+        static VALUE class_stats(VALUE mod) {
+          (void)mod;
+          VALUE result = rb_hash_new();
+          rb_hash_aset(result, ID2SYM(rb_intern("fused")), ULONG2NUM(class_fused_count));
+          rb_hash_aset(result, ID2SYM(rb_intern("fallback")), ULONG2NUM(class_fallback_count));
+          return result;
+        }
+        RUBY_FUNC_EXPORTED void Init_tumbler_class(void) {
+          tumbler_init_operators();
+          #{pool}
+          #{front.ids.each_with_index.map { |name, i| "class_ids[#{i}] = rb_intern(#{name.to_json});" }.join("\n")}
+          class_prepare_executor();
+          VALUE mod = rb_define_module("TumblerClassNative");
+          rb_define_singleton_method(mod, "install", class_install, 3);
+          rb_define_singleton_method(mod, "stats", class_stats, 0);
+        }
+      C
+      File.write("#{out}/runtime.c", runtime)
+      headers = %w[rubyhdrdir rubyarchhdrdir].flat_map { |key| ['-I', RbConfig::CONFIG.fetch(key)] }
+      command('clang', '-O1', '-fPIC', '-fvisibility=hidden', '-emit-llvm', '-c', *headers, "#{out}/runtime.c", '-o', "#{out}/runtime.bc")
+      command('llvm-link', "#{out}/runtime.bc", "#{out}/methods.ll", '-o', "#{out}/linked.bc")
+      command('opt', '-passes=default<O3>', '-S', "#{out}/linked.bc", '-o', "#{out}/optimized.ll")
+      command('clang', '-O3', '-fPIC', '-fuse-ld=lld', '-shared', "#{out}/optimized.ll", '-o', "#{out}/tumbler_class.so")
+      # Store VM bodies from the untouched source to reject stale/redefined installs.
+      iseqs = []
+      collect = ->(v) do
+        if v.is_a?(Array)
+          iseqs << v if v[0] == 'YARVInstructionSequence/SimpleDataFormat' && v[9] == :method
+          v.each { |child| collect.call(child) }
+        elsif v.is_a?(Hash)
+          v.each_value { |child| collect.call(child) }
+        end
+      end
+      collect.call(RubyVM::InstructionSequence.compile_file(source).to_a)
+      expected = methods.to_h do |m|
+        candidates = iseqs.select { |a| a[5] == m[:name] && a[8] == m[:line] }
+        raise Unsupported, "ambiguous VM body #{m[:name]}" unless candidates.length == 1
+        [m[:name], candidates[0][10..13]]
+      end
+      File.binwrite("#{out}/expected.marshal", Marshal.dump(expected))
+      File.write("#{out}/manifest.json", JSON.pretty_generate({schema_version: 1, ruby: RUBY_DESCRIPTION, prism: Prism::VERSION,
+        ruby_abi: [RUBY_ENGINE, RUBY_VERSION, RUBY_PATCHLEVEL, RUBY_REVISION, RUBY_PLATFORM, [0].pack('J').bytesize],
+        owner: front.owner, scopes: front.scopes, methods: methods.map { |m| m.slice(:name, :line, :required, :parameters) },
+        sites: front.sites, rejected: front.rejected, source_sha256: Digest::SHA256.file(source).hexdigest,
+        safe_interpolation: optimize, lookup: bridge, llvm: command('opt', '--version').lines.first.strip}) + "\n")
+      puts "Built #{out}/tumbler_class.so"
+    end
+  end
+end
+
+if $PROGRAM_NAME == __FILE__
+  Tumbler::ClassBuild.new.compile(ARGV.fetch(0), ARGV.fetch(1), optimize: ENV['TUMBLER_SAFE_INTERPOLATION'] == '1',
+    owner: ENV['TUMBLER_CLASS_OWNER'], selected: ENV['TUMBLER_CLASS_METHODS']&.split(','))
+end

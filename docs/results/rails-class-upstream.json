@@ -1,0 +1,6 @@
+{
+  "image": "sha256:aeeb70b16a379d119ac15c63aa097e41b3b2c63f1fe27d4235f5470ae53d569e",
+  "summary": "12 runs, 48 assertions, 0 failures, 0 errors, 0 skips",
+  "stdout": "\nRun options: --seed 9410\n\n# Running:\n\n............\n\nFinished in 0.720598s, 16.6528 runs/s, 66.6113 assertions/s.\n12 runs, 48 assertions, 0 failures, 0 errors, 0 skips\n",
+  "stderr": "`/` is not writable.\nBundler will use `/tmp/bundler20261004-8-1dcw7s8' as your home directory temporarily.\n`/` is not writable.\nBundler will use `/tmp/bundler20261004-1-334rri1' as your home directory temporarily.\n"
+}

@@ -1,0 +1,328 @@
+{
+  "schema_version": 1,
+  "date": "2026-10-03",
+  "app": {
+    "repository": "https://github.com/mfmfuyu/store",
+    "commit": "32aa59370d4dd010ee2a5e21beea12adfc2bc9c4",
+    "license": "MIT",
+    "declared_ruby": "3.4.7",
+    "rails": "8.1.2"
+  },
+  "app_patches": [],
+  "image": "sha256:aeeb70b16a379d119ac15c63aa097e41b3b2c63f1fe27d4235f5470ae53d569e",
+  "host": {
+    "kernel": "7.0.0-38-generic",
+    "architecture": "x86_64",
+    "cpu": "AMD Ryzen 5 5600X 6-Core Processor",
+    "cpu_pinned": false
+  },
+  "toolchain": {
+    "ruby": "4.0.7",
+    "rails": "8.1.2",
+    "sqlite": "2.9.0",
+    "prism": "1.8.1",
+    "llvm": "22.1.3",
+    "clang": "22.1.3",
+    "puma": "7.1.0"
+  },
+  "timing_samples": 48,
+  "timed_requests": 24000,
+  "focused_checks": 506,
+  "upstream_summary": "12 runs, 48 assertions, 0 failures, 0 errors, 0 skips",
+  "production_verify_checks": 56,
+  "benchmark_functionality_checks": 672,
+  "content_hashes": {
+    "index": "5bd6e6b84c7c5bb26a8798b9726006f312495521e2e32693e6e50999059506bf",
+    "detail": "9f9e97afaffd3d6683fd48bc8d2f9ea619903998658f596a59d2b3389cfc2bce"
+  },
+  "byte_identical_rebuild": {
+    "byte_identical": true,
+    "binary_sha256": {
+      "controller": "8ef83221c39ea0009d00db8cf7f50625f0e2029fc310b1501b18b62e7cd660a2",
+      "tag-generic": "f7dc2b6df00208e89df439a83bd937cd17469a178e7ee3724d454fdbf4239280",
+      "tag-fused": "620f1318c6f71df3e566e8ab8be964f4170116eebd0a3fb28182ef99a65687dd"
+    }
+  },
+  "source_sha256": {
+    "compiler/class_methods.rb": "d1e2340525d4514236e89c4a92caa50ba7130f1b4d50ca071aec1370ca237428",
+    "compiler/class_loader.rb": "40aa1aec48ea1dab38a62c35e4674e2e46d044ea9efd9355f077ff027b0d1431",
+    "runtime/class_methods.c": "8ef6ef087e31f0d9d1d222d80fcaa6d96fc280c3263e70d8a026182d022f9c75",
+    "tools/rails_milestone.py": "0505b55d2566ccb100821a7eb5464cbb185e86a0701fee062ca85bfa53063d56",
+    "experiments/rails/production.rb": "63a855237f46e653bf02a5b80b6b1f08c1daf5dfeba2926192c83c08cf322864",
+    "experiments/rails/seed_production.rb": "781dabdf39bb356c8d7f4b7cf70d00e52a897c5af136fb834a45f24ad7fb953b",
+    "tests/class_fixture.rb": "4ec6f523efcc3eee9b43df25730d1ad9009b53b1d9fd33ef602793938d791a8a",
+    "tests/class_verify.rb": "7e31e8e91e18363b4efd5796b48468dbeb908972990a221a3d59f737167e4a14",
+    "tests/rails_tag_verify.rb": "faa327b8063cf75600e02371c71656fe3883f8aa628a1119ce324137ffd233aa",
+    "tests/rails_lookup_verify.rb": "1aa3d2f57c13b5a53857284487694b5c8e5c077a6e2d0b083b9860a421eb62ff",
+    "experiments/rails/compiled_test_boot.rb": "0f64cea6eb9613a99584373ee6dbe1e85806c9666560fd8f70236d31acf8d19a"
+  },
+  "configurations": [
+    {
+      "jit": "yjit",
+      "concurrency": 1,
+      "mode": "ruby",
+      "cpu_ms": 841.4294105,
+      "cpu_ms_range": [
+        814.0533699999999,
+        855.5762989999992
+      ],
+      "objects_per_request": 2683.324,
+      "rss_before_mib": 139.85546875,
+      "rss_after_gc_mib": 140.60546875,
+      "peak_rss_mib": 144.041015625,
+      "ruby_object_bytes_after_gc": 19295498.0,
+      "p95_ms": 9.868221495707985,
+      "p99_ms": 16.352272494259523,
+      "service_p95_ms": 2.8716304987028707,
+      "dispatch_lateness_p95_ms": 6.066368499887176,
+      "delivered_rps": 250.3494650268559,
+      "gc_count": 12.0,
+      "gc_time_ms": 116.0
+    },
+    {
+      "jit": "yjit",
+      "concurrency": 1,
+      "mode": "controller",
+      "cpu_ms": 849.7143190000003,
+      "cpu_ms_range": [
+        832.9254810000002,
+        874.5895140000002
+      ],
+      "objects_per_request": 2686.3289999999997,
+      "rss_before_mib": 140.03125,
+      "rss_after_gc_mib": 140.810546875,
+      "peak_rss_mib": 144.279296875,
+      "ruby_object_bytes_after_gc": 19325179.0,
+      "p95_ms": 11.639137497695629,
+      "p99_ms": 18.258114494528854,
+      "service_p95_ms": 2.951460497570224,
+      "dispatch_lateness_p95_ms": 8.16191499325214,
+      "delivered_rps": 250.35113279864257,
+      "gc_count": 11.5,
+      "gc_time_ms": 134.0
+    },
+    {
+      "jit": "yjit",
+      "concurrency": 1,
+      "mode": "generic",
+      "cpu_ms": 899.1906075000004,
+      "cpu_ms_range": [
+        882.1812280000004,
+        927.3442770000013
+      ],
+      "objects_per_request": 3071.781,
+      "rss_before_mib": 139.90625,
+      "rss_after_gc_mib": 140.56640625,
+      "peak_rss_mib": 143.623046875,
+      "ruby_object_bytes_after_gc": 19322782.0,
+      "p95_ms": 12.836376998166088,
+      "p99_ms": 19.000484997377498,
+      "service_p95_ms": 3.1063800015544984,
+      "dispatch_lateness_p95_ms": 9.205674497934524,
+      "delivered_rps": 250.34508926461604,
+      "gc_count": 12.0,
+      "gc_time_ms": 134.0
+    },
+    {
+      "jit": "yjit",
+      "concurrency": 1,
+      "mode": "fused",
+      "cpu_ms": 921.2697954999998,
+      "cpu_ms_range": [
+        910.5171209999999,
+        957.1209490000001
+      ],
+      "objects_per_request": 2962.9790000000003,
+      "rss_before_mib": 140.41015625,
+      "rss_after_gc_mib": 141.115234375,
+      "peak_rss_mib": 144.763671875,
+      "ruby_object_bytes_after_gc": 19325582.0,
+      "p95_ms": 13.572923995525343,
+      "p99_ms": 19.401521498366492,
+      "service_p95_ms": 3.3303835007245652,
+      "dispatch_lateness_p95_ms": 9.882267499051522,
+      "delivered_rps": 250.35706407720568,
+      "gc_count": 12.0,
+      "gc_time_ms": 140.5,
+      "native_fusions_per_batch": 27250
+    },
+    {
+      "jit": "off",
+      "concurrency": 1,
+      "mode": "ruby",
+      "cpu_ms": 1202.8793419999997,
+      "cpu_ms_range": [
+        1184.5673570000001,
+        1211.038581
+      ],
+      "objects_per_request": 2679.2200000000003,
+      "rss_before_mib": 115.197265625,
+      "rss_after_gc_mib": 115.646484375,
+      "peak_rss_mib": 119.13671875,
+      "ruby_object_bytes_after_gc": 19288969.0,
+      "p95_ms": 9.932911994837923,
+      "p99_ms": 20.08356499572983,
+      "service_p95_ms": 3.720591001183493,
+      "dispatch_lateness_p95_ms": 5.935031997069018,
+      "delivered_rps": 250.28740930302436,
+      "gc_count": 11.5,
+      "gc_time_ms": 114.0
+    },
+    {
+      "jit": "off",
+      "concurrency": 1,
+      "mode": "controller",
+      "cpu_ms": 1197.9768635,
+      "cpu_ms_range": [
+        1187.28511,
+        1214.895545
+      ],
+      "objects_per_request": 2682.324,
+      "rss_before_mib": 114.95703125,
+      "rss_after_gc_mib": 115.51953125,
+      "peak_rss_mib": 119.23046875,
+      "ruby_object_bytes_after_gc": 19319806.0,
+      "p95_ms": 9.62178649569978,
+      "p99_ms": 19.122746496577747,
+      "service_p95_ms": 3.6981859993829858,
+      "dispatch_lateness_p95_ms": 5.62359599643969,
+      "delivered_rps": 250.30667158878606,
+      "gc_count": 12.0,
+      "gc_time_ms": 112.0
+    },
+    {
+      "jit": "off",
+      "concurrency": 1,
+      "mode": "generic",
+      "cpu_ms": 1292.1953804999998,
+      "cpu_ms_range": [
+        1282.334031,
+        1301.425955
+      ],
+      "objects_per_request": 3067.8289999999997,
+      "rss_before_mib": 115.181640625,
+      "rss_after_gc_mib": 115.66796875,
+      "peak_rss_mib": 118.984375,
+      "ruby_object_bytes_after_gc": 19317305.0,
+      "p95_ms": 13.604952000605408,
+      "p99_ms": 23.664227992412634,
+      "service_p95_ms": 4.173893503320869,
+      "dispatch_lateness_p95_ms": 9.607852003682638,
+      "delivered_rps": 250.30178159366454,
+      "gc_count": 12.0,
+      "gc_time_ms": 117.5
+    },
+    {
+      "jit": "off",
+      "concurrency": 1,
+      "mode": "fused",
+      "cpu_ms": 1318.3507825000002,
+      "cpu_ms_range": [
+        1312.0738099999999,
+        1323.929644
+      ],
+      "objects_per_request": 2958.701,
+      "rss_before_mib": 115.3359375,
+      "rss_after_gc_mib": 115.658203125,
+      "peak_rss_mib": 119.4296875,
+      "ruby_object_bytes_after_gc": 19320273.0,
+      "p95_ms": 13.012706996960333,
+      "p99_ms": 23.1359994977538,
+      "service_p95_ms": 4.343702999904053,
+      "dispatch_lateness_p95_ms": 8.697591998497956,
+      "delivered_rps": 250.22451383078464,
+      "gc_count": 12.0,
+      "gc_time_ms": 126.0,
+      "native_fusions_per_batch": 27250
+    },
+    {
+      "jit": "yjit",
+      "concurrency": 4,
+      "mode": "ruby",
+      "cpu_ms": 874.3885274999989,
+      "cpu_ms_range": [
+        817.6545610000012,
+        905.3231789999998
+      ],
+      "objects_per_request": 2683.393,
+      "rss_before_mib": 139.85546875,
+      "rss_after_gc_mib": 140.978515625,
+      "peak_rss_mib": 144.53125,
+      "ruby_object_bytes_after_gc": 19311514.0,
+      "p95_ms": 10.195162994932616,
+      "p99_ms": 18.223565497464733,
+      "service_p95_ms": 9.932207998645026,
+      "dispatch_lateness_p95_ms": 0.0643619969196152,
+      "delivered_rps": 250.3583728020651,
+      "gc_count": 11.5,
+      "gc_time_ms": 133.5
+    },
+    {
+      "jit": "yjit",
+      "concurrency": 4,
+      "mode": "controller",
+      "cpu_ms": 878.7420159999995,
+      "cpu_ms_range": [
+        848.535376000001,
+        916.8910369999992
+      ],
+      "objects_per_request": 2686.492,
+      "rss_before_mib": 139.978515625,
+      "rss_after_gc_mib": 141.19140625,
+      "peak_rss_mib": 144.603515625,
+      "ruby_object_bytes_after_gc": 19351667.0,
+      "p95_ms": 12.31182950141374,
+      "p99_ms": 24.61759649668238,
+      "service_p95_ms": 9.950872998160776,
+      "dispatch_lateness_p95_ms": 0.0640734942862764,
+      "delivered_rps": 250.36647072333693,
+      "gc_count": 11.5,
+      "gc_time_ms": 131.0
+    },
+    {
+      "jit": "yjit",
+      "concurrency": 4,
+      "mode": "generic",
+      "cpu_ms": 959.7066314999996,
+      "cpu_ms_range": [
+        950.6328560000004,
+        974.499766000001
+      ],
+      "objects_per_request": 3071.996,
+      "rss_before_mib": 139.990234375,
+      "rss_after_gc_mib": 141.197265625,
+      "peak_rss_mib": 144.216796875,
+      "ruby_object_bytes_after_gc": 19338854.0,
+      "p95_ms": 12.284134001674829,
+      "p99_ms": 22.160317002999363,
+      "service_p95_ms": 10.783577996335225,
+      "dispatch_lateness_p95_ms": 0.06577499880222604,
+      "delivered_rps": 250.35307470154086,
+      "gc_count": 12.0,
+      "gc_time_ms": 137.0
+    },
+    {
+      "jit": "yjit",
+      "concurrency": 4,
+      "mode": "fused",
+      "cpu_ms": 973.4930569999998,
+      "cpu_ms_range": [
+        907.3033749999997,
+        1004.2425330000011
+      ],
+      "objects_per_request": 2962.913,
+      "rss_before_mib": 140.388671875,
+      "rss_after_gc_mib": 141.412109375,
+      "peak_rss_mib": 145.1796875,
+      "ruby_object_bytes_after_gc": 19341666.0,
+      "p95_ms": 12.854456002969528,
+      "p99_ms": 21.463243501784746,
+      "service_p95_ms": 11.490724496979965,
+      "dispatch_lateness_p95_ms": 0.06556699372595176,
+      "delivered_rps": 250.3562218563444,
+      "gc_count": 11.5,
+      "gc_time_ms": 141.0,
+      "native_fusions_per_batch": 27250
+    }
+  ]
+}

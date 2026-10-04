@@ -2,6 +2,13 @@
 
 Each stage must produce a concrete result before the next architectural commitment. No dates or performance promises have been assigned.
 
+The [compiled Rails class-path milestone](rails-class-path.md) now exercises nine
+controller bodies and one tag-construction method through an unchanged app's
+production Puma server. It establishes a useful native compatibility boundary,
+guarded allocation removal, and matched-load controls. Conservative bridge costs
+still prevent an end-to-end performance/memory win. Packaging, a Tumbler embedded
+server, and full stage-4 compatibility remain open.
+
 Initial stage 1 experiment implemented: a Ruby/Prism frontend, structured Ruby-aware IR, LLVM lowering, and a native CRuby extension with differential verification. See [the experiment report](native-experiment.md). The initial conservative bridge was slower than CRuby. A subsequent proven integer variant avoids rooting and repeated dispatch checks, allowing LLVM to vectorize the bounded arithmetic loop. Native entry overhead, general heap paths, transparent replacement, and full compatibility remain open.
 
 Runtime performance and memory reduction take priority over compilation throughput. Spend build time on proof, specialization, liveness, and optimization when they improve the resulting executable.
@@ -44,13 +51,14 @@ Select these using the experiments. Do not build a new runtime, server, and ORM 
 
 ## Later: public Rails compatibility corpus
 
-The first [external Rails baseline](rails-baseline.md) is now pinned and functional
+The first [external Rails baseline](rails-baseline.md) is pinned and functional
 on ordinary CRuby 3.4.7 and 4.0.7, with authentication/CRUD probes, request CPU/RSS
 measurements and profiles. It was brought forward to expose coverage gaps: none of
-its complete application files are supported, and only five empty isolated methods
-pass the current frontend. It is a behavior/performance baseline, not a compiled
-Rails slice. Production asset/server measurements and class-aware lowering with
-fallback should precede optimization claims or a wider corpus.
+its complete application files were supported by the earlier frontend, and only
+five empty isolated methods passed that audit. The separate class frontend now
+installs useful bodies, with production assets/server measurements and fallback
+in the [new report](rails-class-path.md). This remains a selected native slice,
+not a compiler for the complete application or framework.
 
 Search GitHub for Rails applications after the compiler can cover a meaningful Rails slice. Select small applications first, then expand toward representative metaprogramming, native gems, assets, background jobs, and database adapters. Record repository URL, license, pinned commit, Ruby/Rails versions, lockfile, external dependencies, and reproducible behavior tests.
 
