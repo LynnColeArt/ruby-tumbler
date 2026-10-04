@@ -23,7 +23,7 @@ module Tumbler
     def site(source, values, node, kind = nil, send: nil)
       index = @sites.length
       @sites << {source: source, arity: values.length, line: node.location.start_line, send: send, lexical_constant: kind == 'lexical_constant'}
-      {op: 'bridge', site: index, values: values, kind: kind, line: node.location.start_line}
+      {site: index, kind: kind, line: node.location.start_line}
     end
 
     def lexical_constant?(node)
@@ -45,7 +45,7 @@ module Tumbler
         {op: 'symbol', id: identifier(node.unescaped), line: node.location.start_line}
       when Prism::ConstantReadNode, Prism::ConstantPathNode
         reject(node, 'dynamic constant paths remain in CRuby') unless lexical_constant?(node)
-        site(node.location.slice, [], node, 'lexical_constant')
+        site(node.location.slice, [], node, 'lexical_constant').merge(op: 'lexical_constant', path: node.location.slice)
       when Prism::CallNode
         reject(node, 'blocks and safe navigation remain in CRuby') if node.block || node.safe_navigation?
         reject(node, 'assignment sends remain in CRuby') if node.attribute_write? || node.name.to_s.match?(/\A(?:\w+|\[\])=\z/)
@@ -83,10 +83,17 @@ module Tumbler
         end
         reject(node, 'call sites limited to 16 values') if values.length > 16
         source = node.variable_call? ? node.name.to_s : "#{receiver}#{node.name}(#{arguments.join(', ')})"
-        site(source, values, node, node.name == :html_safe && node.receiver ? 'html_safe' : nil,
+        descriptor = site(source, values, node, node.name == :html_safe && node.receiver ? 'html_safe' : nil,
              send: CONTEXT_SENDS.include?(node.name) ? nil :
                {method: identifier(node.name), explicit_receiver: !node.receiver.nil? && !node.receiver.is_a?(Prism::SelfNode),
                 positional: positional, keywords: keywords})
+        explicit = node.receiver && !node.receiver.is_a?(Prism::SelfNode)
+        operands = explicit ? values.drop(1) : values
+        descriptor.merge(op: 'ruby_send', name: node.name.to_s,
+          dispatch: explicit ? 'explicit' : node.receiver ? 'self' : 'implicit',
+          receiver: explicit ? values[0] : {op: 'self'}, arguments: operands.take(positional),
+          keywords: keywords.zip(operands.drop(positional)).map { |key, value| {key: key, value: value} },
+          context: CONTEXT_SENDS.include?(node.name))
       else
         super
       end
@@ -201,9 +208,11 @@ module Tumbler
     def compile(source, output, optimize: false, owner: nil, selected: nil, direct_calls: true, lexical_constants: false, frame_roots: false, direct_shadow: false, ordinary_calls: false)
       raise Unsupported, 'requires 64-bit CRuby 4.0.7' unless RUBY_ENGINE == 'ruby' && RUBY_VERSION == '4.0.7' && [0].pack('J').bytesize == 8
       front = ClassFrontend.new(source, owner: owner, selected: selected)
-      methods = front.compile
+      pipeline = SemanticPipeline.new(front.compile, backend: :class)
+      methods = pipeline.lower
+      fast_paths, typed_paths = pipeline.integer_paths, pipeline.typed_paths
       generators = methods.each_with_index.map { |m, i| ClassLLVM.new(m, i, optimize) }
-      bridge = native_lookup_bridge(optimize)
+      bridge = native_lookup_bridge(optimize || (pipeline.enabled? && typed_paths.any?(&:eligible?)))
       if bridge[:available]
         library = File.realpath(File.join(RbConfig::CONFIG.fetch('libdir'), RbConfig::CONFIG.fetch('LIBRUBY_SO')))
         symbol = /^([0-9a-f]+) [Tt] rb_public_const_defined_from$/.match(command('nm', library))
@@ -222,14 +231,17 @@ module Tumbler
         declare i64 @class_bridge(i64, i32, ptr, i32, ptr)
         declare i64 @class_safe_interpolate(i64, i32, ptr, i32, ptr)
       LLVM
-      File.write("#{out}/methods.ll", declarations + generators.map(&:compile).join("\n"))
+      specializations = pipeline.enabled? ? fast_paths.map(&:compile).join("\n") + typed_paths.map(&:compile).join("\n") : ''
+      File.write("#{out}/methods.ll", declarations + generators.map(&:compile).join("\n") + specializations)
+      File.write("#{out}/semantic-ir.json", JSON.pretty_generate(pipeline.report.merge(literals: front.literals,
+        identifiers: front.ids, sites: front.sites, scopes: front.scopes), max_nesting: false) + "\n")
       bytes = bridge.fetch(:expected_build_id, '00' * 20).scan(/../).map { |b| "0x#{b}" }.join(', ')
       prefix = <<~C
         #define _GNU_SOURCE
         #include <ruby.h>
         #define TUMBLER_LITERAL_COUNT #{[front.literals.length, 1].max}
         #define TUMBLER_METHOD_COUNT #{methods.length}
-        #define TUMBLER_CALL_COUNT 1
+        #define TUMBLER_CALL_COUNT #{methods.length}
         #define TUMBLER_LOOKUP_ENABLED #{bridge[:available] ? 1 : 0}
         #define TUMBLER_LOOKUP_OFFSET #{bridge.dig(:offsets, 'rb_method_entry') || 0}UL
         #define TUMBLER_LOOKUP_ANCHOR #{bridge.dig(:offsets, 'rb_method_boundp') || 0}UL
@@ -255,13 +267,30 @@ module Tumbler
           value = d[:op] == 'nil' ? 'Qnil' : d[:op] == 'boolean' ? (d[:value] ? 'Qtrue' : 'Qfalse') : "LL2NUM(#{d[:value]})"
           "if (argc <= #{m[:required] + j}) values[#{m[:required] + j}] = #{value};"
         end.join("\n")
+        typed_entry = pipeline.enabled? ? typed_paths[i].entry(argc: m[:parameters].length.to_s, argv: 'values',
+          receiver_guard: 'class_capture_enabled', method_guard: 'class_same_method', success: 'class_typed_count++;') : ''
+        fast_entry = if pipeline.enabled? && fast_paths[i].eligible?
+          <<~C
+            if (tumbler_fast_eligible(#{m[:parameters].length}, values, #{fast_paths[i].mask})) {
+              long arguments[#{[m[:parameters].length, 1].max}];
+              for (int j = 0; j < #{m[:parameters].length}; ++j) arguments[j] = FIX2LONG(values[j]);
+              VALUE result;
+              if (tumbler_fast_body_#{i}(arguments, &result)) { class_integer_count++; return result; }
+            }
+          C
+        else ''
+        end
         <<~C
+          #{pipeline.enabled? ? typed_paths[i].declaration : ''}
+          #{pipeline.enabled? && fast_paths[i].eligible? ? "extern int tumbler_fast_body_#{i}(long *, VALUE *);" : ''}
           extern VALUE tumbler_body_#{i}(VALUE *, VALUE);
           static VALUE entry_#{i}(int argc, VALUE *argv, VALUE self) {
             rb_check_arity(argc, #{m[:required]}, #{m[:parameters].length});
             VALUE values[#{[m[:parameters].length, 1].max}];
             for (int j = 0; j < argc; j++) values[j] = argv[j];
             #{defaults}
+            #{typed_entry}
+            #{fast_entry}
             VALUE slots[#{[generators[i].slot_count, 1].max}];
             static const size_t positions[] = {#{param_slots.empty? ? '0' : param_slots.join(', ')}};
             struct tumbler_frame frame = {slots, #{generators[i].slot_count}, 0,
@@ -271,7 +300,7 @@ module Tumbler
           }
         C
       end.join("\n")
-      install = methods.each_with_index.map { |m, i| "rb_define_method(owner, #{m[:name].to_json}, entry_#{i}, -1);" }.join("\n")
+      install = methods.each_with_index.map { |m, i| "rb_define_method(owner, #{m[:name].to_json}, entry_#{i}, -1);\nclass_capture_method(owner, #{i});" }.join("\n")
       pool = front.literals.each_with_index.map do |literal, i|
         escaped = literal[:bytes].map { |b| "\\%03o" % b }.join
         "literal_values[#{i}] = rb_str_to_interned_str(rb_enc_str_new(\"#{escaped}\", #{literal[:bytes].length}, rb_enc_find(#{literal[:encoding].to_json}))); rb_gc_register_address(&literal_values[#{i}]);"
@@ -285,6 +314,7 @@ module Tumbler
           if (RARRAY_LEN(sites) != #{front.sites.length}) rb_raise(rb_eArgError, "site count mismatch");
           for (int i = 0; i < #{front.sites.length}; i++) { class_sites[i] = rb_ary_entry(sites, i); rb_gc_register_address(&class_sites[i]); }
           class_prepare_safe(safe_class);
+          class_prepare_capture(owner);
           #{install}
           return owner;
         }
@@ -303,12 +333,15 @@ module Tumbler
           rb_hash_aset(result, ID2SYM(rb_intern("keyword_api_calls")), ULONG2NUM(class_keyword_api_count));
           rb_hash_aset(result, ID2SYM(rb_intern("ancestor_arrays")), ULONG2NUM(class_ancestor_count));
           rb_hash_aset(result, ID2SYM(rb_intern("shadow_checks")), ULONG2NUM(class_shadow_count));
+          rb_hash_aset(result, ID2SYM(rb_intern("typed_regions")), ULONG2NUM(class_typed_count));
+          rb_hash_aset(result, ID2SYM(rb_intern("integer_regions")), ULONG2NUM(class_integer_count));
           return result;
         }
         RUBY_FUNC_EXPORTED void Init_tumbler_class(void) {
           tumbler_init_operators();
           #{pool}
           #{front.ids.each_with_index.map { |name, i| "class_ids[#{i}] = rb_intern(#{name.to_json});" }.join("\n")}
+          #{methods.each_with_index.map { |m, i| "tumbler_method_ids[#{i}] = rb_intern(#{m[:name].to_json});" }.join("\n")}
           class_prepare_executor();
           class_prepare_roots();
           VALUE mod = rb_define_module("TumblerClassNative");
@@ -345,6 +378,9 @@ module Tumbler
         sites: front.sites, rejected: front.rejected, source_sha256: Digest::SHA256.file(source).hexdigest,
         safe_interpolation: optimize, direct_calls: direct_calls, lexical_constants: lexical_constants, frame_roots: frame_roots,
         direct_shadow: direct_shadow, ordinary_calls: ordinary_calls,
+        semantic_pipeline: {specialization_enabled: pipeline.enabled?,
+          integer_paths: methods.each_with_index.filter_map { |m, i| m[:name] if pipeline.enabled? && fast_paths[i].eligible? },
+          typed_call_paths: pipeline.enabled? ? typed_paths.filter_map(&:report) : []},
         lookup: bridge, llvm: command('opt', '--version').lines.first.strip}) + "\n")
       puts "Built #{out}/tumbler_class.so"
     end

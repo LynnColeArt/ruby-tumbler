@@ -1,0 +1,1278 @@
+{
+  "schema_version": 1,
+  "date": "2026-10-04",
+  "image": "sha256:aeeb70b16a379d119ac15c63aa097e41b3b2c63f1fe27d4235f5470ae53d569e",
+  "results": {
+    "native": {
+      "checks": 999,
+      "mode": "native",
+      "stats": {
+        "fused": 0,
+        "fallback": 0,
+        "direct_calls": 24793,
+        "context_calls": 11,
+        "lexical_calls": 2,
+        "root_entries": 1045,
+        "active_frames": 0,
+        "peak_frames": 3,
+        "ordinary_calls": 24791,
+        "keyword_api_calls": 2,
+        "ancestor_arrays": 0,
+        "shadow_checks": 0,
+        "typed_regions": 927,
+        "integer_regions": 16959
+      }
+    },
+    "generic": {
+      "checks": 997,
+      "mode": "generic",
+      "stats": {
+        "fused": 0,
+        "fallback": 0,
+        "direct_calls": 45523,
+        "context_calls": 11,
+        "lexical_calls": 2,
+        "root_entries": 20564,
+        "active_frames": 0,
+        "peak_frames": 3,
+        "ordinary_calls": 45521,
+        "keyword_api_calls": 2,
+        "ancestor_arrays": 0,
+        "shadow_checks": 0,
+        "typed_regions": 0,
+        "integer_regions": 0
+      }
+    },
+    "native/replace": {
+      "checks": 3,
+      "probe": "replace",
+      "stats": {
+        "fused": 0,
+        "fallback": 0,
+        "direct_calls": 7,
+        "context_calls": 0,
+        "lexical_calls": 0,
+        "root_entries": 3,
+        "active_frames": 0,
+        "peak_frames": 1,
+        "ordinary_calls": 7,
+        "keyword_api_calls": 0,
+        "ancestor_arrays": 0,
+        "shadow_checks": 0,
+        "typed_regions": 1,
+        "integer_regions": 0
+      }
+    },
+    "native/remove": {
+      "checks": 3,
+      "probe": "remove",
+      "stats": {
+        "fused": 0,
+        "fallback": 0,
+        "direct_calls": 1,
+        "context_calls": 2,
+        "lexical_calls": 0,
+        "root_entries": 3,
+        "active_frames": 0,
+        "peak_frames": 1,
+        "ordinary_calls": 1,
+        "keyword_api_calls": 0,
+        "ancestor_arrays": 0,
+        "shadow_checks": 0,
+        "typed_regions": 1,
+        "integer_regions": 0
+      }
+    },
+    "native/undef": {
+      "checks": 3,
+      "probe": "undef",
+      "stats": {
+        "fused": 0,
+        "fallback": 0,
+        "direct_calls": 1,
+        "context_calls": 2,
+        "lexical_calls": 0,
+        "root_entries": 3,
+        "active_frames": 0,
+        "peak_frames": 1,
+        "ordinary_calls": 1,
+        "keyword_api_calls": 0,
+        "ancestor_arrays": 0,
+        "shadow_checks": 0,
+        "typed_regions": 1,
+        "integer_regions": 0
+      }
+    },
+    "native/private": {
+      "checks": 3,
+      "probe": "private",
+      "stats": {
+        "fused": 0,
+        "fallback": 0,
+        "direct_calls": 1,
+        "context_calls": 0,
+        "lexical_calls": 0,
+        "root_entries": 1,
+        "active_frames": 0,
+        "peak_frames": 1,
+        "ordinary_calls": 1,
+        "keyword_api_calls": 0,
+        "ancestor_arrays": 0,
+        "shadow_checks": 0,
+        "typed_regions": 3,
+        "integer_regions": 4
+      }
+    },
+    "native/protected": {
+      "checks": 3,
+      "probe": "protected",
+      "stats": {
+        "fused": 0,
+        "fallback": 0,
+        "direct_calls": 1,
+        "context_calls": 0,
+        "lexical_calls": 0,
+        "root_entries": 1,
+        "active_frames": 0,
+        "peak_frames": 1,
+        "ordinary_calls": 1,
+        "keyword_api_calls": 0,
+        "ancestor_arrays": 0,
+        "shadow_checks": 0,
+        "typed_regions": 3,
+        "integer_regions": 4
+      }
+    },
+    "native/prepend": {
+      "checks": 3,
+      "probe": "prepend",
+      "stats": {
+        "fused": 0,
+        "fallback": 0,
+        "direct_calls": 7,
+        "context_calls": 0,
+        "lexical_calls": 0,
+        "root_entries": 3,
+        "active_frames": 0,
+        "peak_frames": 1,
+        "ordinary_calls": 7,
+        "keyword_api_calls": 0,
+        "ancestor_arrays": 0,
+        "shadow_checks": 0,
+        "typed_regions": 1,
+        "integer_regions": 0
+      }
+    },
+    "native/singleton": {
+      "checks": 3,
+      "probe": "singleton",
+      "stats": {
+        "fused": 0,
+        "fallback": 0,
+        "direct_calls": 7,
+        "context_calls": 0,
+        "lexical_calls": 0,
+        "root_entries": 3,
+        "active_frames": 0,
+        "peak_frames": 1,
+        "ordinary_calls": 7,
+        "keyword_api_calls": 0,
+        "ancestor_arrays": 0,
+        "shadow_checks": 0,
+        "typed_regions": 1,
+        "integer_regions": 0
+      }
+    },
+    "native/inherit": {
+      "checks": 3,
+      "probe": "inherit",
+      "stats": {
+        "fused": 0,
+        "fallback": 0,
+        "direct_calls": 1,
+        "context_calls": 0,
+        "lexical_calls": 0,
+        "root_entries": 1,
+        "active_frames": 0,
+        "peak_frames": 1,
+        "ordinary_calls": 1,
+        "keyword_api_calls": 0,
+        "ancestor_arrays": 0,
+        "shadow_checks": 0,
+        "typed_regions": 3,
+        "integer_regions": 4
+      }
+    },
+    "native/subclass": {
+      "checks": 3,
+      "probe": "subclass",
+      "stats": {
+        "fused": 0,
+        "fallback": 0,
+        "direct_calls": 7,
+        "context_calls": 0,
+        "lexical_calls": 0,
+        "root_entries": 3,
+        "active_frames": 0,
+        "peak_frames": 1,
+        "ordinary_calls": 7,
+        "keyword_api_calls": 0,
+        "ancestor_arrays": 0,
+        "shadow_checks": 0,
+        "typed_regions": 1,
+        "integer_regions": 0
+      }
+    },
+    "native/operator": {
+      "checks": 3,
+      "probe": "operator",
+      "stats": {
+        "fused": 0,
+        "fallback": 0,
+        "direct_calls": 18,
+        "context_calls": 0,
+        "lexical_calls": 0,
+        "root_entries": 13,
+        "active_frames": 0,
+        "peak_frames": 2,
+        "ordinary_calls": 18,
+        "keyword_api_calls": 0,
+        "ancestor_arrays": 0,
+        "shadow_checks": 0,
+        "typed_regions": 0,
+        "integer_regions": 0
+      }
+    },
+    "native/operator_private": {
+      "checks": 3,
+      "probe": "operator_private",
+      "stats": {
+        "fused": 0,
+        "fallback": 0,
+        "direct_calls": 4,
+        "context_calls": 6,
+        "lexical_calls": 0,
+        "root_entries": 9,
+        "active_frames": 0,
+        "peak_frames": 2,
+        "ordinary_calls": 4,
+        "keyword_api_calls": 0,
+        "ancestor_arrays": 0,
+        "shadow_checks": 0,
+        "typed_regions": 0,
+        "integer_regions": 0
+      }
+    },
+    "native/missing": {
+      "checks": 3,
+      "probe": "missing",
+      "stats": {
+        "fused": 0,
+        "fallback": 0,
+        "direct_calls": 3,
+        "context_calls": 4,
+        "lexical_calls": 0,
+        "root_entries": 3,
+        "active_frames": 0,
+        "peak_frames": 1,
+        "ordinary_calls": 3,
+        "keyword_api_calls": 0,
+        "ancestor_arrays": 0,
+        "shadow_checks": 0,
+        "typed_regions": 1,
+        "integer_regions": 0
+      }
+    },
+    "native/hook": {
+      "checks": 3,
+      "probe": "hook",
+      "stats": {
+        "fused": 0,
+        "fallback": 0,
+        "direct_calls": 10,
+        "context_calls": 0,
+        "lexical_calls": 0,
+        "root_entries": 5,
+        "active_frames": 0,
+        "peak_frames": 2,
+        "ordinary_calls": 10,
+        "keyword_api_calls": 0,
+        "ancestor_arrays": 0,
+        "shadow_checks": 0,
+        "typed_regions": 0,
+        "integer_regions": 0
+      }
+    },
+    "generic/replace": {
+      "checks": 3,
+      "probe": "replace",
+      "stats": {
+        "fused": 0,
+        "fallback": 0,
+        "direct_calls": 10,
+        "context_calls": 0,
+        "lexical_calls": 0,
+        "root_entries": 5,
+        "active_frames": 0,
+        "peak_frames": 2,
+        "ordinary_calls": 10,
+        "keyword_api_calls": 0,
+        "ancestor_arrays": 0,
+        "shadow_checks": 0,
+        "typed_regions": 0,
+        "integer_regions": 0
+      }
+    },
+    "generic/remove": {
+      "checks": 3,
+      "probe": "remove",
+      "stats": {
+        "fused": 0,
+        "fallback": 0,
+        "direct_calls": 4,
+        "context_calls": 2,
+        "lexical_calls": 0,
+        "root_entries": 5,
+        "active_frames": 0,
+        "peak_frames": 2,
+        "ordinary_calls": 4,
+        "keyword_api_calls": 0,
+        "ancestor_arrays": 0,
+        "shadow_checks": 0,
+        "typed_regions": 0,
+        "integer_regions": 0
+      }
+    },
+    "generic/undef": {
+      "checks": 3,
+      "probe": "undef",
+      "stats": {
+        "fused": 0,
+        "fallback": 0,
+        "direct_calls": 4,
+        "context_calls": 2,
+        "lexical_calls": 0,
+        "root_entries": 5,
+        "active_frames": 0,
+        "peak_frames": 2,
+        "ordinary_calls": 4,
+        "keyword_api_calls": 0,
+        "ancestor_arrays": 0,
+        "shadow_checks": 0,
+        "typed_regions": 0,
+        "integer_regions": 0
+      }
+    },
+    "generic/private": {
+      "checks": 3,
+      "probe": "private",
+      "stats": {
+        "fused": 0,
+        "fallback": 0,
+        "direct_calls": 18,
+        "context_calls": 0,
+        "lexical_calls": 0,
+        "root_entries": 13,
+        "active_frames": 0,
+        "peak_frames": 2,
+        "ordinary_calls": 18,
+        "keyword_api_calls": 0,
+        "ancestor_arrays": 0,
+        "shadow_checks": 0,
+        "typed_regions": 0,
+        "integer_regions": 0
+      }
+    },
+    "generic/protected": {
+      "checks": 3,
+      "probe": "protected",
+      "stats": {
+        "fused": 0,
+        "fallback": 0,
+        "direct_calls": 18,
+        "context_calls": 0,
+        "lexical_calls": 0,
+        "root_entries": 13,
+        "active_frames": 0,
+        "peak_frames": 2,
+        "ordinary_calls": 18,
+        "keyword_api_calls": 0,
+        "ancestor_arrays": 0,
+        "shadow_checks": 0,
+        "typed_regions": 0,
+        "integer_regions": 0
+      }
+    },
+    "generic/prepend": {
+      "checks": 3,
+      "probe": "prepend",
+      "stats": {
+        "fused": 0,
+        "fallback": 0,
+        "direct_calls": 10,
+        "context_calls": 0,
+        "lexical_calls": 0,
+        "root_entries": 5,
+        "active_frames": 0,
+        "peak_frames": 2,
+        "ordinary_calls": 10,
+        "keyword_api_calls": 0,
+        "ancestor_arrays": 0,
+        "shadow_checks": 0,
+        "typed_regions": 0,
+        "integer_regions": 0
+      }
+    },
+    "generic/singleton": {
+      "checks": 3,
+      "probe": "singleton",
+      "stats": {
+        "fused": 0,
+        "fallback": 0,
+        "direct_calls": 10,
+        "context_calls": 0,
+        "lexical_calls": 0,
+        "root_entries": 5,
+        "active_frames": 0,
+        "peak_frames": 2,
+        "ordinary_calls": 10,
+        "keyword_api_calls": 0,
+        "ancestor_arrays": 0,
+        "shadow_checks": 0,
+        "typed_regions": 0,
+        "integer_regions": 0
+      }
+    },
+    "generic/inherit": {
+      "checks": 3,
+      "probe": "inherit",
+      "stats": {
+        "fused": 0,
+        "fallback": 0,
+        "direct_calls": 18,
+        "context_calls": 0,
+        "lexical_calls": 0,
+        "root_entries": 13,
+        "active_frames": 0,
+        "peak_frames": 2,
+        "ordinary_calls": 18,
+        "keyword_api_calls": 0,
+        "ancestor_arrays": 0,
+        "shadow_checks": 0,
+        "typed_regions": 0,
+        "integer_regions": 0
+      }
+    },
+    "generic/subclass": {
+      "checks": 3,
+      "probe": "subclass",
+      "stats": {
+        "fused": 0,
+        "fallback": 0,
+        "direct_calls": 10,
+        "context_calls": 0,
+        "lexical_calls": 0,
+        "root_entries": 5,
+        "active_frames": 0,
+        "peak_frames": 2,
+        "ordinary_calls": 10,
+        "keyword_api_calls": 0,
+        "ancestor_arrays": 0,
+        "shadow_checks": 0,
+        "typed_regions": 0,
+        "integer_regions": 0
+      }
+    },
+    "generic/operator": {
+      "checks": 3,
+      "probe": "operator",
+      "stats": {
+        "fused": 0,
+        "fallback": 0,
+        "direct_calls": 18,
+        "context_calls": 0,
+        "lexical_calls": 0,
+        "root_entries": 13,
+        "active_frames": 0,
+        "peak_frames": 2,
+        "ordinary_calls": 18,
+        "keyword_api_calls": 0,
+        "ancestor_arrays": 0,
+        "shadow_checks": 0,
+        "typed_regions": 0,
+        "integer_regions": 0
+      }
+    },
+    "generic/operator_private": {
+      "checks": 3,
+      "probe": "operator_private",
+      "stats": {
+        "fused": 0,
+        "fallback": 0,
+        "direct_calls": 4,
+        "context_calls": 6,
+        "lexical_calls": 0,
+        "root_entries": 9,
+        "active_frames": 0,
+        "peak_frames": 2,
+        "ordinary_calls": 4,
+        "keyword_api_calls": 0,
+        "ancestor_arrays": 0,
+        "shadow_checks": 0,
+        "typed_regions": 0,
+        "integer_regions": 0
+      }
+    },
+    "generic/missing": {
+      "checks": 3,
+      "probe": "missing",
+      "stats": {
+        "fused": 0,
+        "fallback": 0,
+        "direct_calls": 6,
+        "context_calls": 4,
+        "lexical_calls": 0,
+        "root_entries": 5,
+        "active_frames": 0,
+        "peak_frames": 2,
+        "ordinary_calls": 6,
+        "keyword_api_calls": 0,
+        "ancestor_arrays": 0,
+        "shadow_checks": 0,
+        "typed_regions": 0,
+        "integer_regions": 0
+      }
+    },
+    "generic/hook": {
+      "checks": 3,
+      "probe": "hook",
+      "stats": {
+        "fused": 0,
+        "fallback": 0,
+        "direct_calls": 10,
+        "context_calls": 0,
+        "lexical_calls": 0,
+        "root_entries": 5,
+        "active_frames": 0,
+        "peak_frames": 2,
+        "ordinary_calls": 10,
+        "keyword_api_calls": 0,
+        "ancestor_arrays": 0,
+        "shadow_checks": 0,
+        "typed_regions": 0,
+        "integer_regions": 0
+      }
+    },
+    "mismatch/replace": {
+      "checks": 3,
+      "probe": "replace",
+      "stats": {
+        "fused": 0,
+        "fallback": 0,
+        "direct_calls": 10,
+        "context_calls": 0,
+        "lexical_calls": 0,
+        "root_entries": 5,
+        "active_frames": 0,
+        "peak_frames": 2,
+        "ordinary_calls": 10,
+        "keyword_api_calls": 0,
+        "ancestor_arrays": 0,
+        "shadow_checks": 0,
+        "typed_regions": 0,
+        "integer_regions": 0
+      }
+    },
+    "mismatch/remove": {
+      "checks": 3,
+      "probe": "remove",
+      "stats": {
+        "fused": 0,
+        "fallback": 0,
+        "direct_calls": 4,
+        "context_calls": 2,
+        "lexical_calls": 0,
+        "root_entries": 5,
+        "active_frames": 0,
+        "peak_frames": 2,
+        "ordinary_calls": 4,
+        "keyword_api_calls": 0,
+        "ancestor_arrays": 0,
+        "shadow_checks": 0,
+        "typed_regions": 0,
+        "integer_regions": 0
+      }
+    },
+    "mismatch/undef": {
+      "checks": 3,
+      "probe": "undef",
+      "stats": {
+        "fused": 0,
+        "fallback": 0,
+        "direct_calls": 4,
+        "context_calls": 2,
+        "lexical_calls": 0,
+        "root_entries": 5,
+        "active_frames": 0,
+        "peak_frames": 2,
+        "ordinary_calls": 4,
+        "keyword_api_calls": 0,
+        "ancestor_arrays": 0,
+        "shadow_checks": 0,
+        "typed_regions": 0,
+        "integer_regions": 0
+      }
+    },
+    "mismatch/private": {
+      "checks": 3,
+      "probe": "private",
+      "stats": {
+        "fused": 0,
+        "fallback": 0,
+        "direct_calls": 10,
+        "context_calls": 0,
+        "lexical_calls": 0,
+        "root_entries": 5,
+        "active_frames": 0,
+        "peak_frames": 2,
+        "ordinary_calls": 10,
+        "keyword_api_calls": 0,
+        "ancestor_arrays": 0,
+        "shadow_checks": 0,
+        "typed_regions": 0,
+        "integer_regions": 8
+      }
+    },
+    "mismatch/protected": {
+      "checks": 3,
+      "probe": "protected",
+      "stats": {
+        "fused": 0,
+        "fallback": 0,
+        "direct_calls": 10,
+        "context_calls": 0,
+        "lexical_calls": 0,
+        "root_entries": 5,
+        "active_frames": 0,
+        "peak_frames": 2,
+        "ordinary_calls": 10,
+        "keyword_api_calls": 0,
+        "ancestor_arrays": 0,
+        "shadow_checks": 0,
+        "typed_regions": 0,
+        "integer_regions": 8
+      }
+    },
+    "mismatch/prepend": {
+      "checks": 3,
+      "probe": "prepend",
+      "stats": {
+        "fused": 0,
+        "fallback": 0,
+        "direct_calls": 10,
+        "context_calls": 0,
+        "lexical_calls": 0,
+        "root_entries": 5,
+        "active_frames": 0,
+        "peak_frames": 2,
+        "ordinary_calls": 10,
+        "keyword_api_calls": 0,
+        "ancestor_arrays": 0,
+        "shadow_checks": 0,
+        "typed_regions": 0,
+        "integer_regions": 0
+      }
+    },
+    "mismatch/singleton": {
+      "checks": 3,
+      "probe": "singleton",
+      "stats": {
+        "fused": 0,
+        "fallback": 0,
+        "direct_calls": 10,
+        "context_calls": 0,
+        "lexical_calls": 0,
+        "root_entries": 5,
+        "active_frames": 0,
+        "peak_frames": 2,
+        "ordinary_calls": 10,
+        "keyword_api_calls": 0,
+        "ancestor_arrays": 0,
+        "shadow_checks": 0,
+        "typed_regions": 0,
+        "integer_regions": 0
+      }
+    },
+    "mismatch/inherit": {
+      "checks": 3,
+      "probe": "inherit",
+      "stats": {
+        "fused": 0,
+        "fallback": 0,
+        "direct_calls": 10,
+        "context_calls": 0,
+        "lexical_calls": 0,
+        "root_entries": 5,
+        "active_frames": 0,
+        "peak_frames": 2,
+        "ordinary_calls": 10,
+        "keyword_api_calls": 0,
+        "ancestor_arrays": 0,
+        "shadow_checks": 0,
+        "typed_regions": 0,
+        "integer_regions": 8
+      }
+    },
+    "mismatch/subclass": {
+      "checks": 3,
+      "probe": "subclass",
+      "stats": {
+        "fused": 0,
+        "fallback": 0,
+        "direct_calls": 10,
+        "context_calls": 0,
+        "lexical_calls": 0,
+        "root_entries": 5,
+        "active_frames": 0,
+        "peak_frames": 2,
+        "ordinary_calls": 10,
+        "keyword_api_calls": 0,
+        "ancestor_arrays": 0,
+        "shadow_checks": 0,
+        "typed_regions": 0,
+        "integer_regions": 0
+      }
+    },
+    "mismatch/operator": {
+      "checks": 3,
+      "probe": "operator",
+      "stats": {
+        "fused": 0,
+        "fallback": 0,
+        "direct_calls": 18,
+        "context_calls": 0,
+        "lexical_calls": 0,
+        "root_entries": 13,
+        "active_frames": 0,
+        "peak_frames": 2,
+        "ordinary_calls": 18,
+        "keyword_api_calls": 0,
+        "ancestor_arrays": 0,
+        "shadow_checks": 0,
+        "typed_regions": 0,
+        "integer_regions": 0
+      }
+    },
+    "mismatch/operator_private": {
+      "checks": 3,
+      "probe": "operator_private",
+      "stats": {
+        "fused": 0,
+        "fallback": 0,
+        "direct_calls": 4,
+        "context_calls": 6,
+        "lexical_calls": 0,
+        "root_entries": 9,
+        "active_frames": 0,
+        "peak_frames": 2,
+        "ordinary_calls": 4,
+        "keyword_api_calls": 0,
+        "ancestor_arrays": 0,
+        "shadow_checks": 0,
+        "typed_regions": 0,
+        "integer_regions": 0
+      }
+    },
+    "mismatch/missing": {
+      "checks": 3,
+      "probe": "missing",
+      "stats": {
+        "fused": 0,
+        "fallback": 0,
+        "direct_calls": 6,
+        "context_calls": 4,
+        "lexical_calls": 0,
+        "root_entries": 5,
+        "active_frames": 0,
+        "peak_frames": 2,
+        "ordinary_calls": 6,
+        "keyword_api_calls": 0,
+        "ancestor_arrays": 0,
+        "shadow_checks": 0,
+        "typed_regions": 0,
+        "integer_regions": 0
+      }
+    },
+    "mismatch/hook": {
+      "checks": 3,
+      "probe": "hook",
+      "stats": {
+        "fused": 0,
+        "fallback": 0,
+        "direct_calls": 10,
+        "context_calls": 0,
+        "lexical_calls": 0,
+        "root_entries": 5,
+        "active_frames": 0,
+        "peak_frames": 2,
+        "ordinary_calls": 10,
+        "keyword_api_calls": 0,
+        "ancestor_arrays": 0,
+        "shadow_checks": 0,
+        "typed_regions": 0,
+        "integer_regions": 0
+      }
+    },
+    "class": {
+      "checks": 191,
+      "compiled": [
+        "initialize",
+        "set_read",
+        "constant_value",
+        "forward",
+        "positional_hash",
+        "ordered",
+        "and_value",
+        "or_value",
+        "self_private",
+        "implicit_private",
+        "external_private",
+        "external_protected",
+        "literal",
+        "loop_until",
+        "protected_value",
+        "secret"
+      ],
+      "rejected": [
+        {
+          "name": "fallback",
+          "reason": "tests/class_fixture.rb:52: blocks and safe navigation remain in CRuby (call_node)"
+        },
+        {
+          "name": "frame_fallback",
+          "reason": "tests/class_fixture.rb:55: frame-dependent/dynamic call remains in CRuby (call_node)"
+        },
+        {
+          "name": "assignment_fallback",
+          "reason": "tests/class_fixture.rb:58: assignment sends remain in CRuby (call_node)"
+        },
+        {
+          "name": "symbol_fallback",
+          "reason": "tests/class_fixture.rb:61: only ASCII symbols without NUL supported (symbol_node)"
+        },
+        {
+          "name": "indirect_frame_fallback",
+          "reason": "tests/class_fixture.rb:64: frame-dependent/dynamic call remains in CRuby (call_node)"
+        },
+        {
+          "name": "regexp_fallback",
+          "reason": "tests/class_fixture.rb:68: frame-dependent/dynamic call remains in CRuby (call_node)"
+        },
+        {
+          "name": "destructured_fallback",
+          "reason": "tests/class_fixture.rb:70: destructured parameters remain in CRuby (multi_target_node)"
+        }
+      ]
+    },
+    "dispatch": {
+      "checks": 70,
+      "direct": true,
+      "stats": {
+        "fused": 0,
+        "fallback": 0,
+        "direct_calls": 52,
+        "context_calls": 19,
+        "lexical_calls": 1,
+        "root_entries": 82,
+        "active_frames": 0,
+        "peak_frames": 2,
+        "ordinary_calls": 21,
+        "keyword_api_calls": 31,
+        "ancestor_arrays": 0,
+        "shadow_checks": 0,
+        "typed_regions": 0,
+        "integer_regions": 0
+      }
+    },
+    "constants": {
+      "checks": 57,
+      "lexical": true,
+      "stats": {
+        "fused": 0,
+        "fallback": 0,
+        "direct_calls": 0,
+        "context_calls": 0,
+        "lexical_calls": 34,
+        "root_entries": 32,
+        "active_frames": 0,
+        "peak_frames": 1,
+        "ordinary_calls": 0,
+        "keyword_api_calls": 0,
+        "ancestor_arrays": 0,
+        "shadow_checks": 0,
+        "typed_regions": 0,
+        "integer_regions": 0
+      },
+      "compiled": [
+        "literal",
+        "own",
+        "inherited",
+        "outer",
+        "qualified",
+        "rooted",
+        "private_local",
+        "private_path",
+        "unknown",
+        "repeated"
+      ],
+      "rejected": [
+        {
+          "name": "dynamic",
+          "reason": "tests/class_constants_fixture.rb:47: dynamic constant paths remain in CRuby (constant_path_node)"
+        },
+        {
+          "name": "literal_self",
+          "reason": "tests/class_constants_fixture.rb:50: dynamic constant paths remain in CRuby (constant_path_node)"
+        },
+        {
+          "name": "namespace_call",
+          "reason": "tests/class_constants_fixture.rb:53: dynamic constant paths remain in CRuby (constant_path_node)"
+        }
+      ]
+    },
+    "roots": {
+      "checks": 119,
+      "rooted": true,
+      "stats": {
+        "fused": 0,
+        "fallback": 0,
+        "direct_calls": 347,
+        "context_calls": 0,
+        "lexical_calls": 0,
+        "root_entries": 109,
+        "active_frames": 0,
+        "peak_frames": 21,
+        "ordinary_calls": 347,
+        "keyword_api_calls": 0,
+        "ancestor_arrays": 0,
+        "shadow_checks": 0,
+        "typed_regions": 0,
+        "integer_regions": 0
+      },
+      "minor_collections": 31
+    },
+    "tag": {
+      "checks": 320,
+      "stats": {
+        "fused": 275,
+        "fallback": 0,
+        "direct_calls": 767,
+        "context_calls": 0,
+        "lexical_calls": 407,
+        "root_entries": 299,
+        "active_frames": 0,
+        "peak_frames": 1,
+        "ordinary_calls": 767,
+        "keyword_api_calls": 0,
+        "ancestor_arrays": 0,
+        "shadow_checks": 299,
+        "typed_regions": 0,
+        "integer_regions": 0
+      },
+      "independently_verified_fallbacks": [
+        "String#html_safe",
+        "SafeBuffer.new",
+        "private String#html_safe",
+        "conversion callback",
+        "SafeBuffer#initialize",
+        "String#initialize",
+        "SafeBuffer constant",
+        "String lexical shadow",
+        "String ancestor shadow",
+        "private String lexical shadow",
+        "included ancestor shadow",
+        "Object root replacement",
+        "missing Object root with Kernel shadow",
+        "missing Object root with const_missing",
+        "Object root autoload timing",
+        "private SafeBuffer constant",
+        "autoload changes dispatch",
+        "prepended html_safe"
+      ],
+      "fused_gc_stress_calls": 10,
+      "ruby": "ruby 4.0.7 (2026-09-15 revision 229531a6cf) +YJIT +PRISM [x86_64-linux-musl]"
+    },
+    "http/ruby": {
+      "ruby": "ruby 4.0.7 (2026-09-15 revision 229531a6cf) +YJIT +PRISM [x86_64-linux-musl]",
+      "rails": "8.1.2",
+      "puma": "7.1.0",
+      "yjit": true,
+      "mode": "ruby",
+      "installed": [],
+      "production": true,
+      "cpu_seconds": 0.057078330999999594,
+      "allocated_objects": 53737,
+      "gc_count": 0,
+      "gc_time_ms": 0,
+      "before": {
+        "rss_kib": 143440,
+        "peak_rss_kib": 145764,
+        "live_objects": 287332,
+        "ruby_object_bytes": 19314657
+      },
+      "after_burst": {
+        "rss_kib": 145232,
+        "peak_rss_kib": 145764,
+        "live_objects": 341083,
+        "ruby_object_bytes": 25950938
+      },
+      "after_gc": {
+        "rss_kib": 143508,
+        "peak_rss_kib": 145764,
+        "live_objects": 287369,
+        "ruby_object_bytes": 19321066
+      },
+      "native_before": {},
+      "native_after": {},
+      "test_gems_loaded": [],
+      "profiler_loaded": false,
+      "diagnostic_only": false,
+      "profile": null,
+      "profiler_version": null,
+      "profile_sampling": null,
+      "server_affinity_before": null,
+      "server_affinity_after": null,
+      "yjit_code": {
+        "inline_code_size": 2014623,
+        "outlined_code_size": 2173002,
+        "yjit_alloc_size": 13879235
+      },
+      "checks": 14,
+      "requests": 20,
+      "concurrency": 1,
+      "offered_rps": 250,
+      "wall_seconds": 0.07825258099182975,
+      "latency_ms": {
+        "p50": 2.259128996229265,
+        "p95": 7.890575994679239,
+        "p99": 10.076578990265261
+      },
+      "service_latency_ms": {
+        "p50": 1.1976650057476945,
+        "p95": 7.821357001375873,
+        "p99": 10.019837995059788
+      },
+      "dispatch_lateness_ms": {
+        "p50": 0.0607879992458038,
+        "p95": 3.89597599132685,
+        "p99": 6.082098989281803
+      },
+      "content_hashes": {
+        "index": "5bd6e6b84c7c5bb26a8798b9726006f312495521e2e32693e6e50999059506bf",
+        "detail": "9f9e97afaffd3d6683fd48bc8d2f9ea619903998658f596a59d2b3389cfc2bce"
+      },
+      "warmup_requests": 200,
+      "route": "mix",
+      "client_worker_affinity": [],
+      "client_affinity_before": null,
+      "client_affinity_after": null,
+      "transport": "HTTP/1.1 keep-alive over container-local TCP, client process separate from server"
+    },
+    "http/boundary-combined": {
+      "ruby": "ruby 4.0.7 (2026-09-15 revision 229531a6cf) +YJIT +PRISM [x86_64-linux-musl]",
+      "rails": "8.1.2",
+      "puma": "7.1.0",
+      "yjit": true,
+      "mode": "boundary-combined",
+      "installed": [
+        "ProductsController#index",
+        "ProductsController#show",
+        "ProductsController#new",
+        "ProductsController#create",
+        "ProductsController#edit",
+        "ProductsController#update",
+        "ProductsController#destroy",
+        "ProductsController#set_product",
+        "ProductsController#product_params",
+        "TagBuilder#content_tag_string"
+      ],
+      "production": true,
+      "cpu_seconds": 0.06103171400000029,
+      "allocated_objects": 51662,
+      "gc_count": 0,
+      "gc_time_ms": 0,
+      "before": {
+        "rss_kib": 143332,
+        "peak_rss_kib": 145968,
+        "live_objects": 288090,
+        "ruby_object_bytes": 19346781
+      },
+      "after_burst": {
+        "rss_kib": 145168,
+        "peak_rss_kib": 145968,
+        "live_objects": 339779,
+        "ruby_object_bytes": 25858926
+      },
+      "after_gc": {
+        "rss_kib": 143400,
+        "peak_rss_kib": 145968,
+        "live_objects": 288140,
+        "ruby_object_bytes": 19354070
+      },
+      "native_before": {
+        "fused": 11173,
+        "fallback": 0,
+        "direct_calls": 44692,
+        "context_calls": 0,
+        "lexical_calls": 22346,
+        "root_entries": 11173,
+        "active_frames": 0,
+        "peak_frames": 1,
+        "ordinary_calls": 44692,
+        "keyword_api_calls": 0,
+        "ancestor_arrays": 0,
+        "shadow_checks": 11173,
+        "typed_regions": 0,
+        "integer_regions": 0
+      },
+      "native_after": {
+        "fused": 12263,
+        "fallback": 0,
+        "direct_calls": 49052,
+        "context_calls": 0,
+        "lexical_calls": 24526,
+        "root_entries": 12263,
+        "active_frames": 0,
+        "peak_frames": 1,
+        "ordinary_calls": 49052,
+        "keyword_api_calls": 0,
+        "ancestor_arrays": 0,
+        "shadow_checks": 12263,
+        "typed_regions": 0,
+        "integer_regions": 0
+      },
+      "test_gems_loaded": [],
+      "profiler_loaded": false,
+      "diagnostic_only": false,
+      "profile": null,
+      "profiler_version": null,
+      "profile_sampling": null,
+      "server_affinity_before": null,
+      "server_affinity_after": null,
+      "yjit_code": {
+        "inline_code_size": 2020689,
+        "outlined_code_size": 2106467,
+        "yjit_alloc_size": 13909031
+      },
+      "checks": 14,
+      "requests": 20,
+      "concurrency": 1,
+      "offered_rps": 250,
+      "wall_seconds": 0.07873008699243655,
+      "latency_ms": {
+        "p50": 2.7527499914867803,
+        "p95": 8.554122992791235,
+        "p99": 10.763524995127227
+      },
+      "service_latency_ms": {
+        "p50": 1.2356639999779873,
+        "p95": 8.472033994621597,
+        "p99": 10.704355001507793
+      },
+      "dispatch_lateness_ms": {
+        "p50": 0.061823993746656924,
+        "p95": 4.561262998322491,
+        "p99": 6.768404993636068
+      },
+      "content_hashes": {
+        "index": "5bd6e6b84c7c5bb26a8798b9726006f312495521e2e32693e6e50999059506bf",
+        "detail": "9f9e97afaffd3d6683fd48bc8d2f9ea619903998658f596a59d2b3389cfc2bce"
+      },
+      "warmup_requests": 200,
+      "route": "mix",
+      "client_worker_affinity": [],
+      "client_affinity_before": null,
+      "client_affinity_after": null,
+      "transport": "HTTP/1.1 keep-alive over container-local TCP, client process separate from server"
+    }
+  },
+  "focused_checks": 2898,
+  "upstream": "12 runs, 48 assertions, 0 failures, 0 errors, 0 skips",
+  "artifacts": {
+    "native": {
+      "manifest.json": "f79f8dff908caf363191576192a19dcbb42b246309724c9f47394beca6f20436",
+      "semantic-ir.json": "f7343de579444275849e3e8f75443e967f23790bb248778a7f57a89c971c45ed",
+      "methods.ll": "179ec38844bdcf2ddb9b43dd42e62fb3a6c97489ca076d0c39df818fa9fe5699",
+      "tumbler_class.so": "6aa38f970f995c696d908f38eb1288ff0af41f87740f57a303bf3b3027ffbac9"
+    },
+    "generic": {
+      "manifest.json": "627b94ef24114677fa72250f62181c7d9d01b385057f9f5e080a6e4b91b35d2d",
+      "semantic-ir.json": "4e75ebbfb0afa623da583665b468a914548fddfc611cd9ac618dd7d620be24b7",
+      "methods.ll": "b1a14c879e157e348120d64e8eff09607edb4675030bd042c728ec920ad75bb2",
+      "tumbler_class.so": "d0c1b3134b356627a8cbd55dc63571fa00c26e0f143b1095af28a524cd9d45cc"
+    },
+    "mismatch": {
+      "manifest.json": "a20b24beb619e454ab278fe0e799f0ba417aea2e1914e14c33974573644a4368",
+      "semantic-ir.json": "f7343de579444275849e3e8f75443e967f23790bb248778a7f57a89c971c45ed",
+      "methods.ll": "179ec38844bdcf2ddb9b43dd42e62fb3a6c97489ca076d0c39df818fa9fe5699",
+      "tumbler_class.so": "e4775c57b599ee732cd561556aebe7b0db3843386f0028dc4fb88472ca31e491"
+    },
+    "class": {
+      "manifest.json": "090b2c165d1bf8d5859929853d38878a104707602bc78d59a21af3d3c431b0ac",
+      "semantic-ir.json": "b7257811d951c00acc6b530283fefc1a902fe2821431beff4b621cb1d99dd268",
+      "methods.ll": "8fe6f34994cbd70e2576b60b8d6e3bd6f3bb6e95cbee2c2e315289431f20dc3e",
+      "tumbler_class.so": "5c607ae958c37cec687ef8a779da5ac1b3e4ba7fe2fff6c568da37f6701250f8"
+    },
+    "dispatch": {
+      "manifest.json": "3b69c33bcb432e8492c1bf4412e7ad6bbc336ac9f8050fd1d139e715129efb72",
+      "semantic-ir.json": "0f7bf28253e174a0d97309f0a27d0007e77e22e5442cb4a6e8dd3246d5516427",
+      "methods.ll": "5a705e470d0d15913554d454a4c9196740a88658997256ce488b2542be8102d2",
+      "tumbler_class.so": "6e2a030a347de8674a145c82e4b75cbcfa985f13b6fcc15cf5eec7264a18d178"
+    },
+    "constants": {
+      "manifest.json": "671421c1c9407d11315049dfcf8a65fb61ac223e6350227ec9234af734b25315",
+      "semantic-ir.json": "8369c8503b8d316b1c732c65a4acdcfa299db1157ae366d7c3b5b89bc8bd9c72",
+      "methods.ll": "72b772945b22a5a5ab2f68ac3b480431f5195282176b48437813f181c001eb93",
+      "tumbler_class.so": "44853da8b45742bfa2a1bf4fa42c8d8dc6a9eff1483fc6e1b6366d07934e8131"
+    },
+    "roots": {
+      "manifest.json": "767693fb68079f2fbe6255d8032e15e13f61362e53aba775b7404bfa5f49d858",
+      "semantic-ir.json": "eb92c563a4c332f11e17a1ac94ffa9bb1baedb68cf85f8f6f998132a2a05f38d",
+      "methods.ll": "b76c23661045dbdbc41dfc4f2cac61caa1269a7c5264ab65a6815db4bf34e561",
+      "tumbler_class.so": "5ebfbb2a334d67b5da384009a1b88fafbcf3cf1738f7d138dcc667495db4cd69"
+    },
+    "rails/controller-combined": {
+      "manifest.json": "fa4e31bbd02f8c0ed9df25b3e8b567f761cf4238a9e0bcb4e1ccd8c776a8a7aa",
+      "semantic-ir.json": "09f69c3b2c48b79ba471ee864c4dd41d8ccf0ec24fdcf482b1f723b5c95e04af",
+      "methods.ll": "d317909b8d2b3efd8bcc690fd719ddb5e0093e6b0898ecd780e69861493a1934",
+      "tumbler_class.so": "86294b01d21a192a68473048695560b4c07b2bccb287cda5f853b6b942bb9d8a"
+    },
+    "rails/tag-combined": {
+      "manifest.json": "edfc1bb97e5eb26ae37a2be124b209ea7ab1b71f4473271d8c1c900346da0284",
+      "semantic-ir.json": "8800e5e8671269a4595e6df8b3501edc541cfacbdb3d8aa0311808780510343a",
+      "methods.ll": "111ed6e189b9343372ce9f794a0ac1428f0fa7f89d03b61153272bfb56d00ed7",
+      "tumbler_class.so": "56d72f3d90aa1575c01ef3ad70851e35be139fa76ad1ac39bcb249ad1a493969"
+    }
+  },
+  "source_sha256": {
+    "compiler/semantic_pipeline.rb": "176a6eb0d0414c26edc82fa865fbc1398dda59ac3a93a3806c2c06881cd06e82",
+    "compiler/tumbler.rb": "10a7855622b151f7525274f092b8f52c8bec6572e99ba7670bf082b2cd58e4ad",
+    "compiler/class_methods.rb": "8e27e37afffe6d128d3d3e6fbf505545d9350eb3646f6ae00178c834c6b813e3",
+    "compiler/typed_calls.rb": "fbdcb5d1b0759939185ede0f11611fe49651a715a0ab18934b9c1e20f50f7938",
+    "compiler/integer_fast_path.rb": "932ba6440f50e9fe26a88712da20d2a1d56ff9d23e48340891b905212bf14157",
+    "compiler/class_loader.rb": "049e1bd1067dfde288d59bca2420c08fe7450bee415bfe74d25209eb4a70b53e",
+    "runtime/native.c": "e2918ee6473eb769f5bf6ec8a7ffc4ef95f38ea6a0b1cb07b7d223a49d32e205",
+    "runtime/method_lookup.c": "76b6df1127a456dbfc3d16731cc76376f6e975609b3f305f86efc3c342c3ba87",
+    "runtime/class_methods.c": "4cd962fcdceadd80e4cde22fff628cec282fe3c27d83f7e3799b9f886a39b6aa",
+    "tests/semantic_fixture.rb": "976de5bbb383392d3711fac18f230aee98c9c03a8c760460dc44e68c049d22f7",
+    "tests/semantic_verify.rb": "84ca611edafe9d78d5e3fa89f6a257c86a4522c2b04ed7c57089ac85427fe61e",
+    "benchmarks/semantic.rb": "a674d14c659e55910744658b9353bd82ce58baae9eb2c789ebff43f9fb05ac37",
+    "tools/semantic.py": "8b1c59293a4eb1456a94effc4fda34170b6832ebe964bbff36bd34cac9dfbac6",
+    "experiments/rails/production.rb": "71744b46965b06e4972d12a6522a0c0322a1e8a218e2b79f890d1d7f271300a7",
+    "experiments/rails/compiled_test_boot.rb": "fbae248596ccba882e138459ff479e9aa2edac696e768937337b6d62169eb074"
+  },
+  "host": {
+    "kernel": "7.0.0-38-generic",
+    "architecture": "x86_64"
+  }
+}

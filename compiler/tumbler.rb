@@ -13,6 +13,7 @@ require_relative "scalar_strings"
 require_relative "call_fusion"
 require_relative "byte_views"
 require_relative "typed_calls"
+require_relative "semantic_pipeline"
 
 module Tumbler
   class Unsupported < StandardError; end
@@ -432,13 +433,14 @@ module Tumbler
         raise Unsupported, "native experiment requires 64-bit CRuby 4.0.7"
       end
       frontend = Frontend.new(source)
-      methods = frontend.compile
+      pipeline = SemanticPipeline.new(frontend.compile, backend: :kernel)
+      methods = pipeline.lower
       out = File.expand_path(output_dir)
       FileUtils.mkdir_p(out)
       names = (methods.map { |method| method[:name] } + call_names(methods)).uniq
       call_ids = names.each_with_index.to_h
       generators = methods.each_with_index.map { |method, index| LLVM.new(method, index, call_ids) }
-      fast_paths = methods.each_with_index.map { |method, index| IntegerFastPath.new(method, index) }
+      fast_paths = pipeline.integer_paths
       string_paths = methods.map { |method| StringConcat.new(method) }
       deferred_paths = methods.map { |method| DeferredStrings.new(method) }
       scalar_paths = methods.each_with_index.map do |method, index|
@@ -446,9 +448,11 @@ module Tumbler
       end
       view_paths = methods.each_with_index.map { |method, index| ByteViews.new(method, index) }
       fused_paths = methods.each_with_index.map { |method, index| CallFusion.new(method, index, methods) }
-      typed_paths = methods.each_with_index.map { |method, index| TypedCalls.new(method, index, methods) }
-      bridge = native_lookup_bridge(fused_paths.any?(&:eligible?) || typed_paths.any?(&:eligible?))
-      llvm = DECLARATIONS + generators.map(&:compile).join("\n") + fast_paths.map(&:compile).join("\n") + typed_paths.map(&:compile).join("\n")
+      typed_paths = pipeline.typed_paths
+      File.write(File.join(out, 'semantic-ir.json'), JSON.pretty_generate(pipeline.report.merge(literals: frontend.literals), max_nesting: false) + "\n")
+      bridge = native_lookup_bridge(fused_paths.any?(&:eligible?) || (pipeline.enabled? && typed_paths.any?(&:eligible?)))
+      primitive_ir = pipeline.enabled? ? fast_paths.map(&:compile).join("\n") + typed_paths.map(&:compile).join("\n") : ''
+      llvm = DECLARATIONS + generators.map(&:compile).join("\n") + primitive_ir
       File.write(File.join(out, "methods.ll"), llvm)
       File.write(File.join(out, "ruby-ir.json"), JSON.pretty_generate({ schema_version: 1,
         literals: frontend.literals, methods: methods,
@@ -457,7 +461,7 @@ module Tumbler
         call_fusion: fused_paths.filter_map(&:report), byte_views: view_paths.filter_map(&:report), typed_calls: typed_paths.filter_map(&:report) }, max_nesting: false) + "\n")
       wrappers = methods.each_with_index.map do |method, index|
         param_slots = method[:parameters].map { |name| method[:locals].index(name) }
-        fast_entry = if fast_paths[index].eligible?
+        fast_entry = if pipeline.enabled? && fast_paths[index].eligible?
           <<~C
             if (tumbler_fast_eligible(argc, argv, #{fast_paths[index].mask})) {
               long arguments[#{[param_slots.length, 1].max}];
@@ -470,15 +474,15 @@ module Tumbler
           ""
         end
         <<~C
-          #{typed_paths[index].declaration}
+          #{pipeline.enabled? ? typed_paths[index].declaration : ''}
           #{view_paths[index].definition}
           #{scalar_paths[index]&.definition}
           #{fused_paths[index].definition}
           extern VALUE tumbler_body_#{index}(VALUE *slots, VALUE self);
-          #{fast_paths[index].eligible? ? "extern int tumbler_fast_body_#{index}(long *arguments, VALUE *result);" : ''}
+          #{pipeline.enabled? && fast_paths[index].eligible? ? "extern int tumbler_fast_body_#{index}(long *arguments, VALUE *result);" : ''}
           static VALUE entry_#{index}(int argc, VALUE *argv, VALUE self) {
             rb_check_arity(argc, #{method[:parameters].length}, #{method[:parameters].length});
-            #{typed_paths[index].entry}
+            #{pipeline.enabled? ? typed_paths[index].entry : ''}
             #{view_paths[index].entry}
             #{fused_paths[index].entry}
             #{string_paths[index].entry}
@@ -555,7 +559,7 @@ module Tumbler
         source: File.expand_path(source), source_sha256: Digest::SHA256.file(source).hexdigest,
         build_image: ENV["TUMBLER_BUILD_IMAGE"],
         methods: methods.map { |method| method[:name] },
-        integer_fast_paths: methods.each_with_index.filter_map { |method, index| method[:name] if fast_paths[index].eligible? },
+        integer_fast_paths: methods.each_with_index.filter_map { |method, index| method[:name] if pipeline.enabled? && fast_paths[index].eligible? },
         string_concat_paths: methods.each_with_index.filter_map do |method, index|
           { name: method[:name], parts: string_paths[index].parts.length, kind: string_paths[index].kind } if string_paths[index].eligible?
         end,
@@ -563,7 +567,7 @@ module Tumbler
         literal_metadata_cache: ENV['TUMBLER_DISABLE_LITERAL_CACHE'] != '1',
         native_lookup_bridge: bridge,
         byte_view_paths: view_paths.filter_map(&:report),
-        typed_call_paths: typed_paths.filter_map(&:report),
+        typed_call_paths: pipeline.enabled? ? typed_paths.filter_map(&:report) : [],
         call_fusion_paths: fused_paths.filter_map do |path|
           report = path.report
           { name: report[:name], result_type: report[:result_type], calls: report[:calls].length,

@@ -12,8 +12,11 @@ Inferred primitive signatures propagate across guarded calls, keeping Integer/bo
 
 Earlier [guarded call fusion](docs/call-fusion.md) shares virtual String facts across methods and materializes nested response graphs at the boundary. It improves the generic compiled caller by 1.35–1.47x with YJIT; complete requests remain close to the earlier native fixture, and the manual Ruby control remains faster. That method adapter is pinned to a tested Linux CRuby library. Derived byte views use public C APIs. There is no Rails compiler or application executable yet.
 
+The [shared semantic pipeline](docs/semantic-pipeline.md) now preserves Ruby calls and lexical constants until analysis and connects class instance methods to guarded unboxed specialization. Its bounded class-loop fixture uses 3.07x less CPU than Ruby with YJIT, with unchanged allocations and a larger extension. The milestone passes 32,205 checks plus the Rails app's 12 tests; broader rendering representations and continuations after effects remain future work.
+
 ## Start here
 
+- [Shared semantic pipeline](docs/semantic-pipeline.md): preserve Ruby calls before lowering, share effect summaries and primitive analysis across frontends, and specialize guarded instance-method graphs.
 - [Steady HTTP measurements](docs/rails-steady.md): longer warmup/load windows, per-thread CPU affinity, complete-route profiles, and a verified nine-probe static-file miss candidate.
 - [Ancestry and dispatch controls](docs/rails-boundary.md): remove guard Arrays, preserve dynamic lookup and keyword handling, and compare 37,500 production requests across independent controls.
 - [CRuby internals study](docs/cruby-internals.md): inspect the pinned VM, identify a per-tag guard Array, and compare public ancestry predicates and dispatch APIs.

@@ -24,6 +24,14 @@ Prism is a candidate parser. CRuby instruction sequences are another useful inpu
 
 Keep method lookup, object identity, exceptional control flow, allocation, and potential class mutation explicit in the Ruby-aware IR. Lowering everything immediately to opaque C runtime calls would hide the facts needed to eliminate work. LLVM is the proposed native backend; it does not supply Ruby semantics.
 
+The [shared semantic pipeline](semantic-pipeline.md) now implements the first
+slice of that order for both experimental frontends. Ruby sends and lexical
+constants survive until analysis; guarded primitive call graphs use unboxed
+interfaces, and the generic backend retains live Ruby bridges. Conservative
+effect summaries are emitted alongside the existing primitive proofs. Other
+representation passes still use compatibility projections. General lifetime
+analysis and continuations after effects remain proposed work.
+
 The first native functions should use a pinned CRuby runtime for unknown operations, object allocation, exceptions, and GC integration. Native code must participate in root tracking and safepoints. This is a compatibility bridge, with real memory and concurrency limits: retaining CRuby also retains its object model and, initially, its global VM lock. An embedded server alone does not make Ruby execution parallel.
 
 ## Generated code and dynamic behavior

@@ -145,15 +145,15 @@ module Tumbler
       eligible? ? "extern int #{@root.symbol}(long *arguments, long *result, long *budget);" : ''
     end
 
-    def entry
+    def entry(argc: 'argc', argv: 'argv', receiver_guard: 'self == tumbler_call_owner', method_guard: 'tumbler_same_method', success: '')
       return '' unless eligible?
       kind = { integer: 0, nil: 1, boolean: 2 }.fetch(@root.result_type)
       <<~C
-        if (self == tumbler_call_owner && tumbler_fast_eligible(argc, argv, #{mask}) &&
-            #{@dependencies.keys.map { |number| "tumbler_same_method(self, #{number})" }.join(' && ')}) {
+        if (#{receiver_guard} && tumbler_fast_eligible(#{argc}, #{argv}, #{mask}) &&
+            #{@dependencies.keys.map { |number| "#{method_guard}(self, #{number})" }.join(' && ')}) {
           long arguments[#{[@root.signature.length, 1].max}], result, budget = #{WORK_BUDGET};
-          for (int i = 0; i < argc; ++i) arguments[i] = FIX2LONG(argv[i]);
-          if (#{@root.symbol}(arguments, &result, &budget)) return tumbler_immediate(result, #{kind});
+          for (int i = 0; i < #{argc}; ++i) arguments[i] = FIX2LONG(#{argv}[i]);
+          if (#{@root.symbol}(arguments, &result, &budget)) { #{success} return tumbler_immediate(result, #{kind}); }
         }
       C
     end

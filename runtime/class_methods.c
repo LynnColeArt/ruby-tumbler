@@ -7,7 +7,37 @@ static unsigned long class_direct_count, class_context_count;
 static unsigned long class_lexical_count;
 static unsigned long class_ordinary_count, class_keyword_api_count;
 static unsigned long class_ancestor_count, class_shadow_count;
+static unsigned long class_typed_count, class_integer_count;
+static int class_capture_enabled;
+static VALUE class_expected_methods[TUMBLER_METHOD_COUNT];
 static int (*class_public_constant)(VALUE, ID);
+
+/* Instance receivers may be subclasses or have singleton classes. Compare the
+   actual receiver's live lookup against the installed callee, without reading
+   VM object layouts or executing Ruby during the guard. */
+static void class_prepare_capture(VALUE owner) {
+    if (!TUMBLER_LOOKUP_ENABLED) return;
+    dl_iterate_phdr(tumbler_find_lookup, NULL);
+    if (!tumbler_lookup ||
+        !rb_method_basic_definition_p(CLASS_OF(owner), rb_intern("method_added"))) return;
+    class_capture_enabled = 1;
+    for (int i = 0; i < TUMBLER_METHOD_COUNT; ++i) {
+        class_expected_methods[i] = Qnil;
+        rb_gc_register_address(&class_expected_methods[i]);
+    }
+}
+
+static void class_capture_method(VALUE owner, int index) {
+    if (!class_capture_enabled) return;
+    const void *entry = tumbler_lookup(owner, tumbler_method_ids[index]);
+    if (entry) class_expected_methods[index] = (VALUE)entry;
+}
+
+static int class_same_method(VALUE self, int index) {
+    if (!class_capture_enabled || NIL_P(class_expected_methods[index])) return 0;
+    const void *entry = tumbler_lookup(CLASS_OF(self), tumbler_method_ids[index]);
+    return entry && (VALUE)entry == class_expected_methods[index];
+}
 
 /* One GC-visible owner per unit, with stack-resident frames. Ruby threads may
    suspend inside calls and resume out of order: this is an intrusive list,

@@ -66,6 +66,13 @@ Run the same application behavior tests under CRuby and Tumbler. Report unsuppor
 
 ## Next implementation focus
 
+The [shared semantic milestone](semantic-pipeline.md) connects the previously
+separate class and kernel paths. Calls/constants remain explicit before lowering,
+and class instance graphs can use guarded inferred primitive signatures. Existing
+Rails behavior checks pass, without a new Rails performance claim. Next migrate
+virtual String/byte-view facts to these operations and prove one continuation
+after an effect; wider rendering and ORM representations need that foundation.
+
 The [steady HTTP milestone](rails-steady.md) reuses the tested binaries for 135,000
 timed requests with verified server/client affinity and separate full-route profiles.
 Allocation reduction remains 3.9%, with no stable CPU gain or RSS saving. An

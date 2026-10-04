@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "image": "sha256:aeeb70b16a379d119ac15c63aa097e41b3b2c63f1fe27d4235f5470ae53d569e",
+  "reports": {
+    "typed": {
+      "checks": 5505,
+      "all_passed": true,
+      "runtime": "ruby 4.0.7 (2026-09-15 revision 229531a6cf) +PRISM [x86_64-linux-musl]",
+      "detailed_report_sha256": "05e9c7169e3e9bf552c2139be5bad797beb9b49f58376821d78d721f834052d5",
+      "artifacts": {
+        "manifest.json": "a9b182b81976e0d3956c24313b44e1b342abb4f42207b63f8aa88e4f6da0a5f8",
+        "methods.ll": "d99a12d7e96d41dc6fd2b25b2de450fe4c78b3da4988ee55b5cc8222c2d31ebb",
+        "tumbler_native.so": "189dd69b1e91c434943b570e11d0e629792bedb211b48914d46140474154bc02"
+      }
+    },
+    "calls": {
+      "checks": 2716,
+      "all_passed": true,
+      "runtime": "ruby 4.0.7 (2026-09-15 revision 229531a6cf) +PRISM [x86_64-linux-musl]",
+      "detailed_report_sha256": "1b8cee6358866029965c0fa3d5878c66154cbd36d48fa2839f758ea33f258fa9",
+      "artifacts": {
+        "manifest.json": "cbbebbcd52cfa4b3633e345728ba9a7a629fe3c54921fd3e042e9ad518d707fb",
+        "methods.ll": "2479bfad288321abf334f853272ba46c8b96578f07d4a11532eddac157b3bb79",
+        "tumbler_native.so": "298e19b295428d24789bbad8757f1e8f39e2129007f03d1f57f1c58cca15a7b7"
+      }
+    },
+    "views": {
+      "checks": 7636,
+      "all_passed": true,
+      "runtime": "ruby 4.0.7 (2026-09-15 revision 229531a6cf) +PRISM [x86_64-linux-musl]",
+      "detailed_report_sha256": "1127f080db2bb8a465dbbafc1f77401dd828abfb067907ef9c88909af58c896c",
+      "artifacts": {
+        "manifest.json": "c6ccbe1e0dcbfecce380423b2f77e0224d52cfaf2e0515b8842caafd35901df2",
+        "methods.ll": "da48c55ff5a1e96517af5ad9d39a4672a0fae166ee2c42f9a461d2e7348cbd87",
+        "tumbler_native.so": "39c0e66e6b8f9f19dfd239889fa01eeb50f66fe454a8afc12bb5bda336ac8d97"
+      }
+    },
+    "native": {
+      "checks": 13450,
+      "all_passed": true,
+      "stdout": "PASS: 13450 differential and boundary checks",
+      "test_source_sha256": "36f18c6f630025a59b0ab4f36954d65b9c2178b81dabcd2bff2847752442c243",
+      "artifacts": {
+        "manifest.json": "219749056c7fc8d5eb9b3174d15ff8791c96d928168f764bc92ef913ec30a8ea",
+        "methods.ll": "b37c6d85534f78d6f9c43837768ee7019cd5d1c1f96d51e140d2c61514f3be2a",
+        "tumbler_native.so": "98a63a94e78f09b86c6fc0290c0b90b0faaee20054f089d677944b7f4e0cd1ab"
+      }
+    }
+  },
+  "new_and_class_checks": 2898,
+  "total_checks": 32205,
+  "rails_upstream": "12 runs, 48 assertions, 0 failures, 0 errors, 0 skips"
+}
