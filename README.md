@@ -20,8 +20,11 @@ The [shared semantic pipeline](docs/semantic-pipeline.md) now preserves Ruby cal
 
 [String-returning continuations](docs/materialized-continuations.md) now allocate one fresh output String after effects, keeping pre-effect snapshots real and rooted. The large String-returning fixture is 1.46x faster than Ruby/YJIT with three allocations reduced to one. An experimental product renderer matches pristine Rails response bytes across 16,000 timed HTTP requests. It saves about 200 objects/request against its staged compiled control but still uses about 400 more than original ERB, with no demonstrated request-level CPU or RAM win. The milestone passes 27,689 checks plus the Rails app's 12 tests.
 
+[Existing Rails output buffers](docs/output-buffer.md) now support opt-in guarded native literal appends and checked alias installation without rewriting templates. The experiment passes 24,990 differential/boundary checks plus the Rails app's 12 tests, with matching responses across 9,000 timed HTTP requests. Allocations are unchanged; the component loses to ordinary Ruby in both JIT modes, and application CPU/RAM do not consistently improve. Larger output regions remain the next target.
+
 ## Start here
 
+- [Existing output-buffer consumer](docs/output-buffer.md): preserve raw-buffer identity and original append order, verify aliases/fallback, and measure untouched Rails templates. The native append option remains disabled by default.
 - [Returning real String bytes](docs/materialized-continuations.md): materialize one returned String after effects, preserve snapshots, and compare an experimental product renderer against the original Rails ERB.
 - [String consumers after effects](docs/string-continuations.md): recheck live inputs after callbacks, preserve original snapshots, and eliminate length-only temporary Strings.
 - [Continuations after effects](docs/continuations.md): checkpoint rooted locals after a callback, specialize a pure tail, and fall back without repeating effects. The longer fixture beats YJIT; the short fixture loses.

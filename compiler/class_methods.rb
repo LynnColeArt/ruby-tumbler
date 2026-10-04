@@ -1,5 +1,6 @@
 # frozen_string_literal: true
 require_relative 'tumbler'
+require_relative 'string_append'
 
 module Tumbler
   # Compile selected instance-method bodies; CRuby still loads the original class.
@@ -8,7 +9,7 @@ module Tumbler
     # These core APIs can inspect the calling Ruby lexical/frame context.
     # Keep their call-site Proc even when a target method exists.
     CONTEXT_SENDS = %i[nesting constants class_eval module_eval instance_eval instance_exec].freeze
-    attr_reader :sites, :ids, :rejected
+    attr_reader :sites, :ids, :rejected, :aliases
 
     def initialize(path, owner: nil, selected: nil)
       super(path)
@@ -120,6 +121,10 @@ module Tumbler
       @owner = @scopes.map(&:last).join('::')
       methods = []
       definitions = (klass.body&.body || []).grep(Prism::DefNode)
+      @aliases = (klass.body&.body || []).grep(Prism::AliasMethodNode).filter_map do |node|
+        next unless node.new_name.is_a?(Prism::SymbolNode) && node.old_name.is_a?(Prism::SymbolNode)
+        [node.new_name.unescaped, node.old_name.unescaped]
+      end.to_h
       raise Unsupported, 'duplicate method definitions remain in CRuby' unless definitions.map(&:name).uniq.length == definitions.length
       definitions.each do |node|
         next if @selected && !@selected.include?(node.name.to_s)
@@ -231,11 +236,17 @@ module Tumbler
   end
 
   class ClassBuild < Build
-    def compile(source, output, optimize: false, owner: nil, selected: nil, direct_calls: true, lexical_constants: false, frame_roots: false, direct_shadow: false, ordinary_calls: false)
+    def compile(source, output, optimize: false, owner: nil, selected: nil, direct_calls: true, lexical_constants: false, frame_roots: false, direct_shadow: false, ordinary_calls: false, string_append: false, string_append_control: false, aliases: {})
       raise Unsupported, 'requires 64-bit CRuby 4.0.7' unless RUBY_ENGINE == 'ruby' && RUBY_VERSION == '4.0.7' && [0].pack('J').bytesize == 8
       front = ClassFrontend.new(source, owner: owner, selected: selected)
       pipeline = SemanticPipeline.new(front.compile, backend: :class)
       methods = pipeline.lower
+      aliases.each do |name, target|
+        raise Unsupported, "alias must occur in source and target a compiled body: #{name}" unless
+          front.aliases[name] == target && methods.any? { |method| method[:name] == target }
+      end
+      append_paths = pipeline.methods.map { |method| StringAppend.new(method) }
+      append_entry = string_append || string_append_control
       fast_paths, typed_paths = pipeline.integer_paths, pipeline.typed_paths
       continuations = pipeline.continuations.compact
       generators = methods.each_with_index.map { |m, i| ClassLLVM.new(m, i, optimize, pipeline.continuations[i]) }
@@ -319,6 +330,7 @@ module Tumbler
             VALUE values[#{[m[:parameters].length, 1].max}];
             for (int j = 0; j < argc; j++) values[j] = argv[j];
             #{defaults}
+            #{append_entry ? append_paths[i].entry(index: i, enabled: string_append) : ''}
             #{typed_entry}
             #{fast_entry}
             VALUE slots[#{[generators[i].slot_count, 1].max}];
@@ -331,6 +343,7 @@ module Tumbler
         C
       end.join("\n")
       install = methods.each_with_index.map { |m, i| "rb_define_method(owner, #{m[:name].to_json}, entry_#{i}, -1);\nclass_capture_method(owner, #{i});" }.join("\n")
+      install += "\n" + aliases.map { |name, target| "rb_define_alias(owner, #{name.to_json}, #{target.to_json});" }.join("\n")
       pool = front.literals.each_with_index.map do |literal, i|
         escaped = literal[:bytes].map { |b| "\\%03o" % b }.join
         <<~C
@@ -345,12 +358,13 @@ module Tumbler
       runtime = prefix + File.read(File.expand_path('../runtime/native.c', __dir__)) +
                 File.read(File.expand_path('../runtime/method_lookup.c', __dir__)) +
                 File.read(File.expand_path('../runtime/class_methods.c', __dir__)) + continuations.map(&:definition).join("\n") + wrappers + <<~C
-        static VALUE class_install(VALUE mod, VALUE owner, VALUE sites, VALUE safe_class) {
+        static VALUE class_install(VALUE mod, VALUE owner, VALUE sites, VALUE safe_class#{append_entry ? ', VALUE originals' : ''}) {
           (void)mod;
           Check_Type(sites, T_ARRAY);
           if (RARRAY_LEN(sites) != #{front.sites.length}) rb_raise(rb_eArgError, "site count mismatch");
           for (int i = 0; i < #{front.sites.length}; i++) { class_sites[i] = rb_ary_entry(sites, i); rb_gc_register_address(&class_sites[i]); }
           class_prepare_safe(safe_class);
+          #{append_entry ? 'class_prepare_originals(originals);' : ''}
           class_prepare_capture(owner);
           #{install}
           return owner;
@@ -378,6 +392,9 @@ module Tumbler
           rb_hash_aset(result, ID2SYM(rb_intern("continuation_strings")), ULONG2NUM(class_continuation_strings));
           rb_hash_aset(result, ID2SYM(rb_intern("continuation_materialized")), ULONG2NUM(class_continuation_materialized));
           rb_hash_aset(result, ID2SYM(rb_intern("continuation_fallbacks")), ULONG2NUM(class_continuation_fallbacks));
+          rb_hash_aset(result, ID2SYM(rb_intern("string_appends")), ULONG2NUM(class_string_appends));
+          rb_hash_aset(result, ID2SYM(rb_intern("string_append_fallbacks")), ULONG2NUM(class_string_append_fallbacks));
+          rb_hash_aset(result, ID2SYM(rb_intern("original_append_bodies")), ULONG2NUM(class_original_append_bodies));
           return result;
         }
         RUBY_FUNC_EXPORTED void Init_tumbler_class(void) {
@@ -388,7 +405,7 @@ module Tumbler
           class_prepare_executor();
           class_prepare_roots();
           VALUE mod = rb_define_module("TumblerClassNative");
-          rb_define_singleton_method(mod, "install", class_install, 3);
+          rb_define_singleton_method(mod, "install", class_install, #{append_entry ? 4 : 3});
           rb_define_singleton_method(mod, "stats", class_stats, 0);
         }
       C
@@ -418,7 +435,8 @@ module Tumbler
       File.write("#{out}/manifest.json", JSON.pretty_generate({schema_version: 1, ruby: RUBY_DESCRIPTION, prism: Prism::VERSION,
         ruby_abi: [RUBY_ENGINE, RUBY_VERSION, RUBY_PATCHLEVEL, RUBY_REVISION, RUBY_PLATFORM, [0].pack('J').bytesize],
         owner: front.owner, scopes: front.scopes, methods: methods.map { |m| m.slice(:name, :line, :required, :parameters) },
-        sites: front.sites, rejected: front.rejected, source_sha256: Digest::SHA256.file(source).hexdigest,
+        sites: front.sites, rejected: front.rejected, aliases: aliases, source_sha256: Digest::SHA256.file(source).hexdigest,
+        string_append: {enabled: string_append, original_entry: append_entry, paths: append_entry ? append_paths.filter_map(&:report) : []},
         safe_interpolation: optimize, direct_calls: direct_calls, lexical_constants: lexical_constants, frame_roots: frame_roots,
         direct_shadow: direct_shadow, ordinary_calls: ordinary_calls,
         semantic_pipeline: {specialization_enabled: pipeline.enabled?,
@@ -435,5 +453,8 @@ if $PROGRAM_NAME == __FILE__
   Tumbler::ClassBuild.new.compile(ARGV.fetch(0), ARGV.fetch(1), optimize: ENV['TUMBLER_SAFE_INTERPOLATION'] == '1',
     owner: ENV['TUMBLER_CLASS_OWNER'], selected: ENV['TUMBLER_CLASS_METHODS']&.split(','), direct_calls: ENV['TUMBLER_DIRECT_CALLS'] != '0',
     lexical_constants: ENV['TUMBLER_LEXICAL_CONSTANTS'] == '1', frame_roots: ENV['TUMBLER_FRAME_ROOTS'] == '1',
-    direct_shadow: ENV['TUMBLER_DIRECT_SHADOW'] == '1', ordinary_calls: ENV['TUMBLER_ORDINARY_CALLS'] == '1')
+    direct_shadow: ENV['TUMBLER_DIRECT_SHADOW'] == '1', ordinary_calls: ENV['TUMBLER_ORDINARY_CALLS'] == '1',
+    string_append: ENV['TUMBLER_STRING_APPEND'] == '1',
+    string_append_control: ENV['TUMBLER_STRING_APPEND_CONTROL'] == '1',
+    aliases: ENV.fetch('TUMBLER_CLASS_ALIASES', '').split(',').to_h { |pair| pair.split(':', 2) })
 end

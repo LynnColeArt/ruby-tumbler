@@ -1,6 +1,9 @@
 # Returning real String bytes after effects
 
 Implemented October 4, 2026, following [scalar String continuations](string-continuations.md).
+The subsequent [output-buffer experiment](output-buffer.md) now measures native
+literal appends on unchanged Rails templates. It preserves buffer identity and
+removes the staged row boundary, without an allocation, stable CPU, or RAM win.
 The class compiler can now keep several String constructions virtual after an
 effectful prefix and allocate one fresh returned String. Failed guards execute
 only the original suffix. Once final allocation begins, there is no speculative

@@ -67,13 +67,25 @@ Run the same application behavior tests under CRuby and Tumbler. Report unsuppor
 
 ## Next implementation focus
 
+The [existing output-buffer experiment](output-buffer.md) now compiles guarded
+literal appends and installs the checked `safe_append=` alias without changing
+ERB. It preserves raw-buffer identity and append order, with captured original
+Ruby fallback. Correctness checks and 9,000 timed response comparisons pass, but
+allocations remain unchanged and CPU/RAM do not consistently improve. Keep the
+option disabled by default. Next investigate larger template/output-consumer
+regions that remove transitions or redundant representations together, with
+explicit alias, SafeBuffer, effect, and commit proofs. Preserve writes before
+callbacks and recheck live state afterward; faster individual native calls are
+not established by this experiment.
+
 The [String-returning continuation](materialized-continuations.md) now fuses
 terminal fragments into one fresh output after effects. Real product-row rendering
 retains Rails escaping and matches pristine response bytes. The staged helper and
 String/SafeBuffer boundaries add allocations of their own, so removing fragment
 objects is insufficient to establish a request or memory win. Next investigate
-existing output-buffer consumers, String/SafeBuffer representation boundaries,
-and buffer lifetimes before introducing further helper boundaries.
+String/SafeBuffer representation boundaries and buffer lifetimes before
+introducing further helper boundaries. The output-buffer experiment above now
+tests the existing consumer directly; larger regions remain open.
 
 The [String continuation milestone](string-continuations.md) now rechecks mutable
 inputs after callbacks and removes temporary Strings from terminal scalar tails.

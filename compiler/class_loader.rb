@@ -52,6 +52,12 @@ module Tumbler
         originals[name] = method
         visibility[name] = owner.private_method_defined?(name) ? :private : owner.protected_method_defined?(name) ? :protected : :public
       end
+      manifest.fetch('aliases', {}).each do |name, target|
+        method = owner.instance_method(name)
+        raise "changed alias body/owner: #{name}" unless method.owner == owner && vm_body(method) == expected.fetch(target)
+        originals[name] = method
+        visibility[name] = owner.private_method_defined?(name) ? :private : owner.protected_method_defined?(name) ? :protected : :public
+      end
       @loaded_units ||= {}
       raise 'native unit already loaded; use a fresh process' if @loaded_units.key?(directory)
       sites = manifest.fetch('sites').map do |entry|
@@ -66,7 +72,11 @@ module Tumbler
       require "#{directory}/tumbler_class.so"
       installer = TumblerClassNative.method(:install)
       @loaded_units[directory] = installer
-      installer.call(owner, sites, safe_class)
+      if manifest.dig('string_append', 'original_entry')
+        installer.call(owner, sites, safe_class, manifest.fetch('methods').map { |entry| originals.fetch(entry.fetch('name')) })
+      else
+        installer.call(owner, sites, safe_class)
+      end
       visibility.each { |name, mode| owner.send(mode, name) }
       {owner: owner, originals: originals, manifest: manifest}
     end

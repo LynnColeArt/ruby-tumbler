@@ -12,6 +12,9 @@ static unsigned long class_continuation_attempts, class_continuation_typed;
 static unsigned long class_continuation_integer, class_continuation_fallbacks;
 static unsigned long class_continuation_strings;
 static unsigned long class_continuation_materialized;
+static unsigned long class_string_appends, class_string_append_fallbacks;
+static unsigned long class_original_append_bodies;
+static VALUE class_original_entries[TUMBLER_METHOD_COUNT];
 static int class_capture_enabled;
 static VALUE class_expected_methods[TUMBLER_METHOD_COUNT];
 static int (*class_public_constant)(VALUE, ID);
@@ -141,6 +144,43 @@ static void class_prepare_executor(void) {
 VALUE class_ivar_get(VALUE self, int index) { return rb_ivar_get(self, class_ids[index]); }
 VALUE class_ivar_set(VALUE self, int index, VALUE value) { rb_ivar_set(self, class_ids[index], value); return value; }
 VALUE class_symbol(int index) { return ID2SYM(class_ids[index]); }
+
+static void class_prepare_originals(VALUE originals) {
+    Check_Type(originals, T_ARRAY);
+    if (RARRAY_LEN(originals) != TUMBLER_METHOD_COUNT) rb_raise(rb_eArgError, "original count mismatch");
+    for (int i = 0; i < TUMBLER_METHOD_COUNT; ++i) {
+        /* class_prepare_executor already verifies unchanged core bind_call. */
+        class_original_entries[i] = rb_obj_method(rb_ary_entry(originals, i), ID2SYM(rb_intern("bind_call")));
+        rb_gc_register_address(&class_original_entries[i]);
+    }
+}
+
+static VALUE class_original_append(VALUE self, VALUE value, int index) {
+    VALUE arguments[] = {self, value};
+    class_original_append_bodies++;
+    return rb_method_call_with_block(2, arguments, class_original_entries[index], Qnil);
+}
+
+static VALUE class_string_append(VALUE self, VALUE value, int ivar) {
+    volatile VALUE raw = rb_ivar_get(self, class_ids[ivar]);
+    volatile VALUE part = value;
+    ID append = rb_intern("<<");
+    if (!RB_TYPE_P(raw, T_STRING) || CLASS_OF(raw) != rb_cString || RB_OBJ_FROZEN(raw) ||
+        !RB_TYPE_P(part, T_STRING) || CLASS_OF(part) != rb_cString ||
+        !rb_method_basic_definition_p(rb_cString, append) ||
+        !rb_method_boundp(rb_cString, append, 3)) {
+        class_string_append_fallbacks++;
+        return Qundef;
+    }
+    /* All guards precede the visible write. Use the same CRuby primitive as
+       String#<<, preserving encoding, self-aliasing, freezing, and exceptions.
+       Its allocation is the commit point: never return Qundef after this call. */
+    rb_str_concat(raw, part);
+    class_string_appends++;
+    RB_GC_GUARD(raw);
+    RB_GC_GUARD(part);
+    return self;
+}
 
 VALUE class_bridge(VALUE self, int site, VALUE *slots, int count, const int *indices) {
 #if TUMBLER_LEXICAL_CONSTANTS

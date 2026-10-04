@@ -40,6 +40,13 @@ pid = fork do
     raise 'JIT configuration mismatch' unless RubyVM::YJIT.enabled? == (jit == 'yjit')
     stats = -> { {} }
     installed = []
+    if ENV['TUMBLER_OUTPUT_BUFFER_UNIT']
+      require '/tumbler/compiler/class_loader'
+      source = Gem::Specification.find_by_name('actionview').full_gem_path + '/lib/action_view/buffers.rb'
+      info = Tumbler::ClassLoader.install(ENV.fetch('TUMBLER_OUTPUT_BUFFER_UNIT'), source: source)
+      installed.concat((info[:manifest]['methods'].map { |m| m['name'] } + info[:manifest].fetch('aliases', {}).keys).map { |name| "OutputBuffer##{name}" })
+      stats = TumblerClassNative.method(:stats)
+    end
     if ENV['TUMBLER_PRODUCT_RENDERER']
       require '/tumbler/experiments/rails/product_renderer'
       renderer = TumblerProductRenderer.new
