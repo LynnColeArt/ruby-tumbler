@@ -66,12 +66,19 @@ Run the same application behavior tests under CRuby and Tumbler. Report unsuppor
 
 ## Next implementation focus
 
+The [String continuation milestone](string-continuations.md) now rechecks mutable
+inputs after callbacks and removes temporary Strings from terminal scalar tails.
+Original pre-effect snapshots remain allocated and rooted. Large length-only
+fixtures reduce CPU and peak memory pressure; baseline RSS does not consistently
+improve. Next widen representative rendering/serialization consumers, sharing
+multiple queries around one snapshot. Eliminating the snapshot requires a proof
+about aliases and byte lifetimes; nonterminal regions also need output-local commit.
+
 The [continuation milestone](continuations.md) now enters a guarded terminal pure
 suffix after effects and restarts only that suffix on failure. Targeted controls
 and Rails regressions pass. The long fixture improves CPU; the short fixture
-still loses to YJIT, and RAM does not improve. Next carry virtual String facts
-through the semantic pipeline with explicit snapshot and escape rules, then
-widen representative rendering/serialization regions. Output locals for regions
+still loses to YJIT, and RAM does not improve. The subsequent String milestone
+connects the existing virtual construction analysis at this boundary. Output locals for regions
 in the middle of a method and general heap-state continuations remain future work.
 
 The [shared semantic milestone](semantic-pipeline.md) connects the previously

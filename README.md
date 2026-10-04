@@ -16,8 +16,11 @@ The [shared semantic pipeline](docs/semantic-pipeline.md) now preserves Ruby cal
 
 [Terminal continuations](docs/continuations.md) now checkpoint rooted locals after callbacks and fall back without repeating effects. The longer fixture uses 4.17x less CPU than Ruby/YJIT, while the short fixture uses 11% more. Allocation counts are unchanged and RAM does not improve. This milestone passes 17,069 targeted checks plus the Rails app's 12 tests; general heap representations and continuations through later code remain future work.
 
+[String continuations](docs/string-continuations.md) now remove temporary Strings from guarded length/scalar tails after callbacks. Pre-callback snapshots remain real rooted Strings. The large length-only fixture uses 69.94x less CPU than Ruby/YJIT by avoiding byte construction; the snapshot fixture improves by 2.18x and removes one of two String allocations. Large fixtures reduce peak memory pressure, while baseline RSS does not consistently improve. These are component results; 18,568 targeted checks and the Rails app's 12 tests pass.
+
 ## Start here
 
+- [String consumers after effects](docs/string-continuations.md): recheck live inputs after callbacks, preserve original snapshots, and eliminate length-only temporary Strings.
 - [Continuations after effects](docs/continuations.md): checkpoint rooted locals after a callback, specialize a pure tail, and fall back without repeating effects. The longer fixture beats YJIT; the short fixture loses.
 - [Shared semantic pipeline](docs/semantic-pipeline.md): preserve Ruby calls before lowering, share effect summaries and primitive analysis across frontends, and specialize guarded instance-method graphs.
 - [Steady HTTP measurements](docs/rails-steady.md): longer warmup/load windows, per-thread CPU affinity, complete-route profiles, and a verified nine-probe static-file miss candidate.

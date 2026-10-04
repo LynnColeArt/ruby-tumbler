@@ -8,7 +8,7 @@ module Tumbler
   class Continuation
     MAX_CUTS = 32
     MAX_INPUTS = 16
-    attr_reader :start, :index, :inputs, :integer, :typed
+    attr_reader :start, :index, :inputs, :integer, :typed, :strings
 
     def initialize(method, owner_index, methods)
       @method, @index = method, methods.length + owner_index
@@ -24,8 +24,9 @@ module Tumbler
         region = method.merge(name: "$continuation_#{owner_index}", parameters: @inputs, body: tail)
         integer = IntegerFastPath.new(region, @index)
         typed = TypedCalls.new(region, @index, methods)
-        next unless integer.eligible? || typed.eligible?
-        @start, @integer, @typed = start, integer, typed
+        strings = ScalarStrings.new(region, @index)
+        next unless integer.eligible? || typed.eligible? || strings.eligible?
+        @start, @integer, @typed, @strings = start, integer, typed, strings
         @eligible = true
         break
       end
@@ -35,7 +36,7 @@ module Tumbler
 
     def computation?(node)
       case node
-      when Hash then %w[send call while].include?(node[:op]) || node.values.any? { |value| computation?(value) }
+      when Hash then %w[send call while bytesize].include?(node[:op]) || node.values.any? { |value| computation?(value) }
       when Array then node.any? { |value| computation?(value) }
       else false
       end
@@ -96,7 +97,15 @@ module Tumbler
         C
       else ''
       end
+      string_entry = if @strings.eligible?
+        <<~C
+          VALUE string_result = tumbler_scalar_#{@index}(values);
+          if (string_result != Qundef) { class_continuation_strings++; return string_result; }
+        C
+      else ''
+      end
       <<~C
+        #{@strings.definition}
         #{@typed.declaration}
         #{@integer.eligible? ? "extern int tumbler_fast_body_#{@index}(long *, VALUE *);" : ''}
         VALUE class_region_#{@index}(VALUE self, VALUE *slots) {
@@ -105,6 +114,7 @@ module Tumbler
           #{positions.each_with_index.map { |position, i| "values[#{i}] = slots[#{position}];" }.join("\n")}
           #{typed_entry}
           #{integer_entry}
+          #{string_entry}
           class_continuation_fallbacks++;
           return Qundef;
         }
@@ -114,10 +124,10 @@ module Tumbler
     def report
       {name: @method[:name], symbol_index: @index, prefix_statements: @start,
        suffix_line: @method[:body][:body][@start][:line], live_inputs: @inputs,
-       checkpoint: 'rooted boxed locals after prefix; speculative scalar writes do not modify them',
+       checkpoint: 'rooted boxed locals after prefix; String metadata rechecked here; speculative writes do not modify locals',
        failure: 'execute only the generic suffix in the same native frame',
        success: 'return an immediate result; no subsequent code observes suffix locals',
-       integer: @integer.eligible?, typed_calls: @typed.report,
+       integer: @integer.eligible?, typed_calls: @typed.report, scalar_strings: @strings.report,
        bounds: {candidate_cuts: MAX_CUTS, live_inputs: MAX_INPUTS}}
     end
   end

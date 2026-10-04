@@ -171,3 +171,5 @@ The existing typed-call verification can use `build/continuation/typed-tests` in
 the matching container. Next, carry virtual String facts through these boundaries
 with explicit snapshot/escape rules, and expand regions around real rendering or
 serialization work. The short-path result makes boundary cost a measured constraint.
+The subsequent [String continuation milestone](string-continuations.md) implements
+length/scalar tails after callbacks while retaining real pre-effect String snapshots.

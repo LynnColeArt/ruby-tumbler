@@ -54,6 +54,10 @@ module Tumbler
       return node unless node[:keywords].empty? && !node[:context]
       if Frontend::OPERATORS.include?(node[:name].to_sym) && node[:arguments].length == 1
         {op: 'send', operator: node[:name], receiver: node[:receiver], argument: node[:arguments][0], line: node[:line]}
+      elsif node[:dispatch] == 'explicit' && node[:name] == 'bytesize' && node[:arguments].empty?
+        # Only the String analyzer accepts this projection, under exact-class
+        # and public built-in bytesize guards. Generic lowering retains the send.
+        {op: 'bytesize', receiver: node[:receiver], line: node[:line]}
       elsif %w[implicit self].include?(node[:dispatch])
         {op: 'call', name: node[:name], arguments: node[:arguments], line: node[:line]}
       else

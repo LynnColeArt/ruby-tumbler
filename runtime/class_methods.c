@@ -10,6 +10,7 @@ static unsigned long class_ancestor_count, class_shadow_count;
 static unsigned long class_typed_count, class_integer_count;
 static unsigned long class_continuation_attempts, class_continuation_typed;
 static unsigned long class_continuation_integer, class_continuation_fallbacks;
+static unsigned long class_continuation_strings;
 static int class_capture_enabled;
 static VALUE class_expected_methods[TUMBLER_METHOD_COUNT];
 static int (*class_public_constant)(VALUE, ID);

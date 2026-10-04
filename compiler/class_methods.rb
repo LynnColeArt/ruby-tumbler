@@ -333,7 +333,14 @@ module Tumbler
       install = methods.each_with_index.map { |m, i| "rb_define_method(owner, #{m[:name].to_json}, entry_#{i}, -1);\nclass_capture_method(owner, #{i});" }.join("\n")
       pool = front.literals.each_with_index.map do |literal, i|
         escaped = literal[:bytes].map { |b| "\\%03o" % b }.join
-        "literal_values[#{i}] = rb_str_to_interned_str(rb_enc_str_new(\"#{escaped}\", #{literal[:bytes].length}, rb_enc_find(#{literal[:encoding].to_json}))); rb_gc_register_address(&literal_values[#{i}]);"
+        <<~C
+          literal_values[#{i}] = rb_str_to_interned_str(rb_enc_str_new("#{escaped}", #{literal[:bytes].length}, rb_enc_find(#{literal[:encoding].to_json})));
+          rb_gc_register_address(&literal_values[#{i}]);
+          literal_metadata[#{i}].length = RSTRING_LEN(literal_values[#{i}]);
+          literal_metadata[#{i}].encoding = rb_enc_get(literal_values[#{i}]);
+          literal_metadata[#{i}].dummy = rb_enc_dummy_p(literal_metadata[#{i}].encoding);
+          literal_metadata[#{i}].range = rb_enc_str_coderange(literal_values[#{i}]);
+        C
       end.join("\n")
       runtime = prefix + File.read(File.expand_path('../runtime/native.c', __dir__)) +
                 File.read(File.expand_path('../runtime/method_lookup.c', __dir__)) +
@@ -368,6 +375,7 @@ module Tumbler
           rb_hash_aset(result, ID2SYM(rb_intern("continuation_attempts")), ULONG2NUM(class_continuation_attempts));
           rb_hash_aset(result, ID2SYM(rb_intern("continuation_typed")), ULONG2NUM(class_continuation_typed));
           rb_hash_aset(result, ID2SYM(rb_intern("continuation_integer")), ULONG2NUM(class_continuation_integer));
+          rb_hash_aset(result, ID2SYM(rb_intern("continuation_strings")), ULONG2NUM(class_continuation_strings));
           rb_hash_aset(result, ID2SYM(rb_intern("continuation_fallbacks")), ULONG2NUM(class_continuation_fallbacks));
           return result;
         }

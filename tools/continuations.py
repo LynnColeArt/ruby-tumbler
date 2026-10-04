@@ -3,6 +3,7 @@
 import argparse
 import json
 import platform
+import re
 import statistics
 import subprocess
 from semantic import SOURCES, build, command, digest, parsed
@@ -22,25 +23,32 @@ def main():
     parser.add_argument('action', choices=('build', 'verify', 'benchmark'))
     parser.add_argument('--jit', choices=('off', 'yjit'), default='yjit')
     parser.add_argument('--cpu', type=int, default=4)
+    parser.add_argument('--output', default=BASE)
+    parser.add_argument('--report-prefix', default='continuation')
     args = parser.parse_args()
+    output = (ROOT/args.output).resolve()
+    if (not output.is_relative_to(ROOT) or not re.fullmatch(r'[a-zA-Z0-9_./-]+', args.output)
+            or not re.fullmatch(r'[a-z0-9-]+', args.report_prefix)):
+        parser.error('output must be a plain path inside the project and report prefix must use lowercase letters, digits, and hyphens')
+    base = str(output.relative_to(ROOT))
     image = subprocess.check_output(['docker', 'image', 'inspect', '--format', '{{.Id}}', IMAGE], text=True).strip()
     if args.action == 'build':
         for mode, env in MODES.items():
-            build(image, 'tests/continuation_fixture.rb', mode, env, BASE)
+            build(image, 'tests/continuation_fixture.rb', mode, env, base)
         return
     hashes = {name: digest(ROOT/name) for name in INPUTS}
-    report = {'schema_version': 1, 'date': '2026-10-04', 'image': image, 'build_root': BASE}
+    report = {'schema_version': 1, 'date': '2026-10-04', 'image': image, 'build_root': base}
     if args.action == 'verify':
         results = {}
         for mode in MODES:
-            results[mode] = parsed(image, ['ruby', 'tests/continuation_verify.rb', f'{BASE}/{mode}', mode])
+            results[mode] = parsed(image, ['ruby', 'tests/continuation_verify.rb', f'{base}/{mode}', mode])
             print('verified', mode, results[mode]['checks'], flush=True)
         probes = ('replace', 'raise', 'singleton', 'prepend', 'remove', 'undef', 'private', 'protected',
                   'operator', 'operator_private', 'inherit', 'subclass', 'hook')
         for mode in MODES:
             for probe in probes:
-                results[f'{mode}/{probe}'] = parsed(image, ['ruby', 'tests/continuation_verify.rb', f'{BASE}/{mode}', mode, probe])
-        output = run(command(image, ['ruby', 'tests/continuation_bounds.rb', BASE], writable=True), True)
+                results[f'{mode}/{probe}'] = parsed(image, ['ruby', 'tests/continuation_verify.rb', f'{base}/{mode}', mode, probe])
+        output = run(command(image, ['ruby', 'tests/continuation_bounds.rb', base], writable=True), True)
         results['bounds'] = json.loads(output.stdout.strip().splitlines()[-1])
         report.update(results=results, checks=sum(result['checks'] for result in results.values()))
     else:
@@ -50,7 +58,7 @@ def main():
             for repeat in range(3):
                 for mode in modes[repeat:]+modes[:repeat]:
                     flags = ['--yjit'] if args.jit == 'yjit' else ['--disable-yjit']
-                    sample = json.loads(run(command(image, ['ruby', *flags, 'benchmarks/continuation.rb', BASE, mode, scenario], cpu=args.cpu), True).stdout)
+                    sample = json.loads(run(command(image, ['ruby', *flags, 'benchmarks/continuation.rb', base, mode, scenario], cpu=args.cpu), True).stdout)
                     assert sample['yjit'] == (args.jit == 'yjit') and sample['affinity'] == str(args.cpu)
                     if mode != 'ruby':
                         assert sample['stats']['continuation_attempts'] == (sample['iterations']+sample['warmup'] if mode == 'native' else 0)
@@ -62,12 +70,12 @@ def main():
                       medians={f'{scenario}/{mode}': {metric: statistics.median(sample[metric] for sample in samples if sample['mode'] == mode and sample['scenario'] == scenario)
                                       for metric in ('cpu_seconds', 'wall_seconds', 'allocated_objects', 'rss_kib', 'peak_rss_kib')}
                                for scenario in ('short', 'long') for mode in modes})
-    report['artifacts'] = {mode: {file: digest(ROOT/BASE/mode/file) for file in ('manifest.json', 'semantic-ir.json', 'methods.ll', 'tumbler_class.so')}
+    report['artifacts'] = {mode: {file: digest(ROOT/base/mode/file) for file in ('manifest.json', 'semantic-ir.json', 'methods.ll', 'tumbler_class.so')}
                            for mode in MODES}
     assert all(digest(ROOT/name) == value for name, value in hashes.items()), 'sources changed during run'
     report.update(source_sha256=hashes, host={'kernel': platform.release(), 'architecture': platform.machine()})
     suffix = '-'+args.jit if args.action == 'benchmark' else ''
-    path = ROOT/f'benchmarks/results/continuation-{args.action}{suffix}.json'
+    path = ROOT/f'benchmarks/results/{args.report_prefix}-{args.action}{suffix}.json'
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(report, indent=2)+'\n')
     print(path)
