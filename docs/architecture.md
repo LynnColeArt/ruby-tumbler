@@ -37,6 +37,12 @@ plans after callbacks while retaining real pre-effect snapshots. General heap
 representations and continuations through later code remain
 proposed work.
 
+[String materialization continuations](materialized-continuations.md) now allocate
+one fresh returned String after all rejection checks. Original snapshots and
+input roots survive the allocation. The experimental Rails product renderer
+preserves original response bytes; its helper/conversion costs are measured
+against pristine ERB as well as the same staged renderer's disabled control.
+
 The first native functions should use a pinned CRuby runtime for unknown operations, object allocation, exceptions, and GC integration. Native code must participate in root tracking and safepoints. This is a compatibility bridge, with real memory and concurrency limits: retaining CRuby also retains its object model and, initially, its global VM lock. An embedded server alone does not make Ruby execution parallel.
 
 ## Generated code and dynamic behavior

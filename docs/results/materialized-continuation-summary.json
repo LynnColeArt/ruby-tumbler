@@ -1,0 +1,222 @@
+{
+  "schema_version": 1,
+  "date": "2026-10-04",
+  "image": "sha256:aeeb70b16a379d119ac15c63aa097e41b3b2c63f1fe27d4235f5470ae53d569e",
+  "checks": {
+    "materialization": 12985,
+    "scalar_regressions": 8666,
+    "class_rails_regressions": 2898,
+    "kernel_regression": 3016,
+    "representation_union": 12,
+    "focused_rails_renderer": 56,
+    "http_renderer_functional": 56
+  },
+  "total_checks": 27689,
+  "upstream": "12 runs, 48 assertions, 0 failures, 0 errors, 0 skips",
+  "timed_http_requests": 16000,
+  "component_medians": {
+    "yjit": {
+      "small/ruby": {
+        "cpu_seconds": 0.140318966,
+        "wall_seconds": 0.14031522299046628,
+        "allocated_objects": 1500011,
+        "rss_kib": 15820,
+        "peak_rss_kib": 15892
+      },
+      "small/nomaterialize": {
+        "cpu_seconds": 0.19845090699999998,
+        "wall_seconds": 0.19846286899701227,
+        "allocated_objects": 1500011,
+        "rss_kib": 16124,
+        "peak_rss_kib": 16124
+      },
+      "small/native": {
+        "cpu_seconds": 0.12917453,
+        "wall_seconds": 0.12917951299459673,
+        "allocated_objects": 500011,
+        "rss_kib": 16212,
+        "peak_rss_kib": 16216
+      },
+      "large/ruby": {
+        "cpu_seconds": 1.449420102,
+        "wall_seconds": 1.449534281011438,
+        "allocated_objects": 300011,
+        "rss_kib": 16572,
+        "peak_rss_kib": 85104
+      },
+      "large/nomaterialize": {
+        "cpu_seconds": 1.3646261769999999,
+        "wall_seconds": 1.3647245120082516,
+        "allocated_objects": 300011,
+        "rss_kib": 16840,
+        "peak_rss_kib": 110896
+      },
+      "large/native": {
+        "cpu_seconds": 0.995389717,
+        "wall_seconds": 0.9954763550049393,
+        "allocated_objects": 100011,
+        "rss_kib": 16044,
+        "peak_rss_kib": 90716
+      },
+      "snapshot/ruby": {
+        "cpu_seconds": 1.42937151,
+        "wall_seconds": 1.429516160991625,
+        "allocated_objects": 400011,
+        "rss_kib": 16512,
+        "peak_rss_kib": 81224
+      },
+      "snapshot/nomaterialize": {
+        "cpu_seconds": 1.65015142,
+        "wall_seconds": 1.6503004979895195,
+        "allocated_objects": 400011,
+        "rss_kib": 16840,
+        "peak_rss_kib": 109720
+      },
+      "snapshot/native": {
+        "cpu_seconds": 1.387935618,
+        "wall_seconds": 1.3880170490010642,
+        "allocated_objects": 200011,
+        "rss_kib": 16596,
+        "peak_rss_kib": 122592
+      }
+    },
+    "off": {
+      "small/ruby": {
+        "cpu_seconds": 0.17622713500000003,
+        "wall_seconds": 0.1762278910027817,
+        "allocated_objects": 1500011,
+        "rss_kib": 15216,
+        "peak_rss_kib": 15256
+      },
+      "small/nomaterialize": {
+        "cpu_seconds": 0.24009318000000002,
+        "wall_seconds": 0.24009868199937046,
+        "allocated_objects": 1500011,
+        "rss_kib": 15576,
+        "peak_rss_kib": 15576
+      },
+      "small/native": {
+        "cpu_seconds": 0.14995836099999998,
+        "wall_seconds": 0.14995397000166122,
+        "allocated_objects": 500011,
+        "rss_kib": 15648,
+        "peak_rss_kib": 15648
+      },
+      "large/ruby": {
+        "cpu_seconds": 1.4683813529999998,
+        "wall_seconds": 1.4684795970097184,
+        "allocated_objects": 300011,
+        "rss_kib": 15816,
+        "peak_rss_kib": 84404
+      },
+      "large/nomaterialize": {
+        "cpu_seconds": 1.455796526,
+        "wall_seconds": 1.455933889010339,
+        "allocated_objects": 300011,
+        "rss_kib": 16356,
+        "peak_rss_kib": 110516
+      },
+      "large/native": {
+        "cpu_seconds": 0.9928978450000001,
+        "wall_seconds": 0.9929815770010464,
+        "allocated_objects": 100011,
+        "rss_kib": 15756,
+        "peak_rss_kib": 90232
+      },
+      "snapshot/ruby": {
+        "cpu_seconds": 1.4318993230000001,
+        "wall_seconds": 1.432026684997254,
+        "allocated_objects": 400011,
+        "rss_kib": 16024,
+        "peak_rss_kib": 80500
+      },
+      "snapshot/nomaterialize": {
+        "cpu_seconds": 2.180024965,
+        "wall_seconds": 2.180250919001992,
+        "allocated_objects": 400011,
+        "rss_kib": 16176,
+        "peak_rss_kib": 109132
+      },
+      "snapshot/native": {
+        "cpu_seconds": 1.439190266,
+        "wall_seconds": 1.4393075770058203,
+        "allocated_objects": 200011,
+        "rss_kib": 16288,
+        "peak_rss_kib": 122056
+      }
+    }
+  },
+  "http_medians": {
+    "1": {
+      "original": {
+        "cpu_seconds": 1.1847241955000003,
+        "allocated_objects": 2062665.5,
+        "rss_kib": 140402.0,
+        "peak_rss_kib": 141972.0,
+        "p95_ms": 4.0056469952105545
+      },
+      "staged-ruby": {
+        "cpu_seconds": 1.154683823500001,
+        "allocated_objects": 2362682.5,
+        "rss_kib": 140460.0,
+        "peak_rss_kib": 141916.0,
+        "p95_ms": 4.017878993181512
+      },
+      "nomaterialize": {
+        "cpu_seconds": 1.2213418449999986,
+        "allocated_objects": 2362688.0,
+        "rss_kib": 140364.0,
+        "peak_rss_kib": 141812.0,
+        "p95_ms": 3.994245496869553
+      },
+      "native": {
+        "cpu_seconds": 1.2077445965000004,
+        "allocated_objects": 2262748.5,
+        "rss_kib": 140380.0,
+        "peak_rss_kib": 141810.0,
+        "p95_ms": 3.870563996315468
+      }
+    },
+    "4": {
+      "original": {
+        "cpu_seconds": 1.1479341785,
+        "allocated_objects": 2062743.0,
+        "rss_kib": 145784.0,
+        "peak_rss_kib": 149194.0,
+        "p95_ms": 3.7725754955317825
+      },
+      "staged-ruby": {
+        "cpu_seconds": 1.2496990094999996,
+        "allocated_objects": 2362869.5,
+        "rss_kib": 140618.0,
+        "peak_rss_kib": 142260.0,
+        "p95_ms": 4.451193002751097
+      },
+      "nomaterialize": {
+        "cpu_seconds": 1.2662657775000001,
+        "allocated_objects": 2362852.5,
+        "rss_kib": 140598.0,
+        "peak_rss_kib": 142294.0,
+        "p95_ms": 4.123783997783903
+      },
+      "native": {
+        "cpu_seconds": 1.2752665475000002,
+        "allocated_objects": 2262759.5,
+        "rss_kib": 140652.0,
+        "peak_rss_kib": 142336.0,
+        "p95_ms": 4.3393480009399354
+      }
+    }
+  },
+  "binary_bytes": {
+    "native": 54336,
+    "mismatch": 54336,
+    "uncached": 54336,
+    "union-regression": 29008,
+    "nopost": 44096,
+    "nomaterialize": 52384,
+    "generic": 44096,
+    "registered": 52952
+  },
+  "conclusion": "terminal returned Strings preserve behavior and reduce staged allocation counts; no request-level CPU or attributable RAM win over pristine ERB; snapshot component peak RSS regresses"
+}

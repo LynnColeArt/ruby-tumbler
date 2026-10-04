@@ -18,8 +18,11 @@ The [shared semantic pipeline](docs/semantic-pipeline.md) now preserves Ruby cal
 
 [String continuations](docs/string-continuations.md) now remove temporary Strings from guarded length/scalar tails after callbacks. Pre-callback snapshots remain real rooted Strings. The large length-only fixture uses 69.94x less CPU than Ruby/YJIT by avoiding byte construction; the snapshot fixture improves by 2.18x and removes one of two String allocations. Large fixtures reduce peak memory pressure, while baseline RSS does not consistently improve. These are component results; 18,568 targeted checks and the Rails app's 12 tests pass.
 
+[String-returning continuations](docs/materialized-continuations.md) now allocate one fresh output String after effects, keeping pre-effect snapshots real and rooted. The large String-returning fixture is 1.46x faster than Ruby/YJIT with three allocations reduced to one. An experimental product renderer matches pristine Rails response bytes across 16,000 timed HTTP requests. It saves about 200 objects/request against its staged compiled control but still uses about 400 more than original ERB, with no demonstrated request-level CPU or RAM win. The milestone passes 27,689 checks plus the Rails app's 12 tests.
+
 ## Start here
 
+- [Returning real String bytes](docs/materialized-continuations.md): materialize one returned String after effects, preserve snapshots, and compare an experimental product renderer against the original Rails ERB.
 - [String consumers after effects](docs/string-continuations.md): recheck live inputs after callbacks, preserve original snapshots, and eliminate length-only temporary Strings.
 - [Continuations after effects](docs/continuations.md): checkpoint rooted locals after a callback, specialize a pure tail, and fall back without repeating effects. The longer fixture beats YJIT; the short fixture loses.
 - [Shared semantic pipeline](docs/semantic-pipeline.md): preserve Ruby calls before lowering, share effect summaries and primitive analysis across frontends, and specialize guarded instance-method graphs.

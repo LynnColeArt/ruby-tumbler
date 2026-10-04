@@ -376,6 +376,7 @@ module Tumbler
           rb_hash_aset(result, ID2SYM(rb_intern("continuation_typed")), ULONG2NUM(class_continuation_typed));
           rb_hash_aset(result, ID2SYM(rb_intern("continuation_integer")), ULONG2NUM(class_continuation_integer));
           rb_hash_aset(result, ID2SYM(rb_intern("continuation_strings")), ULONG2NUM(class_continuation_strings));
+          rb_hash_aset(result, ID2SYM(rb_intern("continuation_materialized")), ULONG2NUM(class_continuation_materialized));
           rb_hash_aset(result, ID2SYM(rb_intern("continuation_fallbacks")), ULONG2NUM(class_continuation_fallbacks));
           return result;
         }

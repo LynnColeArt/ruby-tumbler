@@ -1,0 +1,62 @@
+{
+  "image": "sha256:aeeb70b16a379d119ac15c63aa097e41b3b2c63f1fe27d4235f5470ae53d569e",
+  "checks": 12,
+  "result": {
+    "checks": 12,
+    "runtime": "ruby 4.0.7 (2026-09-15 revision 229531a6cf) +PRISM [x86_64-linux-musl]",
+    "stats": {
+      "fused": 0,
+      "fallback": 0,
+      "direct_calls": 9,
+      "context_calls": 0,
+      "lexical_calls": 0,
+      "root_entries": 0,
+      "active_frames": 0,
+      "peak_frames": 0,
+      "ordinary_calls": 0,
+      "keyword_api_calls": 9,
+      "ancestor_arrays": 0,
+      "shadow_checks": 0,
+      "typed_regions": 0,
+      "integer_regions": 0,
+      "continuation_attempts": 5,
+      "continuation_typed": 0,
+      "continuation_integer": 1,
+      "continuation_strings": 0,
+      "continuation_materialized": 2,
+      "continuation_fallbacks": 2
+    }
+  },
+  "source_sha256": {
+    "compiler/semantic_pipeline.rb": "0d553cf97909e9f92529bce532d9d6ba23cd230c31da73d9e8623d07bce9af94",
+    "compiler/continuation.rb": "c8e111163d4dfe7deaf3be0ed9a54e1e2ae433f82d88085e4c3cd5db2b80dc45",
+    "compiler/tumbler.rb": "392394949b0056381bcac74a9f3a2d4193215fd2d1e39b0b9dfce1c2918a7560",
+    "compiler/class_methods.rb": "7943e4a236b1d372e328a6392d2069e0cbb57488e31916dd38f34bbd7f210c4f",
+    "compiler/typed_calls.rb": "60074689ac2b3b475dc09217c70454eadcf1de181d283402bb17fc4d5ec2969c",
+    "compiler/integer_fast_path.rb": "932ba6440f50e9fe26a88712da20d2a1d56ff9d23e48340891b905212bf14157",
+    "compiler/class_loader.rb": "049e1bd1067dfde288d59bca2420c08fe7450bee415bfe74d25209eb4a70b53e",
+    "runtime/native.c": "e2918ee6473eb769f5bf6ec8a7ffc4ef95f38ea6a0b1cb07b7d223a49d32e205",
+    "runtime/method_lookup.c": "76b6df1127a456dbfc3d16731cc76376f6e975609b3f305f86efc3c342c3ba87",
+    "runtime/class_methods.c": "cad0749926d31411cc95431686abb796955cbb883510fa7cc8e25d2279d29793",
+    "tests/semantic_fixture.rb": "976de5bbb383392d3711fac18f230aee98c9c03a8c760460dc44e68c049d22f7",
+    "tests/semantic_verify.rb": "84ca611edafe9d78d5e3fa89f6a257c86a4522c2b04ed7c57089ac85427fe61e",
+    "benchmarks/semantic.rb": "a674d14c659e55910744658b9353bd82ce58baae9eb2c789ebff43f9fb05ac37",
+    "tools/semantic.py": "93758bd5f5b959141b0c9772885a4794ca47023fa74b71e8da4b7f788b5a95ad",
+    "experiments/rails/production.rb": "4d6c05a48f4370256010e6f1738247ca5309058adbb52461ced1e073d1fcecf0",
+    "experiments/rails/compiled_test_boot.rb": "fbae248596ccba882e138459ff479e9aa2edac696e768937337b6d62169eb074",
+    "compiler/deferred_strings.rb": "2e73b324e0b5f4d4bcc33e457ea62d2b2b1eff2beb719162b84dc09b59f52c0b",
+    "compiler/scalar_strings.rb": "aa9919d8eca1e203098931008cb608cc17e951acd1d0c6d971cb8e1fd12d225c",
+    "tests/materialized_union_verify.rb": "01ecd874a87d3333b4c020112b6bfee9f3277e60357fea613512078871e32f9d"
+  },
+  "artifact_sha256": {
+    "build/materialized-continuation/union-regression/optimized.ll": "6c6c2f87367473db32335bd6bd8d4b4edea77bc0dce4f4783997144508d13f6a",
+    "build/materialized-continuation/union-regression/runtime.bc": "680ba977db4d64f6a1573aa97b825e130ef3a62723240b282db7cbd9e2d9fb9b",
+    "build/materialized-continuation/union-regression/linked.bc": "c0f4c542b765a3e40102db95b8d0713df816a31a33014d245afd77fe0f18fbc2",
+    "build/materialized-continuation/union-regression/tumbler_class.so": "f8820f886e318ec0ea734c7b1897f4b4a6fd0c7c75f4852b3969ba364136350f",
+    "build/materialized-continuation/union-regression/expected.marshal": "a41c3fa2b9b2139c00db627c52f20e791aed3fb549d6e67ceefe8ae7b89f5173",
+    "build/materialized-continuation/union-regression/semantic-ir.json": "ce2c6174eed625be1930eadf182dd254441200c0608602d33cdad4079736c35e",
+    "build/materialized-continuation/union-regression/manifest.json": "9be0b5b32128ee6061c5464f9b322e2b479f4fc03aafa33ac38fce8b700ab13e",
+    "build/materialized-continuation/union-regression/methods.ll": "020eac1be2199072cf21e72538a141f3c50fe5007f713fa9325d72c9e353f278",
+    "build/materialized-continuation/union-regression/runtime.c": "82d1ab3b388672f9b33d46adc1e68023ff4aa2fee8ae8fd66fa017c103309f32"
+  }
+}

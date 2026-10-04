@@ -66,6 +66,14 @@ Run the same application behavior tests under CRuby and Tumbler. Report unsuppor
 
 ## Next implementation focus
 
+The [String-returning continuation](materialized-continuations.md) now fuses
+terminal fragments into one fresh output after effects. Real product-row rendering
+retains Rails escaping and matches pristine response bytes. The staged helper and
+String/SafeBuffer boundaries add allocations of their own, so removing fragment
+objects is insufficient to establish a request or memory win. Next investigate
+existing output-buffer consumers, String/SafeBuffer representation boundaries,
+and buffer lifetimes before introducing further helper boundaries.
+
 The [String continuation milestone](string-continuations.md) now rechecks mutable
 inputs after callbacks and removes temporary Strings from terminal scalar tails.
 Original pre-effect snapshots remain allocated and rooted. Large length-only

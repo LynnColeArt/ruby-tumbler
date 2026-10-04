@@ -152,20 +152,20 @@ module Tumbler
       end
     end
 
-    def entry
+    def entry(argv: 'argv', success: '')
       return "" unless eligible?
       checks = @constructions.map do |construction|
         "{#{construction[:pieces].length}, #{construction[:reserve]}, {#{construction[:pieces].join(', ')}}}"
       end.join(",\n")
       <<~C
-        VALUE deferred_atoms[] = {#{@atoms.join(', ')}};
+        VALUE deferred_atoms[] = {#{@atoms.map { |expression| expression.sub(/\Aargv\[/, "#{argv}[") }.join(', ')}};
         static const struct tumbler_string_check deferred_checks[] = {#{checks}};
         static const unsigned char deferred_output[] = {#{@parts.join(', ')}};
         static const int deferred_literals[] = {#{literal_indices.join(', ')}};
         VALUE materialized = tumbler_materialize_strings(#{@atoms.length}, deferred_atoms,
           #{@constructions.length}, deferred_checks, #{@parts.length}, deferred_output,
           deferred_literals, #{@uses_plus ? 1 : 0}, #{@consumer == 'bytesize' ? 1 : 0});
-        if (materialized != Qundef) return materialized;
+        if (materialized != Qundef) { #{success} return materialized; }
       C
     end
   end

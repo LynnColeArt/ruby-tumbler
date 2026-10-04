@@ -182,3 +182,8 @@ proving the original bytes remain available despite aliases and callbacks.
 General mutable heap facts and regions followed by more Ruby code remain future
 work; their lifetime and output-local commit rules cannot be inferred from these
 length-only results.
+
+The subsequent [String materialization milestone](materialized-continuations.md)
+returns real output bytes and compares a staged product renderer with pristine
+Rails ERB. It preserves the original snapshots and checks allocations against
+CPU, latency, RSS, and peak memory.

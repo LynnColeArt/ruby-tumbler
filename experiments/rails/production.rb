@@ -40,6 +40,22 @@ pid = fork do
     raise 'JIT configuration mismatch' unless RubyVM::YJIT.enabled? == (jit == 'yjit')
     stats = -> { {} }
     installed = []
+    if ENV['TUMBLER_PRODUCT_RENDERER']
+      require '/tumbler/experiments/rails/product_renderer'
+      renderer = TumblerProductRenderer.new
+      ApplicationHelper.define_method(:tumbler_product_row) { |product| renderer.render(self, product) }
+      template = Rails.root.join('app/views/products/index.html.erb')
+      original = File.read(template)
+      row = "    <div>\n      <%= link_to product.name, product_path(product.id) %>\n    </div>"
+      raise 'unexpected original product template' unless original.scan(row).length == 1
+      File.write(template, original.sub(row, '    <%= raw tumbler_product_row(product) %>'))
+      if ENV['TUMBLER_PRODUCT_RENDERER'] != 'ruby'
+        require '/tumbler/compiler/class_loader'
+        info = Tumbler::ClassLoader.install(ENV.fetch('TUMBLER_RENDERER_UNIT'), source: '/tumbler/experiments/rails/product_renderer.rb')
+        installed.concat(info[:manifest]['methods'].map { |m| "TumblerProductRenderer##{m['name']}" })
+        stats = TumblerClassNative.method(:stats)
+      end
+    end
     if mode != 'ruby'
       require '/tumbler/compiler/class_loader'
       dispatch = %w[context direct fused-direct].include?(mode)
