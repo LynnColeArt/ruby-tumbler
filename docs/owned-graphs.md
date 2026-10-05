@@ -183,7 +183,9 @@ printf 'save 0 response s:6869\nforget\ncollect\ncall identity v:0\n' | build/ow
 The subsequent [consumer experiment](owned-consumption.md) now checks partial
 byte accounting and retained chunks, compiles the reduction, and eliminates
 construction when a pure terminal scalar consumer needs only derived lengths.
-Actual byte delivery remains the next boundary. Grow
+The [output-writer experiment](owned-writer.md) now copies actual body fragments
+into retained String destinations with alias and partial-write controls. Network
+byte delivery remains open. Grow
 Ruby-defined closures, exception unwinding, and class/method lookup before claiming
 a compatible Rack executor. Keep the production Rails corpus as the application
 gate. Representation experiments should preserve dynamic behavior and demonstrate

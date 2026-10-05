@@ -1,6 +1,6 @@
 # frozen_string_literal: true
 require 'json'
-require_relative 'owned_runtime_fixture'
+require_relative ENV.fetch('TUMBLER_OWNED_FIXTURE', 'owned_runtime_fixture')
 
 # Reference protocol for the bounded owned-runtime experiment. Mutated core
 # methods are restored before harness bookkeeping/JSON serialization.
@@ -16,7 +16,8 @@ class OwnedReference
      'hash[]'=>[Hash,:[]], 'hash[]='=>[Hash,:[]=], 'hash-size'=>[Hash,:size], 'hash-keys'=>[Hash,:keys],
      'array-clear'=>[Array,:clear], 'hash-clear'=>[Hash,:clear], 'equal?'=>[Object,:equal?], 'freeze'=>[Object,:freeze],
      'frozen?'=>[Object,:frozen?], 'integer-to_s'=>[Integer,:to_s], 'string-to_s'=>[String,:to_s],
-     'array-length'=>[Array,:length], 'hash-length'=>[Hash,:length], 'array=='=>[Array,:==], 'hash=='=>[Hash,:==]}.each { |k,v| @cores[k]=v }
+     'array-length'=>[Array,:length], 'hash-length'=>[Hash,:length], 'array=='=>[Array,:==], 'hash=='=>[Hash,:==],
+     'string<<'=>[String,:<<], 'string-clear'=>[String,:clear]}.each { |k,v| @cores[k]=v }
     @builtins = @cores.to_h { |key, (owner, name)| [key, owner.instance_method(name)] }
     @core_state, @retained, @callbacks = {}, Array.new(32), 0
   end
@@ -32,6 +33,7 @@ class OwnedReference
       when '+' then minus = @builtins.fetch('-'); proc { |other| minus.bind_call(self, other) }
       when 'string+' then proc { |other| original.bind_call(other, self) }
       when 'bytesize' then plus = @builtins.fetch('+'); proc { plus.bind_call(original.bind_call(self), 1) }
+      when 'string<<' then proc { |other| original.bind_call(self, other); original.bind_call(self, other) }
       else raise ArgumentError
       end
     else
@@ -159,13 +161,14 @@ class OwnedReference
   end
 end
 
-if ARGV[0] == 'benchmark'
+if %w[benchmark output-benchmark].include?(ARGV[0])
   object = OwnedRuntimeFixture.new
   method = object.public_method(ARGV.fetch(1))
   iterations = Integer(ARGV.fetch(2))
   reference = OwnedReference.new
   arguments = ARGV.drop(3).map { |token| reference.token(token) }
   2000.times { method.call(*arguments) }
+  arguments[1].clear if ARGV[0] == 'output-benchmark' && arguments.length == 3 && arguments[1].is_a?(String)
   GC.start
   memory = lambda do
     status = File.read('/proc/self/status')
@@ -182,6 +185,7 @@ if ARGV[0] == 'benchmark'
     end
   end
   checksum = 0
+  value = nil
   cpu = Process.clock_gettime(Process::CLOCK_PROCESS_CPUTIME_ID)
   wall = Process.clock_gettime(Process::CLOCK_MONOTONIC)
   iterations.times do
@@ -191,9 +195,17 @@ if ARGV[0] == 'benchmark'
   wall = Process.clock_gettime(Process::CLOCK_MONOTONIC) - wall
   cpu = Process.clock_gettime(Process::CLOCK_PROCESS_CPUTIME_ID) - cpu
   after = GC.stat
+  memory_after = memory.call
+  output = if ARGV[0] == 'output-benchmark'
+    hash = 14695981039346656037
+    value.each_byte { |byte| hash = ((hash ^ byte) * 1099511628211) & ((1 << 64)-1) }
+    {output_hash: hash.to_s, output_bytes: value.bytesize}
+  else
+    {}
+  end
   puts JSON.generate({mode: 'ruby', method: ARGV[1], iterations: iterations, warmup: 2000, cpu_seconds: cpu, wall_seconds: wall,
                       checksum: (checksum & ((1 << 64)-1)).to_s, allocated_objects: after[:total_allocated_objects]-before[:total_allocated_objects],
-                      collections: after[:count]-before[:count], rss_before_kib: rss_before, **memory.call, yjit: RubyVM::YJIT.enabled?})
+                      collections: after[:count]-before[:count], rss_before_kib: rss_before, **memory_after, **output, yjit: RubyVM::YJIT.enabled?})
 else
   reference = OwnedReference.new
   STDIN.each_line { |line| puts JSON.generate(reference.command(line)) }

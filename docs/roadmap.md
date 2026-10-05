@@ -36,8 +36,15 @@ loop execution and derived-view fusion for pure terminal scalar compositions.
 It removes five per-call response objects in its fused fixtures and passes
 61,054 differential comparisons including existing regressions. Its large CPU
 gain comes from avoiding byte construction; no byte delivery or Rails execution
-is measured. Next require actual bytes in a retained destination and verify
-aliasing, partial writes, cancellation, and destination lifetime. Classes/modules,
+is measured. The [output-writer milestone](owned-writer.md) now requires actual
+bytes in fresh, reused, and growing destinations, preserves aliased producer
+snapshots, and verifies partial writes, cancellation, and retained capacity.
+Against native materialization, fused reused output uses 7.34–8.84x less CPU and
+eliminates five temporary objects per call; fresh output improves 1.58–1.60x.
+Growing output lowers peak owned heap about 48% but retains identical final
+output storage. The extended branch passes 130,284 differential comparisons.
+Next introduce Ruby-defined closures/captured heap values and exception unwinding
+before a representative Rack body. Classes/modules,
 closures, exception unwinding, native gems, and dynamic source execution remain required
 before considering a compatible replacement runtime. Preserve the production
 Rails measurements throughout this research branch.

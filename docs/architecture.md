@@ -40,7 +40,13 @@ The [body-consumption experiment](owned-consumption.md) adds a guarded native
 byte-counting loop over retained Arrays and fuses pure producers with terminal
 scalar consumers. Derived fragment lengths eliminate response containers and
 body Strings only when their identities cannot escape; returned graphs remain
-real. Actual byte delivery and general effect/escape inference remain open.
+real. The [output-writer extension](owned-writer.md) now copies actual fragments
+into an existing mutable String, preserving its identity and committing writes
+in chunk order. Input/destination aliasing retains materialized snapshots;
+fallback checks precede effects, and errors/cancellation preserve committed
+prefixes without replay. Tracked geometric String capacity supports reuse but
+can retain spare bytes after clearing. General effect/escape inference and
+network byte delivery remain open.
 The fixture produces a static executable without CRuby. General objects,
 classes/modules, closures, Ruby exception unwinding, dynamic source, and Rails
 execution remain outside this bounded prototype.

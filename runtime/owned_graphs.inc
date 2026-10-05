@@ -9,7 +9,7 @@ static int rt_key_equal(RTState *s, RTValue a, RTValue b) {
     if (rt_numeric(a) && rt_numeric(b)) return rt_arithmetic(s, RT_EQ, a, b) == RT_TRUE;
     if (rt_kind(a, RT_STRING) && rt_kind(b, RT_STRING)) {
         RTObject *x = rt_object_value(a), *y = rt_object_value(b);
-        return x->length == y->length && !memcmp(x->as.bytes, y->as.bytes, x->length);
+        return x->length == y->length && !memcmp(x->as.string.bytes, y->as.string.bytes, x->length);
     }
     return 0;
 }
@@ -82,9 +82,9 @@ RTValue rt_hash_set(RTState *s, RTValue hash, RTValue key, RTValue value) {
              * heap scan is a weak pool: it adds no permanent GC roots. */
             roots[3] = RT_NIL;
             for (RTObject *candidate=s->objects;candidate;candidate=candidate->next)
-                if(candidate->kind==RT_STRING && candidate->interned && candidate->length==k->length && !memcmp(candidate->as.bytes,k->as.bytes,k->length)) { roots[3]=(RTValue)candidate;break; }
+                if(candidate->kind==RT_STRING && candidate->interned && candidate->length==k->length && !memcmp(candidate->as.string.bytes,k->as.string.bytes,k->length)) { roots[3]=(RTValue)candidate;break; }
             if(roots[3]==RT_NIL) {
-                roots[3]=rt_string_new(s,k->as.bytes,k->length,1);
+                roots[3]=rt_string_new(s,k->as.string.bytes,k->length,1);
                 if(!s->error)rt_object_value(roots[3])->interned=1;
             }
         }
@@ -133,6 +133,8 @@ static int rt_index(RTState *s,RTValue value,int64_t *index) {
     *index=o->as.bigint.sign<0?(magnitude==UINT64_C(9223372036854775808)?INT64_MIN:-(int64_t)magnitude):(int64_t)magnitude;
     return 1;
 }
+#include "owned_strings.inc"
+
 RTValue rt_builtin(RTState *s, int op, RTValue receiver, int argc, const RTValue *args) {
     int array=rt_kind(receiver,RT_ARRAY), hash=rt_kind(receiver,RT_HASH);
     RTObject *o=rt_pointer(receiver)?rt_object_value(receiver):NULL;
@@ -147,16 +149,22 @@ RTValue rt_builtin(RTState *s, int op, RTValue receiver, int argc, const RTValue
     }
     int core = op==RT_B_IDENTITY?RT_IDENTITY:op==RT_B_FREEZE?RT_FREEZE:op==RT_B_FROZEN?RT_FROZEN:
         op==RT_B_TO_S?(rt_numeric(receiver)?RT_INT_TO_S:rt_kind(receiver,RT_STRING)?RT_STRING_TO_S:-1):
+        rt_kind(receiver,RT_STRING)?(op==RT_B_PUSH?RT_STRING_PUSH:op==RT_B_CLEAR?RT_STRING_CLEAR:-1):
         array?(op==RT_B_GET?RT_ARRAY_GET:op==RT_B_SET?RT_ARRAY_SET:op==RT_B_PUSH?RT_ARRAY_PUSH:op==RT_B_SIZE?RT_ARRAY_SIZE:op==RT_B_LENGTH?RT_ARRAY_LENGTH:op==RT_B_CLEAR?RT_ARRAY_CLEAR:-1):
         hash?(op==RT_B_GET?RT_HASH_GET:op==RT_B_SET?RT_HASH_SET:op==RT_B_SIZE?RT_HASH_SIZE:op==RT_B_LENGTH?RT_HASH_LENGTH:op==RT_B_KEYS?RT_HASH_KEYS:op==RT_B_CLEAR?RT_HASH_CLEAR:-1):-1;
-    if (core<0) { rt_fail(s,(op==RT_B_TO_S || (rt_numeric(receiver) && op==RT_B_GET) || (rt_kind(receiver,RT_STRING) && op!=RT_B_PUSH && op!=RT_B_KEYS))?9:3,name); return RT_NIL; }
+    if (core<0) { rt_fail(s,(op==RT_B_TO_S || (rt_numeric(receiver) && (op==RT_B_GET || op==RT_B_PUSH)) || (rt_kind(receiver,RT_STRING) && op!=RT_B_PUSH && op!=RT_B_KEYS))?9:3,name); return RT_NIL; }
     if (s->core_private[core]) { rt_fail(s,3,name); return RT_NIL; }
     if (op==RT_B_IDENTITY) return receiver==args[0]?RT_TRUE:RT_FALSE;
     if (op==RT_B_FREEZE) { if(o)o->frozen=1; if(receiver==RT_SELF)s->self_frozen=1; return receiver; }
     if (op==RT_B_FROZEN) return rt_numeric(receiver) ? RT_TRUE : (o?o->frozen:receiver==RT_SELF?s->self_frozen:1)?RT_TRUE:RT_FALSE;
+    if(core==RT_STRING_PUSH){
+        RTValue result=rt_string_push(s,receiver,args[0]);
+        if(!s->error && s->core_modes[core])result=rt_string_push(s,receiver,args[0]);
+        return result;
+    }
     if (op==RT_B_TO_S) return rt_numeric(receiver)?rt_integer_to_s(s,receiver):receiver;
     if (op==RT_B_SIZE || op==RT_B_LENGTH) return rt_box((int64_t)o->length);
-    if (op==RT_B_CLEAR) { if(o->frozen){rt_fail(s,5,NULL);return RT_NIL;} o->length=0; return receiver; }
+    if (op==RT_B_CLEAR) { if(o->frozen){rt_fail(s,5,NULL);return RT_NIL;} o->length=0; if(o->kind==RT_STRING)o->as.string.bytes[0]=0; return receiver; }
     if (hash) {
         if(op==RT_B_SET) return rt_hash_set(s,receiver,args[0],args[1]);
         if(op==RT_B_GET) {

@@ -1,0 +1,263 @@
+{
+  "date": "2026-10-05",
+  "image": "sha256:aeeb70b16a379d119ac15c63aa097e41b3b2c63f1fe27d4235f5470ae53d569e",
+  "cpu": 4,
+  "source_hashes": {
+    "compiler/owned_runtime.rb": "c8b9c164b93ecae52273e66df6bea20bbe829cf08f578ac37bf0bb26a3dcfc2f",
+    "compiler/owned_consumers.rb": "e52ab44ef360a20d85e807edd9956f233e3b5d12e4e2d256c9de2c72aa7459a8",
+    "compiler/owned_writers.rb": "2a0297fbc1e55d0b878e02074d9e58bee0398b07aca4ef0066183816a980d237",
+    "runtime/owned_runtime.c": "e60176cae9c473bbbb8dbe9d3831e1543d4da7cb4dae36388c510b85cd3a2ab2",
+    "runtime/owned_runtime.h": "89efcb526c4e1af3cf74cc99550e8b7723e7451f85d4c16cef0d9410de171cbf",
+    "runtime/owned_strings.inc": "56dd916fd9b88d998590dc4f29d7b211fc440e54cc7a8bdff050f8e585a51c74",
+    "runtime/owned_graphs.inc": "9857cc9a51e9d180a2466ddb57e55244b2322d7c173085a3c14ce7474467a54b",
+    "runtime/owned_graph_print.inc": "6b586a3c5b8704c4f65a9120fa2cd3089c4c786ec023d6ccf794b1984b9c6df6",
+    "tests/owned_runtime_fixture.rb": "658b88a5a66763ac53fbfd74b19cf6a48f409248d39bf7abc857c4a59ed2c032",
+    "tests/owned_runtime_reference.rb": "a65ab28361bce04e368e782bf8ff043afb48575eef068e896f10722920d66323",
+    "tools/owned_runtime.py": "71b74e2e3ecba29d55f77e1f8a0d60cfb5f9d984e87b20f88190ebc59b177d84",
+    "compiler/class_methods.rb": "e6fe79f09f7e6c821dcf61f1e045dc7997e548bc8938ecb1f235a739070226a5",
+    "compiler/tumbler.rb": "392394949b0056381bcac74a9f3a2d4193215fd2d1e39b0b9dfce1c2918a7560",
+    "compiler/semantic_pipeline.rb": "0d553cf97909e9f92529bce532d9d6ba23cd230c31da73d9e8623d07bce9af94",
+    "compiler/integer_fast_path.rb": "932ba6440f50e9fe26a88712da20d2a1d56ff9d23e48340891b905212bf14157",
+    "compiler/typed_calls.rb": "60074689ac2b3b475dc09217c70454eadcf1de181d283402bb17fc4d5ec2969c",
+    "tests/owned_consumption_renamed.rb": "35a34368095288608c59654b1090c52e66719ea53f1417de5d7368bbc10a11d3",
+    "tools/owned_consumption_shapes.py": "62725719dd148d43d720b1e9dc7be496cd30e13db1d1e7c24a1a117663063941"
+  },
+  "results": {
+    "differential_per_mode": {
+      "/generic": 16,
+      "/consume-vm": 16,
+      "/materialized": 16,
+      "/native": 16,
+      "-sanitized/generic": 16,
+      "-sanitized/consume-vm": 16,
+      "-sanitized/materialized": 16,
+      "-sanitized/native": 16
+    },
+    "differential_comparisons": 128,
+    "recognized_methods": {
+      "coating": {
+        "name": "coating",
+        "scalar": null,
+        "string": "owned_string_0",
+        "dependencies": [
+          "coating"
+        ],
+        "core_mask": 256,
+        "slots": 7,
+        "instructions": 7,
+        "graph": false,
+        "consumer": false,
+        "fusion": false,
+        "writer": false,
+        "writer_fusion": false,
+        "try_value": "NULL"
+      },
+      "build": {
+        "name": "build",
+        "scalar": null,
+        "string": "owned_graph_1",
+        "dependencies": [
+          "build",
+          "coating"
+        ],
+        "core_mask": 8389376,
+        "slots": 15,
+        "instructions": 15,
+        "graph": true,
+        "consumer": false,
+        "fusion": false,
+        "writer": false,
+        "writer_fusion": false,
+        "try_value": "NULL"
+      },
+      "tally": {
+        "name": "tally",
+        "scalar": null,
+        "string": "NULL",
+        "dependencies": [
+          "tally"
+        ],
+        "core_mask": 134220297,
+        "slots": 36,
+        "instructions": 41,
+        "graph": false,
+        "consumer": true,
+        "fusion": false,
+        "writer": false,
+        "writer_fusion": false,
+        "try_value": "owned_consumer_2"
+      },
+      "end_to_end": {
+        "name": "end_to_end",
+        "scalar": null,
+        "string": "NULL",
+        "dependencies": [
+          "end_to_end",
+          "tally",
+          "build",
+          "coating"
+        ],
+        "core_mask": 142609161,
+        "slots": 9,
+        "instructions": 8,
+        "graph": false,
+        "consumer": false,
+        "fusion": true,
+        "writer": false,
+        "writer_fusion": false,
+        "try_value": "owned_fused_3"
+      },
+      "escaping": {
+        "name": "escaping",
+        "scalar": null,
+        "string": "NULL",
+        "dependencies": [
+          "escaping"
+        ],
+        "core_mask": 0,
+        "slots": 10,
+        "instructions": 9,
+        "graph": false,
+        "consumer": false,
+        "fusion": false,
+        "writer": false,
+        "writer_fusion": false,
+        "try_value": "NULL"
+      },
+      "effectful": {
+        "name": "effectful",
+        "scalar": null,
+        "string": "NULL",
+        "dependencies": [
+          "effectful"
+        ],
+        "core_mask": 0,
+        "slots": 39,
+        "instructions": 43,
+        "graph": false,
+        "consumer": false,
+        "fusion": false,
+        "writer": false,
+        "writer_fusion": false,
+        "try_value": "NULL"
+      }
+    },
+    "escaped_identity_and_allocation_control": [
+      {
+        "kind": "string",
+        "value": "616263",
+        "same_input": true,
+        "frozen": false,
+        "callbacks": 0
+      },
+      {
+        "native_calls": 2,
+        "generic_calls": 1,
+        "guard_scans": 2,
+        "cache_hits": 0,
+        "bailouts": 0,
+        "allocations": 10,
+        "collections": 0,
+        "heap_bytes": 727,
+        "peak_heap_bytes": 727,
+        "live_objects": 10,
+        "peak_objects": 10,
+        "revision": 1,
+        "instructions": 9,
+        "callbacks": 0,
+        "root_frames": 0,
+        "frame_depth": 0,
+        "graph_calls": 1,
+        "marked_objects": 0,
+        "traced_edges": 0,
+        "buffer_growths": 0,
+        "container_allocations": 3,
+        "cell_allocations": 3,
+        "consumer_calls": 0,
+        "fusion_calls": 0,
+        "writer_calls": 0,
+        "writer_fusion_calls": 0,
+        "string_growths": 0,
+        "bytes_written": 0
+      },
+      {
+        "kind": "string",
+        "value": "5b6162635d",
+        "same_input": false,
+        "frozen": false,
+        "callbacks": 0
+      },
+      {
+        "native_calls": 4,
+        "generic_calls": 2,
+        "guard_scans": 2,
+        "cache_hits": 2,
+        "bailouts": 0,
+        "allocations": 15,
+        "collections": 0,
+        "heap_bytes": 1111,
+        "peak_heap_bytes": 1111,
+        "live_objects": 15,
+        "peak_objects": 15,
+        "revision": 1,
+        "instructions": 18,
+        "callbacks": 0,
+        "root_frames": 0,
+        "frame_depth": 0,
+        "graph_calls": 2,
+        "marked_objects": 0,
+        "traced_edges": 0,
+        "buffer_growths": 0,
+        "container_allocations": 6,
+        "cell_allocations": 6,
+        "consumer_calls": 0,
+        "fusion_calls": 0,
+        "writer_calls": 0,
+        "writer_fusion_calls": 0,
+        "string_growths": 0,
+        "bytes_written": 0
+      },
+      {
+        "kind": "integer",
+        "value": "8",
+        "same_input": false,
+        "frozen": false,
+        "callbacks": 0
+      },
+      {
+        "native_calls": 5,
+        "generic_calls": 2,
+        "guard_scans": 3,
+        "cache_hits": 2,
+        "bailouts": 0,
+        "allocations": 15,
+        "collections": 0,
+        "heap_bytes": 1111,
+        "peak_heap_bytes": 1111,
+        "live_objects": 15,
+        "peak_objects": 15,
+        "revision": 1,
+        "instructions": 18,
+        "callbacks": 0,
+        "root_frames": 0,
+        "frame_depth": 0,
+        "graph_calls": 2,
+        "marked_objects": 0,
+        "traced_edges": 0,
+        "buffer_growths": 0,
+        "container_allocations": 6,
+        "cell_allocations": 6,
+        "consumer_calls": 0,
+        "fusion_calls": 1,
+        "writer_calls": 0,
+        "writer_fusion_calls": 0,
+        "string_growths": 0,
+        "bytes_written": 0
+      }
+    ],
+    "reference_jits": [
+      "off",
+      "yjit"
+    ]
+  }
+}

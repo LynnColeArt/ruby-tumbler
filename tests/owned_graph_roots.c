@@ -18,7 +18,7 @@ int main(void) {
         rt_hash_set(s,owners[0],key,value); assert(!s->error);
         RTObject *hash=(RTObject *)owners[0];assert(hash->length==1);
         RTObject *copy=(RTObject *)hash->as.cells.items[0];
-        assert(copy->frozen && copy->length==11 && !memcmp(copy->as.bytes,"dynamic-key",11));
+        assert(copy->frozen && copy->length==11 && !memcmp(copy->as.string.bytes,"dynamic-key",11));
         rt_collect(s);
         assert(((RTObject *)hash->as.cells.items[1])->length==5);
         s->gc_stress=0;
@@ -29,7 +29,7 @@ int main(void) {
         rt_builtin(s,RT_B_PUSH,owners[1],1,&appended);assert(!s->error);
         rt_collect(s);
         RTObject *array=(RTObject *)owners[1];assert(array->length==3);
-        for(size_t i=0;i<3;++i)assert(((RTObject *)array->as.cells.items[i])->as.bytes[0]==(unsigned char)('a'+i));
+        for(size_t i=0;i<3;++i)assert(((RTObject *)array->as.cells.items[i])->as.string.bytes[0]==(unsigned char)('a'+i));
         s->roots=root.previous;rt_destroy(s);
     }
     puts("{\"primitive_operand_roots\":\"passed\",\"layouts\":2}");

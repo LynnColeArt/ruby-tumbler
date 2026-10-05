@@ -166,9 +166,10 @@ python3 tools/owned_consumption_shapes.py
 python3 tools/owned_consumption.py benchmark --cpu 4 --repeat 4
 ```
 
-The next consumer should require actual bytes in a retained destination. Compare
-an ordinary materialized producer with direct fragment writes, preserving aliases,
-partial writes, cancellation, and destination lifetime. That will distinguish a
-general output optimization from this much cheaper scalar query. Ruby-defined
+The subsequent [output-writer experiment](owned-writer.md) now requires actual
+bytes in a retained destination, comparing ordinary materialized production with
+direct fragment writes and preserving aliases, partial writes, cancellation, and
+destination lifetime. It distinguishes output work from this cheaper scalar
+query. Ruby-defined
 closures, exception unwinding, richer class/method lookup, and the production
 Rails corpus remain gates before claiming a compatible Rack executor.

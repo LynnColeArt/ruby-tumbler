@@ -296,6 +296,7 @@ module Tumbler
   end
 
   require_relative 'owned_consumers'
+  require_relative 'owned_writers'
 
   class OwnedBuild
     def self.run(source, output, sanitize: false)
@@ -315,6 +316,8 @@ module Tumbler
       bytecodes = methods.map { |method| OwnedBytecode.new(method, names) }
       consumers = methods.map { |method| OwnedConsumer.new(method) }
       fusions = methods.map { |method| OwnedResponseFusion.new(method, methods, bytecodes, consumers) }
+      writers = methods.map { |method| OwnedWriter.new(method) }
+      writer_fusions = methods.map { |method| OwnedWriterFusion.new(method, methods, bytecodes, writers) }
       pipeline = SemanticPipeline.new(methods, backend: :class)
       candidates = pipeline.transform(methods) { |node| pipeline.candidate(node) }
       scalar_ir, declarations, string_functions, entries, summaries = [], [], [], [], []
@@ -361,12 +364,20 @@ module Tumbler
           dependency_names |= analysis.dependencies; mask = analysis.mask
           string_functions << analysis.c(index)
         end
+        if writers[index].eligible? || writer_fusions[index].eligible?
+          analysis = writers[index].eligible? ? writers[index] : writer_fusions[index]
+          kind = writers[index].eligible? ? 7 : 8
+          try_symbol = "owned_writer_#{kind == 7 ? '' : 'fused_'}#{index}"
+          symbol = nil; graph_symbol = 'NULL'
+          dependency_names |= analysis.dependencies; mask = analysis.mask
+          string_functions << analysis.c(index)
+        end
         declarations << "extern int #{symbol}(int64_t *, int64_t *, int64_t *);" if symbol
         dependency_mask = dependency_names.sum { |name| 1 << names.index(name) }
         string_symbol = !symbol && strings.eligible? ? "owned_string_#{index}" : graph_symbol
         entries << "{#{symbol || 'NULL'}, #{string_symbol}, UINT64_C(#{dependency_mask}), #{mask}, #{kind}, #{try_symbol}}"
         summaries << {name: method[:name], scalar: symbol, string: string_symbol, dependencies: dependency_names,
-                      core_mask: mask, slots: bytecodes[index].slots, instructions: bytecodes[index].code.length, graph: graph_symbol != 'NULL', consumer: kind == 5, fusion: kind == 6, try_value: try_symbol}
+                      core_mask: mask, slots: bytecodes[index].slots, instructions: bytecodes[index].code.length, graph: graph_symbol != 'NULL', consumer: kind == 5, fusion: kind == 6, writer: kind == 7, writer_fusion: kind == 8, try_value: try_symbol}
       end
       FileUtils.mkdir_p(output)
       literals = frontend.literals.each_with_index.map { |literal, index| "static const unsigned char literal_#{index}[] = {#{(literal[:bytes] + [0]).join(',')}};" }

@@ -15,7 +15,7 @@ from semantic import command, digest
 from rails_milestone import ROOT, IMAGE, run
 
 BASE = 'build/owned-runtime'
-SOURCES = ['compiler/owned_runtime.rb', 'compiler/owned_consumers.rb', 'runtime/owned_runtime.c', 'runtime/owned_runtime.h', 'runtime/owned_graphs.inc', 'runtime/owned_graph_print.inc',
+SOURCES = ['compiler/owned_runtime.rb', 'compiler/owned_consumers.rb', 'compiler/owned_writers.rb', 'runtime/owned_runtime.c', 'runtime/owned_runtime.h', 'runtime/owned_strings.inc', 'runtime/owned_graphs.inc', 'runtime/owned_graph_print.inc',
            'tests/owned_runtime_fixture.rb', 'tests/owned_runtime_reference.rb', 'tools/owned_runtime.py',
            'compiler/class_methods.rb', 'compiler/tumbler.rb', 'compiler/semantic_pipeline.rb',
            'compiler/integer_fast_path.rb', 'compiler/typed_calls.rb']
