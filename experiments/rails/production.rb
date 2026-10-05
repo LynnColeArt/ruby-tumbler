@@ -40,6 +40,14 @@ pid = fork do
     raise 'JIT configuration mismatch' unless RubyVM::YJIT.enabled? == (jit == 'yjit')
     stats = -> { {} }
     installed = []
+    if ENV['TUMBLER_TEMPLATE_UNIT']
+      require '/tumbler/compiler/template_sinks'
+      tag_source = Gem::Specification.find_by_name('actionview').full_gem_path + '/lib/action_view/helpers/tag_helper.rb'
+      Tumbler::ClassLoader.install(ENV.fetch('TUMBLER_TEMPLATE_UNIT'), source: tag_source)
+      plan = Tumbler::TemplateSinks.install(ENV.fetch('TUMBLER_TEMPLATE_PLAN'))
+      installed << "precompiled product template: #{plan.fetch('sites').length} consumed link site"
+      stats = TumblerClassNative.method(:stats)
+    end
     if ENV['TUMBLER_OUTPUT_BUFFER_UNIT']
       require '/tumbler/compiler/class_loader'
       source = Gem::Specification.find_by_name('actionview').full_gem_path + '/lib/action_view/buffers.rb'

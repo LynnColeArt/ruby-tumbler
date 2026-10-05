@@ -224,6 +224,11 @@ costs need a profitability decision before automatic call-site selection. The
 fresh-destination memory behavior also remains part of the acceptance evidence.
 Semantic diagnostics stay after the performance work.
 
+The subsequent [unchanged-template experiment](template-sinks.md) now lowers one
+consumed `link_to` expression through reviewed Ruby helper prefixes into the actual
+Erubi `append=` consumer. It retains callback boundaries and opt-in deployment;
+complete-route profitability is measured separately from these component results.
+
 ## Reproduction
 
 The pinned image is

@@ -67,13 +67,27 @@ Run the same application behavior tests under CRuby and Tumbler. Report unsuppor
 
 ## Next implementation focus
 
+The [unchanged product template](template-sinks.md) now has one automatically
+lowered link region. Reviewed Ruby helper prefixes carry the existing destination
+to a guarded native tag sink, with the actual `append=` alias checked after
+effects. The private compiler bridges use guarded ordinary dispatch so method
+binding does not erase the allocation savings. It passes 7,970 checks and the
+upstream suite. This is precompiled Erubi source with Ruby helper prefixes and a
+native terminal consumer, not a native template body. Complete-route measurements
+show a 7.4% allocation reduction across 9,000 timed HTTP requests, but CPU rises
+8.7% with YJIT and 5.1% without. RAM/latency do not consistently improve. A complete
+generated-program liveness check also prevents block/begin results from escaping
+as an eliminated tag. General enablement remains blocked on CPU profitability;
+the next target is helper/dispatch cost and specialization of a proven pure suffix,
+without reusing guards across arbitrary effects.
+
 The [Rails tag consumer](tag-sinks.md) now supplies an explicit compiler
 composition entry for the reviewed TagBuilder-to-OutputBuffer pair. Its producer
 callbacks and escaping remain in order; the final returned String/SafeBuffer can
 be eliminated after live constructor, safety, lookup, encoding and buffer checks.
 The experiment also fixes an earlier constructor-proof gap: an included module
 can intercept SafeBuffer's initializer through `super`. It passes 26,013 checks
-plus the upstream Rails suite. Automatic ERB/link_to call-site selection remains
+plus the upstream Rails suite. Broader ERB/link_to call-site selection remains
 open; complete caller effects and escape analysis must precede it. With YJIT, the
 large/growing components reduce CPU by about 45%/28%, while small/attribute tags
 lose and fresh/escaping-heavy cases increase peak RSS. The next experiment should

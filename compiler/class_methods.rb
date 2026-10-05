@@ -202,7 +202,7 @@ module Tumbler
         name = "@class_args_#{@index}_#{@constants.length}"
         @constants << "#{name} = private constant [#{[arguments.length, 1].max} x i32] [#{(arguments.empty? ? [0] : arguments).map { |s| "i32 #{s}" }.join(', ')}]"
         sink = node[:kind] == 'tag_sink_html'
-        extra = sink ? ", i64 #{load(@slots.fetch(node[:destination]))}" : ''
+        extra = sink ? ", i64 #{load(@slots.fetch(node[:destination]))}, i64 #{load(@slots.fetch(node[:consumer]))}" : ''
         result = helper(sink ? 'class_tag_sink_interpolate' : fused ? 'class_safe_interpolate' : 'class_bridge',
                         "i64 #{load(@self_slot)}, i32 #{node[:site]}, ptr %slots, i32 #{arguments.length}, ptr #{name}#{extra}")
         arguments.each { |arg| release(arg) }
@@ -275,7 +275,7 @@ module Tumbler
         declare i64 @class_symbol(i32)
         declare i64 @class_bridge(i64, i32, ptr, i32, ptr)
         declare i64 @class_safe_interpolate(i64, i32, ptr, i32, ptr)
-        declare i64 @class_tag_sink_interpolate(i64, i32, ptr, i32, ptr, i64)
+        declare i64 @class_tag_sink_interpolate(i64, i32, ptr, i32, ptr, i64, i64)
         declare i32 @class_region_succeeded(i64)
       LLVM
       declarations += continuations.map(&:declaration).join
@@ -355,7 +355,7 @@ module Tumbler
         positions = sink_plan.method[:parameters].map { |name| sink_plan.method[:locals].index(name) }
         wrappers += <<~C
           extern VALUE tumbler_body_#{sink_plan.index}(VALUE *, VALUE);
-          static VALUE class_append_tag(int argc, VALUE *argv, VALUE mod) {
+          static VALUE class_append_tag_with(int argc, VALUE *argv, VALUE mod, ID consumer) {
             (void)mod;
             rb_check_arity(argc, 5, 6);
             VALUE output = argv[0], builder = argv[1];
@@ -363,18 +363,24 @@ module Tumbler
                 !rb_method_boundp(CLASS_OF(builder), tumbler_method_ids[0], 3)) {
               class_tag_entry_fallbacks++;
               volatile VALUE result = rb_funcallv_public(builder, tumbler_method_ids[0], argc - 2, argv + 2);
-              VALUE appended = rb_funcallv_public(output, rb_intern("<<"), 1, (const VALUE *)&result);
+              VALUE appended = rb_funcallv_public(output, consumer, 1, (const VALUE *)&result);
               RB_GC_GUARD(result);
               return appended;
             }
-            VALUE values[] = {argv[2], argv[3], argv[4], argc == 6 ? argv[5] : Qtrue, output};
+            VALUE values[] = {argv[2], argv[3], argv[4], argc == 6 ? argv[5] : Qtrue, output, ID2SYM(consumer)};
             VALUE slots[#{sink_generator.slot_count}];
             static const size_t positions[] = {#{positions.join(', ')}};
             struct tumbler_frame frame = {slots, #{sink_generator.slot_count}, 0,
-              values, 5, positions, tumbler_body_#{sink_plan.index}, builder};
+              values, 6, positions, tumbler_body_#{sink_plan.index}, builder};
             for (size_t j = 0; j < frame.count; j++) slots[j] = Qnil;
             struct class_root_frame rooted = {&frame, NULL, NULL, 0};
             return rb_ensure(class_root_execute, (VALUE)&rooted, class_root_cleanup, (VALUE)&rooted);
+          }
+          static VALUE class_append_tag(int argc, VALUE *argv, VALUE mod) {
+            return class_append_tag_with(argc, argv, mod, rb_intern("<<"));
+          }
+          static VALUE class_append_tag_erb(int argc, VALUE *argv, VALUE mod) {
+            return class_append_tag_with(argc, argv, mod, rb_intern("append="));
           }
         C
       end
@@ -433,6 +439,7 @@ module Tumbler
           rb_hash_aset(result, ID2SYM(rb_intern("tag_sink_commits")), ULONG2NUM(class_tag_sink_commits));
           rb_hash_aset(result, ID2SYM(rb_intern("tag_sink_fallbacks")), ULONG2NUM(class_tag_sink_fallbacks));
           rb_hash_aset(result, ID2SYM(rb_intern("tag_entry_fallbacks")), ULONG2NUM(class_tag_entry_fallbacks));
+          class_template_stats(result);
           rb_hash_aset(result, ID2SYM(rb_intern("continuation_fallbacks")), ULONG2NUM(class_continuation_fallbacks));
           rb_hash_aset(result, ID2SYM(rb_intern("string_appends")), ULONG2NUM(class_string_appends));
           rb_hash_aset(result, ID2SYM(rb_intern("string_append_fallbacks")), ULONG2NUM(class_string_append_fallbacks));
@@ -448,7 +455,7 @@ module Tumbler
           class_prepare_roots();
           VALUE mod = rb_define_module("TumblerClassNative");
           rb_define_singleton_method(mod, "install", class_install, #{tag_sink || append_entry ? 4 : 3});
-          #{tag_sink ? 'rb_define_singleton_method(mod, "append_tag", class_append_tag, -1);' : ''}
+          #{tag_sink ? 'rb_define_singleton_method(mod, "append_tag", class_append_tag, -1); rb_define_singleton_method(mod, "append_tag_erb", class_append_tag_erb, -1); class_define_template_api(mod);' : ''}
           rb_define_singleton_method(mod, "stats", class_stats, 0);
         }
       C

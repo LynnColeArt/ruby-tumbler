@@ -7,6 +7,7 @@ module Tumbler
     SOURCE_SHA256 = '288d9d14a4ad23077d998f80a4ab88f609373b5f73f6d278b750c65170e11b4f'
     OWNER = 'ActionView::Helpers::TagHelper::TagBuilder'
     DESTINATION = '__tumbler_tag_destination'
+    CONSUMER = '__tumbler_tag_consumer'
     attr_reader :method, :index
 
     def initialize(methods, owner, source)
@@ -22,10 +23,11 @@ module Tumbler
         !producer[:locals].include?(DESTINATION)
       @index = methods.length
       producer[:name] = '$tag_sink'
-      producer[:parameters] << DESTINATION
-      producer[:locals] << DESTINATION
+      producer[:parameters].concat([DESTINATION, CONSUMER])
+      producer[:locals].concat([DESTINATION, CONSUMER])
       tail[:kind] = 'tag_sink_html'
       tail[:destination] = DESTINATION
+      tail[:consumer] = CONSUMER
       @method = producer
     end
 
