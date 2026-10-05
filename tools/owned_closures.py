@@ -31,10 +31,10 @@ def corpus():
                     lines += [f'save 0 identity {string(b"PRE",frozen)}',f'call exercise {string(text)} v:0 c:{mode} n:{fail}','call identity v:0']
         lines += [f'save 0 make_writer s:505245',f'call invoke v:0 {string(text)}','collect',f'call invoke v:0 {string(text)}',
                   f'call boxed_parameter {string(text)}',f'call shadow {string(text)}']
-    lines += ['save 0 bindings s:61','save 1 at v:0 n:0','save 2 at v:0 n:1','call invoke v:1',
-              'call invoke v:2 s:6263','collect','call invoke v:1','call invoke v:2 nil','call invoke v:1',
-              'save 3 nested s:61','save 4 invoke v:3 s:6263','call invoke v:4','call invoke v:3 s:6465','collect','call invoke v:4',
-              'save 5 cycle s:61','call invoke v:5','call equal_identity v:5 v:5',
+    lines += ['save 0 bindings s:61','save 1 at v:0 n:0','save 2 at v:0 n:1','call call_zero v:1',
+              'call invoke v:2 s:6263','collect','call call_zero v:1','call invoke v:2 nil','call call_zero v:1',
+              'save 3 nested s:61','save 4 invoke v:3 s:6263','call call_zero v:4','call invoke v:3 s:6465','collect','call call_zero v:4',
+              'save 5 cycle s:61','call call_zero v:5','call equal_identity v:5 v:5',
               'call invoke v:5 nil','call invoke v:4 nil','call invoke nil nil']
     for mode in (0,2,4,5,6):
         lines += [f'call tail c:{mode} s:61 s:','define decorate decorate',
@@ -56,7 +56,7 @@ def corpus():
     lines += ['stress 1']
     for i in range(24):
         lines += ['save 11 make_writer s:','collect','call invoke v:11 s:61','collect',
-                  'save 12 nested s:61','save 13 invoke v:12 s:62','drop 12','forget','collect','call invoke v:13',
+                  'save 12 nested s:61','save 13 invoke v:12 s:62','drop 12','forget','collect','call call_zero v:13',
                   'call exercise s:61 s: c:4 n:2','call ensure_error s:','save 14 cycle s:61','drop 14','forget','collect']
     lines += ['stress 0']+[f'drop {i}' for i in range(32)]+['forget','collect']
     return lines
@@ -68,7 +68,7 @@ def verify(image,cpu):
     assert refs['off']==refs['yjit']
     counts={}
     for suffix in ('','-sanitized'):
-        for mode in MODES:
+        for mode in MODES+('heap-closures',):
             actual=execute(image,[BASE+suffix+'/tumbler_owned',mode],script,cpu,SAN_ENV)
             assert len(actual)==len(refs['off'])==len(lines)
             for i,(expected,observed) in enumerate(zip(refs['off'],actual)):
@@ -87,12 +87,12 @@ def verify(image,cpu):
     # Compare the pure native writer after effects against materialization,
     # with exactly two lexical cells + one closure allocated per call.
     contracts={}
-    for mode in ('generic','materialized','native'):
+    for mode in ('generic','materialized','heap-closures','native'):
         probe='save 0 identity s:61\nsave 1 identity s:\nstats\ncall local_run v:0 v:1 n:4\nstats\ncall rescued_run v:0 v:1 n:4\nstats\n'
         r=execute(image,[BASE+'/tumbler_owned',mode],probe,cpu)
         fields=('allocations','instructions','writer_fusion_calls','bytes_written')
         contracts[mode]=[{k:r[b][k]-r[a][k] for k in fields} for a,b in ((2,4),(4,6))]
-        assert all(d['allocations']==(14 if mode=='generic' else 8 if mode=='materialized' else 3) for d in contracts[mode])
+        assert all(d['allocations']=={'generic':14,'materialized':5,'heap-closures':3,'native':0}[mode] for d in contracts[mode])
         assert r[3]['value']==('3c703e5b615d3c2f703e'+'61')*1+'3c703e5b615d3c2f703e'
         assert r[-1]['root_frames']==r[-1]['frame_depth']==0
     flags=['-O1','-g','-Iruntime','-fsanitize=address,undefined','-fno-omit-frame-pointer']

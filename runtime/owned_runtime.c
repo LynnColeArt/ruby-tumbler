@@ -94,7 +94,11 @@ RTValue rt_string_new(RTState *state, const unsigned char *bytes, size_t length,
 }
 
 static void rt_replace(RTState *state, RTValue value, const unsigned char *bytes, size_t length) {
-    if (!rt_kind(value, RT_STRING)) { rt_fail(state, 1, NULL); return; }
+    if (!rt_kind(value, RT_STRING)) {
+        if (rt_kind(value, RT_ARRAY) || rt_kind(value, RT_HASH)) rt_fail(state, rt_object_value(value)->frozen ? 5 : 1, NULL);
+        else rt_fail(state, 3, "replace");
+        return;
+    }
     RTObject *object = rt_object_value(value);
     if (object->frozen) { rt_fail(state, 5, NULL); return; }
     unsigned char *replacement = malloc(length + 1);
@@ -378,7 +382,7 @@ static RTValue rt_callback(RTState *state, RTValue receiver, int argc, const RTV
     if (mode == 3) rt_core_change(state, RT_ADD, 1, 0);
     if (mode == 4) rt_collect(state);
     if (mode == 5) {
-        if (argc < 1) rt_fail(state, 2, NULL);
+        if (argc < 1) rt_fail(state, 11, NULL);
         else rt_replace(state, arguments[0], (const unsigned char *)"after", 5);
         rt_collect(state);
     }
@@ -402,8 +406,9 @@ static RTValue rt_execute_environment(RTState *state, const RTDefinition *defini
         slots[i] = rt_environment(state, RT_CELL, 1, &slots[i]);
     }
     state->depth++; state->generic_calls++;
-    struct { int pc, pending_depth; } handlers[definition->handler_capacity ? definition->handler_capacity : 1];
+    struct { int pc, pending_depth, local_depth; } handlers[definition->handler_capacity ? definition->handler_capacity : 1];
     struct { int error; const char *name; } pending[definition->pending_capacity ? definition->pending_capacity : 1];
+    int local_depth = 0;
     int handler_count = 0, pending_count = 0, entry_cleanup_depth = state->cleanup_depth;
     RTValue result = RT_NIL;
     for (int pc = 0; pc < definition->count;) {
@@ -433,8 +438,13 @@ static RTValue rt_execute_environment(RTState *state, const RTDefinition *defini
             for (int i = 0; i < code->argc; ++i) captures[i + 1] = slots[code->arguments[i]];
             slots[code->dst] = rt_environment(state, RT_CLOSURE, code->argc + 1, captures); break;
         }
+        case RT_LOCAL_ENTER:
+            if (state->depth >= 128) { rt_fail(state, 7, NULL); break; }
+            state->depth++; local_depth++; break;
+        case RT_LOCAL_EXIT: state->depth--; local_depth--; break;
         case RT_PROTECT:
             if (handler_count == definition->handler_capacity) { rt_fail(state, 7, NULL); break; }
+            handlers[handler_count].local_depth = local_depth;
             handlers[handler_count].pc = code->id; handlers[handler_count++].pending_depth = pending_count; break;
         case RT_UNPROTECT: --handler_count; break;
         case RT_RESCUE:
@@ -481,13 +491,15 @@ static RTValue rt_execute_environment(RTState *state, const RTDefinition *defini
         if (state->error) {
             if (!handler_count) break;
             --handler_count;
+            state->depth -= local_depth - handlers[handler_count].local_depth;
+            local_depth = handlers[handler_count].local_depth;
             pending_count = handlers[handler_count].pending_depth;
             state->cleanup_depth = entry_cleanup_depth + pending_count;
             pc = handlers[handler_count].pc;
         }
     }
     state->cleanup_depth = entry_cleanup_depth;
-    state->depth--; state->roots = frame.previous;
+    state->depth -= local_depth + 1; state->roots = frame.previous;
     return result;
 }
 static RTValue rt_execute(RTState *state, const RTDefinition *definition, RTValue *parameters) {
@@ -501,7 +513,8 @@ RTValue rt_invoke(RTState *state, int method, int argc, const RTValue *arguments
         rt_fail(state, 3, method >= 0 && method < state->program->method_count ? state->program->definitions[method].name : "unknown");
         return RT_NIL;
     }
-    const RTDefinition *definition = &state->program->definitions[state->bodies[method]];
+    const RTDefinition *definitions = state->escape_enabled && state->program->escape_definitions ? state->program->escape_definitions : state->program->definitions;
+    const RTDefinition *definition = &definitions[state->bodies[method]];
     if (argc < definition->required || argc > definition->parameters) { rt_fail(state, 2, NULL); return RT_NIL; }
     RTValue values[16];
     for (int i = 0; i < definition->parameters; ++i) values[i] = i < argc ? arguments[i] : definition->defaults[i];
@@ -549,7 +562,7 @@ RTState *rt_create(const RTProgram *program, int native_enabled, int cache_enabl
     RTState *state = calloc(1, sizeof(*state));
     if (!state) return NULL;
     state->program = program; state->native_enabled = native_enabled; state->cache_enabled = cache_enabled;
-    state->consumer_enabled = state->fusion_enabled = 1;
+    state->consumer_enabled = state->fusion_enabled = 1; state->escape_enabled = native_enabled;
     state->inline_cells = 0; state->graph_enabled = 1; state->revision = 1; state->threshold = 65536; state->last = RT_NIL;
     for (int i = 0; i < 16; ++i) state->external[i] = RT_NIL;
     for (int i = 0; i < 32; ++i) state->retained[i] = RT_NIL;
@@ -718,6 +731,7 @@ int rt_cli(const RTProgram *program, int argc, char **argv) {
     int native = argc > 1 && strcmp(argv[1], "generic"), cache = argc < 2 || strcmp(argv[1], "uncached");
     RTState *state = rt_create(program, native, cache);
     if (!state || state->error) { rt_destroy(state); return 1; }
+    state->escape_enabled = native && (argc < 2 || strcmp(argv[1], "heap-closures"));
     state->inline_cells = argc > 1 && !strcmp(argv[1], "inline");
     state->graph_enabled = argc < 2 || strcmp(argv[1], "leaf");
     state->consumer_enabled = argc < 2 || strcmp(argv[1], "consume-vm");

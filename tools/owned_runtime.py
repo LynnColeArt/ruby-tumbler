@@ -6,6 +6,7 @@ import hashlib
 import json
 import os
 import random
+import select
 import signal
 import statistics
 import subprocess
@@ -15,7 +16,7 @@ from semantic import command, digest
 from rails_milestone import ROOT, IMAGE, run
 
 BASE = 'build/owned-runtime'
-SOURCES = ['compiler/owned_runtime.rb', 'compiler/owned_consumers.rb', 'compiler/owned_writers.rb', 'runtime/owned_runtime.c', 'runtime/owned_runtime.h', 'runtime/owned_strings.inc', 'runtime/owned_graphs.inc', 'runtime/owned_graph_print.inc',
+SOURCES = ['compiler/owned_runtime.rb', 'compiler/owned_escape.rb', 'compiler/owned_consumers.rb', 'compiler/owned_writers.rb', 'runtime/owned_runtime.c', 'runtime/owned_runtime.h', 'runtime/owned_strings.inc', 'runtime/owned_graphs.inc', 'runtime/owned_graph_print.inc',
            'tests/owned_runtime_fixture.rb', 'tests/owned_runtime_reference.rb', 'tools/owned_runtime.py',
            'compiler/class_methods.rb', 'compiler/tumbler.rb', 'compiler/semantic_pipeline.rb',
            'compiler/integer_fast_path.rb', 'compiler/typed_calls.rb']
@@ -132,6 +133,15 @@ def safety_probes(image, cpu):
     for mode in ('generic','native'):
         process = subprocess.Popen([str(ROOT/BASE/'tumbler_owned'),mode],stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.PIPE,text=True,
                                    preexec_fn=lambda: os.sched_setaffinity(0,{cpu}))
+        # Confirm CLI initialization (including signal-handler installation)
+        # before sending a timed interrupt on a contended pinned CPU.
+        process.stdin.write('stats\n')
+        process.stdin.flush()
+        if not select.select([process.stdout], [], [], 5)[0]:
+            process.kill(); process.communicate()
+            raise RuntimeError(f'{mode}: interrupt probe did not initialize')
+        ready = json.loads(process.stdout.readline())
+        assert ready['root_frames'] == ready['frame_depth'] == 0
         process.stdin.write('call fold n:7 n:1000000000000\n')
         process.stdin.flush()
         time.sleep(0.05)

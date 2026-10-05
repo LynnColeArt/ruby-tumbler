@@ -49,12 +49,20 @@ writes. Only captured locals are boxed, and closure cycles are reclaimed.
 Fused writer regions within closures use 3.02–5.81x less CPU than native
 materialization and reduce eight allocations to three per call. Large output
 reduces peak accounted heap about 12%, with no consistent RSS reduction.
-The extended branch passes 180,236 differential comparisons. Next measure
-escape analysis for short-lived closures, then introduce a representative Rack
-body. Classes/modules, ordinary blocks/nonlocal control flow, exception objects,
+The extended branch passes 180,236 differential comparisons. The subsequent
+[local escape-analysis experiment](owned-escape.md) now proves direct-only
+lambdas, keeps shared rebinding and logical exception/call boundaries, and removes
+their remaining three allocations. Against the same native writer with heap
+closures, ordinary writer cases use 1.47–3.26x less CPU; captured-limit rebinding
+improves 4.00x. Peak accounted heap falls 52–96%, with identical retained output
+storage and only 10–40 KiB lower process RSS in these component fixtures.
+The extended branch passes 252,028 differential comparisons, including
+strengthened escape/closure regressions. Next introduce a representative Rack
+body protocol with block delivery, close, and streaming failures before network
+I/O. Classes/modules, ordinary blocks/nonlocal control flow, exception objects,
 native gems, and dynamic source execution remain required before considering
-a compatible replacement runtime. Preserve the production
-Rails measurements throughout this research branch.
+a compatible replacement runtime. Preserve the production Rails measurements
+throughout this research branch.
 
 Initial stage 2 experiment implemented: left-associated chains of read-only String parameters can produce one output allocation under exact-class, built-in-operator, and encoding guards. Temporary roots are released and reused in the conservative path. The [string experiment](string-allocation.md) records about 49–50% less allocated String storage and CPU improvements on the tested micro-workloads; sustained application RAM remains unproven.
 

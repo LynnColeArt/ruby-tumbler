@@ -51,7 +51,11 @@ The [closure/unwind extension](owned-closures.md) adds lexical binding cells,
 escaping and nested lambdas, cyclic environment tracing, and reviewed
 rescue/else/ensure handling across native writes. Only captured locals are boxed;
 handler stacks use static capacity bounds. Pure native callees remain guarded
-after effects. The fixture produces a static executable without CRuby. General
+after effects. [Local escape analysis](owned-escape.md) now expands proven
+direct-only lambda calls into rooted caller bytecode, removes their closure/cell
+allocations, and preserves logical call depth and handler boundaries. Original
+heap bytecode remains an independent control and the path for unproven cases.
+The fixture produces a static executable without CRuby. General
 objects, classes/modules, ordinary blocks/nonlocal control flow, exception objects,
 dynamic source, and Rails execution remain outside this bounded prototype.
 

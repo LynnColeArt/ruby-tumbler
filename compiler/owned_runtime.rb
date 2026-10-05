@@ -3,6 +3,7 @@
 # frontend; unsupported runtime operations reject the entire compilation unit.
 gem 'prism', '1.8.1'
 require_relative 'class_methods'
+require_relative 'owned_escape'
 
 module Tumbler
   class OwnedInteger < IntegerFastPath
@@ -189,6 +190,18 @@ module Tumbler
         emit('RT_JUMP', id: check)
         @code[branch][:id] = @code.length
         emit('RT_LOAD_NIL', dst: dst)
+      when 'local_closure_call'
+        arguments = node[:arguments].map { |child| expression(child) }
+        if arguments.length != node[:parameters].length
+          emit('RT_RAISE', id: 2)
+        else
+          emit('RT_LOCAL_ENTER')
+          (node[:locals] - node[:parameters]).each { |name| emit('RT_LOAD_NIL', dst: @locals.fetch(name)) }
+          node[:parameters].zip(arguments).each { |name, value| emit('RT_MOVE', dst: @locals.fetch(name), a: value) }
+          value = expression(node[:body])
+          emit('RT_MOVE', dst: dst, a: value)
+          emit('RT_LOCAL_EXIT')
+        end
       when 'closure'
         id = @closures.length
         @closures << nil
@@ -439,6 +452,23 @@ module Tumbler
       closures = []
       bytecodes = methods.map { |method| OwnedBytecode.new(method, names, closures) }
       raise Unsupported, 'at most 256 lambda bodies' if closures.length > 256
+      escape_plans = methods.map { |m| OwnedEscape.new(m) }
+      escape_bytecodes = escape_plans.each_with_index.map do |plan, i|
+        next bytecodes[i] if plan.report[:elided].empty?
+        saved = closures.length
+        begin
+          code = OwnedBytecode.new(plan.method, names, closures)
+          if closures.length > 256 || code.code.count { |n| n[:op] == 'RT_PROTECT' } > 64 || code.code.count { |n| n[:op] == 'RT_ENSURE_ENTER' } > 64
+            raise Unsupported, 'local expansion exceeds closure/handler resource bounds'
+          end
+          code
+        rescue Unsupported => error
+          closures.slice!(saved..)
+          plan.report[:fallback] = error.message
+          plan.report[:elided] = []
+          bytecodes[i]
+        end
+      end
       consumers = methods.map { |method| OwnedConsumer.new(method) }
       fusions = methods.map { |method| OwnedResponseFusion.new(method, methods, bytecodes, consumers) }
       writers = methods.map { |method| OwnedWriter.new(method) }
@@ -502,20 +532,24 @@ module Tumbler
         string_symbol = !symbol && strings.eligible? ? "owned_string_#{index}" : graph_symbol
         entries << "{#{symbol || 'NULL'}, #{string_symbol}, UINT64_C(#{dependency_mask}), #{mask}, #{kind}, #{try_symbol}}"
         summaries << {name: method[:name], scalar: symbol, string: string_symbol, dependencies: dependency_names,
-                      core_mask: mask, slots: bytecodes[index].slots, instructions: bytecodes[index].code.length, graph: graph_symbol != 'NULL', consumer: kind == 5, fusion: kind == 6, writer: kind == 7, writer_fusion: kind == 8, try_value: try_symbol}
+                      escape: escape_plans[index].report, core_mask: mask, slots: bytecodes[index].slots, instructions: bytecodes[index].code.length, graph: graph_symbol != 'NULL', consumer: kind == 5, fusion: kind == 6, writer: kind == 7, writer_fusion: kind == 8, try_value: try_symbol}
       end
       FileUtils.mkdir_p(output)
       literals = frontend.literals.each_with_index.map { |literal, index| "static const unsigned char literal_#{index}[] = {#{(literal[:bytes] + [0]).join(',')}};" }
-      definitions = methods.each_with_index.map do |method, index|
-        defaults = Array.new(method[:required], 'RT_NIL') + method[:defaults].map do |node|
-          case node[:op]
-          when 'nil' then 'RT_NIL'
-          when 'boolean' then node[:value] ? 'RT_TRUE' : 'RT_FALSE'
-          when 'integer' then "UINT64_C(#{((node[:value] << 1) | 1) & ((1 << 64) - 1)})"
+      make_definitions = lambda do |codes, prefix|
+        methods.each_with_index.map do |method, index|
+          defaults = Array.new(method[:required], 'RT_NIL') + method[:defaults].map do |node|
+            case node[:op]
+            when 'nil' then 'RT_NIL'
+            when 'boolean' then node[:value] ? 'RT_TRUE' : 'RT_FALSE'
+            when 'integer' then "UINT64_C(#{((node[:value] << 1) | 1) & ((1 << 64) - 1)})"
+            end
           end
+          "{#{method[:name].to_json}, #{method[:required]}, #{method[:parameters].length}, #{codes[index].slots}, #{codes[index].code.length}, {#{defaults.join(',')}}, #{prefix}_#{index}, UINT64_C(#{codes[index].cell_mask}), 0, {0}, #{codes[index].handler_capacity}, #{codes[index].pending_capacity}}"
         end
-        "{#{method[:name].to_json}, #{method[:required]}, #{method[:parameters].length}, #{bytecodes[index].slots}, #{bytecodes[index].code.length}, {#{defaults.join(',')}}, code_#{index}, UINT64_C(#{bytecodes[index].cell_mask}), 0, {0}, #{bytecodes[index].handler_capacity}, #{bytecodes[index].pending_capacity}}"
       end
+      definitions = make_definitions.call(bytecodes, 'code')
+      escape_definitions = make_definitions.call(escape_bytecodes, 'escape_code')
       closure_definitions = closures.each_with_index.map do |(method, bytecode), i|
         "{\"lambda\", #{method[:parameters].length}, #{method[:parameters].length}, #{bytecode.slots}, #{bytecode.code.length}, {0}, closure_code_#{i}, UINT64_C(#{bytecode.cell_mask}), #{bytecode.captures.length}, {#{bytecode.captures.empty? ? '0' : bytecode.captures.values.map { |c| c[:slot] }.join(',')}}, #{bytecode.handler_capacity}, #{bytecode.pending_capacity}}"
       end
@@ -524,13 +558,15 @@ module Tumbler
         #{declarations.join("\n")}
         #{literals.join("\n")}
         #{bytecodes.each_with_index.map { |bytecode, i| "static const RTInstruction code_#{i}[] = {\n#{bytecode.c}\n};" }.join("\n")}
+        #{escape_bytecodes.each_with_index.map { |b, i| "static const RTInstruction escape_code_#{i}[] = {\n#{b.c}\n};" }.join("\n")}
         #{closures.each_with_index.map { |(_, b), i| "static const RTInstruction closure_code_#{i}[] = {\n#{b.c}\n};" }.join("\n")}
         #{string_functions.join("\n")}
         static const RTLiteral literals[] = {#{frontend.literals.each_with_index.map { |literal, i| "{literal_#{i}, #{literal[:bytes].length}}" }.join(',')}};
         static const RTDefinition definitions[] = {#{definitions.join(",\n")}};
+        static const RTDefinition escape_definitions[] = {#{escape_definitions.join(",\n")}};
         static const RTNative native[] = {#{entries.join(",\n")}};
         static const RTDefinition closures[] = {#{closure_definitions.empty? ? '{0}' : closure_definitions.join(",\n")}};
-        static const RTProgram program = {#{methods.length}, #{frontend.literals.length}, definitions, literals, native, #{frontend.owner.to_json}, #{closures.length}, closures};
+        static const RTProgram program = {#{methods.length}, #{frontend.literals.length}, definitions, literals, native, #{frontend.owner.to_json}, #{closures.length}, closures, escape_definitions};
         int main(int argc, char **argv) { return rt_cli(&program, argc, argv); }
       C
       File.write("#{output}/program.c", program)

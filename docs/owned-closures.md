@@ -139,13 +139,12 @@ block passing, optional/keyword/rest/numbered/implicit lambda parameters, and
 reflection also reject. Existing reviewed operand/encoding/core-method limits
 still apply; unsupported runtime operands retain their explicit diagnostic.
 
-Next measure escape analysis for locally created, immediately called lambdas.
-The current three allocations are now a visible cost to attack: a proof could
-keep nonescaping bindings in the frame and invoke a known closure body directly,
-while retaining real heap cells whenever a closure escapes, is shared, or can be
-observed. Exception edges and mutation guards must remain intact. A representative
-Rack body follows that experiment; fuller lookup, encodings, native gems, and I/O
-are still prerequisites for a replacement Ruby/Rails runtime.
+The subsequent [escape-analysis milestone](owned-escape.md) now expands proven
+local lambdas into caller bytecode and removes these remaining three allocations.
+Escaping/observed closures retain real heap bindings, and logical exception/call
+boundaries remain intact. A representative Rack body protocol follows; fuller
+lookup, encodings, native gems, and I/O are still prerequisites for a replacement
+Ruby/Rails runtime.
 
 ```sh
 python3 tools/owned_closures.py build

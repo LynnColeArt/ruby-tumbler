@@ -245,4 +245,7 @@ class OwnedRuntimeFixture
       write_parts('cleanup', destination, 1)
     end
   end
+  def call_zero(callback)
+    callback.call
+  end
 end
