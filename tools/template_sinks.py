@@ -23,30 +23,48 @@ INPUTS = SOURCES + ['compiler/template_sinks.rb', 'tests/template_sink_verify.rb
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('action', choices=('build', 'verify', 'benchmark', 'upstream', 'regression'))
+    parser.add_argument('action', choices=('build', 'verify', 'benchmark', 'profile', 'upstream', 'regression'))
+    parser.add_argument('--output', default=BASE)
+    parser.add_argument('--report-prefix', default='template-sink')
+    parser.add_argument('--profile-kind', choices=('cpu', 'object'), default='cpu')
+    parser.add_argument('--producer', choices=('native', 'ruby'), default='native')
+    parser.add_argument('--predecessor', help='include a prior native-producer build in matched HTTP runs')
+    parser.add_argument('--repeat', type=int, default=3)
     parser.add_argument('--jit', choices=('off', 'yjit'), default='yjit')
     parser.add_argument('--concurrency', type=int, choices=(1, 4), default=1)
     parser.add_argument('--requests', type=int, default=500)
     parser.add_argument('--warmup', type=int, default=500)
     parser.add_argument('--rate', type=int, default=50)
     args = parser.parse_args()
-    if min(args.requests, args.warmup, args.rate) < 1:
+    base = args.output
+    predecessor = args.predecessor
+    if (not (ROOT/base).resolve().is_relative_to(ROOT) or not re.fullmatch(r'[a-zA-Z0-9_./-]+', base)
+            or not re.fullmatch(r'[a-z0-9-]+', args.report_prefix)):
+        parser.error('output must be a plain project path and report prefix must use lowercase letters, digits, and hyphens')
+    if predecessor and (not (ROOT/predecessor).resolve().is_relative_to(ROOT) or not re.fullmatch(r'[a-zA-Z0-9_./-]+', predecessor)):
+        parser.error('predecessor must be a plain project path')
+    if min(args.requests, args.warmup, args.rate, args.repeat) < 1:
         parser.error('positive load parameters required')
     image = subprocess.check_output(['docker', 'image', 'inspect', '--format', '{{.Id}}', IMAGE], text=True).strip()
     if args.action == 'build':
-        run(command(image, ['ruby', 'compiler/template_sinks.rb', TEMPLATE, f'{BASE}/plan'], writable=True))
+        run(command(image, ['ruby', 'compiler/template_sinks.rb', TEMPLATE, f'{base}/plan'],
+                    {'TUMBLER_RUBY_TAG_PREFIX': '1' if args.producer == 'ruby' else '0'}, writable=True))
         for mode, env in ENVS.items():
-            build(image, TAG_SOURCE, mode, {**FLAGS, **env}, BASE)
+            build(image, TAG_SOURCE, mode, {**FLAGS, **env}, base)
         return
     sources = {p: digest(ROOT/p) for p in INPUTS}
     prepared = {str(p.relative_to(ROOT)): digest(p) for p in (ROOT/'work/rails-production').rglob('*') if p.is_file()}
-    artifacts = {f'{BASE}/{mode}/{file}': digest(ROOT/BASE/mode/file) for mode in ENVS
+    artifacts = {f'{base}/{mode}/{file}': digest(ROOT/base/mode/file) for mode in ENVS
                  for file in ('manifest.json', 'semantic-ir.json', 'methods.ll', 'tumbler_class.so', 'expected.marshal')}
-    artifacts.update({f'{BASE}/plan/{file}': digest(ROOT/BASE/'plan'/file) for file in ('template.json', 'prefix.rb')})
-    report = dict(schema_version=1, date='2026-10-04', image=image, build_root=BASE, jit=args.jit,
+    artifacts.update({f'{base}/plan/{file}': digest(ROOT/base/'plan'/file) for file in ('template.json', 'prefix.rb')})
+    if predecessor:
+        artifacts.update({f'{predecessor}/native/{file}': digest(ROOT/predecessor/'native'/file)
+                          for file in ('manifest.json', 'semantic-ir.json', 'methods.ll', 'tumbler_class.so', 'expected.marshal')})
+        artifacts.update({f'{predecessor}/plan/{file}': digest(ROOT/predecessor/'plan'/file) for file in ('template.json', 'prefix.rb')})
+    report = dict(schema_version=1, date='2026-10-04', image=image, build_root=base, predecessor_root=predecessor, jit=args.jit,
                   source_sha256=sources, prepared_sha256=prepared, artifact_sha256=artifacts,
                   app=json.loads((ROOT/'experiments/rails/app.json').read_text()), templates_modified=False,
-                  plan=json.loads((ROOT/BASE/'plan/template.json').read_text()),
+                  plan=json.loads((ROOT/base/'plan/template.json').read_text()),
                   build_environment={m: {'TUMBLER_LEXICAL_CONSTANTS': '1', 'TUMBLER_FRAME_ROOTS': '1',
                      'TUMBLER_DIRECT_SHADOW': '1', 'TUMBLER_ORDINARY_CALLS': '1', **FLAGS, **env} for m, env in ENVS.items()},
                   host={'architecture': platform.machine(), 'kernel': platform.release(), 'exclusive_cores': False})
@@ -56,7 +74,7 @@ def main():
         for mode in ENVS:
             if args.action == 'verify':
                 for initial in ('normal', 'link', 'content', 'alias', 'link-missing', 'content-missing', 'alias-missing'):
-                    arguments = ['ruby', flags, 'tests/template_sink_verify.rb', f'{BASE}/{mode}', f'{BASE}/plan', mode]
+                    arguments = ['ruby', flags, 'tests/template_sink_verify.rb', f'{base}/{mode}', f'{base}/plan', mode]
                     if initial != 'normal':
                         arguments += [initial]
                     result = parsed(image, arguments)
@@ -65,17 +83,18 @@ def main():
                     print('focused', mode, initial, result['checks'], flush=True)
             else:
                 for initial in ('normal', 'output', 'safety'):
-                    arguments = ['ruby', flags, 'tests/tag_sink_verify.rb', f'{BASE}/{mode}', mode]
+                    arguments = ['ruby', flags, 'tests/tag_sink_verify.rb', f'{base}/{mode}', mode]
                     if initial != 'normal':
                         arguments += [initial]
-                    results[f'{mode}/{initial}'] = parsed(image, arguments)
+                    env = {'TUMBLER_TEMPLATE_REGRESSION_PLAN': '/tumbler/'+base+'/plan'} if report['plan'].get('producer_execution') == 'ruby' else None
+                    results[f'{mode}/{initial}'] = parsed(image, arguments, env)
                     print('tag regression', mode, initial, results[f'{mode}/{initial}']['checks'], flush=True)
         report.update(results=results, checks=sum(r['checks'] for r in results.values()))
     if args.action == 'upstream':
         script = 'cp -R /tumbler/work/rails/store /tmp/store && cd /tmp/store && ruby bin/rails db:prepare && ruby -r /tumbler/experiments/rails/template_sink_test_boot.rb bin/rails test'
         result = run(command(image, ['sh', '-c', script], {'RAILS_ENV': 'test', 'BUNDLE_WITHOUT': 'development',
-                     'CI': '1', 'PARALLEL_WORKERS': '1', 'TUMBLER_TEMPLATE_UNIT': '/tumbler/'+BASE+'/native',
-                     'TUMBLER_TEMPLATE_PLAN': '/tumbler/'+BASE+'/plan'}), True)
+                     'CI': '1', 'PARALLEL_WORKERS': '1', 'TUMBLER_TEMPLATE_UNIT': '/tumbler/'+base+'/native',
+                     'TUMBLER_TEMPLATE_PLAN': '/tumbler/'+base+'/plan'}), True)
         summary = re.search(r'\d+ runs, \d+ assertions, \d+ failures, \d+ errors, \d+ skips', result.stdout).group()
         assert summary == '12 runs, 48 assertions, 0 failures, 0 errors, 0 skips'
         report['upstream'] = summary
@@ -83,8 +102,12 @@ def main():
         assert {4, 5} <= os.sched_getaffinity(0)
         report['host']['placement'] = [topology(cpu) for cpu in (4, 5)]
         assert len({(p['package_id'], p['core_id']) for p in report['host']['placement']}) == 2
-        modes = ['ruby', 'control', 'native'] if args.action == 'benchmark' else ['ruby', *ENVS]
-        repeats = 3 if args.action == 'benchmark' else 1
+        modes = ['ruby', 'control', 'native'] if args.action in ('benchmark', 'profile') else ['ruby', *ENVS]
+        if predecessor and args.action in ('benchmark', 'profile'):
+            modes.insert(1, 'predecessor')
+        repeats = args.repeat if args.action == 'benchmark' else 1
+        if args.action == 'benchmark' and repeats % len(modes):
+            parser.error('benchmark repetitions must balance each mode in every order position')
         requests, warmup = (20, 20) if args.action == 'verify' else (args.requests, args.warmup)
         report['measurement'] = {'requests': requests, 'warmup': warmup, 'rate': args.rate, 'route': 'index', 'products': 100, 'concurrency': args.concurrency}
         samples = []
@@ -95,16 +118,22 @@ def main():
                 env = {'TUMBLER_STEADY': '1', 'TUMBLER_SERVER_CPU': '4', 'TUMBLER_CLIENT_CPU': '5',
                        'TUMBLER_REQUESTS': str(requests), 'TUMBLER_WARMUP': str(warmup), 'TUMBLER_ROUTE': 'index', 'TUMBLER_RATE': str(args.rate)}
                 if mode != 'ruby':
-                    env.update(TUMBLER_TEMPLATE_UNIT='/tumbler/'+BASE+'/'+mode, TUMBLER_TEMPLATE_PLAN='/tumbler/'+BASE+'/plan')
+                    unit_root = predecessor if mode == 'predecessor' else base
+                    env.update(TUMBLER_TEMPLATE_UNIT='/tumbler/'+unit_root+'/'+('native' if mode == 'predecessor' else mode), TUMBLER_TEMPLATE_PLAN='/tumbler/'+unit_root+'/plan')
+                if args.action == 'profile':
+                    env['TUMBLER_PROFILE'] = args.profile_kind
                 result = json.loads(run(command(image, ['sh', '-c', prefix+'/tumbler/experiments/rails/production.rb benchmark ruby '+args.jit+' '+str(args.concurrency)], env, cpu='4,5'), True).stdout)
                 assert result['yjit'] == (args.jit == 'yjit') and result['checks'] == 14
-                assert result['production'] and not result['test_gems_loaded'] and not result['diagnostic_only'] and not result['profiler_loaded']
+                assert result['production'] and not result['test_gems_loaded']
+                assert result['diagnostic_only'] == (args.action == 'profile') and result['profiler_loaded'] == (args.action == 'profile')
                 if mode != 'ruby':
                     before, after = result['native_before'], result['native_after']
                     if mode != 'mismatch':
                         assert after['template_links']-before['template_links'] == requests*100
                         assert after['template_contents']-before['template_contents'] == requests*100
-                    if mode == 'native':
+                        if mode != 'predecessor' and report['plan'].get('producer_execution') == 'ruby':
+                            assert after['template_producers']-before['template_producers'] == requests*100
+                    if mode in ('native', 'predecessor'):
                         assert after['tag_sink_commits']-before['tag_sink_commits'] == requests*100
                         assert after['tag_sink_fallbacks'] == before['tag_sink_fallbacks'] and after['active_frames'] == 0
                     else:
@@ -119,7 +148,8 @@ def main():
                                for m in modes})
     assert all(digest(ROOT/p) == h for p, h in {**sources, **prepared, **artifacts}.items()), 'measurement inputs changed'
     report['complete'] = True
-    path = ROOT/f'benchmarks/results/template-sink-{args.action}-{args.jit}-c{args.concurrency}.json'
+    kind = '-'+args.profile_kind if args.action == 'profile' else ''
+    path = ROOT/f'benchmarks/results/{args.report_prefix}-{args.action}{kind}-{args.jit}-c{args.concurrency}.json'
     path.write_text(json.dumps(report, indent=2)+'\n')
     print(path)
 

@@ -81,6 +81,18 @@ as an eliminated tag. General enablement remains blocked on CPU profitability;
 the next target is helper/dispatch cost and specialization of a proven pure suffix,
 without reusing guards across arbitrary effects.
 
+The [producer-boundary experiment](template-prefix-costs.md) now removes six
+producer bridges by retaining the effectful prefix in Ruby. It passes 8,018
+checks and the upstream suites, but 16,000 matched timed requests retain only the
+existing 7.4% allocation saving: median CPU rises 10.2% with YJIT and 9.1% without
+against original Ruby, and exceeds the matched predecessor. Instrumented probes
+and profiles favored the candidate; complete profiler-free requests did not.
+Keep both variants opt-in, with the native-prefix plan as the existing default.
+The next performance target is a larger region that removes helper/consumer
+transitions together, with a cost decision supported by representative requests.
+Any reusable guard proof requires runtime invalidation for all of its actual
+dependencies; observations alone cannot certify stability across callbacks.
+
 The [Rails tag consumer](tag-sinks.md) now supplies an explicit compiler
 composition entry for the reviewed TagBuilder-to-OutputBuffer pair. Its producer
 callbacks and escaping remain in order; the final returned String/SafeBuffer can

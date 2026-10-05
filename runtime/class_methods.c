@@ -426,17 +426,24 @@ VALUE class_tag_sink_interpolate(VALUE self, int site, VALUE *slots, int count, 
 /* Reviewed Ruby helper prefixes keep their implicit sends and lexical scope.
  * Check each callee immediately before entering it; no guard survives effects. */
 static VALUE class_template_entries[2] = {Qnil, Qnil};
-static VALUE class_template_prefixes[4];
-static VALUE class_template_prefix_entries[4];
-static ID class_template_prefix_names[4];
+static VALUE class_template_prefixes[5];
+static VALUE class_template_prefix_entries[5];
+static ID class_template_prefix_names[5];
 static int class_template_installed;
+static int class_template_producer_installed;
 static unsigned long class_template_links, class_template_link_fallbacks;
 static unsigned long class_template_contents, class_template_content_fallbacks;
+static unsigned long class_template_producers;
 
-static VALUE class_install_template(VALUE mod, VALUE url, VALUE tag, VALUE output, VALUE prefixes, VALUE prefix_class) {
+static VALUE class_install_template(VALUE mod, VALUE url, VALUE tag, VALUE output, VALUE prefixes, VALUE prefix_classes) {
     (void)mod;
     Check_Type(prefixes, T_ARRAY);
-    if (RARRAY_LEN(prefixes) != 4) rb_raise(rb_eArgError, "four template prefixes required");
+    long count = RARRAY_LEN(prefixes);
+    if (count != 4 && count != 5) rb_raise(rb_eArgError, "four or five template prefixes required");
+    if (count == 5) {
+        Check_Type(prefix_classes, T_ARRAY);
+        if (RARRAY_LEN(prefix_classes) != 5) rb_raise(rb_eArgError, "five prefix classes required");
+    }
     VALUE owners[] = {url, tag};
     ID names[] = {rb_intern("link_to"), rb_intern("content_tag")};
     for (int i = 0; i < 2; ++i) {
@@ -445,23 +452,26 @@ static VALUE class_install_template(VALUE mod, VALUE url, VALUE tag, VALUE outpu
     }
     class_erb_append = !NIL_P(output) && tumbler_lookup ? (VALUE)tumbler_lookup(output, rb_intern("append=")) : Qnil;
     rb_gc_register_address(&class_erb_append);
-    const char *prefix_names[] = {"tumbler_link_to", "tumbler_content_tag", "tumbler_link_fallback", "tumbler_content_fallback"};
-    for (int i = 0; i < 4; ++i) {
+    const char *prefix_names[] = {"tumbler_link_to", "tumbler_content_tag", "tumbler_link_fallback", "tumbler_content_fallback", "tumbler_tag_producer"};
+    for (int i = 0; i < count; ++i) {
         VALUE prefix = rb_ary_entry(prefixes, i);
         if (!rb_obj_is_kind_of(prefix, rb_cUnboundMethod)) rb_raise(rb_eTypeError, "expected prefix method");
         class_template_prefixes[i] = rb_obj_method(prefix, ID2SYM(rb_intern("bind_call")));
         rb_gc_register_address(&class_template_prefixes[i]);
         class_template_prefix_names[i] = rb_intern(prefix_names[i]);
+        VALUE prefix_class = count == 5 ? rb_ary_entry(prefix_classes, i) : prefix_classes;
         class_template_prefix_entries[i] = !NIL_P(prefix_class) && tumbler_lookup ? (VALUE)tumbler_lookup(prefix_class, class_template_prefix_names[i]) : Qnil;
         rb_gc_register_address(&class_template_prefix_entries[i]);
     }
     class_template_installed = 1;
+    class_template_producer_installed = count == 5;
     return Qnil;
 }
 
 static VALUE class_template_invoke(int index, int argc, VALUE *argv) {
     if (!class_template_installed) rb_raise(rb_eRuntimeError, "template prefixes not installed");
     VALUE view = argv[0];
+    if (index == 4) class_template_producers++;
     if (tumbler_lookup && !NIL_P(class_template_prefix_entries[index]) &&
         (VALUE)tumbler_lookup(CLASS_OF(view), class_template_prefix_names[index]) == class_template_prefix_entries[index]) {
         return rb_funcallv(view, class_template_prefix_names[index], argc - 1, argv + 1);
@@ -497,6 +507,7 @@ static void class_define_template_api(VALUE mod) {
 }
 
 static void class_template_stats(VALUE result) {
+    rb_hash_aset(result, ID2SYM(rb_intern("template_producers")), ULONG2NUM(class_template_producers));
     rb_hash_aset(result, ID2SYM(rb_intern("template_links")), ULONG2NUM(class_template_links));
     rb_hash_aset(result, ID2SYM(rb_intern("template_link_fallbacks")), ULONG2NUM(class_template_link_fallbacks));
     rb_hash_aset(result, ID2SYM(rb_intern("template_contents")), ULONG2NUM(class_template_contents));

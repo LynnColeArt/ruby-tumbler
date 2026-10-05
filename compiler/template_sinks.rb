@@ -15,6 +15,7 @@ module Tumbler
     CODEGEN_SHA = {ActionView::Template::Handlers::ERB::Erubi => 'a8f9d22dfce5478e89815c96a9b2035ca7c2dd0fbabe4774b2e30f0e9f99bf49',
                    ::Erubi::Engine => '14f7c8de3faff065c87bd923295e4717600468c3a4fa48df8ef6983710b55ef1'}.freeze
     Prefix = Module.new
+    ProducerPrefix = Module.new
     module_function
 
     def nodes(node, &block)
@@ -53,6 +54,30 @@ module Tumbler
       code = method.slice.dup
       edits.sort_by(&:first).reverse_each { |start, stop, text| code[(start-method.location.start_offset)...(stop-method.location.start_offset)] = text }
       "module ActionView; module Helpers; module #{replacement};\n::Tumbler::TemplateSinks::Prefix.module_eval do\n#{code}\nend; end; end; end\n"
+    end
+
+    def producer_prefix(path)
+      method = method_node(path, :content_tag_string)
+      tail = method.body.body.last
+      interpolation = tail.is_a?(Prism::CallNode) && tail.name == :html_safe && tail.receiver
+      raise 'unexpected tag interpolation' unless interpolation.is_a?(Prism::InterpolatedStringNode)
+      pieces = interpolation.parts.map do |part|
+        if part.is_a?(Prism::StringNode)
+          part.unescaped.dump
+        elsif part.is_a?(Prism::EmbeddedStatementsNode) && part.statements.body.length == 1
+          "::TumblerClassNative.tag_piece(#{part.statements.body.first.slice})"
+        else
+          raise 'unsupported tag interpolation piece'
+        end
+      end
+      raise 'unexpected tag fragment count' unless pieces.length == 9
+      edits = [[method.name_loc.start_offset, method.name_loc.end_offset, 'tumbler_tag_producer'],
+               [method.parameters.location.start_offset, method.parameters.location.start_offset, '__tumbler_output, __tumbler_consumer, '],
+               [tail.location.start_offset, tail.location.end_offset,
+                "::TumblerClassNative.append_tag_parts(__tumbler_output, self, __tumbler_consumer, #{pieces.join(', ')})"]]
+      code = method.slice.dup
+      edits.sort_by(&:first).reverse_each { |start, stop, text| code[(start-method.location.start_offset)...(stop-method.location.start_offset)] = text }
+      "module ActionView; module Helpers; module TagHelper; class TagBuilder;\n::Tumbler::TemplateSinks::ProducerPrefix.module_eval do\n#{code}\nend; end; end; end; end\n"
     end
 
     class LoweringErubi < ActionView::Template::Handlers::ERB::Erubi
@@ -104,13 +129,14 @@ module Tumbler
       end
     end
 
-    def compile(template, directory)
+    def compile(template, directory, ruby_producer: false)
       gem 'prism', '1.8.1'
       require Gem::Specification.find_by_name('prism', '1.8.1').full_gem_path + '/lib/prism' unless defined?(Prism::CallNode)
       url = ActionView::Helpers::UrlHelper.instance_method(:link_to).source_location.first
       tag = ActionView::Helpers::TagHelper.instance_method(:content_tag).source_location.first
       raise 'unreviewed Rails helper source' unless Digest::SHA256.file(url).hexdigest == URL_SHA && Digest::SHA256.file(tag).hexdigest == TAG_SHA
       code = "# frozen_string_literal: true\n" + prefix(url, :link_to, 'UrlHelper') + prefix(tag, :content_tag, 'TagHelper')
+      code += producer_prefix(tag) if ruby_producer
       code += <<~RUBY
         ::Tumbler::TemplateSinks::Prefix.module_eval do
           def tumbler_link_fallback(output, name, options)
@@ -142,6 +168,7 @@ module Tumbler
                   sites: engine.sites, ruby_source_variants: variants, prefix_sha256: Digest::SHA256.hexdigest(code),
                   encoding: source.encoding.name,
                   helper_sha256: {url => URL_SHA, tag => TAG_SHA},
+                  producer_execution: ruby_producer ? 'ruby' : 'native',
                   scope: 'precompiled Erubi source and reviewed Ruby helper prefixes; native terminal tag consumer',
                   profitability: 'opt-in allocation-saving region; no CPU win assumed for small tags; no guards shared across callbacks'}
       File.write("#{directory}/template.json", JSON.pretty_generate(manifest)+"\n")
@@ -203,7 +230,21 @@ module Tumbler
           ClassLoader.original_body?(method, sha256: plan.fetch('prefix_sha256'))
       end
       prefix_class = methods.all? { |method| method.owner == Prefix } ? ActionView::Base : nil
-      TumblerClassNative.install_template(url_owner, tag_owner, output, methods, prefix_class)
+      if plan['producer_execution'] == 'ruby'
+        builder = ActionView::Helpers::TagHelper::TagBuilder
+        ProducerPrefix.send(:private, :tumbler_tag_producer)
+        builder.include(ProducerPrefix)
+        producer = builder.instance_method(:tumbler_tag_producer)
+        captured = ProducerPrefix.instance_method(:tumbler_tag_producer)
+        raise 'changed compiler producer body' unless captured.owner == ProducerPrefix &&
+          ClassLoader.original_body?(captured, sha256: plan.fetch('prefix_sha256'))
+        methods << (producer.owner == ProducerPrefix ? producer : captured)
+        TumblerClassNative.install_template(url_owner, tag_owner, output, methods,
+                                           [prefix_class, prefix_class, prefix_class, prefix_class,
+                                            producer.owner == ProducerPrefix ? builder : nil])
+      else
+        TumblerClassNative.install_template(url_owner, tag_owner, output, methods, prefix_class)
+      end
       InstalledErubi.plan = plan
       dependencies = CODEGEN_SHA.flat_map do |owner, hash|
         owner.private_instance_methods(false).map do |name|
@@ -219,4 +260,4 @@ module Tumbler
   end
 end
 
-Tumbler::TemplateSinks.compile(ARGV.fetch(0), ARGV.fetch(1)) if $PROGRAM_NAME == __FILE__
+Tumbler::TemplateSinks.compile(ARGV.fetch(0), ARGV.fetch(1), ruby_producer: ENV['TUMBLER_RUBY_TAG_PREFIX'] == '1') if $PROGRAM_NAME == __FILE__

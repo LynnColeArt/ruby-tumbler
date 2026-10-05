@@ -206,6 +206,12 @@ Evidence: [YJIT HTTP samples](results/template-sink-benchmark-yjit-c1.json),
 
 ## Reproduction
 
+The subsequent [producer-boundary experiment](template-prefix-costs.md) profiles
+this overhead and tests a Ruby producer prefix. It removes six bridges but fails
+to improve complete-request CPU; the original native-prefix plan remains the
+default within this opt-in experiment. Its measurements and binaries are kept
+separate from the historical results above.
+
 The image is the same pinned Rails 8.1.2 / CRuby 4.0.7 / LLVM 22.1.3 environment
 as the prior milestone. Build roots are isolated under `build/template-sink` so
 historical measured binaries remain intact.

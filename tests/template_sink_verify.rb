@@ -82,6 +82,8 @@ factory = lambda do |value, change, events|
     end)
   elsif change == :private_compiler_method
     view.define_singleton_method(:tumbler_link_to) { |*args| events << :unexpected_compiler_override; 'wrong' }
+  elsif change == :private_compiler_producer
+    tag_class.define_method(:tumbler_tag_producer) { |*args| events << :unexpected_producer_override; 'wrong' }
   end
   if %i[append_during_name private_append_during_name remove_append_during_name producer_during_name freeze_during_name gc_name throw_name].include?(change)
     name = Object.new
@@ -158,7 +160,7 @@ random = Random.new(20261004)
 60.times { compare.call(random.bytes(random.rand(0..32)).force_encoding(%w[UTF-8 ASCII-8BIT US-ASCII ISO-8859-1].sample(random: random))) }
 %i[replace_output content_during_url link_initial content_initial private_link private_content
    append_initial private_append wrapper_frozen raw_frozen raw_encoding constructor append_during_name private_append_during_name remove_append_during_name
-   producer_during_name freeze_during_name gc_name throw_name private_compiler_method].each { |change| compare.call('plain <name>', change) }
+   producer_during_name freeze_during_name gc_name throw_name private_compiler_method private_compiler_producer].each { |change| compare.call('plain <name>', change) }
 
 # Unsupported syntax and changed source never reuse the lowered template.
 ['<%= link_to("a", "/a", class: "x") %>', '<%= link_to "/a" do %>body<% end %>',
@@ -196,9 +198,14 @@ ActionView::Template::Handlers::ERB::Erubi.define_method(:add_expression, origin
 
 view, output = factory.call('plain', nil, [])
 view.singleton_class.class_eval("def tumbler_test_render\n#{native_source}\nend")
+before_render = TumblerClassNative.stats
 view.tumbler_test_render
 stats = TumblerClassNative.stats
 assert.call(stats[:active_frames] == 0, 'frames cleaned up')
+if plan['producer_execution'] == 'ruby'
+  assert.call(stats[:template_producers] == (mode == 'mismatch' ? 0 : 2), 'Ruby producer selected')
+  assert.call(%i[root_entries context_calls lexical_calls].all? { |key| stats[key] == before_render[key] }, 'no native producer bridges') unless mode == 'mismatch'
+end
 if mode == 'native'
   assert.call(stats[:template_links] == 2 && stats[:template_contents] == 2 && stats[:tag_sink_commits] == 2, 'actual native path')
   allocations = [false, true].map do |compiled|

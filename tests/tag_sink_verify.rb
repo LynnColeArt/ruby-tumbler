@@ -13,6 +13,10 @@ elsif initial == 'safety'
 end
 source = Gem::Specification.find_by_name('actionview').full_gem_path + '/lib/action_view/helpers/tag_helper.rb'
 info = Tumbler::ClassLoader.install(directory, source: source)
+if ENV['TUMBLER_TEMPLATE_REGRESSION_PLAN']
+  require_relative '../compiler/template_sinks'
+  Tumbler::TemplateSinks.install(ENV.fetch('TUMBLER_TEMPLATE_REGRESSION_PLAN'))
+end
 checks = 0
 assert = ->(value, label) { raise "FAIL #{label}" unless value; checks += 1 }
 raw = ->(output) { output.instance_variable_get(:@raw_buffer) }
@@ -98,6 +102,69 @@ else
     value.define_singleton_method(:to_s) { events << :to_s; 'changed' }
     [output, klass.new(ActionView::Base.empty), ['a', value, nil, false], events]
   end)
+  compare.call(lambda do
+    output, events = ActionView::OutputBuffer.new('before:'), []
+    first, count = +'a', 0
+    name = Object.new
+    name.define_singleton_method(:to_s) do
+      count += 1
+      events << [:name_conversion, count]
+      count == 1 ? first : (first.replace('textarea'); 'b')
+    end
+    [output, klass.new(ActionView::Base.empty), [name, 'text', nil, false], events]
+  end)
+  # Each callback mutation gets an independent process on each side. Live
+  # lexical constants must be read at their original point in the prefix.
+  %w[pre_content escape_module private_prefix].each do |probe|
+    results = [false, true].map do |compiled|
+      reader, writer = IO.pipe
+      child = fork do
+        reader.close
+        begin
+          output, events = ActionView::OutputBuffer.new('before:'), []
+          builder = klass.new(ActionView::Base.empty)
+          name, content, escape = 'a', 'text', false
+          case probe
+          when 'pre_content'
+            name = Object.new
+            name.define_singleton_method(:to_s) do
+              events << :name
+              klass.const_set(:PRE_CONTENT_STRINGS, Hash.new('live:')) unless klass.const_defined?(:PRE_CONTENT_STRINGS, false)
+              'a'
+            end
+          when 'escape_module'
+            escape = true
+            content = Object.new
+            content.define_singleton_method(:present?) do
+              events << :present
+              util = Module.new
+              util.define_singleton_method(:unwrapped_html_escape) { |value| events << [:escape, value.equal?(content)]; 'escaped' }
+              erb = Module.new
+              erb.const_set(:Util, util)
+              klass.const_set(:ERB, erb)
+              true
+            end
+          when 'private_prefix'
+            builder.define_singleton_method(:tumbler_tag_producer) { |*args| events << :wrong_prefix; 'wrong' }
+          end
+          result = outcome.call(output, events) { perform.call(compiled, output, builder, [name, content, nil, escape]) }
+          Marshal.dump(result, writer)
+          writer.close
+          exit! 0
+        rescue Exception => error
+          warn error.full_message
+          exit! 1
+        end
+      end
+      writer.close
+      bytes = reader.read
+      reader.close
+      Process.wait(child)
+      raise "prefix probe #{probe}/#{compiled} failed" unless $?.success?
+      Marshal.load(bytes)
+    end
+    assert.call(results[0] == results[1], "live prefix #{probe}: #{results.inspect}")
+  end
   # Capture's temporary destination is selected at the actual commit checkpoint.
   output = ActionView::OutputBuffer.new('outside:')
   result = output.capture { TumblerClassNative.append_tag(output, klass.new(ActionView::Base.empty), 'a', '<x>', nil) }

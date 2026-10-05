@@ -28,9 +28,12 @@ The [shared semantic pipeline](docs/semantic-pipeline.md) now preserves Ruby cal
 
 [An unchanged Rails template](docs/template-sinks.md) now has one automatically recognized `link_to` region lowered through guarded helper prefixes into the existing `append=` consumer, with the expression result proven discarded in the complete generated program. The template and controller stay unchanged, escaping and callbacks remain in order, and helper/alias changes fall back without replay. Guarded ordinary dispatch removes CRuby method-binding allocations introduced by the compiler. Across 9,000 timed HTTP requests, the route allocates **7.4% fewer objects** but uses **8.7% more CPU with YJIT** and **5.1% more without**, with no consistent RAM or latency improvement. The experiment passes 7,970 checks plus the upstream suite; deployment remains opt-in.
 
+[Producer execution boundaries](docs/template-prefix-costs.md) now have a Ruby-prefix control that removes six producer bridges while preserving live lexical lookup, interpolation conversion, and the existing sink proofs. It passes **8,018 checks** and the upstream suites. Across **16,000 matched timed HTTP requests**, the allocation saving remains **7.4%**, but the alternate prefix uses **10.2% more CPU with YJIT** and **9.1% more without** than original Ruby, and its median CPU also exceeds the previous compiled path. Diagnostic improvements did not predict application profitability; the alternate stays opt-in and native-prefix plans remain the default within the template experiment.
+
 ## Start here
 
 - [Unchanged template region](docs/template-sinks.md): lower a consumed link automatically, preserve each helper/consumer boundary, and measure complete HTTP requests.
+- [Producer execution boundaries](docs/template-prefix-costs.md): separate diagnostic bridge/guard observations from application timing and compare native versus Ruby producer prefixes.
 - [Rails tag consumer](docs/tag-sinks.md): compose the reviewed producer/consumer, preserve constructor and safety dependencies, and measure escaping and destination lifetimes.
 - [Terminal String sink](docs/string-sinks.md): fuse a larger output suffix, preserve commit/alias rules, and measure destination lifetimes.
 - [Existing output-buffer consumer](docs/output-buffer.md): preserve raw-buffer identity and original append order, verify aliases/fallback, and measure untouched Rails templates. The native append option remains disabled by default.

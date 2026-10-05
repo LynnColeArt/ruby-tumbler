@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "date": "2026-10-04",
+  "image": "sha256:aeeb70b16a379d119ac15c63aa097e41b3b2c63f1fe27d4235f5470ae53d569e",
+  "complete": true,
+  "checked_input_hashes": 2007,
+  "focused_and_regression_checks": 8018,
+  "upstream_suites": [
+    "12 runs, 48 assertions, 0 failures, 0 errors, 0 skips",
+    "12 runs, 48 assertions, 0 failures, 0 errors, 0 skips"
+  ],
+  "timed_http_requests": 16000,
+  "predecessor_commit": "88df2b1",
+  "predecessor_binary_matches_archived_measurement": "4d0cd4761140fd07f398495117d17b89d1b5d7fe050adf277a50db7d346ef133",
+  "diagnostic_clocks_excluded_from_timing": true,
+  "evidence_sha256": {
+    "template-cost-probe.json": "719d992ea809f1f1459a2e7f0c63275f3d9cd8765737eec45dd401a83b3b7828",
+    "template-ruby-prefix-probe.json": "b47ea29129fc05c0204e92fbd494452f0ff910674fd6048c2aa7f8342a14c947",
+    "template-prefix-cost-profile-cpu-yjit-c1.json": "d2ab47ba4bbf37f889d5fc9f141c44e8b6b309919ec6a626afcc5835171283f5",
+    "template-prefix-shared-verify.json": "2dfc7d0b7ad4a75e294504a8afed3b00483ac6433acf1f8ca2d3f05ced8d0596",
+    "template-ruby-prefix-upstream-yjit-c1.json": "d4fc4c3888f6a985eef2c1c48b658a115aa934668dc625447fae4cd3ebfe23b2",
+    "template-ruby-prefix-verify-yjit-c1.json": "39ab2edc877487589e970ee97cddb3a5a952d5f89b35f4ca965a821eabd67a9d",
+    "template-ruby-prefix-verify-off-c1.json": "44eb8204783a55275133f8e5a910e801009df8ce82458ffc88bfba7c5fc40d41",
+    "template-ruby-prefix-regression-yjit-c1.json": "5740caad1c03f205f13240383cac084602a53fe9adfa46852e214dee79f3ebfb",
+    "template-ruby-prefix-regression-off-c1.json": "3e69a4659937e132407250b2b10c1160509e67ddf08b52b92b31bea34db21e87",
+    "template-ruby-prefix-benchmark-yjit-c1.json": "4771404e643093a6684a00b730e93caa727e33ca515487279618107d2145f716",
+    "template-ruby-prefix-benchmark-off-c1.json": "d342018a8bf8f86011ff0cc7c7dcd3ec63258cb2db20ba240be0d80015e5d358",
+    "template-ruby-prefix-verify-yjit-c4.json": "8b940bdc24f0b20550c77d8e9e23c1bf3256471572c73ea3a4d431e047412e7c"
+  }
+}

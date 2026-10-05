@@ -367,6 +367,10 @@ module Tumbler
               RB_GC_GUARD(result);
               return appended;
             }
+            if (class_template_producer_installed) {
+              VALUE args[] = {builder, output, ID2SYM(consumer), argv[2], argv[3], argv[4], argc == 6 ? argv[5] : Qtrue};
+              return class_template_invoke(4, 7, args);
+            }
             VALUE values[] = {argv[2], argv[3], argv[4], argc == 6 ? argv[5] : Qtrue, output, ID2SYM(consumer)};
             VALUE slots[#{sink_generator.slot_count}];
             static const size_t positions[] = {#{positions.join(', ')}};
@@ -381,6 +385,18 @@ module Tumbler
           }
           static VALUE class_append_tag_erb(int argc, VALUE *argv, VALUE mod) {
             return class_append_tag_with(argc, argv, mod, rb_intern("append="));
+          }
+          static VALUE class_tag_piece(VALUE mod, VALUE value) {
+            (void)mod;
+            return tumbler_stringify(value);
+          }
+          static VALUE class_append_tag_parts(int argc, VALUE *argv, VALUE mod) {
+            (void)mod;
+            rb_check_arity(argc, 12, 12);
+            if (!SYMBOL_P(argv[2])) rb_raise(rb_eTypeError, "expected consumer symbol");
+            for (int i = 3; i < argc; ++i) Check_Type(argv[i], T_STRING);
+            static const int indices[] = {0, 1, 2, 3, 4, 5, 6, 7, 8};
+            return class_tag_sink_interpolate(argv[1], #{sink_plan.method.dig(:body, :body).last[:site]}, argv + 3, 9, indices, argv[0], argv[2]);
           }
         C
       end
@@ -455,7 +471,7 @@ module Tumbler
           class_prepare_roots();
           VALUE mod = rb_define_module("TumblerClassNative");
           rb_define_singleton_method(mod, "install", class_install, #{tag_sink || append_entry ? 4 : 3});
-          #{tag_sink ? 'rb_define_singleton_method(mod, "append_tag", class_append_tag, -1); rb_define_singleton_method(mod, "append_tag_erb", class_append_tag_erb, -1); class_define_template_api(mod);' : ''}
+          #{tag_sink ? 'rb_define_singleton_method(mod, "append_tag", class_append_tag, -1); rb_define_singleton_method(mod, "append_tag_erb", class_append_tag_erb, -1); rb_define_singleton_method(mod, "tag_piece", class_tag_piece, 1); rb_define_singleton_method(mod, "append_tag_parts", class_append_tag_parts, -1); class_define_template_api(mod);' : ''}
           rb_define_singleton_method(mod, "stats", class_stats, 0);
         }
       C
