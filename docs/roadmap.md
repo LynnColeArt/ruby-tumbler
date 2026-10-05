@@ -13,6 +13,13 @@ Initial stage 1 experiment implemented: a Ruby/Prism frontend, structured Ruby-a
 
 Runtime performance and memory reduction take priority over compilation throughput. Spend build time on proof, specialization, liveness, and optimization when they improve the resulting executable.
 
+Ruby syntax/parsing compatibility is the fixed architectural interface. Every
+implementation subsystem is open to redesign, including the runtime, object
+model, collector, dispatch, calling conventions, compiler backend, and server.
+Current CRuby integration and LLVM lowering are experimental choices. Evaluate
+replacement mechanisms with bounded CPU/memory comparisons and the existing
+Ruby/Rails behavior corpus; see [redesign freedom](architecture.md#fixed-interface-and-redesign-freedom).
+
 Initial stage 2 experiment implemented: left-associated chains of read-only String parameters can produce one output allocation under exact-class, built-in-operator, and encoding guards. Temporary roots are released and reused in the conservative path. The [string experiment](string-allocation.md) records about 49–50% less allocated String storage and CPU improvements on the tested micro-workloads; sustained application RAM remains unproven.
 
 A subsequent [rendering experiment](rendering.md) compiles an unchanged HTML output template, including literals and interpolation. Its concatenation form allocates one output rather than six, uses 77–80% less allocated String storage, and runs 1.7–3.0x faster with YJIT in the tested cases. Ordinary Ruby interpolation already achieves one output allocation and comparable performance on the larger case; that comparison limits what the result establishes.
@@ -92,6 +99,13 @@ The next performance target is a larger region that removes helper/consumer
 transitions together, with a cost decision supported by representative requests.
 Any reusable guard proof requires runtime invalidation for all of its actual
 dependencies; observations alone cannot certify stability across callbacks.
+
+Runtime redesign is now an explicit parallel architectural candidate: prototype
+a compiler-owned dispatch/invalidation boundary and shared native calling
+convention, with a generic execution path for dynamic behavior. Establish a
+bounded benefit and mutation/fallback correctness before expanding to the Rails
+region or changing collection and object layouts. The existing CRuby bridge need
+not be retained in the final architecture.
 
 The [Rails tag consumer](tag-sinks.md) now supplies an explicit compiler
 composition entry for the reviewed TagBuilder-to-OutputBuffer pair. Its producer

@@ -2,6 +2,40 @@
 
 This is a design hypothesis, not an implemented compiler. The initial target is an explicitly versioned Ruby/Rails combination on Linux; compatibility claims must name the versions, gems, and features tested.
 
+## Fixed interface and redesign freedom
+
+The user's architectural constraint is: "We have the freedom to totally redesign
+any piece of the system we need to, as long as language parsing stays compatible."
+Ruby source remains accepted without new ownership syntax or required type
+annotations. The parser implementation itself can change if its accepted syntax
+and interpretation remain compatible with the declared Ruby version.
+
+Runtime execution, object layouts, allocation, collection, method dispatch,
+calling conventions, compiler backend, ORM integration, and the server are all
+open to redesign. The current CRuby extension architecture provides a reference
+and experimental integration surface. Retaining its C API, heap layout, global
+VM lock, or individual bridge calls is not a permanent architectural requirement.
+The Ruby/Rails behavior corpus continues to evaluate whether a replacement runs
+the intended applications. Proposed behavioral or native-gem compatibility
+restrictions must be stated explicitly.
+
+One candidate is an execution runtime shared by compiled code and generic Ruby
+execution. It could own method/constant dependency versions, use direct native
+calling conventions between compiled methods, keep inferred values unboxed,
+and provide precise roots and continuations for callbacks. Generic execution
+would share the same object and exception machinery, reducing crossings between
+independent execution systems. A compatible parser and generic executor would
+still handle dynamic source when that capability is required. These are proposed
+mechanisms, not implemented features or established performance gains.
+
+The [producer-boundary measurements](template-prefix-costs.md) make a runtime
+boundary experiment a reasonable next candidate alongside larger rendering
+regions. Prototype a bounded dispatch/invalidation and calling-convention seam,
+measure its complete cost against ordinary CRuby, and verify mutations and
+fallback before expanding it. A collector or object-layout redesign can be
+evaluated independently; the freedom to redesign does not require replacing
+every subsystem in one experiment.
+
 ## Compilation pipeline
 
 ```text
@@ -43,7 +77,7 @@ input roots survive the allocation. The experimental Rails product renderer
 preserves original response bytes; its helper/conversion costs are measured
 against pristine ERB as well as the same staged renderer's disabled control.
 
-The first native functions should use a pinned CRuby runtime for unknown operations, object allocation, exceptions, and GC integration. Native code must participate in root tracking and safepoints. This is a compatibility bridge, with real memory and concurrency limits: retaining CRuby also retains its object model and, initially, its global VM lock. An embedded server alone does not make Ruby execution parallel.
+The initial native experiments use a pinned CRuby runtime for unknown operations, object allocation, exceptions, and GC integration. Native code must participate in root tracking and safepoints. This is a compatibility bridge, with real memory and concurrency limits: retaining CRuby also retains its object model and, initially, its global VM lock. An embedded server alone does not make Ruby execution parallel. Future experiments may replace this execution boundary under the redesign freedom above.
 
 ## Generated code and dynamic behavior
 
