@@ -33,6 +33,9 @@ The [compiler-owned runtime experiment](owned-runtime.md) now implements a small
 version of that seam: one shared tagged ABI and nonmoving heap, a generic bytecode
 interpreter, inferred native scalar calls, virtual String consumers, direct tagged
 returns, and cached method/operator proofs keyed to runtime-owned mutation.
+The [container extension](owned-graphs.md) adds shared Arrays/Hashes, iterative
+cyclic tracing, retained outputs, and native response construction with exact
+roots. Inline initial cells are an independent opt-in representation experiment.
 The fixture produces a static executable without CRuby. General objects,
 classes/modules, closures, Ruby exception unwinding, dynamic source, and Rails
 execution remain outside this bounded prototype.

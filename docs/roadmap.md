@@ -26,9 +26,12 @@ regions and generic bytecode share values, collection, and mutation versions;
 direct tagged returns preserve heap identity without conversion. It passes
 7,824 differential comparisons plus sanitizer, invalidation, and root-lifetime
 contracts. This establishes a runtime seam, not full Ruby/Rails compatibility.
-The next gate is container child tracing, cyclic graphs, and retained output
-values, then a Rack response graph with callbacks. Classes/modules, closures,
-exception unwinding, native gems, and dynamic source execution remain required
+The [container milestone](owned-graphs.md) now verifies child tracing, cyclic
+graphs, retained response values, and native response construction with callbacks
+in generic callers. A Ruby host adapter checks native response data through Rack
+Lint. Initial inline cells remove allocator calls but remain opt-in pending a
+consistent CPU/memory benefit. Next measure response consumption and retained
+output workloads. Classes/modules, closures, exception unwinding, native gems, and dynamic source execution remain required
 before considering a compatible replacement runtime. Preserve the production
 Rails measurements throughout this research branch.
 

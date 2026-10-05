@@ -15,23 +15,41 @@ static void rt_fail(RTState *state, int error, const char *name) {
     if (!state->error) { state->error = error; state->error_name = name; }
 }
 
-static void rt_mark(RTValue value) {
-    if (rt_pointer(value)) rt_object_value(value)->marked = 1;
+static void rt_mark(RTState *state, RTValue value) {
+    if (rt_pointer(value)) {
+        RTObject *object = rt_object_value(value);
+        if (object->marked) return;
+        object->marked = 1;
+        object->mark_next = state->mark_work;
+        state->mark_work = object;
+        state->marked_objects++;
+    }
 }
 
 static void rt_free_object(RTObject *object) {
     if (object->kind == RT_STRING) free(object->as.bytes);
     if (object->kind == RT_BIGINT) free(object->as.bigint.limbs);
+    if ((object->kind == RT_ARRAY || object->kind == RT_HASH) && object->as.cells.items != (RTValue *)(object + 1)) free(object->as.cells.items);
     free(object);
 }
 
 void rt_collect(RTState *state) {
-    for (int i = 0; i < state->program->literal_count; ++i) rt_mark(state->literals[i]);
-    for (int i = 0; i < 16; ++i) rt_mark(state->external[i]);
-    for (int i = 0; i < 32; ++i) rt_mark(state->retained[i]);
-    rt_mark(state->last);
+    state->mark_work = NULL;
+    for (int i = 0; i < state->program->literal_count; ++i) rt_mark(state, state->literals[i]);
+    for (int i = 0; i < 16; ++i) rt_mark(state, state->external[i]);
+    for (int i = 0; i < 32; ++i) rt_mark(state, state->retained[i]);
+    rt_mark(state, state->last);
     for (RTRoot *root = state->roots; root; root = root->previous)
-        for (size_t i = 0; i < root->count; ++i) rt_mark(root->values[i]);
+        for (size_t i = 0; i < root->count; ++i) rt_mark(state, root->values[i]);
+    /* Intrusive gray links avoid both recursive C traversal and scratch-space
+     * allocation during GC. Cycles and shared children are visited once. */
+    while (state->mark_work) {
+        RTObject *object = state->mark_work;
+        state->mark_work = object->mark_next;
+        object->mark_next = NULL;
+        size_t count = object->kind == RT_ARRAY ? object->length : object->kind == RT_HASH ? object->length * 2 : 0;
+        for (size_t i = 0; i < count; ++i) { rt_mark(state, object->as.cells.items[i]); state->traced_edges++; }
+    }
     RTObject **cursor = &state->objects;
     while (*cursor) {
         RTObject *object = *cursor;
@@ -53,9 +71,10 @@ static RTObject *rt_allocate(RTState *state, unsigned kind, size_t payload) {
     size_t size = sizeof(RTObject) + payload;
     if (state->gc_stress || size > state->threshold || state->heap_bytes > state->threshold - size)
         rt_collect(state);
-    RTObject *object = calloc(1, sizeof(*object));
+    RTObject *object = calloc(1, state->inline_cells && (kind == RT_ARRAY || kind == RT_HASH) ? size : sizeof(*object));
     if (!object) { rt_fail(state, 6, NULL); return NULL; }
     object->kind = kind; object->size = size;
+    if (kind == RT_ARRAY || kind == RT_HASH) state->container_allocations++;
     object->next = state->objects; state->objects = object;
     state->heap_bytes += size; state->live_objects++; state->allocations++;
     if (state->heap_bytes > state->peak_heap_bytes) state->peak_heap_bytes = state->heap_bytes;
@@ -288,7 +307,14 @@ static int rt_proof(RTState *state, int method, const RTNative *native) {
     return valid;
 }
 
+#include "owned_graphs.inc"
+
 static RTValue rt_operator(RTState *state, int op, RTValue left, RTValue right) {
+    if (op == RT_EQ && (rt_kind(left, RT_ARRAY) || rt_kind(left, RT_HASH))) {
+        int core = rt_kind(left, RT_ARRAY) ? RT_ARRAY_EQ : RT_HASH_EQ;
+        if (state->core_private[core]) { rt_fail(state, 3, "=="); return RT_NIL; }
+        return rt_graph_equal(state, left, right);
+    }
     int string_add = op == RT_ADD && rt_kind(left, RT_STRING);
     int core = string_add ? RT_STRING_ADD : op;
     static const char *names[] = {"+", "-", "*", "<", "<=", ">", ">=", "==", "+", "bytesize"};
@@ -372,6 +398,13 @@ static RTValue rt_execute(RTState *state, const RTDefinition *definition, RTValu
             else if (!rt_kind(slots[code->a], RT_STRING)) rt_fail(state, 3, "bytesize");
             else slots[code->dst] = rt_box((int64_t)rt_object_value(slots[code->a])->length + state->core_modes[RT_STRING_SIZE]);
             break;
+        case RT_ARRAY_NEW:
+            for (int i=0;i<code->argc;++i) args[i]=slots[code->arguments[i]];
+            slots[code->dst]=rt_array_new(state,code->argc,args); break;
+        case RT_HASH_NEW: slots[code->dst]=rt_hash_new(state,(size_t)code->immediate); break;
+        case RT_BUILTIN:
+            for (int i=0;i<code->argc;++i) args[i]=slots[code->arguments[i]];
+            slots[code->dst]=code->immediate ? rt_hash_set(state,slots[code->a],args[0],args[1]) : rt_builtin(state,code->id,slots[code->a],code->argc,args); break;
         case RT_CALL:
             for (int i = 0; i < code->argc; ++i) args[i] = slots[code->arguments[i]];
             slots[code->dst] = rt_invoke(state, code->id, code->argc, args, 0); break;
@@ -400,7 +433,7 @@ RTValue rt_invoke(RTState *state, int method, int argc, const RTValue *arguments
     RTValue values[16];
     for (int i = 0; i < definition->parameters; ++i) values[i] = i < argc ? arguments[i] : definition->defaults[i];
     const RTNative *native = &state->program->native[method];
-    if (state->native_enabled && (native->scalar || native->value) && rt_proof(state, method, native)) {
+    if (state->native_enabled && (native->result_kind != 4 || state->graph_enabled) && (native->scalar || native->value) && rt_proof(state, method, native)) {
         int valid = 1;
         for (int i = 0; i < definition->parameters; ++i)
             if (native->scalar ? !rt_small(values[i]) : native->result_kind != 3 && !rt_kind(values[i], RT_STRING)) valid = 0;
@@ -415,6 +448,7 @@ RTValue rt_invoke(RTState *state, int method, int argc, const RTValue *arguments
             state->bailouts++;
         } else if (valid && native->value) {
             state->native_calls++;
+            if (native->result_kind == 4) state->graph_calls++;
             RTValue result = native->value(state, values);
             if (rt_cancelled) { rt_fail(state, 8, NULL); return RT_NIL; }
             return result;
@@ -430,7 +464,7 @@ RTState *rt_create(const RTProgram *program, int native_enabled, int cache_enabl
     RTState *state = calloc(1, sizeof(*state));
     if (!state) return NULL;
     state->program = program; state->native_enabled = native_enabled; state->cache_enabled = cache_enabled;
-    state->revision = 1; state->threshold = 65536; state->last = RT_NIL;
+    state->inline_cells = 0; state->graph_enabled = 1; state->revision = 1; state->threshold = 65536; state->last = RT_NIL;
     for (int i = 0; i < 16; ++i) state->external[i] = RT_NIL;
     for (int i = 0; i < 32; ++i) state->retained[i] = RT_NIL;
     state->bodies = calloc(program->method_count, sizeof(*state->bodies));
@@ -439,8 +473,10 @@ RTState *rt_create(const RTProgram *program, int native_enabled, int cache_enabl
     state->literals = calloc(program->literal_count ? program->literal_count : 1, sizeof(*state->literals));
     if (!state->bodies || !state->visibility || !state->proofs || !state->literals) { rt_destroy(state); return NULL; }
     for (int i = 0; i < program->method_count; ++i) state->bodies[i] = i;
-    for (int i = 0; i < program->literal_count; ++i)
+    for (int i = 0; i < program->literal_count; ++i) {
         state->literals[i] = rt_string_new(state, program->literals[i].bytes, program->literals[i].length, 1);
+        if (!state->error) rt_object_value(state->literals[i])->interned = 1;
+    }
     return state;
 }
 
@@ -471,17 +507,20 @@ static void rt_print_integer(RTValue value) {
     free(text); free(digits);
 }
 
+#include "owned_graph_print.inc"
+
 void rt_print_result(RTState *state, RTValue value) {
-    static const char *errors[] = {NULL, "TypeError", "ArgumentError", "NoMethodError", "RuntimeError", "FrozenError", "NoMemoryError", "SystemStackError", "Interrupt", "TumblerUnsupportedOperand"};
+    static const char *errors[] = {NULL, "TypeError", "ArgumentError", "NoMethodError", "RuntimeError", "FrozenError", "NoMemoryError", "SystemStackError", "Interrupt", "TumblerUnsupportedOperand", "RangeError", "IndexError"};
     if (state->error) {
         printf("{\"error\":\"%s\",\"name\":", errors[state->error]);
         if (state->error_name) printf("\"%s\"", state->error_name); else printf("null");
         printf(",\"callbacks\":%llu}\n", (unsigned long long)state->callbacks); return;
     }
     const char *kind = rt_small(value) || rt_kind(value, RT_BIGINT) ? "integer" : rt_kind(value, RT_STRING) ? "string" :
-                       value == RT_NIL ? "nil" : value == RT_TRUE || value == RT_FALSE ? "boolean" : "object";
+                       rt_kind(value, RT_ARRAY) ? "array" : rt_kind(value, RT_HASH) ? "hash" : value == RT_NIL ? "nil" : value == RT_TRUE || value == RT_FALSE ? "boolean" : "object";
     printf("{\"kind\":\"%s\",\"value\":", kind);
-    if (!strcmp(kind, "integer")) { putchar('"'); rt_print_integer(value); putchar('"'); }
+    if (rt_kind(value, RT_ARRAY) || rt_kind(value, RT_HASH)) rt_print_graph(state, value);
+    else if (!strcmp(kind, "integer")) { putchar('"'); rt_print_integer(value); putchar('"'); }
     else if (!strcmp(kind, "string")) {
         RTObject *object = rt_object_value(value); putchar('"');
         for (size_t i = 0; i < object->length; ++i) printf("%02x", object->as.bytes[i]); putchar('"');
@@ -491,7 +530,7 @@ void rt_print_result(RTState *state, RTValue value) {
     int same = 0;
     if (rt_pointer(value)) for (int i = 0; i < 16; ++i) if (value == state->external[i]) same = 1;
     printf(",\"same_input\":%s,\"frozen\":%s,\"callbacks\":%llu}\n", same ? "true" : "false",
-           rt_kind(value, RT_STRING) && rt_object_value(value)->frozen ? "true" : "false", (unsigned long long)state->callbacks);
+           (rt_kind(value, RT_STRING) || rt_kind(value, RT_ARRAY) || rt_kind(value, RT_HASH) || rt_kind(value, RT_CALLBACK)) && rt_object_value(value)->frozen ? "true" : "false", (unsigned long long)state->callbacks);
 }
 
 void rt_print_stats(RTState *state) {
@@ -499,11 +538,11 @@ void rt_print_stats(RTState *state) {
     for (RTRoot *root = state->roots; root; root = root->previous) ++root_frames;
     printf("{\"native_calls\":%llu,\"generic_calls\":%llu,\"guard_scans\":%llu,\"cache_hits\":%llu,\"bailouts\":%llu,"
            "\"allocations\":%llu,\"collections\":%llu,\"heap_bytes\":%zu,\"peak_heap_bytes\":%zu,\"live_objects\":%zu,"
-           "\"peak_objects\":%zu,\"revision\":%llu,\"instructions\":%llu,\"callbacks\":%llu,\"root_frames\":%zu,\"frame_depth\":%d}\n",
+           "\"peak_objects\":%zu,\"revision\":%llu,\"instructions\":%llu,\"callbacks\":%llu,\"root_frames\":%zu,\"frame_depth\":%d,\"graph_calls\":%llu,\"marked_objects\":%llu,\"traced_edges\":%llu,\"buffer_growths\":%llu,\"container_allocations\":%llu,\"cell_allocations\":%llu}\n",
            (unsigned long long)state->native_calls, (unsigned long long)state->generic_calls, (unsigned long long)state->guard_scans,
            (unsigned long long)state->cache_hits, (unsigned long long)state->bailouts, (unsigned long long)state->allocations,
            (unsigned long long)state->collections, state->heap_bytes, state->peak_heap_bytes, state->live_objects, state->peak_objects,
-           (unsigned long long)state->revision, (unsigned long long)state->instructions, (unsigned long long)state->callbacks, root_frames, state->depth);
+           (unsigned long long)state->revision, (unsigned long long)state->instructions, (unsigned long long)state->callbacks, root_frames, state->depth, (unsigned long long)state->graph_calls, (unsigned long long)state->marked_objects, (unsigned long long)state->traced_edges, (unsigned long long)state->buffer_growths, (unsigned long long)state->container_allocations, (unsigned long long)state->cell_allocations);
 }
 
 static RTValue rt_token(RTState *state, const char *text) {
@@ -539,7 +578,7 @@ static RTValue rt_token(RTState *state, const char *text) {
 }
 
 static int rt_core_name(const char *text) {
-    const char *names[] = {"+", "-", "*", "<", "<=", ">", ">=", "==", "string+", "bytesize"};
+    const char *names[] = {"+", "-", "*", "<", "<=", ">", ">=", "==", "string+", "bytesize", "array<<", "array[]", "array[]=", "array-size", "hash[]", "hash[]=", "hash-size", "hash-keys", "array-clear", "hash-clear", "equal?", "freeze", "frozen?", "integer-to_s", "string-to_s", "array==", "hash==", "array-length", "hash-length"};
     for (int i = 0; i < RT_CORE_COUNT; ++i) if (!strcmp(text, names[i])) return i;
     return -1;
 }
@@ -557,20 +596,33 @@ static void rt_memory(size_t *rss, size_t *peak) {
     }
     fclose(file);
 }
-static uint64_t rt_checksum(RTValue value) {
+static uint64_t rt_checksum_inner(RTState *state, RTValue value, unsigned depth) {
+    if (depth > 32) { rt_fail(state, 9, NULL); return 0; }
     if (rt_small(value)) return (uint64_t)rt_unbox(value);
     if (rt_kind(value, RT_STRING)) {
         RTObject *object = rt_object_value(value);
         return object->length + (object->length ? object->as.bytes[0] + object->as.bytes[object->length-1] : 0);
     }
+    /* Benchmark fixtures use acyclic response graphs. Cycles belong to the
+     * graph oracle; never feed arbitrary cyclic values into this checksum. */
+    if (rt_kind(value, RT_ARRAY) || rt_kind(value, RT_HASH)) {
+        RTObject *o=rt_object_value(value); uint64_t sum=0;
+        size_t count=o->kind==RT_ARRAY?o->length:o->length*2;
+        for(size_t i=0;i<count;++i)sum+=rt_checksum_inner(state,o->as.cells.items[i],depth+1);
+        return sum;
+    }
     return value;
 }
+
+static uint64_t rt_checksum(RTState *state, RTValue value) { return rt_checksum_inner(state,value,0); }
 
 static void rt_signal(int signal_number) { (void)signal_number; rt_cancelled = 1; }
 int rt_cli(const RTProgram *program, int argc, char **argv) {
     int native = argc > 1 && strcmp(argv[1], "generic"), cache = argc < 2 || strcmp(argv[1], "uncached");
     RTState *state = rt_create(program, native, cache);
     if (!state || state->error) { rt_destroy(state); return 1; }
+    state->inline_cells = argc > 1 && !strcmp(argv[1], "inline");
+    state->graph_enabled = argc < 2 || strcmp(argv[1], "leaf");
     signal(SIGINT, rt_signal);
     if (argc > 2 && !strcmp(argv[2], "benchmark")) {
         if (argc < 6 || argc > 21) { rt_destroy(state); return 1; }
@@ -585,22 +637,24 @@ int rt_cli(const RTProgram *program, int argc, char **argv) {
         rt_collect(state);
         uint64_t allocations = state->allocations, collections = state->collections, scans = state->guard_scans, hits = state->cache_hits;
         uint64_t native_before = state->native_calls, generic_before = state->generic_calls;
+        uint64_t graph_before=state->graph_calls, cell_before=state->cell_allocations, container_before=state->container_allocations;
         size_t rss_before, unused; rt_memory(&rss_before, &unused);
         double cpu = rt_time(CLOCK_PROCESS_CPUTIME_ID), wall = rt_time(CLOCK_MONOTONIC);
         uint64_t checksum = 0;
         for (unsigned long i = 0; i < iterations && !state->error; ++i) {
-            state->operation_steps = 0; state->last = rt_invoke(state, method, count, state->external, 1); checksum += rt_checksum(state->last);
+            state->operation_steps = 0; state->last = rt_invoke(state, method, count, state->external, 1); checksum += rt_checksum(state,state->last);
         }
         wall = rt_time(CLOCK_MONOTONIC) - wall; cpu = rt_time(CLOCK_PROCESS_CPUTIME_ID) - cpu;
         if (state->error) { rt_print_result(state, state->last); rt_destroy(state); return 1; }
         size_t rss, peak; rt_memory(&rss, &peak);
         printf("{\"mode\":\"%s\",\"method\":\"%s\",\"iterations\":%lu,\"warmup\":2000,\"cpu_seconds\":%.9f,\"wall_seconds\":%.9f,"
                "\"checksum\":\"%llu\",\"allocated_objects\":%llu,\"collections\":%llu,\"guard_scans\":%llu,\"cache_hits\":%llu,"
-               "\"native_calls\":%llu,\"generic_calls\":%llu,\"rss_before_kib\":%zu,\"rss_kib\":%zu,\"peak_rss_kib\":%zu,\"peak_heap_bytes\":%zu,",
+               "\"native_calls\":%llu,\"generic_calls\":%llu,\"graph_calls\":%llu,\"cell_allocations\":%llu,\"container_allocations\":%llu,\"rss_before_kib\":%zu,\"rss_kib\":%zu,\"peak_rss_kib\":%zu,\"peak_heap_bytes\":%zu,",
                argv[1], program->definitions[method].name, iterations, cpu, wall, (unsigned long long)checksum,
                (unsigned long long)(state->allocations-allocations), (unsigned long long)(state->collections-collections),
                (unsigned long long)(state->guard_scans-scans), (unsigned long long)(state->cache_hits-hits),
                (unsigned long long)(state->native_calls-native_before), (unsigned long long)(state->generic_calls-generic_before),
+               (unsigned long long)(state->graph_calls-graph_before), (unsigned long long)(state->cell_allocations-cell_before), (unsigned long long)(state->container_allocations-container_before),
                rss_before, rss, peak, state->peak_heap_bytes);
         rt_collect(state); printf("\"retained_heap_bytes\":%zu}\n", state->heap_bytes);
     } else {
@@ -610,8 +664,8 @@ int rt_cli(const RTProgram *program, int argc, char **argv) {
             for (char *token = strtok_r(line, " \t\r\n", &save); token && count < 21; token = strtok_r(NULL, " \t\r\n", &save)) tokens[count++] = token;
             if (!count) continue;
             state->error = 0; state->error_name = NULL; state->operation_steps = 0;
-            if ((!strcmp(tokens[0], "call") && count >= 2) || (!strcmp(tokens[0], "save") && count >= 3)) {
-                int retained = !strcmp(tokens[0], "save"), offset = retained ? 3 : 2;
+            if ((!strcmp(tokens[0], "call") && count >= 2) || ((!strcmp(tokens[0], "save") || !strcmp(tokens[0], "hold")) && count >= 3)) {
+                int retained = strcmp(tokens[0], "call") != 0, offset = retained ? 3 : 2;
                 for (int i = 0; i < 16; ++i) state->external[i] = RT_NIL;
                 if (count-offset > 16) rt_fail(state, 2, NULL);
                 for (int i = offset; i < count && !state->error; ++i) state->external[i-offset] = rt_token(state, tokens[i]);
@@ -620,7 +674,7 @@ int rt_cli(const RTProgram *program, int argc, char **argv) {
                     int index = atoi(tokens[1]);
                     if (index < 0 || index >= 32) rt_fail(state, 2, NULL); else state->retained[index] = state->last;
                 }
-                rt_print_result(state, state->last);
+                if (!strcmp(tokens[0], "hold") && !state->error) printf("{\"held\":%d}\n", atoi(tokens[1])); else rt_print_result(state, state->last);
             } else if (!strcmp(tokens[0], "define") && count == 3) {
                 rt_define(state, rt_find_method(state, tokens[1]), rt_find_method(state, tokens[2])); printf("{}\n");
             } else if (!strcmp(tokens[0], "remove") && count == 2) {
@@ -631,6 +685,8 @@ int rt_cli(const RTProgram *program, int argc, char **argv) {
                 rt_core_change(state, rt_core_name(tokens[1]), !strcmp(tokens[2], "changed"), count == 4 && !strcmp(tokens[3], "private")); printf("{}\n");
             } else if (!strcmp(tokens[0], "collect")) { rt_collect(state); printf("{}\n"); }
             else if (!strcmp(tokens[0], "stress") && count == 2) { state->gc_stress = atoi(tokens[1]); printf("{}\n"); }
+            else if (!strcmp(tokens[0], "drop") && count == 2) { int i=atoi(tokens[1]); if(i>=0&&i<32)state->retained[i]=RT_NIL; printf("{}\n"); }
+            else if (!strcmp(tokens[0], "forget")) {state->last=RT_NIL;for(int i=0;i<16;++i)state->external[i]=RT_NIL;printf("{}\n");}
             else if (!strcmp(tokens[0], "stats")) rt_print_stats(state);
             else { rt_fail(state, 2, NULL); rt_print_result(state, RT_NIL); }
             fflush(stdout);

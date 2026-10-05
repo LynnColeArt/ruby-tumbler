@@ -1,0 +1,238 @@
+{
+  "schema_version": 1,
+  "date": "2026-10-04",
+  "image": "sha256:aeeb70b16a379d119ac15c63aa097e41b3b2c63f1fe27d4235f5470ae53d569e",
+  "cpu": 4,
+  "runtime_versions": "ruby 4.0.7 (2026-09-15 revision 229531a6cf) +PRISM [x86_64-linux-musl]\nPrism 1.8.1\nAlpine clang version 22.1.3\nTarget: x86_64-alpine-linux-musl\nThread model: posix\nInstalledDir: /usr/lib/llvm22/bin\nConfiguration file: /etc/clang22/x86_64-alpine-linux-musl.cfg\ngcc (Alpine 15.2.0) 15.2.0\nCopyright (C) 2025 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\n\nLLVM (http://llvm.org/):\n  LLVM version 22.1.3\n  Optimized build.\n  Default target: x86_64-alpine-linux-musl\n  Host CPU: znver3\nLinux 2777d2fd8ec0 7.0.0-38-generic #38~24.04.4-Ubuntu SMP PREEMPT_DYNAMIC Mon Sep 14 16:37:11 UTC 2 x86_64 Linux\n",
+  "source_hashes": {
+    "compiler/owned_runtime.rb": "4e499bf78eca4f32a8fb616d4b5ab64791f6c70165c7f88a81e2393e6c49f365",
+    "runtime/owned_runtime.c": "39c519c63fdcb50c3cc174f9a238b7bf96165de2969915ac56037bc8dd526bef",
+    "runtime/owned_runtime.h": "6855798a5cdd45ef24b8fbc3ceea525253c3200cb193fbb04c37e9f1d3d36a79",
+    "runtime/owned_graphs.inc": "545b7c030d7bc1e284350697fa54c9d623bf3b91ed095ac224c7aa5932efd4a0",
+    "runtime/owned_graph_print.inc": "9117db938b9affe2c3f4ca9ae6e4f38be983c2a5bd776776544221f03d400ace",
+    "tests/owned_runtime_fixture.rb": "492db575097f77c58b34edeb096f018971bed34af38bffd6649e1416c9b06450",
+    "tests/owned_runtime_reference.rb": "bd3722da98616b08cddd7c5e6fe1b884967c16b7ac16ad6682c4cbe0bb48bdb8",
+    "tools/owned_runtime.py": "6a5524e91a4cb18ddbfd93071f03fb5d116af0a04cb70694f58002a282b6b209",
+    "compiler/class_methods.rb": "e6fe79f09f7e6c821dcf61f1e045dc7997e548bc8938ecb1f235a739070226a5",
+    "compiler/tumbler.rb": "392394949b0056381bcac74a9f3a2d4193215fd2d1e39b0b9dfce1c2918a7560",
+    "compiler/semantic_pipeline.rb": "0d553cf97909e9f92529bce532d9d6ba23cd230c31da73d9e8623d07bce9af94",
+    "compiler/integer_fast_path.rb": "932ba6440f50e9fe26a88712da20d2a1d56ff9d23e48340891b905212bf14157",
+    "compiler/typed_calls.rb": "60074689ac2b3b475dc09217c70454eadcf1de181d283402bb17fc4d5ec2969c"
+  },
+  "results": {
+    "differential_per_mode": {
+      "build/owned-runtime/generic": 1304,
+      "build/owned-runtime/leaf": 1304,
+      "build/owned-runtime/uncached": 1304,
+      "build/owned-runtime/native": 1304,
+      "build/owned-runtime/inline": 1304,
+      "build/owned-runtime-sanitized/generic": 1304,
+      "build/owned-runtime-sanitized/leaf": 1304,
+      "build/owned-runtime-sanitized/uncached": 1304,
+      "build/owned-runtime-sanitized/native": 1304,
+      "build/owned-runtime-sanitized/inline": 1304
+    },
+    "differential_comparisons": 13040,
+    "corpus_sha256": "2bf2e56d2832d0ffeaf607be38b01d7ad21fa89e44d9e11fcda063b2e406fb7e",
+    "reference_jits": [
+      "off",
+      "yjit"
+    ],
+    "sanitizers": [
+      "address",
+      "undefined",
+      "leak"
+    ],
+    "allocation_contracts": {
+      "render": 1,
+      "render_size": 0
+    },
+    "dispatch_contracts": {
+      "native": {
+        "native_calls": 64,
+        "generic_calls": 0,
+        "guard_scans": 1,
+        "cache_hits": 63,
+        "bailouts": 0,
+        "allocations": 21,
+        "collections": 0,
+        "heap_bytes": 1477,
+        "peak_heap_bytes": 1477,
+        "live_objects": 21,
+        "peak_objects": 21,
+        "revision": 1,
+        "instructions": 0,
+        "callbacks": 0,
+        "root_frames": 0,
+        "frame_depth": 0,
+        "graph_calls": 0,
+        "marked_objects": 0,
+        "traced_edges": 0,
+        "buffer_growths": 0,
+        "container_allocations": 0,
+        "cell_allocations": 0
+      },
+      "uncached": {
+        "native_calls": 64,
+        "generic_calls": 0,
+        "guard_scans": 64,
+        "cache_hits": 0,
+        "bailouts": 0,
+        "allocations": 21,
+        "collections": 0,
+        "heap_bytes": 1477,
+        "peak_heap_bytes": 1477,
+        "live_objects": 21,
+        "peak_objects": 21,
+        "revision": 1,
+        "instructions": 0,
+        "callbacks": 0,
+        "root_frames": 0,
+        "frame_depth": 0,
+        "graph_calls": 0,
+        "marked_objects": 0,
+        "traced_edges": 0,
+        "buffer_growths": 0,
+        "container_allocations": 0,
+        "cell_allocations": 0
+      },
+      "generic": {
+        "native_calls": 0,
+        "generic_calls": 192,
+        "guard_scans": 0,
+        "cache_hits": 0,
+        "bailouts": 0,
+        "allocations": 21,
+        "collections": 0,
+        "heap_bytes": 1477,
+        "peak_heap_bytes": 1477,
+        "live_objects": 21,
+        "peak_objects": 21,
+        "revision": 1,
+        "instructions": 1216,
+        "callbacks": 0,
+        "root_frames": 0,
+        "frame_depth": 0,
+        "graph_calls": 0,
+        "marked_objects": 0,
+        "traced_edges": 0,
+        "buffer_growths": 0,
+        "container_allocations": 0,
+        "cell_allocations": 0
+      }
+    },
+    "elf_dynamic_dependencies": "\nThere is no dynamic section in this file.\n",
+    "binary_bytes": 558968,
+    "safety_probes": {
+      "intentional_fault_detection": {
+        "address": {
+          "exit": 1,
+          "diagnostic": "heap-use-after-free"
+        },
+        "undefined": {
+          "exit": 1,
+          "diagnostic": "signed integer overflow"
+        },
+        "leak": {
+          "exit": 1,
+          "diagnostic": "detected memory leaks"
+        }
+      },
+      "whole_unit_rejections": {
+        "inheritance": "owned runtime: one class without inheritance; only instance definitions in its body",
+        "class_effect": "owned runtime: one class without inheritance; only instance definitions in its body",
+        "alias": "owned runtime: one class without inheritance; only instance definitions in its body",
+        "float": "no supported method bodies",
+        "eval": "no supported method bodies",
+        "constant": "owned runtime: unsupported lexical_constant at line 2",
+        "keywords": "no supported method bodies",
+        "block": "no supported method bodies",
+        "singleton": "no supported method bodies",
+        "mixed_unit": "[{name: \"bad\", reason: \"work/owned-runtime-probes/mixed_unit.rb:2: unsupported syntax (float_node)\"}]",
+        "syntax": "owned runtime: invalid Ruby syntax"
+      },
+      "interrupts": {
+        "generic": {
+          "error": "Interrupt",
+          "name": null,
+          "callbacks": 0
+        },
+        "native": {
+          "error": "Interrupt",
+          "name": null,
+          "callbacks": 0
+        }
+      }
+    },
+    "tagged_return_contract": {
+      "native_calls": 3,
+      "generic_calls": 0,
+      "guard_scans": 1,
+      "cache_hits": 2,
+      "bailouts": 0,
+      "allocations": 24,
+      "collections": 0,
+      "heap_bytes": 1799,
+      "peak_heap_bytes": 1799,
+      "live_objects": 24,
+      "peak_objects": 24,
+      "revision": 1,
+      "instructions": 0,
+      "callbacks": 0,
+      "root_frames": 0,
+      "frame_depth": 0,
+      "graph_calls": 0,
+      "marked_objects": 0,
+      "traced_edges": 0,
+      "buffer_growths": 0,
+      "container_allocations": 0,
+      "cell_allocations": 0
+    },
+    "error_root_cleanup": {
+      "native_calls": 1,
+      "generic_calls": 1,
+      "guard_scans": 1,
+      "cache_hits": 0,
+      "bailouts": 0,
+      "allocations": 27,
+      "collections": 2,
+      "heap_bytes": 1616,
+      "peak_heap_bytes": 1746,
+      "live_objects": 23,
+      "peak_objects": 25,
+      "revision": 1,
+      "instructions": 10,
+      "callbacks": 1,
+      "root_frames": 0,
+      "frame_depth": 0,
+      "graph_calls": 0,
+      "marked_objects": 46,
+      "traced_edges": 0,
+      "buffer_growths": 0,
+      "container_allocations": 0,
+      "cell_allocations": 0
+    },
+    "bounded_protocol_and_operand_rejections": [
+      {
+        "error": "ArgumentError",
+        "name": null,
+        "callbacks": 0
+      },
+      {
+        "error": "ArgumentError",
+        "name": null,
+        "callbacks": 0
+      },
+      {
+        "error": "ArgumentError",
+        "name": null,
+        "callbacks": 0
+      },
+      {
+        "error": "TumblerUnsupportedOperand",
+        "name": "*",
+        "callbacks": 0
+      }
+    ]
+  }
+}

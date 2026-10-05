@@ -16,6 +16,20 @@ module Tumbler
     end
   end
 
+  # Assignment sends are supported only by the owned backend. The CRuby
+  # frontend's existing conservative policy remains intact.
+  class OwnedFrontend < ClassFrontend
+    def expression(node)
+      if node.is_a?(Prism::CallNode) && node.name == :[]= && node.receiver && !node.block && !node.safe_navigation?
+        args = node.arguments&.arguments || []
+        reject(node, 'owned indexed assignment requires two positional arguments') unless args.length == 2 && args.none? { |a| a.is_a?(Prism::KeywordHashNode) || a.is_a?(Prism::SplatNode) }
+        return {op: 'ruby_send', name: '[]=', receiver: expression(node.receiver), arguments: args.map { |a| expression(a) }, keywords: [], context: false,
+                dispatch: node.receiver.is_a?(Prism::SelfNode) ? 'self' : 'explicit', assignment: node.attribute_write?, line: node.location.start_line}
+      end
+      super
+    end
+  end
+
   class OwnedBytecode
     attr_reader :code, :slots
     def initialize(method, names)
@@ -44,6 +58,19 @@ module Tumbler
       when 'nil' then emit('RT_LOAD_NIL', dst: dst)
       when 'self' then emit('RT_LOAD_SELF', dst: dst)
       when 'string' then emit('RT_LITERAL', dst: dst, id: node[:literal], immediate: node[:mutable] ? 1 : 0)
+      when 'array'
+        values = node[:values].map { |v| expression(v) }
+        raise Unsupported, 'owned runtime: at most 16 array literal elements' if values.length > 16
+        emit('RT_ARRAY_NEW', dst: dst, argc: values.length, arguments: values)
+      when 'hash'
+        # CRuby evaluates all pairs before constructing the Hash. A later
+        # expression can mutate an earlier String key before it is copied.
+        pairs = node[:pairs].map { |key, value| [expression(key), expression(value)] }
+        emit('RT_HASH_NEW', dst: dst, immediate: pairs.length)
+        pairs.each do |k, v|
+          # Literal insertion is internal and does not call Hash#[]=.
+          emit('RT_BUILTIN', dst: slot, a: dst, id: 'RT_B_SET', argc: 2, arguments: [k, v], immediate: 1)
+        end
       when 'read' then emit('RT_MOVE', dst: dst, a: @locals.fetch(node[:name]))
       when 'write'
         value = expression(node[:value])
@@ -90,11 +117,14 @@ module Tumbler
           emit('RT_OPERATOR', dst: dst, a: receiver, b: arguments[0], id: Frontend::OPERATORS.index(node[:name].to_sym))
         elsif node[:dispatch] == 'explicit' && node[:name] == 'bytesize' && arguments.empty?
           emit('RT_BYTESIZE', dst: dst, a: receiver)
+        elsif node[:dispatch] == 'explicit' && (builtin = {'[]'=>'GET', '[]='=>'SET', '<<'=>'PUSH', 'size'=>'SIZE', 'length'=>'LENGTH', 'keys'=>'KEYS', 'clear'=>'CLEAR', 'equal?'=>'IDENTITY', 'freeze'=>'FREEZE', 'frozen?'=>'FROZEN', 'to_s'=>'TO_S'}[node[:name]])
+          emit('RT_BUILTIN', dst: dst, a: receiver, id: "RT_B_#{builtin}", argc: arguments.length, arguments: arguments)
         elsif node[:dispatch] == 'explicit' && node[:name] == 'call'
           emit('RT_CALLBACK_CALL', dst: dst, a: receiver, argc: arguments.length, arguments: arguments)
         else
           raise Unsupported, "owned runtime: unsupported send #{node[:name]} at line #{node[:line]}"
         end
+        emit('RT_MOVE', dst: dst, a: arguments.last) if node[:assignment]
       else
         raise Unsupported, "owned runtime: unsupported #{node[:op]} at line #{node[:line]}"
       end
@@ -179,6 +209,92 @@ module Tumbler
     end
   end
 
+  # Compile bounded straight-line construction into C over the same rooted
+  # slots used by the VM. Only proven String callees and pure builtins qualify.
+  # No bailout occurs after allocation: errors unwind this frame once.
+  class OwnedGraphs
+    attr_reader :dependencies, :mask
+    def initialize(method, bytecode, methods)
+      @method, @bytecode, @methods = method, bytecode, methods
+      @dependencies, @mask, @eligible = [method[:name]], 0, false
+      types = method[:parameters].each_index.to_h { |i| [i, :string] }
+      built = false
+      bytecode.code.each do |ins|
+        dst = ins[:dst]
+        case ins[:op]
+        when 'RT_INT' then types[dst] = :integer
+        when 'RT_LITERAL' then types[dst] = :string
+        when 'RT_LOAD_SELF' then types[dst] = :self
+        when 'RT_LOAD_NIL' then types[dst] = :nil
+        when 'RT_BOOL' then types[dst] = :boolean
+        when 'RT_MOVE' then types[dst] = types.fetch(ins[:a]) { return }
+        when 'RT_ARRAY_NEW' then types[dst] = :array; built = true
+        when 'RT_HASH_NEW' then types[dst] = :hash; built = true
+        when 'RT_BYTESIZE'
+          return unless types[ins[:a]] == :string
+          types[dst] = :integer; @mask |= 1 << 9
+        when 'RT_CALL'
+          callee = methods[ins[:id]]
+          strings = OwnedStrings.new(callee, methods)
+          return unless strings.eligible? && ins[:argc] == callee[:parameters].length && ins[:arguments].all? { |i| types[i] == :string }
+          @dependencies |= strings.dependencies; @mask |= strings.mask
+          types[dst] = strings.length_only ? :integer : :string
+        when 'RT_BUILTIN'
+          if ins[:immediate] == 1
+            return unless types[ins[:a]] == :hash && [:string, :integer, :boolean, :nil].include?(types[ins[:arguments][0]])
+            types[dst] = types[ins[:arguments][1]]
+          elsif ins[:id] == 'RT_B_TO_S' && ins[:argc] == 0 && [:integer, :string].include?(types[ins[:a]])
+            @mask |= 1 << (types[ins[:a]] == :integer ? 23 : 24); types[dst] = :string
+          else return
+          end
+        when 'RT_RETURN' then return unless types.key?(ins[:a])
+        else return
+        end
+      end
+      @eligible = built
+    end
+    def eligible? = @eligible
+    def c(index)
+      lines = []
+      @bytecode.code.each do |ins|
+        dst, a = "slots[#{ins[:dst]}]", "slots[#{ins[:a]}]"
+        args = (ins[:arguments] || []).map { |i| "slots[#{i}]" }
+        lines << "#{args.each_with_index.map { |v, i| "args[#{i}]=#{v};" }.join(' ')}" unless args.empty?
+        lines << case ins[:op]
+        when 'RT_INT' then "#{dst}=rt_box(INT64_C(#{ins[:immediate]}));"
+        when 'RT_LITERAL'
+          if ins[:immediate] == 1
+            "#{dst}=rt_string_new(state,state->program->literals[#{ins[:id]}].bytes,state->program->literals[#{ins[:id]}].length,0);"
+          else "#{dst}=state->literals[#{ins[:id]}];"
+          end
+        when 'RT_LOAD_SELF' then "#{dst}=RT_SELF;"
+        when 'RT_LOAD_NIL' then "#{dst}=RT_NIL;"
+        when 'RT_BOOL' then "#{dst}=#{ins[:immediate] == 1 ? 'RT_TRUE' : 'RT_FALSE'};"
+        when 'RT_MOVE' then "#{dst}=#{a};"
+        when 'RT_ARRAY_NEW' then "#{dst}=rt_array_new(state,#{ins[:argc]},args);"
+        when 'RT_HASH_NEW' then "#{dst}=rt_hash_new(state,#{ins[:immediate]});"
+        when 'RT_BUILTIN'
+          ins[:immediate] == 1 ? "#{dst}=rt_hash_set(state,#{a},args[0],args[1]);" : "#{dst}=rt_builtin(state,RT_B_TO_S,#{a},0,args);"
+        when 'RT_BYTESIZE' then "#{dst}=rt_box((int64_t)((RTObject *)#{a})->length);"
+        when 'RT_CALL' then "#{dst}=rt_invoke(state,#{ins[:id]},#{ins[:argc]},args,0);"
+        when 'RT_RETURN' then "result=#{a};"
+        end
+        lines << 'if(state->error) goto done;'
+      end
+      <<~C
+        static RTValue owned_graph_#{index}(RTState *state,RTValue *arguments) {
+          RTValue slots[#{@bytecode.slots}],args[16],result=RT_NIL;
+          (void)args; (void)arguments;
+          for(int i=0;i<#{@bytecode.slots};++i)slots[i]=RT_NIL;
+          #{@method[:parameters].each_index.map { |i| "slots[#{i}]=arguments[#{i}];" }.join(' ')}
+          RTRoot root={state->roots,slots,#{@bytecode.slots}};state->roots=&root;
+          #{lines.join("\n")}
+        done: state->roots=root.previous;return result;
+        }
+      C
+    end
+  end
+
   class OwnedBuild
     def self.run(source, output, sanitize: false)
       parsed = Prism.parse_file(source)
@@ -188,7 +304,7 @@ module Tumbler
              (top[0].body&.body || []).all? { |node| node.is_a?(Prism::DefNode) }
         raise Unsupported, 'owned runtime: one class without inheritance; only instance definitions in its body'
       end
-      frontend = ClassFrontend.new(source)
+      frontend = OwnedFrontend.new(source)
       methods = frontend.compile
       raise Unsupported, frontend.rejected.inspect unless frontend.rejected.empty?
       raise Unsupported, 'owned runtime: at most 64 methods and 16 parameters' if methods.length > 64 || methods.any? { |m| m[:parameters].length > 16 }
@@ -202,11 +318,14 @@ module Tumbler
         typed = pipeline.typed_paths[index]
         integer = OwnedInteger.new(candidates[index], index)
         strings = OwnedStrings.new(method, methods)
+        graph = OwnedGraphs.new(method, bytecodes[index], methods)
         dependency_names, mask, kind, symbol = [method[:name]], 0, 0, nil
         # Returning a tagged argument or pooled literal is independent of its
         # dynamic type. Keep the value intact across the native boundary.
         tagged = strings.eligible? && !strings.constructed && !strings.length_only && strings.parts.length == 1
         if tagged
+          dependency_names |= strings.dependencies
+          mask = strings.mask
           kind = 3
           string_functions << strings.c(index)
         elsif typed.eligible?
@@ -224,12 +343,17 @@ module Tumbler
           mask = strings.mask
           string_functions << strings.c(index)
         end
+        graph_symbol = 'NULL'
+        if !symbol && !strings.eligible? && graph.eligible?
+          dependency_names |= graph.dependencies; mask = graph.mask; kind = 4
+          graph_symbol = "owned_graph_#{index}"; string_functions << graph.c(index)
+        end
         declarations << "extern int #{symbol}(int64_t *, int64_t *, int64_t *);" if symbol
         dependency_mask = dependency_names.sum { |name| 1 << names.index(name) }
-        string_symbol = !symbol && strings.eligible? ? "owned_string_#{index}" : 'NULL'
+        string_symbol = !symbol && strings.eligible? ? "owned_string_#{index}" : graph_symbol
         entries << "{#{symbol || 'NULL'}, #{string_symbol}, UINT64_C(#{dependency_mask}), #{mask}, #{kind}}"
         summaries << {name: method[:name], scalar: symbol, string: string_symbol, dependencies: dependency_names,
-                      core_mask: mask, slots: bytecodes[index].slots, instructions: bytecodes[index].code.length}
+                      core_mask: mask, slots: bytecodes[index].slots, instructions: bytecodes[index].code.length, graph: graph_symbol != 'NULL'}
       end
       FileUtils.mkdir_p(output)
       literals = frontend.literals.each_with_index.map { |literal, index| "static const unsigned char literal_#{index}[] = {#{(literal[:bytes] + [0]).join(',')}};" }

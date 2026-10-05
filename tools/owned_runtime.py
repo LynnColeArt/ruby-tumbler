@@ -14,7 +14,7 @@ from semantic import command, digest
 from rails_milestone import ROOT, IMAGE, run
 
 BASE = 'build/owned-runtime'
-SOURCES = ['compiler/owned_runtime.rb', 'runtime/owned_runtime.c', 'runtime/owned_runtime.h',
+SOURCES = ['compiler/owned_runtime.rb', 'runtime/owned_runtime.c', 'runtime/owned_runtime.h', 'runtime/owned_graphs.inc', 'runtime/owned_graph_print.inc',
            'tests/owned_runtime_fixture.rb', 'tests/owned_runtime_reference.rb', 'tools/owned_runtime.py',
            'compiler/class_methods.rb', 'compiler/tumbler.rb', 'compiler/semantic_pipeline.rb',
            'compiler/integer_fast_path.rb', 'compiler/typed_calls.rb']
@@ -111,13 +111,13 @@ def safety_probes(image, cpu):
         'inheritance':'class Probe < Object; def value; 1; end; end',
         'class_effect':'class Probe; include Enumerable; def value; 1; end; end',
         'alias':'class Probe; def value; 1; end; alias copy value; end',
-        'array':'class Probe; def value; [1]; end; end',
+        'float':'class Probe; def value; 1.5; end; end',
         'eval':'class Probe; def value; eval("1"); end; end',
         'constant':'class Probe; def value; Object; end; end',
         'keywords':'class Probe; def value(x: 1); x; end; end',
         'block':'class Probe; def value; 1.times { 1 }; end; end',
         'singleton':'class Probe; def self.value; 1; end; end',
-        'mixed_unit':'class Probe; def good; 1; end; def bad; [1]; end; end',
+        'mixed_unit':'class Probe; def good; 1; end; def bad; 1.5; end; end',
         'syntax':'class Probe; def broken(; end; end'}
     failures = {}
     for name,source in rejected.items():
@@ -154,7 +154,7 @@ def verify(image, cpu):
     assert references['off'] == references['yjit']
     results = {}
     for base in (BASE, BASE+'-sanitized'):
-        for mode in ('generic', 'uncached', 'native'):
+        for mode in ('generic', 'leaf', 'uncached', 'native', 'inline'):
             actual = execute(image, [base+'/tumbler_owned', mode], text, cpu,
                              {'ASAN_OPTIONS': 'detect_leaks=1:halt_on_error=1', 'UBSAN_OPTIONS': 'halt_on_error=1:print_stacktrace=1'})
             assert len(actual) == len(lines), (base, mode, len(actual), len(lines))

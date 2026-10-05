@@ -18,10 +18,15 @@ static inline int64_t rt_unbox(RTValue value) { return (int64_t)value >> 1; }
 static inline RTValue rt_box(int64_t value) { return ((uint64_t)value << 1) | 1; }
 static inline int rt_truth(RTValue value) { return value != RT_NIL && value != RT_FALSE; }
 
-enum { RT_STRING=1, RT_BIGINT, RT_CALLBACK };
+enum { RT_STRING=1, RT_BIGINT, RT_CALLBACK, RT_ARRAY, RT_HASH };
 enum { RT_INT, RT_LITERAL, RT_MOVE, RT_BOOL, RT_LOAD_NIL, RT_LOAD_SELF,
-       RT_OPERATOR, RT_BYTESIZE, RT_CALL, RT_CALLBACK_CALL, RT_JUMP, RT_BRANCH, RT_RETURN };
-enum { RT_ADD, RT_SUB, RT_MUL, RT_LT, RT_LE, RT_GT, RT_GE, RT_EQ, RT_STRING_ADD, RT_STRING_SIZE, RT_CORE_COUNT };
+       RT_OPERATOR, RT_BYTESIZE, RT_CALL, RT_CALLBACK_CALL, RT_JUMP, RT_BRANCH, RT_RETURN,
+       RT_ARRAY_NEW, RT_HASH_NEW, RT_BUILTIN };
+enum { RT_ADD, RT_SUB, RT_MUL, RT_LT, RT_LE, RT_GT, RT_GE, RT_EQ, RT_STRING_ADD, RT_STRING_SIZE,
+       RT_ARRAY_PUSH, RT_ARRAY_GET, RT_ARRAY_SET, RT_ARRAY_SIZE, RT_HASH_GET, RT_HASH_SET, RT_HASH_SIZE,
+       RT_HASH_KEYS, RT_ARRAY_CLEAR, RT_HASH_CLEAR, RT_IDENTITY, RT_FREEZE, RT_FROZEN,
+       RT_INT_TO_S, RT_STRING_TO_S, RT_ARRAY_EQ, RT_HASH_EQ, RT_ARRAY_LENGTH, RT_HASH_LENGTH, RT_CORE_COUNT };
+enum { RT_B_GET, RT_B_SET, RT_B_PUSH, RT_B_SIZE, RT_B_LENGTH, RT_B_KEYS, RT_B_CLEAR, RT_B_IDENTITY, RT_B_FREEZE, RT_B_FROZEN, RT_B_TO_S };
 typedef struct {
     int op, dst, a, b, id, argc, arguments[16];
     int64_t immediate;
@@ -53,12 +58,14 @@ typedef struct {
 
 typedef struct RTObject {
     struct RTObject *next;
-    unsigned kind, marked, frozen;
+    struct RTObject *mark_next;
+    unsigned kind, marked, frozen, interned;
     size_t size, length;
     union {
         unsigned char *bytes;
         struct { int sign; uint32_t *limbs; } bigint;
         int callback;
+        struct { RTValue *items; size_t capacity; } cells;
     } as;
 } RTObject;
 typedef struct RTRoot {
@@ -76,15 +83,17 @@ struct RTState {
     RTValue external[16], retained[32], last;
     RTRoot *roots;
     RTObject *objects;
+    RTObject *mark_work;
     uint64_t revision;
     unsigned changed_core;
     int core_modes[RT_CORE_COUNT], core_private[RT_CORE_COUNT];
-    int native_enabled, cache_enabled, gc_stress, error, depth;
+    int native_enabled, cache_enabled, graph_enabled, inline_cells, gc_stress, error, depth, self_frozen;
     const char *error_name;
     uint64_t operation_steps;
     size_t heap_bytes, peak_heap_bytes, live_objects, peak_objects, threshold;
     uint64_t allocations, collections, native_calls, generic_calls, guard_scans, cache_hits, bailouts, callbacks;
     uint64_t instructions;
+    uint64_t graph_calls, marked_objects, traced_edges, buffer_growths, container_allocations, cell_allocations;
 };
 extern volatile sig_atomic_t rt_cancelled;
 RTState *rt_create(const RTProgram *program, int native_enabled, int cache_enabled);
@@ -94,6 +103,11 @@ RTValue rt_invoke(RTState *state, int method, int argc, const RTValue *arguments
 RTValue rt_string_join(RTState *state, int count, const RTValue *parts, int length_only);
 RTValue rt_string_new(RTState *state, const unsigned char *bytes, size_t length, int frozen);
 RTValue rt_integer_parse(RTState *state, const char *decimal);
+RTValue rt_array_new(RTState *state, int count, const RTValue *values);
+RTValue rt_hash_new(RTState *state, size_t capacity);
+RTValue rt_hash_set(RTState *state, RTValue hash, RTValue key, RTValue value);
+RTValue rt_builtin(RTState *state, int op, RTValue receiver, int argc, const RTValue *arguments);
+RTValue rt_integer_to_s(RTState *state, RTValue value);
 int rt_find_method(RTState *state, const char *name);
 void rt_define(RTState *state, int target, int body);
 void rt_visibility(RTState *state, int target, int private_method);

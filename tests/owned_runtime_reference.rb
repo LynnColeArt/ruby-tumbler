@@ -12,6 +12,11 @@ class OwnedReference
     @cores = %w[+ - * < <= > >= ==].to_h { |name| [name, [Integer, name.to_sym]] }
     @cores['string+'] = [String, :+]
     @cores['bytesize'] = [String, :bytesize]
+    {'array<<'=>[Array,:<<], 'array[]'=>[Array,:[]], 'array[]='=>[Array,:[]=], 'array-size'=>[Array,:size],
+     'hash[]'=>[Hash,:[]], 'hash[]='=>[Hash,:[]=], 'hash-size'=>[Hash,:size], 'hash-keys'=>[Hash,:keys],
+     'array-clear'=>[Array,:clear], 'hash-clear'=>[Hash,:clear], 'equal?'=>[Object,:equal?], 'freeze'=>[Object,:freeze],
+     'frozen?'=>[Object,:frozen?], 'integer-to_s'=>[Integer,:to_s], 'string-to_s'=>[String,:to_s],
+     'array-length'=>[Array,:length], 'hash-length'=>[Hash,:length], 'array=='=>[Array,:==], 'hash=='=>[Hash,:==]}.each { |k,v| @cores[k]=v }
     @builtins = @cores.to_h { |key, (owner, name)| [key, owner.instance_method(name)] }
     @core_state, @retained, @callbacks = {}, Array.new(32), 0
   end
@@ -30,13 +35,17 @@ class OwnedReference
       else raise ArgumentError
       end
     else
-      original
+      proc { |*args| original.bind_call(self, *args) }
     end
     owner.define_method(name, replacement)
     owner.send(visibility || :public, name)
   end
   def restore
-    @cores.each { |key, (owner, name)| owner.define_method(name, @builtins.fetch(key)); owner.send(:public, name) }
+    @cores.each do |key, (owner, name)|
+      original = @builtins.fetch(key)
+      owner.define_method(name) { |*args| original.bind_call(self, *args) }
+      owner.send(:public, name)
+    end
   end
   def callback(mode)
     proc do |*arguments|
@@ -75,17 +84,55 @@ class OwnedReference
     when String then 'string'
     when NilClass then 'nil'
     when TrueClass, FalseClass then 'boolean'
+    when Array then 'array'
+    when Hash then 'hash'
     else 'object'
     end
-    heap_value = value.is_a?(String) || value.is_a?(Proc) || (value.is_a?(Integer) && !(-2**62...2**62).cover?(value))
-    {kind: kind, value: kind == 'integer' ? value.to_s : kind == 'string' ? value.unpack1('H*') : kind == 'object' ? value.class.name : value,
-     same_input: !!(heap_value && inputs.any? { |input| value.equal?(input) }), frozen: value.is_a?(String) && value.frozen?, callbacks: @callbacks}
+    heap_value = value.is_a?(Array) || value.is_a?(Hash) || value.is_a?(String) || value.is_a?(Proc) || (value.is_a?(Integer) && !(-2**62...2**62).cover?(value))
+    {kind: kind, value: %w[array hash].include?(kind) ? graph(value) : kind == 'integer' ? value.to_s : kind == 'string' ? value.unpack1('H*') : kind == 'object' ? value.class.name : value,
+     same_input: !!(heap_value && inputs.any? { |input| value.equal?(input) }), frozen: [String, Array, Hash, Proc].any? { |type| value.is_a?(type) } && value.frozen?, callbacks: @callbacks}
+  end
+  def graph(value)
+    ids, queue = {}.compare_by_identity, []
+    leaf = lambda do |item|
+      kind = case item
+      when Integer then 'integer'
+      when String then 'string'
+      when NilClass then 'nil'
+      when TrueClass, FalseClass then 'boolean'
+      else 'object'
+      end
+      {kind: kind, value: kind == 'integer' ? item.to_s : kind == 'string' ? item.unpack1('H*') : kind == 'object' ? item.class.name : item}
+    end
+    reference = lambda do |item|
+      heap = item.is_a?(Array) || item.is_a?(Hash) || item.is_a?(String) || item.is_a?(Proc) || (item.is_a?(Integer) && !(-2**62...2**62).cover?(item))
+      if heap
+        unless ids.key?(item)
+          ids[item] = queue.length
+          queue << item
+        end
+        {ref: ids[item]}
+      else leaf.call(item)
+      end
+    end
+    reference.call(value)
+    nodes, cursor = [], 0
+    while cursor < queue.length
+      item = queue[cursor]
+      nodes << case item
+      when Array then {kind: 'array', frozen: item.frozen?, items: item.map { |child| reference.call(child) }}
+      when Hash then {kind: 'hash', frozen: item.frozen?, entries: item.map { |k,v| [reference.call(k),reference.call(v)] }}
+      else leaf.call(item).merge(frozen: item.frozen?)
+      end
+      cursor += 1
+    end
+    {root: 0, nodes: nodes}
   end
   def command(line)
     words = line.split
     case words[0]
-    when 'call', 'save'
-      retained = words[0] == 'save'
+    when 'call', 'save', 'hold'
+      retained = words[0] != 'call'
       offset = retained ? 3 : 2
       inputs = words.drop(offset).map { |text| token(text) }
       begin
@@ -98,12 +145,14 @@ class OwnedReference
       end
       return failure if failure
       @retained[Integer(words[1])] = value if retained
-      result(value, inputs)
+      words[0] == 'hold' ? {held: Integer(words[1])} : result(value, inputs)
     when 'define' then define(words[1], words[2]); {}
     when 'remove' then OwnedRuntimeFixture.remove_method(words[1]); {}
     when 'visibility' then OwnedRuntimeFixture.send(words[2], words[1]); {}
     when 'core' then @core_state[words[1]] = [words[2], words[3]&.to_sym]; {}
     when 'collect' then GC.start; GC.compact; {}
+    when 'drop' then @retained[Integer(words[1])] = nil; {}
+    when 'forget' then {}
     when 'stress' then {} # Owned GC stress is compared with ordinary Ruby behavior.
     else raise ArgumentError, line
     end
@@ -124,12 +173,20 @@ if ARGV[0] == 'benchmark'
   end
   before = GC.stat
   rss_before = memory.call[:rss_kib]
+  checksum_value = lambda do |value|
+    case value
+    when String then value.bytesize + (value.empty? ? 0 : value.getbyte(0) + value.getbyte(-1))
+    when Array then value.sum { |v| checksum_value.call(v) }
+    when Hash then value.sum { |k,v| checksum_value.call(k) + checksum_value.call(v) }
+    else value
+    end
+  end
   checksum = 0
   cpu = Process.clock_gettime(Process::CLOCK_PROCESS_CPUTIME_ID)
   wall = Process.clock_gettime(Process::CLOCK_MONOTONIC)
   iterations.times do
     value = method.call(*arguments)
-    checksum += value.is_a?(String) ? value.bytesize + (value.empty? ? 0 : value.getbyte(0) + value.getbyte(-1)) : value
+    checksum += value.is_a?(Array) || value.is_a?(Hash) ? checksum_value.call(value) : value.is_a?(String) ? value.bytesize + (value.empty? ? 0 : value.getbyte(0) + value.getbyte(-1)) : value
   end
   wall = Process.clock_gettime(Process::CLOCK_MONOTONIC) - wall
   cpu = Process.clock_gettime(Process::CLOCK_PROCESS_CPUTIME_ID) - cpu

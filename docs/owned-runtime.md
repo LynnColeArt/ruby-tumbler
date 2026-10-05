@@ -4,6 +4,9 @@ Tumbler now compiles an unchanged Ruby fixture into a static Linux executable
 without CRuby. Native candidates and a generic bytecode interpreter share a
 tagged value representation, method table, error state, and nonmoving heap.
 This is a bounded runtime experiment. It cannot run Rails or general Ruby.
+The subsequent [container milestone](owned-graphs.md) extends this design with
+Arrays/Hashes, iterative cyclic tracing, and native response graphs; the timing
+results below describe the initial leaf-object milestone.
 
 The [producer-boundary result](template-prefix-costs.md) showed why this branch
 was worth testing: removing several bridges did not improve complete Rails
@@ -18,7 +21,8 @@ There are no new annotations or ownership rules in the Ruby source. The owned
 backend rejects an unsupported compilation unit completely; it does not quietly
 drop unsupported methods or class-body effects.
 
-The compiler emits three kinds of native region:
+The initial compiler emits three kinds of native region; bounded container
+construction is added in the [subsequent milestone](owned-graphs.md):
 
 - Inferred Integer/boolean/nil call graphs reuse the existing unboxed LLVM
   analysis, checked arithmetic, and shared work budget. Callees can inline.
@@ -81,16 +85,17 @@ overwritten or the frame returns. The heap's initial collection threshold is
 not an arena reset at request completion. Retained aliases can survive arbitrarily
 many collections. Error paths remove their frames too.
 
-Only leaf heap objects exist in this experiment. Tracing container children,
-cycles, closures, finalizers, barriers, moving collection, threads, and native
-gem pointers are not implemented. Owned heap accounting excludes interpreter
+The initial milestone used leaf heap objects. Arrays/Hashes and iterative
+tracing of children and cycles are now implemented in the [container extension](owned-graphs.md).
+Closures, finalizers, barriers, moving collection, threads, and native gem pointers
+remain unimplemented. Owned heap accounting excludes interpreter
 stack space, spare limb capacity, allocator overhead, libc buffers, and compiler metadata; process
 RSS is recorded separately. One managed String allocation uses separate object
 header and payload allocations internally. This layout is not a settled design.
 
 ## Verification
 
-The unchanged fixture is compared against CRuby 4.0.7 with YJIT off and on.
+The initial fixture was compared against CRuby 4.0.7 with YJIT off and on.
 Both references agree on 1,304 protocol operations. Each is checked in generic,
 uncached-native, and cached-native modes, for both optimized and sanitized
 executables: **7,824 differential comparisons**.
@@ -215,10 +220,10 @@ and measurements under `benchmarks/results/`.
 
 ## Next design gate
 
-Extend the owned value model with Arrays/Hashes and child tracing. Verify cycles,
-retained output graphs, mutable aliases, and callbacks before attempting a Rack
-response graph. Then grow classes/method lookup, Ruby-defined closures, and
-exception unwinding against the existing CRuby behavior corpus. A realistic
+Arrays/Hashes, cycles, retained output graphs, mutable aliases, and callback
+continuations are now verified by the [container milestone](owned-graphs.md).
+Next measure response consumption and longer-lived graphs, and grow class/method
+lookup, Ruby-defined closures, and exception unwinding against the CRuby corpus. A realistic
 parser/serializer or rendering workload should establish how far the shared
 representation helps once most values are not immediate scalars or leaf Strings.
 
