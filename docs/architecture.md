@@ -25,8 +25,17 @@ calling conventions between compiled methods, keep inferred values unboxed,
 and provide precise roots and continuations for callbacks. Generic execution
 would share the same object and exception machinery, reducing crossings between
 independent execution systems. A compatible parser and generic executor would
-still handle dynamic source when that capability is required. These are proposed
-mechanisms, not implemented features or established performance gains.
+still handle dynamic source when that capability is required. That general
+architecture remains proposed; the bounded implementation below explores part
+of it without establishing full compatibility or application performance gains.
+
+The [compiler-owned runtime experiment](owned-runtime.md) now implements a small
+version of that seam: one shared tagged ABI and nonmoving heap, a generic bytecode
+interpreter, inferred native scalar calls, virtual String consumers, direct tagged
+returns, and cached method/operator proofs keyed to runtime-owned mutation.
+The fixture produces a static executable without CRuby. General objects,
+classes/modules, closures, Ruby exception unwinding, dynamic source, and Rails
+execution remain outside this bounded prototype.
 
 The [producer-boundary measurements](template-prefix-costs.md) make a runtime
 boundary experiment a reasonable next candidate alongside larger rendering

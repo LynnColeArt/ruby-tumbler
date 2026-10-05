@@ -20,6 +20,18 @@ Current CRuby integration and LLVM lowering are experimental choices. Evaluate
 replacement mechanisms with bounded CPU/memory comparisons and the existing
 Ruby/Rails behavior corpus; see [redesign freedom](architecture.md#fixed-interface-and-redesign-freedom).
 
+The [compiler-owned execution branch](owned-runtime.md) now produces a static
+Linux executable from an unchanged bounded Ruby fixture. Native scalar/String
+regions and generic bytecode share values, collection, and mutation versions;
+direct tagged returns preserve heap identity without conversion. It passes
+7,824 differential comparisons plus sanitizer, invalidation, and root-lifetime
+contracts. This establishes a runtime seam, not full Ruby/Rails compatibility.
+The next gate is container child tracing, cyclic graphs, and retained output
+values, then a Rack response graph with callbacks. Classes/modules, closures,
+exception unwinding, native gems, and dynamic source execution remain required
+before considering a compatible replacement runtime. Preserve the production
+Rails measurements throughout this research branch.
+
 Initial stage 2 experiment implemented: left-associated chains of read-only String parameters can produce one output allocation under exact-class, built-in-operator, and encoding guards. Temporary roots are released and reused in the conservative path. The [string experiment](string-allocation.md) records about 49–50% less allocated String storage and CPU improvements on the tested micro-workloads; sustained application RAM remains unproven.
 
 A subsequent [rendering experiment](rendering.md) compiles an unchanged HTML output template, including literals and interpolation. Its concatenation form allocates one output rather than six, uses 77–80% less allocated String storage, and runs 1.7–3.0x faster with YJIT in the tested cases. Ordinary Ruby interpolation already achieves one output allocation and comparable performance on the larger case; that comparison limits what the result establishes.
