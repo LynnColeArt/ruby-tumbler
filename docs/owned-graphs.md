@@ -180,7 +180,10 @@ python3 tools/owned_graphs.py benchmark --cpu 4 --repeat 4
 printf 'save 0 response s:6869\nforget\ncollect\ncall identity v:0\n' | build/owned-runtime/tumbler_owned native
 ```
 
-Next, measure actual response consumption and longer-lived output graphs. Grow
+The subsequent [consumer experiment](owned-consumption.md) now checks partial
+byte accounting and retained chunks, compiles the reduction, and eliminates
+construction when a pure terminal scalar consumer needs only derived lengths.
+Actual byte delivery remains the next boundary. Grow
 Ruby-defined closures, exception unwinding, and class/method lookup before claiming
 a compatible Rack executor. Keep the production Rails corpus as the application
 gate. Representation experiments should preserve dynamic behavior and demonstrate

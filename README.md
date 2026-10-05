@@ -32,6 +32,7 @@ The [shared semantic pipeline](docs/semantic-pipeline.md) now preserves Ruby cal
 
 ## Start here
 
+- [Response consumption and derived body views](docs/owned-consumption.md): compile a bounded byte-counting consumer, preserve retained chunks and partial errors, and eliminate the response graph when only a scalar escapes; compare native materialization with fusion.
 - [Shared containers and response graphs](docs/owned-graphs.md): add Arrays/Hashes, iterative cyclic tracing, retained output graphs, and guarded native response construction; verify response data with a Rack host adapter and independently test inline container storage.
 - [Compiler-owned runtime](docs/owned-runtime.md): compile an unchanged bounded Ruby fixture into a static Linux binary; share values and GC between native candidates and an interpreter, cache dependency proofs by mutation revision, and test against CRuby. This branch passes 7,824 differential comparisons and sanitizer checks; it cannot run Rails or general Ruby.
 - [Unchanged template region](docs/template-sinks.md): lower a consumed link automatically, preserve each helper/consumer boundary, and measure complete HTTP requests.

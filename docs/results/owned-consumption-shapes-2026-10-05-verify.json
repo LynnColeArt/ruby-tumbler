@@ -1,0 +1,237 @@
+{
+  "date": "2026-10-05",
+  "image": "sha256:aeeb70b16a379d119ac15c63aa097e41b3b2c63f1fe27d4235f5470ae53d569e",
+  "cpu": 4,
+  "source_hashes": {
+    "compiler/owned_runtime.rb": "0def932339a7b1493d3d1385b8fe8166768d4eddd9a40c470af331010cc2612f",
+    "compiler/owned_consumers.rb": "e52ab44ef360a20d85e807edd9956f233e3b5d12e4e2d256c9de2c72aa7459a8",
+    "runtime/owned_runtime.c": "cba2e847ebc1eec3b462365098b15e67ff88ab1cecc31e9f88d92d365eef6eda",
+    "runtime/owned_runtime.h": "d0b3a6edbf1ba82974c8c816b2e16c17df3359a1a1d144148a82de4a7656324a",
+    "runtime/owned_graphs.inc": "52f92d315390a974014b554bb45bd8dcaee737ce1a8f3ad4b6b10acaa926f705",
+    "runtime/owned_graph_print.inc": "9117db938b9affe2c3f4ca9ae6e4f38be983c2a5bd776776544221f03d400ace",
+    "tests/owned_runtime_fixture.rb": "658b88a5a66763ac53fbfd74b19cf6a48f409248d39bf7abc857c4a59ed2c032",
+    "tests/owned_runtime_reference.rb": "bd3722da98616b08cddd7c5e6fe1b884967c16b7ac16ad6682c4cbe0bb48bdb8",
+    "tools/owned_runtime.py": "dc4bf7093fbe4474625e22048c964d8147d0db00d02dab0910b0f8b8b8fcc5ef",
+    "compiler/class_methods.rb": "e6fe79f09f7e6c821dcf61f1e045dc7997e548bc8938ecb1f235a739070226a5",
+    "compiler/tumbler.rb": "392394949b0056381bcac74a9f3a2d4193215fd2d1e39b0b9dfce1c2918a7560",
+    "compiler/semantic_pipeline.rb": "0d553cf97909e9f92529bce532d9d6ba23cd230c31da73d9e8623d07bce9af94",
+    "compiler/integer_fast_path.rb": "932ba6440f50e9fe26a88712da20d2a1d56ff9d23e48340891b905212bf14157",
+    "compiler/typed_calls.rb": "60074689ac2b3b475dc09217c70454eadcf1de181d283402bb17fc4d5ec2969c",
+    "tests/owned_consumption_renamed.rb": "35a34368095288608c59654b1090c52e66719ea53f1417de5d7368bbc10a11d3",
+    "tools/owned_consumption_shapes.py": "62725719dd148d43d720b1e9dc7be496cd30e13db1d1e7c24a1a117663063941"
+  },
+  "results": {
+    "differential_per_mode": {
+      "/generic": 16,
+      "/consume-vm": 16,
+      "/materialized": 16,
+      "/native": 16,
+      "-sanitized/generic": 16,
+      "-sanitized/consume-vm": 16,
+      "-sanitized/materialized": 16,
+      "-sanitized/native": 16
+    },
+    "differential_comparisons": 128,
+    "recognized_methods": {
+      "coating": {
+        "name": "coating",
+        "scalar": null,
+        "string": "owned_string_0",
+        "dependencies": [
+          "coating"
+        ],
+        "core_mask": 256,
+        "slots": 7,
+        "instructions": 7,
+        "graph": false,
+        "consumer": false,
+        "fusion": false,
+        "try_value": "NULL"
+      },
+      "build": {
+        "name": "build",
+        "scalar": null,
+        "string": "owned_graph_1",
+        "dependencies": [
+          "build",
+          "coating"
+        ],
+        "core_mask": 8389376,
+        "slots": 15,
+        "instructions": 15,
+        "graph": true,
+        "consumer": false,
+        "fusion": false,
+        "try_value": "NULL"
+      },
+      "tally": {
+        "name": "tally",
+        "scalar": null,
+        "string": "NULL",
+        "dependencies": [
+          "tally"
+        ],
+        "core_mask": 134220297,
+        "slots": 36,
+        "instructions": 41,
+        "graph": false,
+        "consumer": true,
+        "fusion": false,
+        "try_value": "owned_consumer_2"
+      },
+      "end_to_end": {
+        "name": "end_to_end",
+        "scalar": null,
+        "string": "NULL",
+        "dependencies": [
+          "end_to_end",
+          "tally",
+          "build",
+          "coating"
+        ],
+        "core_mask": 142609161,
+        "slots": 9,
+        "instructions": 8,
+        "graph": false,
+        "consumer": false,
+        "fusion": true,
+        "try_value": "owned_fused_3"
+      },
+      "escaping": {
+        "name": "escaping",
+        "scalar": null,
+        "string": "NULL",
+        "dependencies": [
+          "escaping"
+        ],
+        "core_mask": 0,
+        "slots": 10,
+        "instructions": 9,
+        "graph": false,
+        "consumer": false,
+        "fusion": false,
+        "try_value": "NULL"
+      },
+      "effectful": {
+        "name": "effectful",
+        "scalar": null,
+        "string": "NULL",
+        "dependencies": [
+          "effectful"
+        ],
+        "core_mask": 0,
+        "slots": 39,
+        "instructions": 43,
+        "graph": false,
+        "consumer": false,
+        "fusion": false,
+        "try_value": "NULL"
+      }
+    },
+    "escaped_identity_and_allocation_control": [
+      {
+        "kind": "string",
+        "value": "616263",
+        "same_input": true,
+        "frozen": false,
+        "callbacks": 0
+      },
+      {
+        "native_calls": 2,
+        "generic_calls": 1,
+        "guard_scans": 2,
+        "cache_hits": 0,
+        "bailouts": 0,
+        "allocations": 10,
+        "collections": 0,
+        "heap_bytes": 727,
+        "peak_heap_bytes": 727,
+        "live_objects": 10,
+        "peak_objects": 10,
+        "revision": 1,
+        "instructions": 9,
+        "callbacks": 0,
+        "root_frames": 0,
+        "frame_depth": 0,
+        "graph_calls": 1,
+        "marked_objects": 0,
+        "traced_edges": 0,
+        "buffer_growths": 0,
+        "container_allocations": 3,
+        "cell_allocations": 3,
+        "consumer_calls": 0,
+        "fusion_calls": 0
+      },
+      {
+        "kind": "string",
+        "value": "5b6162635d",
+        "same_input": false,
+        "frozen": false,
+        "callbacks": 0
+      },
+      {
+        "native_calls": 4,
+        "generic_calls": 2,
+        "guard_scans": 2,
+        "cache_hits": 2,
+        "bailouts": 0,
+        "allocations": 15,
+        "collections": 0,
+        "heap_bytes": 1111,
+        "peak_heap_bytes": 1111,
+        "live_objects": 15,
+        "peak_objects": 15,
+        "revision": 1,
+        "instructions": 18,
+        "callbacks": 0,
+        "root_frames": 0,
+        "frame_depth": 0,
+        "graph_calls": 2,
+        "marked_objects": 0,
+        "traced_edges": 0,
+        "buffer_growths": 0,
+        "container_allocations": 6,
+        "cell_allocations": 6,
+        "consumer_calls": 0,
+        "fusion_calls": 0
+      },
+      {
+        "kind": "integer",
+        "value": "8",
+        "same_input": false,
+        "frozen": false,
+        "callbacks": 0
+      },
+      {
+        "native_calls": 5,
+        "generic_calls": 2,
+        "guard_scans": 3,
+        "cache_hits": 2,
+        "bailouts": 0,
+        "allocations": 15,
+        "collections": 0,
+        "heap_bytes": 1111,
+        "peak_heap_bytes": 1111,
+        "live_objects": 15,
+        "peak_objects": 15,
+        "revision": 1,
+        "instructions": 18,
+        "callbacks": 0,
+        "root_frames": 0,
+        "frame_depth": 0,
+        "graph_calls": 2,
+        "marked_objects": 0,
+        "traced_edges": 0,
+        "buffer_growths": 0,
+        "container_allocations": 6,
+        "cell_allocations": 6,
+        "consumer_calls": 0,
+        "fusion_calls": 1
+      }
+    ],
+    "reference_jits": [
+      "off",
+      "yjit"
+    ]
+  }
+}

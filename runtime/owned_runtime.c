@@ -433,7 +433,19 @@ RTValue rt_invoke(RTState *state, int method, int argc, const RTValue *arguments
     RTValue values[16];
     for (int i = 0; i < definition->parameters; ++i) values[i] = i < argc ? arguments[i] : definition->defaults[i];
     const RTNative *native = &state->program->native[method];
-    if (state->native_enabled && (native->result_kind != 4 || state->graph_enabled) && (native->scalar || native->value) && rt_proof(state, method, native)) {
+    int enabled = (native->result_kind != 4 || state->graph_enabled) &&
+                  (native->result_kind != 5 || state->consumer_enabled) &&
+                  (native->result_kind != 6 || state->fusion_enabled);
+    if (state->native_enabled && enabled && (native->scalar || native->value || native->try_value) && rt_proof(state, method, native)) {
+        if (native->try_value) {
+            RTValue result = RT_NIL;
+            int status = native->try_value(state, values, &result);
+            if (rt_cancelled) { rt_fail(state, 8, NULL); return RT_NIL; }
+            if (state->error || status < 0) return RT_NIL;
+            if (status) { state->native_calls++; return result; }
+            state->bailouts++;
+            return rt_execute(state, definition, values);
+        }
         int valid = 1;
         for (int i = 0; i < definition->parameters; ++i)
             if (native->scalar ? !rt_small(values[i]) : native->result_kind != 3 && !rt_kind(values[i], RT_STRING)) valid = 0;
@@ -464,6 +476,7 @@ RTState *rt_create(const RTProgram *program, int native_enabled, int cache_enabl
     RTState *state = calloc(1, sizeof(*state));
     if (!state) return NULL;
     state->program = program; state->native_enabled = native_enabled; state->cache_enabled = cache_enabled;
+    state->consumer_enabled = state->fusion_enabled = 1;
     state->inline_cells = 0; state->graph_enabled = 1; state->revision = 1; state->threshold = 65536; state->last = RT_NIL;
     for (int i = 0; i < 16; ++i) state->external[i] = RT_NIL;
     for (int i = 0; i < 32; ++i) state->retained[i] = RT_NIL;
@@ -538,11 +551,11 @@ void rt_print_stats(RTState *state) {
     for (RTRoot *root = state->roots; root; root = root->previous) ++root_frames;
     printf("{\"native_calls\":%llu,\"generic_calls\":%llu,\"guard_scans\":%llu,\"cache_hits\":%llu,\"bailouts\":%llu,"
            "\"allocations\":%llu,\"collections\":%llu,\"heap_bytes\":%zu,\"peak_heap_bytes\":%zu,\"live_objects\":%zu,"
-           "\"peak_objects\":%zu,\"revision\":%llu,\"instructions\":%llu,\"callbacks\":%llu,\"root_frames\":%zu,\"frame_depth\":%d,\"graph_calls\":%llu,\"marked_objects\":%llu,\"traced_edges\":%llu,\"buffer_growths\":%llu,\"container_allocations\":%llu,\"cell_allocations\":%llu}\n",
+           "\"peak_objects\":%zu,\"revision\":%llu,\"instructions\":%llu,\"callbacks\":%llu,\"root_frames\":%zu,\"frame_depth\":%d,\"graph_calls\":%llu,\"marked_objects\":%llu,\"traced_edges\":%llu,\"buffer_growths\":%llu,\"container_allocations\":%llu,\"cell_allocations\":%llu,\"consumer_calls\":%llu,\"fusion_calls\":%llu}\n",
            (unsigned long long)state->native_calls, (unsigned long long)state->generic_calls, (unsigned long long)state->guard_scans,
            (unsigned long long)state->cache_hits, (unsigned long long)state->bailouts, (unsigned long long)state->allocations,
            (unsigned long long)state->collections, state->heap_bytes, state->peak_heap_bytes, state->live_objects, state->peak_objects,
-           (unsigned long long)state->revision, (unsigned long long)state->instructions, (unsigned long long)state->callbacks, root_frames, state->depth, (unsigned long long)state->graph_calls, (unsigned long long)state->marked_objects, (unsigned long long)state->traced_edges, (unsigned long long)state->buffer_growths, (unsigned long long)state->container_allocations, (unsigned long long)state->cell_allocations);
+           (unsigned long long)state->revision, (unsigned long long)state->instructions, (unsigned long long)state->callbacks, root_frames, state->depth, (unsigned long long)state->graph_calls, (unsigned long long)state->marked_objects, (unsigned long long)state->traced_edges, (unsigned long long)state->buffer_growths, (unsigned long long)state->container_allocations, (unsigned long long)state->cell_allocations, (unsigned long long)state->consumer_calls, (unsigned long long)state->fusion_calls);
 }
 
 static RTValue rt_token(RTState *state, const char *text) {
@@ -623,6 +636,8 @@ int rt_cli(const RTProgram *program, int argc, char **argv) {
     if (!state || state->error) { rt_destroy(state); return 1; }
     state->inline_cells = argc > 1 && !strcmp(argv[1], "inline");
     state->graph_enabled = argc < 2 || strcmp(argv[1], "leaf");
+    state->consumer_enabled = argc < 2 || strcmp(argv[1], "consume-vm");
+    state->fusion_enabled = state->consumer_enabled && (argc < 2 || strcmp(argv[1], "materialized"));
     signal(SIGINT, rt_signal);
     if (argc > 2 && !strcmp(argv[2], "benchmark")) {
         if (argc < 6 || argc > 21) { rt_destroy(state); return 1; }
@@ -637,6 +652,7 @@ int rt_cli(const RTProgram *program, int argc, char **argv) {
         rt_collect(state);
         uint64_t allocations = state->allocations, collections = state->collections, scans = state->guard_scans, hits = state->cache_hits;
         uint64_t native_before = state->native_calls, generic_before = state->generic_calls;
+        uint64_t consumer_before=state->consumer_calls, fusion_before=state->fusion_calls;
         uint64_t graph_before=state->graph_calls, cell_before=state->cell_allocations, container_before=state->container_allocations;
         size_t rss_before, unused; rt_memory(&rss_before, &unused);
         double cpu = rt_time(CLOCK_PROCESS_CPUTIME_ID), wall = rt_time(CLOCK_MONOTONIC);
@@ -649,12 +665,13 @@ int rt_cli(const RTProgram *program, int argc, char **argv) {
         size_t rss, peak; rt_memory(&rss, &peak);
         printf("{\"mode\":\"%s\",\"method\":\"%s\",\"iterations\":%lu,\"warmup\":2000,\"cpu_seconds\":%.9f,\"wall_seconds\":%.9f,"
                "\"checksum\":\"%llu\",\"allocated_objects\":%llu,\"collections\":%llu,\"guard_scans\":%llu,\"cache_hits\":%llu,"
-               "\"native_calls\":%llu,\"generic_calls\":%llu,\"graph_calls\":%llu,\"cell_allocations\":%llu,\"container_allocations\":%llu,\"rss_before_kib\":%zu,\"rss_kib\":%zu,\"peak_rss_kib\":%zu,\"peak_heap_bytes\":%zu,",
+               "\"native_calls\":%llu,\"generic_calls\":%llu,\"graph_calls\":%llu,\"cell_allocations\":%llu,\"container_allocations\":%llu,\"consumer_calls\":%llu,\"fusion_calls\":%llu,\"rss_before_kib\":%zu,\"rss_kib\":%zu,\"peak_rss_kib\":%zu,\"peak_heap_bytes\":%zu,",
                argv[1], program->definitions[method].name, iterations, cpu, wall, (unsigned long long)checksum,
                (unsigned long long)(state->allocations-allocations), (unsigned long long)(state->collections-collections),
                (unsigned long long)(state->guard_scans-scans), (unsigned long long)(state->cache_hits-hits),
                (unsigned long long)(state->native_calls-native_before), (unsigned long long)(state->generic_calls-generic_before),
                (unsigned long long)(state->graph_calls-graph_before), (unsigned long long)(state->cell_allocations-cell_before), (unsigned long long)(state->container_allocations-container_before),
+               (unsigned long long)(state->consumer_calls-consumer_before), (unsigned long long)(state->fusion_calls-fusion_before),
                rss_before, rss, peak, state->peak_heap_bytes);
         rt_collect(state); printf("\"retained_heap_bytes\":%zu}\n", state->heap_bytes);
     } else {

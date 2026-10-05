@@ -142,10 +142,10 @@ module Tumbler
   class OwnedStrings
     class Ineligible < StandardError; end
     attr_reader :dependencies, :mask, :parts, :length_only, :constructed
-    def initialize(method, methods)
+    def initialize(method, methods, bindings: nil)
       @methods = methods.to_h { |definition| [definition[:name], definition] }
       @dependencies, @mask, @nodes = [], 0, 0
-      bindings = method[:parameters].each_with_index.to_h { |name, i| [name, ["arguments[#{i}]", false]] }
+      bindings ||= method[:parameters].each_with_index.to_h { |name, i| [name, ["arguments[#{i}]", false]] }
       @parts, @constructed, @length_only = visit(method[:body], bindings, [method[:name]])
       @dependencies |= [method[:name]]
       @eligible = true
@@ -295,6 +295,8 @@ module Tumbler
     end
   end
 
+  require_relative 'owned_consumers'
+
   class OwnedBuild
     def self.run(source, output, sanitize: false)
       parsed = Prism.parse_file(source)
@@ -311,6 +313,8 @@ module Tumbler
       raise Unsupported, 'owned runtime: UTF-8 literals only' unless frontend.literals.all? { |literal| literal[:encoding] == 'UTF-8' }
       names = methods.map { |method| method[:name] }
       bytecodes = methods.map { |method| OwnedBytecode.new(method, names) }
+      consumers = methods.map { |method| OwnedConsumer.new(method) }
+      fusions = methods.map { |method| OwnedResponseFusion.new(method, methods, bytecodes, consumers) }
       pipeline = SemanticPipeline.new(methods, backend: :class)
       candidates = pipeline.transform(methods) { |node| pipeline.candidate(node) }
       scalar_ir, declarations, string_functions, entries, summaries = [], [], [], [], []
@@ -348,12 +352,21 @@ module Tumbler
           dependency_names |= graph.dependencies; mask = graph.mask; kind = 4
           graph_symbol = "owned_graph_#{index}"; string_functions << graph.c(index)
         end
+        try_symbol = 'NULL'
+        if consumers[index].eligible? || fusions[index].eligible?
+          analysis = consumers[index].eligible? ? consumers[index] : fusions[index]
+          kind = consumers[index].eligible? ? 5 : 6
+          try_symbol = "owned_#{kind == 5 ? 'consumer' : 'fused'}_#{index}"
+          symbol = nil; graph_symbol = 'NULL'
+          dependency_names |= analysis.dependencies; mask = analysis.mask
+          string_functions << analysis.c(index)
+        end
         declarations << "extern int #{symbol}(int64_t *, int64_t *, int64_t *);" if symbol
         dependency_mask = dependency_names.sum { |name| 1 << names.index(name) }
         string_symbol = !symbol && strings.eligible? ? "owned_string_#{index}" : graph_symbol
-        entries << "{#{symbol || 'NULL'}, #{string_symbol}, UINT64_C(#{dependency_mask}), #{mask}, #{kind}}"
+        entries << "{#{symbol || 'NULL'}, #{string_symbol}, UINT64_C(#{dependency_mask}), #{mask}, #{kind}, #{try_symbol}}"
         summaries << {name: method[:name], scalar: symbol, string: string_symbol, dependencies: dependency_names,
-                      core_mask: mask, slots: bytecodes[index].slots, instructions: bytecodes[index].code.length, graph: graph_symbol != 'NULL'}
+                      core_mask: mask, slots: bytecodes[index].slots, instructions: bytecodes[index].code.length, graph: graph_symbol != 'NULL', consumer: kind == 5, fusion: kind == 6, try_value: try_symbol}
       end
       FileUtils.mkdir_p(output)
       literals = frontend.literals.each_with_index.map { |literal, index| "static const unsigned char literal_#{index}[] = {#{(literal[:bytes] + [0]).join(',')}};" }

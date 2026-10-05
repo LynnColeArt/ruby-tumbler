@@ -36,6 +36,11 @@ returns, and cached method/operator proofs keyed to runtime-owned mutation.
 The [container extension](owned-graphs.md) adds shared Arrays/Hashes, iterative
 cyclic tracing, retained outputs, and native response construction with exact
 roots. Inline initial cells are an independent opt-in representation experiment.
+The [body-consumption experiment](owned-consumption.md) adds a guarded native
+byte-counting loop over retained Arrays and fuses pure producers with terminal
+scalar consumers. Derived fragment lengths eliminate response containers and
+body Strings only when their identities cannot escape; returned graphs remain
+real. Actual byte delivery and general effect/escape inference remain open.
 The fixture produces a static executable without CRuby. General objects,
 classes/modules, closures, Ruby exception unwinding, dynamic source, and Rails
 execution remain outside this bounded prototype.

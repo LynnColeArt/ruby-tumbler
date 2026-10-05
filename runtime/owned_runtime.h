@@ -41,12 +41,16 @@ typedef struct { const unsigned char *bytes; size_t length; } RTLiteral;
 typedef struct RTState RTState;
 typedef int (*RTScalarFunction)(int64_t *, int64_t *, int64_t *);
 typedef RTValue (*RTValueFunction)(RTState *, RTValue *);
+/* Pure candidate: 1 returns a value, 0 enters bytecode, -1 reports an error.
+ * Returning 0 is permitted only before externally visible effects. */
+typedef int (*RTTryValueFunction)(RTState *, RTValue *, RTValue *);
 typedef struct {
     RTScalarFunction scalar;
     RTValueFunction value;
     uint64_t dependencies;
     unsigned core_mask;
     int result_kind;
+    RTTryValueFunction try_value;
 } RTNative;
 typedef struct {
     int method_count, literal_count;
@@ -68,6 +72,9 @@ typedef struct RTObject {
         struct { RTValue *items; size_t capacity; } cells;
     } as;
 } RTObject;
+static inline int rt_value_kind(RTValue value, unsigned kind) {
+    return value && (value & 7) == 0 && ((RTObject *)value)->kind == kind;
+}
 typedef struct RTRoot {
     struct RTRoot *previous;
     RTValue *values;
@@ -87,13 +94,14 @@ struct RTState {
     uint64_t revision;
     unsigned changed_core;
     int core_modes[RT_CORE_COUNT], core_private[RT_CORE_COUNT];
-    int native_enabled, cache_enabled, graph_enabled, inline_cells, gc_stress, error, depth, self_frozen;
+    int native_enabled, cache_enabled, graph_enabled, consumer_enabled, fusion_enabled, inline_cells, gc_stress, error, depth, self_frozen;
     const char *error_name;
     uint64_t operation_steps;
     size_t heap_bytes, peak_heap_bytes, live_objects, peak_objects, threshold;
     uint64_t allocations, collections, native_calls, generic_calls, guard_scans, cache_hits, bailouts, callbacks;
     uint64_t instructions;
     uint64_t graph_calls, marked_objects, traced_edges, buffer_growths, container_allocations, cell_allocations;
+    uint64_t consumer_calls, fusion_calls;
 };
 extern volatile sig_atomic_t rt_cancelled;
 RTState *rt_create(const RTProgram *program, int native_enabled, int cache_enabled);

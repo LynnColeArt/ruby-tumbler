@@ -149,7 +149,7 @@ RTValue rt_builtin(RTState *s, int op, RTValue receiver, int argc, const RTValue
         op==RT_B_TO_S?(rt_numeric(receiver)?RT_INT_TO_S:rt_kind(receiver,RT_STRING)?RT_STRING_TO_S:-1):
         array?(op==RT_B_GET?RT_ARRAY_GET:op==RT_B_SET?RT_ARRAY_SET:op==RT_B_PUSH?RT_ARRAY_PUSH:op==RT_B_SIZE?RT_ARRAY_SIZE:op==RT_B_LENGTH?RT_ARRAY_LENGTH:op==RT_B_CLEAR?RT_ARRAY_CLEAR:-1):
         hash?(op==RT_B_GET?RT_HASH_GET:op==RT_B_SET?RT_HASH_SET:op==RT_B_SIZE?RT_HASH_SIZE:op==RT_B_LENGTH?RT_HASH_LENGTH:op==RT_B_KEYS?RT_HASH_KEYS:op==RT_B_CLEAR?RT_HASH_CLEAR:-1):-1;
-    if (core<0) { rt_fail(s,(op==RT_B_TO_S || (rt_kind(receiver,RT_STRING) && op!=RT_B_PUSH && op!=RT_B_KEYS))?9:3,name); return RT_NIL; }
+    if (core<0) { rt_fail(s,(op==RT_B_TO_S || (rt_numeric(receiver) && op==RT_B_GET) || (rt_kind(receiver,RT_STRING) && op!=RT_B_PUSH && op!=RT_B_KEYS))?9:3,name); return RT_NIL; }
     if (s->core_private[core]) { rt_fail(s,3,name); return RT_NIL; }
     if (op==RT_B_IDENTITY) return receiver==args[0]?RT_TRUE:RT_FALSE;
     if (op==RT_B_FREEZE) { if(o)o->frozen=1; if(receiver==RT_SELF)s->self_frozen=1; return receiver; }

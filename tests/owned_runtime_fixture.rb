@@ -269,4 +269,36 @@ class OwnedRuntimeFixture
   def graph_forward(value)
     [identity(value), value]
   end
+
+  def consume(response, limit = 16)
+    body = response[2]
+    i = 0
+    bytes = 0
+    while i < body.size && i < limit
+      bytes = bytes + body[i].bytesize
+      i = i + 1
+    end
+    bytes
+  end
+
+  def serve(value, limit = 16)
+    consume(response(value), limit)
+  end
+
+  def serve_after(callback, value, limit)
+    callback.call(value)
+    serve(value, limit)
+  end
+
+  def retain_chunk(response, index)
+    response[2][index]
+  end
+
+  def parts(value)
+    [200, {'content-type' => 'text/plain'}, [render(value), value, '', render(value)]]
+  end
+
+  def serve_parts(value, limit = 16)
+    consume(parts(value), limit)
+  end
 end

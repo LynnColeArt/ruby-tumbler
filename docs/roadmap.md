@@ -30,8 +30,15 @@ The [container milestone](owned-graphs.md) now verifies child tracing, cyclic
 graphs, retained response values, and native response construction with callbacks
 in generic callers. A Ruby host adapter checks native response data through Rack
 Lint. Initial inline cells remove allocator calls but remain opt-in pending a
-consistent CPU/memory benefit. Next measure response consumption and retained
-output workloads. Classes/modules, closures, exception unwinding, native gems, and dynamic source execution remain required
+consistent CPU/memory benefit. The [consumer milestone](owned-consumption.md)
+now verifies retained chunk lifetimes and partial byte accounting, with native
+loop execution and derived-view fusion for pure terminal scalar compositions.
+It removes five per-call response objects in its fused fixtures and passes
+61,054 differential comparisons including existing regressions. Its large CPU
+gain comes from avoiding byte construction; no byte delivery or Rails execution
+is measured. Next require actual bytes in a retained destination and verify
+aliasing, partial writes, cancellation, and destination lifetime. Classes/modules,
+closures, exception unwinding, native gems, and dynamic source execution remain required
 before considering a compatible replacement runtime. Preserve the production
 Rails measurements throughout this research branch.
 

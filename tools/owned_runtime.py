@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Build, differentially verify, and measure a bounded compiler-owned runtime."""
 import argparse
+from datetime import datetime, timezone
 import hashlib
 import json
 import os
@@ -14,7 +15,7 @@ from semantic import command, digest
 from rails_milestone import ROOT, IMAGE, run
 
 BASE = 'build/owned-runtime'
-SOURCES = ['compiler/owned_runtime.rb', 'runtime/owned_runtime.c', 'runtime/owned_runtime.h', 'runtime/owned_graphs.inc', 'runtime/owned_graph_print.inc',
+SOURCES = ['compiler/owned_runtime.rb', 'compiler/owned_consumers.rb', 'runtime/owned_runtime.c', 'runtime/owned_runtime.h', 'runtime/owned_graphs.inc', 'runtime/owned_graph_print.inc',
            'tests/owned_runtime_fixture.rb', 'tests/owned_runtime_reference.rb', 'tools/owned_runtime.py',
            'compiler/class_methods.rb', 'compiler/tumbler.rb', 'compiler/semantic_pipeline.rb',
            'compiler/integer_fast_path.rb', 'compiler/typed_calls.rb']
@@ -255,7 +256,7 @@ def main():
         print('Built optimized and ASan/UBSan executables.')
         return
     versions=run(command(image,['sh','-c', 'ruby --version && ruby -e \'gem "prism", "1.8.1"; require "prism"; puts "Prism #{Prism::VERSION}"\' && clang --version && gcc --version && opt --version && uname -a']),True).stdout
-    report={'schema_version':1,'date':'2026-10-04','image':image,'cpu':args.cpu,'runtime_versions':versions,
+    report={'schema_version':1,'date':datetime.now(timezone.utc).date().isoformat(),'image':image,'cpu':args.cpu,'runtime_versions':versions,
             'source_hashes':{name:digest(ROOT/name) for name in SOURCES}}
     report['results']=verify(image,args.cpu) if args.action=='verify' else benchmark(image,args.cpu,args.repeat)
     target=ROOT/'benchmarks/results'/f'owned-runtime-{args.action}.json'

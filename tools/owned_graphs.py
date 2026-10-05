@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Verify shared container graphs and measure bounded native response construction."""
 import argparse
+from datetime import datetime, timezone
 import hashlib
 import json
 import os
@@ -176,7 +177,7 @@ def main():
     image=subprocess.check_output(['docker','image','inspect','--format','{{.Id}}',IMAGE],text=True).strip()
     paths=SOURCES+['tools/owned_graphs.py','tests/owned_rack_contract.rb','tests/owned_graph_roots.c']
     versions=run(command(image,['sh','-c','ruby --version && clang --version && opt --version']),True).stdout
-    report={'schema_version':1,'date':'2026-10-04','image':image,'cpu':args.cpu,'runtime_versions':versions,'source_hashes':{p:digest(ROOT/p) for p in paths}}
+    report={'schema_version':1,'date':datetime.now(timezone.utc).date().isoformat(),'image':image,'cpu':args.cpu,'runtime_versions':versions,'source_hashes':{p:digest(ROOT/p) for p in paths}}
     report['results']=verify(image,args.cpu) if args.action=='verify' else benchmark(image,args.cpu,args.repeat)
     target=ROOT/'benchmarks/results'/('owned-graphs-'+args.action+'.json');target.parent.mkdir(parents=True,exist_ok=True);target.write_text(json.dumps(report,indent=2)+'\n');print(target)
 
