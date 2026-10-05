@@ -52,7 +52,7 @@ module Tumbler
           RTRoot root={state->roots,arguments,3};state->roots=&root;
           int status=-1;
           for(size_t i=0;i<count;++i){
-            if(rt_cancelled){state->error=8;state->error_name=NULL;goto done;}
+            if(rt_cancelled && !state->cleanup_depth){state->error=8;state->error_name=NULL;goto done;}
             RTValue chunk=body->as.cells.items[i];
             rt_string_append_parts(state,arguments[1],1,&chunk);
             if(state->error)goto done;
@@ -99,7 +99,7 @@ module Tumbler
       writes=@chunks.each_with_index.map do |parts,i|
         <<~C
           if(limit>#{i}){
-            if(rt_cancelled){state->error=8;state->error_name=NULL;goto done;}
+            if(rt_cancelled && !state->cleanup_depth){state->error=8;state->error_name=NULL;goto done;}
             rt_string_append_parts(state,arguments[1],#{parts.length},parts_#{i});
             if(state->error)goto done;
           }

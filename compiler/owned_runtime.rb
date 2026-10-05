@@ -19,7 +19,55 @@ module Tumbler
   # Assignment sends are supported only by the owned backend. The CRuby
   # frontend's existing conservative policy remains intact.
   class OwnedFrontend < ClassFrontend
+    EXCEPTIONS = {'TypeError'=>1, 'ArgumentError'=>2, 'NoMethodError'=>3, 'RuntimeError'=>4,
+                  'FrozenError'=>5, 'NoMemoryError'=>6, 'SystemStackError'=>7, 'Interrupt'=>8,
+                  'RangeError'=>10, 'IndexError'=>11}.freeze
+    STANDARD = [1,2,3,4,5,10,11].freeze
+    def exception_mask(node)
+      reject(node, 'rescue requires a reviewed built-in exception constant') unless node.is_a?(Prism::ConstantReadNode)
+      ids = case node.name.to_s
+            when 'StandardError' then STANDARD
+            when 'Exception' then EXCEPTIONS.values
+            when 'RuntimeError' then [4,5]
+            when 'NameError' then [3]
+            else [EXCEPTIONS.fetch(node.name.to_s) { reject(node, 'unsupported exception class') }]
+            end
+      ids.sum { |id| 1 << id }
+    end
     def expression(node)
+      case node
+      when Prism::LambdaNode
+        reject(node, 'numbered/implicit lambda parameters are unsupported') if node.parameters && !node.parameters.is_a?(Prism::BlockParametersNode)
+        params = node.parameters&.parameters
+        if params && (!params.optionals.empty? || params.rest || !params.posts.empty? || !params.keywords.empty? || params.keyword_rest || params.block || params.requireds.any? { |p| !p.is_a?(Prism::RequiredParameterNode) })
+          reject(node, 'lambdas require plain required positional parameters')
+        end
+        return {op: 'closure', parameters: (params&.requireds || []).map { |p| p.name.to_s }, locals: node.locals.map(&:to_s), body: expression(node.body), line: node.location.start_line}
+      when Prism::LocalVariableReadNode
+        return {op: 'read', name: node.name.to_s, depth: node.depth, line: node.location.start_line}
+      when Prism::LocalVariableWriteNode
+        return {op: 'write', name: node.name.to_s, depth: node.depth, value: expression(node.value), line: node.location.start_line}
+      when Prism::BeginNode
+        clauses = []; clause = node.rescue_clause
+        while clause
+          reject(clause, 'exception objects/bindings are not supported yet') if clause.reference
+          mask = clause.exceptions.empty? ? STANDARD.sum { |id| 1 << id } : clause.exceptions.map { |e| exception_mask(e) }.reduce(0, :|)
+          clauses << {mask: mask, body: expression(clause.statements)}
+          clause = clause.subsequent
+        end
+        return {op: 'protected', body: expression(node.statements), rescues: clauses,
+                otherwise: node.else_clause && expression(node.else_clause.statements),
+                cleanup: node.ensure_clause && expression(node.ensure_clause.statements), line: node.location.start_line}
+      when Prism::CallNode
+        if !node.receiver && node.name == :raise
+          args = node.arguments&.arguments || []
+          reject(node, 'raise requires a reviewed exception constant or literal String; no blocks') unless !node.block && args.length == 1
+          arg = args.first
+          id = arg.is_a?(Prism::StringNode) ? 4 : (arg.is_a?(Prism::ConstantReadNode) && EXCEPTIONS[arg.name.to_s])
+          reject(node, 'unsupported raise operand (bare reraising is not implemented)') unless id
+          return {op: 'raise', error: id, line: node.location.start_line}
+        end
+      end
       if node.is_a?(Prism::CallNode) && node.name == :[]= && node.receiver && !node.block && !node.safe_navigation?
         args = node.arguments&.arguments || []
         reject(node, 'owned indexed assignment requires two positional arguments') unless args.length == 2 && args.none? { |a| a.is_a?(Prism::KeywordHashNode) || a.is_a?(Prism::SplatNode) }
@@ -31,15 +79,45 @@ module Tumbler
   end
 
   class OwnedBytecode
-    attr_reader :code, :slots
-    def initialize(method, names)
-      @names, @code = names, []
+    attr_reader :code, :slots, :cell_mask, :captures, :handler_capacity, :pending_capacity
+    def initialize(method, names, closures = [], parent = nil)
+      @names, @code, @closures, @parent, @captures = names, [], closures, parent, {}
       locals = (method[:parameters] + method[:locals]).uniq
       @locals = locals.each_with_index.to_h
       @slots = locals.length
+      @boxed, @binding_accesses = [], []
       result = expression(method[:body])
       emit('RT_RETURN', a: result)
+      raise Unsupported, 'captured locals must be among the first 64 local slots' if @boxed.any? { |i| i >= 64 }
+      @cell_mask = @boxed.sum { |i| 1 << i }
+      @binding_accesses.each do |index, binding, depth, write|
+        if depth > 0 || @boxed.include?(binding)
+          @code[index][:op] = write ? 'RT_CELL_SET' : 'RT_CELL_GET'
+          if write
+            @code[index][:b] = @code[index].delete(:a)
+            @code[index][:a] = @code[index].delete(:dst)
+          end
+        end
+      end
+      # A static upper bound keeps ordinary VM frames from paying for 64
+      # handlers and pending exceptions when they have no protected region.
+      @handler_capacity = [[@code.count { |i| i[:op] == 'RT_PROTECT' }, 64].min, 1].max
+      @pending_capacity = [[@code.count { |i| i[:op] == 'RT_ENSURE_ENTER' }, 64].min, 1].max
       raise Unsupported, 'owned runtime: at most 512 value slots' if @slots > 512
+    end
+    def binding_slot(name, depth)
+      if depth.zero?
+        return @locals.fetch(name)
+      end
+      raise Unsupported, 'invalid outer local depth' unless @parent
+      key = [name, depth]
+      @captures[key] ||= {slot: slot, source: @parent.capture_binding(name, depth - 1)}
+      @captures.fetch(key)[:slot]
+    end
+    def capture_binding(name, depth)
+      binding = binding_slot(name, depth)
+      @boxed |= [binding] if depth.zero?
+      binding
     end
     def slot
       result = @slots
@@ -71,10 +149,15 @@ module Tumbler
           # Literal insertion is internal and does not call Hash#[]=.
           emit('RT_BUILTIN', dst: slot, a: dst, id: 'RT_B_SET', argc: 2, arguments: [k, v], immediate: 1)
         end
-      when 'read' then emit('RT_MOVE', dst: dst, a: @locals.fetch(node[:name]))
+      when 'read'
+        binding = binding_slot(node[:name], node.fetch(:depth, 0))
+        index = emit('RT_MOVE', dst: dst, a: binding)
+        @binding_accesses << [index, binding, node.fetch(:depth, 0), false]
       when 'write'
         value = expression(node[:value])
-        emit('RT_MOVE', dst: @locals.fetch(node[:name]), a: value)
+        binding = binding_slot(node[:name], node.fetch(:depth, 0))
+        index = emit('RT_MOVE', dst: binding, a: value)
+        @binding_accesses << [index, binding, node.fetch(:depth, 0), true]
         emit('RT_MOVE', dst: dst, a: value)
       when 'sequence'
         value = node[:body].map { |child| expression(child) }.last
@@ -106,6 +189,45 @@ module Tumbler
         emit('RT_JUMP', id: check)
         @code[branch][:id] = @code.length
         emit('RT_LOAD_NIL', dst: dst)
+      when 'closure'
+        id = @closures.length
+        @closures << nil
+        child_method = {parameters: node[:parameters], locals: node[:locals], body: node[:body]}
+        raise Unsupported, 'lambdas are limited to 16 parameters' if node[:parameters].length > 16
+        child = OwnedBytecode.new(child_method, @names, @closures, self)
+        raise Unsupported, 'lambdas are limited to 16 captured cells' if child.captures.length > 16
+        @closures[id] = [child_method, child]
+        emit('RT_CLOSURE_NEW', dst: dst, id: id, argc: child.captures.length, arguments: child.captures.values.map { |c| c[:source] })
+      when 'raise' then emit('RT_RAISE', id: node[:error])
+      when 'protected'
+        outer = emit('RT_PROTECT') if node[:cleanup]
+        inner = emit('RT_PROTECT') unless node[:rescues].empty?
+        body = expression(node[:body])
+        emit('RT_MOVE', dst: dst, a: body)
+        emit('RT_UNPROTECT') if inner
+        if node[:otherwise]
+          other = expression(node[:otherwise]); emit('RT_MOVE', dst: dst, a: other)
+        end
+        skip = emit('RT_JUMP') if inner
+        if inner
+          @code[inner][:id] = @code.length
+          exits = []
+          node[:rescues].each do |clause|
+            match = emit('RT_RESCUE', immediate: clause[:mask])
+            value = expression(clause[:body]); emit('RT_MOVE', dst: dst, a: value)
+            exits << emit('RT_JUMP')
+            @code[match][:id] = @code.length
+          end
+          emit('RT_PROPAGATE')
+          ([skip] + exits).each { |i| @code[i][:id] = @code.length }
+        end
+        if outer
+          emit('RT_UNPROTECT')
+          @code[outer][:id] = @code.length
+          emit('RT_ENSURE_ENTER')
+          expression(node[:cleanup])
+          emit('RT_ENSURE_EXIT')
+        end
       when 'ruby_send'
         raise Unsupported, 'owned runtime: keyword/context send' unless node[:keywords].empty? && !node[:context]
         receiver = expression(node[:receiver])
@@ -307,13 +429,16 @@ module Tumbler
              (top[0].body&.body || []).all? { |node| node.is_a?(Prism::DefNode) }
         raise Unsupported, 'owned runtime: one class without inheritance; only instance definitions in its body'
       end
+      raise Unsupported, 'owned runtime: overriding Kernel#raise is not supported' if (top[0].body&.body || []).any? { |node| node.name == :raise }
       frontend = OwnedFrontend.new(source)
       methods = frontend.compile
       raise Unsupported, frontend.rejected.inspect unless frontend.rejected.empty?
       raise Unsupported, 'owned runtime: at most 64 methods and 16 parameters' if methods.length > 64 || methods.any? { |m| m[:parameters].length > 16 }
       raise Unsupported, 'owned runtime: UTF-8 literals only' unless frontend.literals.all? { |literal| literal[:encoding] == 'UTF-8' }
       names = methods.map { |method| method[:name] }
-      bytecodes = methods.map { |method| OwnedBytecode.new(method, names) }
+      closures = []
+      bytecodes = methods.map { |method| OwnedBytecode.new(method, names, closures) }
+      raise Unsupported, 'at most 256 lambda bodies' if closures.length > 256
       consumers = methods.map { |method| OwnedConsumer.new(method) }
       fusions = methods.map { |method| OwnedResponseFusion.new(method, methods, bytecodes, consumers) }
       writers = methods.map { |method| OwnedWriter.new(method) }
@@ -389,18 +514,23 @@ module Tumbler
           when 'integer' then "UINT64_C(#{((node[:value] << 1) | 1) & ((1 << 64) - 1)})"
           end
         end
-        "{#{method[:name].to_json}, #{method[:required]}, #{method[:parameters].length}, #{bytecodes[index].slots}, #{bytecodes[index].code.length}, {#{defaults.join(',')}}, code_#{index}}"
+        "{#{method[:name].to_json}, #{method[:required]}, #{method[:parameters].length}, #{bytecodes[index].slots}, #{bytecodes[index].code.length}, {#{defaults.join(',')}}, code_#{index}, UINT64_C(#{bytecodes[index].cell_mask}), 0, {0}, #{bytecodes[index].handler_capacity}, #{bytecodes[index].pending_capacity}}"
+      end
+      closure_definitions = closures.each_with_index.map do |(method, bytecode), i|
+        "{\"lambda\", #{method[:parameters].length}, #{method[:parameters].length}, #{bytecode.slots}, #{bytecode.code.length}, {0}, closure_code_#{i}, UINT64_C(#{bytecode.cell_mask}), #{bytecode.captures.length}, {#{bytecode.captures.empty? ? '0' : bytecode.captures.values.map { |c| c[:slot] }.join(',')}}, #{bytecode.handler_capacity}, #{bytecode.pending_capacity}}"
       end
       program = <<~C
         #include "owned_runtime.h"
         #{declarations.join("\n")}
         #{literals.join("\n")}
         #{bytecodes.each_with_index.map { |bytecode, i| "static const RTInstruction code_#{i}[] = {\n#{bytecode.c}\n};" }.join("\n")}
+        #{closures.each_with_index.map { |(_, b), i| "static const RTInstruction closure_code_#{i}[] = {\n#{b.c}\n};" }.join("\n")}
         #{string_functions.join("\n")}
         static const RTLiteral literals[] = {#{frontend.literals.each_with_index.map { |literal, i| "{literal_#{i}, #{literal[:bytes].length}}" }.join(',')}};
         static const RTDefinition definitions[] = {#{definitions.join(",\n")}};
         static const RTNative native[] = {#{entries.join(",\n")}};
-        static const RTProgram program = {#{methods.length}, #{frontend.literals.length}, definitions, literals, native, #{frontend.owner.to_json}};
+        static const RTDefinition closures[] = {#{closure_definitions.empty? ? '{0}' : closure_definitions.join(",\n")}};
+        static const RTProgram program = {#{methods.length}, #{frontend.literals.length}, definitions, literals, native, #{frontend.owner.to_json}, #{closures.length}, closures};
         int main(int argc, char **argv) { return rt_cli(&program, argc, argv); }
       C
       File.write("#{output}/program.c", program)
@@ -422,7 +552,7 @@ module Tumbler
       sanitizer_link = sanitize ? ['-fno-sanitize-link-runtime', '-lasan', '-lubsan'] : ['-static']
       invoke.call('clang', '-O3', *flags, "#{output}/optimized.ll", *sanitizer_link, '-o', "#{output}/tumbler_owned")
       manifest = {schema_version: 1, owner: frontend.owner, source_sha256: Digest::SHA256.file(source).hexdigest,
-                  sanitized: sanitize, methods: summaries, bytecode: methods.zip(bytecodes).map { |m, b| {name: m[:name], code: b.code} },
+                  sanitized: sanitize, closure_bodies: closures.length, methods: summaries, bytecode: methods.zip(bytecodes).map { |m, b| {name: m[:name], code: b.code} },
                   abi: 'Tumbler tagged values; shared nonmoving heap; no CRuby linkage', build: 'LLVM default<O3> over runtime, bytecode tables and scalar/string candidates'}
       File.write("#{output}/manifest.json", JSON.pretty_generate(manifest) + "\n")
       puts JSON.generate(manifest.reject { |key, _| key == :bytecode })

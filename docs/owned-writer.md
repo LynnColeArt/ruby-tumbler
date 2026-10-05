@@ -229,8 +229,10 @@ python3 tools/owned_consumption.py verify --cpu 4
 python3 tools/owned_consumption_shapes.py
 ```
 
-Next, introduce bounded Ruby-defined callbacks/closures with captured heap values
-and exception unwinding before integrating a representative Rack body. The new
-writer's effect checkpoint, exact roots, and partial-output contracts should carry
-forward. Keep the production Rails corpus as the application gate; richer class
-lookup, encodings, native extensions, and I/O remain required compatibility work.
+The subsequent [closure/unwind milestone](owned-closures.md) now verifies
+Ruby-defined lambdas, shared captured bindings, and reviewed rescue/ensure
+across native writers. Its effect ordering, exact roots, and partial-output
+contracts carry this work forward. Escape analysis for short-lived closures
+and a representative Rack body are next. Keep the production Rails corpus as
+the application gate; richer class lookup, encodings, native extensions, and
+I/O remain required compatibility work.

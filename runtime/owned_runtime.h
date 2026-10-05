@@ -18,10 +18,11 @@ static inline int64_t rt_unbox(RTValue value) { return (int64_t)value >> 1; }
 static inline RTValue rt_box(int64_t value) { return ((uint64_t)value << 1) | 1; }
 static inline int rt_truth(RTValue value) { return value != RT_NIL && value != RT_FALSE; }
 
-enum { RT_STRING=1, RT_BIGINT, RT_CALLBACK, RT_ARRAY, RT_HASH };
+enum { RT_STRING=1, RT_BIGINT, RT_CALLBACK, RT_ARRAY, RT_HASH, RT_CELL, RT_CLOSURE };
 enum { RT_INT, RT_LITERAL, RT_MOVE, RT_BOOL, RT_LOAD_NIL, RT_LOAD_SELF,
        RT_OPERATOR, RT_BYTESIZE, RT_CALL, RT_CALLBACK_CALL, RT_JUMP, RT_BRANCH, RT_RETURN,
-       RT_ARRAY_NEW, RT_HASH_NEW, RT_BUILTIN };
+       RT_ARRAY_NEW, RT_HASH_NEW, RT_BUILTIN, RT_CELL_GET, RT_CELL_SET, RT_CLOSURE_NEW,
+       RT_PROTECT, RT_UNPROTECT, RT_RESCUE, RT_PROPAGATE, RT_ENSURE_ENTER, RT_ENSURE_EXIT, RT_RAISE };
 enum { RT_ADD, RT_SUB, RT_MUL, RT_LT, RT_LE, RT_GT, RT_GE, RT_EQ, RT_STRING_ADD, RT_STRING_SIZE,
        RT_ARRAY_PUSH, RT_ARRAY_GET, RT_ARRAY_SET, RT_ARRAY_SIZE, RT_HASH_GET, RT_HASH_SET, RT_HASH_SIZE,
        RT_HASH_KEYS, RT_ARRAY_CLEAR, RT_HASH_CLEAR, RT_IDENTITY, RT_FREEZE, RT_FROZEN,
@@ -37,6 +38,9 @@ typedef struct {
     int required, parameters, slots, count;
     RTValue defaults[16];
     const RTInstruction *code;
+    uint64_t cell_mask;
+    int capture_count, capture_slots[16];
+    int handler_capacity, pending_capacity;
 } RTDefinition;
 typedef struct { const unsigned char *bytes; size_t length; } RTLiteral;
 typedef struct RTState RTState;
@@ -59,6 +63,8 @@ typedef struct {
     const RTLiteral *literals;
     const RTNative *native;
     const char *owner;
+    int closure_count;
+    const RTDefinition *closures;
 } RTProgram;
 
 typedef struct RTObject {
@@ -95,7 +101,7 @@ struct RTState {
     uint64_t revision;
     unsigned changed_core;
     int core_modes[RT_CORE_COUNT], core_private[RT_CORE_COUNT];
-    int native_enabled, cache_enabled, graph_enabled, consumer_enabled, fusion_enabled, inline_cells, gc_stress, error, depth, self_frozen;
+    int native_enabled, cache_enabled, graph_enabled, consumer_enabled, fusion_enabled, inline_cells, gc_stress, error, depth, self_frozen, cleanup_depth;
     const char *error_name;
     uint64_t operation_steps;
     size_t heap_bytes, peak_heap_bytes, live_objects, peak_objects, threshold;

@@ -11,7 +11,7 @@ static void rt_graph_leaf(RTState *s,RTValue v){
     else if(rt_kind(v,RT_STRING)){printf("\"kind\":\"string\",\"value\":\"");RTObject *o=rt_object_value(v);for(size_t i=0;i<o->length;++i)printf("%02x",o->as.string.bytes[i]);putchar('"');}
     else if(v==RT_NIL)printf("\"kind\":\"nil\",\"value\":null");
     else if(v==RT_TRUE||v==RT_FALSE)printf("\"kind\":\"boolean\",\"value\":%s",v==RT_TRUE?"true":"false");
-    else printf("\"kind\":\"object\",\"value\":\"%s\"",rt_kind(v,RT_CALLBACK)?"Proc":s->program->owner);
+    else printf("\"kind\":\"object\",\"value\":\"%s\"",(rt_kind(v,RT_CALLBACK)||rt_kind(v,RT_CLOSURE))?"Proc":s->program->owner);
 }
 static void rt_graph_ref(RTState *s,RTGraphPrint *g,RTValue v){
     if(rt_pointer(v))printf("{\"ref\":%zu}",rt_graph_id(g,v));

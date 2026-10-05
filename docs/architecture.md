@@ -47,9 +47,13 @@ fallback checks precede effects, and errors/cancellation preserve committed
 prefixes without replay. Tracked geometric String capacity supports reuse but
 can retain spare bytes after clearing. General effect/escape inference and
 network byte delivery remain open.
-The fixture produces a static executable without CRuby. General objects,
-classes/modules, closures, Ruby exception unwinding, dynamic source, and Rails
-execution remain outside this bounded prototype.
+The [closure/unwind extension](owned-closures.md) adds lexical binding cells,
+escaping and nested lambdas, cyclic environment tracing, and reviewed
+rescue/else/ensure handling across native writes. Only captured locals are boxed;
+handler stacks use static capacity bounds. Pure native callees remain guarded
+after effects. The fixture produces a static executable without CRuby. General
+objects, classes/modules, ordinary blocks/nonlocal control flow, exception objects,
+dynamic source, and Rails execution remain outside this bounded prototype.
 
 The [producer-boundary measurements](template-prefix-costs.md) make a runtime
 boundary experiment a reasonable next candidate alongside larger rendering

@@ -29,7 +29,7 @@ static void rt_mark(RTState *state, RTValue value) {
 static void rt_free_object(RTObject *object) {
     if (object->kind == RT_STRING) free(object->as.string.bytes);
     if (object->kind == RT_BIGINT) free(object->as.bigint.limbs);
-    if ((object->kind == RT_ARRAY || object->kind == RT_HASH) && object->as.cells.items != (RTValue *)(object + 1)) free(object->as.cells.items);
+    if ((object->kind == RT_ARRAY || object->kind == RT_HASH || object->kind == RT_CELL || object->kind == RT_CLOSURE) && object->as.cells.items != (RTValue *)(object + 1)) free(object->as.cells.items);
     free(object);
 }
 
@@ -47,7 +47,7 @@ void rt_collect(RTState *state) {
         RTObject *object = state->mark_work;
         state->mark_work = object->mark_next;
         object->mark_next = NULL;
-        size_t count = object->kind == RT_ARRAY ? object->length : object->kind == RT_HASH ? object->length * 2 : 0;
+        size_t count = (object->kind == RT_ARRAY || object->kind == RT_CELL || object->kind == RT_CLOSURE) ? object->length : object->kind == RT_HASH ? object->length * 2 : 0;
         for (size_t i = 0; i < count; ++i) { rt_mark(state, object->as.cells.items[i]); state->traced_edges++; }
     }
     RTObject **cursor = &state->objects;
@@ -71,7 +71,7 @@ static RTObject *rt_allocate(RTState *state, unsigned kind, size_t payload) {
     size_t size = sizeof(RTObject) + payload;
     if (state->gc_stress || size > state->threshold || state->heap_bytes > state->threshold - size)
         rt_collect(state);
-    RTObject *object = calloc(1, state->inline_cells && (kind == RT_ARRAY || kind == RT_HASH) ? size : sizeof(*object));
+    RTObject *object = calloc(1, ((state->inline_cells && (kind == RT_ARRAY || kind == RT_HASH)) || kind == RT_CELL || kind == RT_CLOSURE) ? size : sizeof(*object));
     if (!object) { rt_fail(state, 6, NULL); return NULL; }
     object->kind = kind; object->size = size;
     if (kind == RT_ARRAY || kind == RT_HASH) state->container_allocations++;
@@ -348,7 +348,28 @@ static RTValue rt_operator(RTState *state, int op, RTValue left, RTValue right) 
     return rt_arithmetic(state, op, left, right);
 }
 
+/* Lexical bindings are shared cells, and closures own edges to those cells.
+ * Both payloads are inline and traced by the ordinary cycle collector. */
+static RTValue rt_environment(RTState *state, unsigned kind, int count, const RTValue *values) {
+    RTRoot root = {state->roots, (RTValue *)values, (size_t)count}; state->roots = &root;
+    RTObject *object = rt_allocate(state, kind, (size_t)count * sizeof(RTValue));
+    state->roots = root.previous;
+    if (!object) return RT_NIL;
+    object->as.cells.items = (RTValue *)(object + 1);
+    object->length = object->as.cells.capacity = (size_t)count;
+    memcpy(object->as.cells.items, values, (size_t)count * sizeof(RTValue));
+    return (RTValue)object;
+}
+static RTValue rt_execute_environment(RTState *, const RTDefinition *, RTValue *, RTValue);
+
 static RTValue rt_callback(RTState *state, RTValue receiver, int argc, const RTValue *arguments) {
+    if (rt_kind(receiver, RT_CLOSURE)) {
+        RTObject *closure = rt_object_value(receiver);
+        int id = (int)rt_unbox(closure->as.cells.items[0]);
+        const RTDefinition *definition = &state->program->closures[id];
+        if (argc != definition->parameters) { rt_fail(state, 2, NULL); return RT_NIL; }
+        return rt_execute_environment(state, definition, (RTValue *)arguments, receiver);
+    }
     if (!rt_kind(receiver, RT_CALLBACK)) { rt_fail(state, 3, "call"); return RT_NIL; }
     state->callbacks++;
     int mode = rt_object_value(receiver)->as.callback;
@@ -365,17 +386,33 @@ static RTValue rt_callback(RTState *state, RTValue receiver, int argc, const RTV
     return RT_NIL;
 }
 
-static RTValue rt_execute(RTState *state, const RTDefinition *definition, RTValue *parameters) {
+static RTValue rt_execute_environment(RTState *state, const RTDefinition *definition, RTValue *parameters, RTValue environment) {
     if (state->depth >= 128) { rt_fail(state, 7, NULL); return RT_NIL; }
     RTValue slots[definition->slots];
     for (int i = 0; i < definition->slots; ++i) slots[i] = RT_NIL;
     for (int i = 0; i < definition->parameters; ++i) slots[i] = parameters[i];
     RTRoot frame = {state->roots, slots, (size_t)definition->slots}; state->roots = &frame;
+    if (rt_kind(environment, RT_CLOSURE)) {
+        RTObject *closure = rt_object_value(environment);
+        for (int i = 0; i < definition->capture_count; ++i)
+            slots[definition->capture_slots[i]] = closure->as.cells.items[i + 1];
+    }
+    for (uint64_t cells = definition->cell_mask; cells && !state->error; cells &= cells - 1) {
+        int i = __builtin_ctzll(cells);
+        slots[i] = rt_environment(state, RT_CELL, 1, &slots[i]);
+    }
     state->depth++; state->generic_calls++;
+    struct { int pc, pending_depth; } handlers[definition->handler_capacity ? definition->handler_capacity : 1];
+    struct { int error; const char *name; } pending[definition->pending_capacity ? definition->pending_capacity : 1];
+    int handler_count = 0, pending_count = 0, entry_cleanup_depth = state->cleanup_depth;
     RTValue result = RT_NIL;
-    for (int pc = 0; pc < definition->count && !state->error;) {
-        if (rt_cancelled) { rt_fail(state, 8, NULL); break; }
-        if (++state->operation_steps > UINT64_C(100000000)) { rt_fail(state, 4, NULL); break; }
+    for (int pc = 0; pc < definition->count;) {
+        int opcode = definition->code[pc].op;
+        if (state->error && opcode != RT_RESCUE && opcode != RT_PROPAGATE && opcode != RT_ENSURE_ENTER) break;
+        if (!state->cleanup_depth && rt_cancelled && !state->error) rt_fail(state, 8, NULL);
+        if (++state->operation_steps > UINT64_C(100000000) && !state->error) rt_fail(state, 4, NULL);
+        if (state->error && opcode != RT_RESCUE && opcode != RT_PROPAGATE && opcode != RT_ENSURE_ENTER) goto unwind;
+
         state->instructions++;
         const RTInstruction *code = &definition->code[pc++];
         RTValue args[16];
@@ -389,6 +426,30 @@ static RTValue rt_execute(RTState *state, const RTDefinition *definition, RTValu
             }
             break;
         case RT_MOVE: slots[code->dst] = slots[code->a]; break;
+        case RT_CELL_GET: slots[code->dst] = rt_object_value(slots[code->a])->as.cells.items[0]; break;
+        case RT_CELL_SET: rt_object_value(slots[code->a])->as.cells.items[0] = slots[code->b]; break;
+        case RT_CLOSURE_NEW: {
+            RTValue captures[17]; captures[0] = rt_box(code->id);
+            for (int i = 0; i < code->argc; ++i) captures[i + 1] = slots[code->arguments[i]];
+            slots[code->dst] = rt_environment(state, RT_CLOSURE, code->argc + 1, captures); break;
+        }
+        case RT_PROTECT:
+            if (handler_count == definition->handler_capacity) { rt_fail(state, 7, NULL); break; }
+            handlers[handler_count].pc = code->id; handlers[handler_count++].pending_depth = pending_count; break;
+        case RT_UNPROTECT: --handler_count; break;
+        case RT_RESCUE:
+            if ((UINT64_C(1) << state->error) & (uint64_t)code->immediate) { state->error = 0; state->error_name = NULL; }
+            else { pc = code->id; continue; }
+            break;
+        case RT_PROPAGATE: break;
+        case RT_RAISE: rt_fail(state, code->id, NULL); break;
+        case RT_ENSURE_ENTER:
+            if (pending_count == definition->pending_capacity) { rt_fail(state, 7, NULL); break; }
+            state->cleanup_depth++;
+            pending[pending_count].error = state->error; pending[pending_count++].name = state->error_name;
+            state->error = 0; state->error_name = NULL; break;
+        case RT_ENSURE_EXIT:
+            --pending_count; state->cleanup_depth--; state->error = pending[pending_count].error; state->error_name = pending[pending_count].name; break;
         case RT_BOOL: slots[code->dst] = code->immediate ? RT_TRUE : RT_FALSE; break;
         case RT_LOAD_NIL: slots[code->dst] = RT_NIL; break;
         case RT_LOAD_SELF: slots[code->dst] = RT_SELF; break;
@@ -416,14 +477,26 @@ static RTValue rt_execute(RTState *state, const RTDefinition *definition, RTValu
         case RT_RETURN: result = slots[code->a]; pc = definition->count; break;
         default: rt_fail(state, 4, NULL); break;
         }
+    unwind:
+        if (state->error) {
+            if (!handler_count) break;
+            --handler_count;
+            pending_count = handlers[handler_count].pending_depth;
+            state->cleanup_depth = entry_cleanup_depth + pending_count;
+            pc = handlers[handler_count].pc;
+        }
     }
+    state->cleanup_depth = entry_cleanup_depth;
     state->depth--; state->roots = frame.previous;
     return result;
+}
+static RTValue rt_execute(RTState *state, const RTDefinition *definition, RTValue *parameters) {
+    return rt_execute_environment(state, definition, parameters, RT_NIL);
 }
 
 RTValue rt_invoke(RTState *state, int method, int argc, const RTValue *arguments, int public_call) {
     if (state->error) return RT_NIL;
-    if (rt_cancelled) { rt_fail(state, 8, NULL); return RT_NIL; }
+    if (rt_cancelled && !state->cleanup_depth) { rt_fail(state, 8, NULL); return RT_NIL; }
     if (method < 0 || method >= state->program->method_count || state->bodies[method] < 0 || (public_call && state->visibility[method])) {
         rt_fail(state, 3, method >= 0 && method < state->program->method_count ? state->program->definitions[method].name : "unknown");
         return RT_NIL;
@@ -440,7 +513,7 @@ RTValue rt_invoke(RTState *state, int method, int argc, const RTValue *arguments
         if (native->try_value) {
             RTValue result = RT_NIL;
             int status = native->try_value(state, values, &result);
-            if (rt_cancelled) { rt_fail(state, 8, NULL); return RT_NIL; }
+            if (rt_cancelled && !state->cleanup_depth) { rt_fail(state, 8, NULL); return RT_NIL; }
             if (state->error || status < 0) return RT_NIL;
             if (status) { state->native_calls++; return result; }
             state->bailouts++;
@@ -453,7 +526,7 @@ RTValue rt_invoke(RTState *state, int method, int argc, const RTValue *arguments
             int64_t unboxed[16], result, budget = 2048;
             for (int i = 0; i < definition->parameters; ++i) unboxed[i] = rt_unbox(values[i]);
             if (native->scalar(unboxed, &result, &budget)) {
-                if (rt_cancelled) { rt_fail(state, 8, NULL); return RT_NIL; }
+                if (rt_cancelled && !state->cleanup_depth) { rt_fail(state, 8, NULL); return RT_NIL; }
                 state->native_calls++;
                 return native->result_kind == 1 ? RT_NIL : native->result_kind == 2 ? (result ? RT_TRUE : RT_FALSE) : rt_box(result);
             }
@@ -462,7 +535,7 @@ RTValue rt_invoke(RTState *state, int method, int argc, const RTValue *arguments
             state->native_calls++;
             if (native->result_kind == 4) state->graph_calls++;
             RTValue result = native->value(state, values);
-            if (rt_cancelled) { rt_fail(state, 8, NULL); return RT_NIL; }
+            if (rt_cancelled && !state->cleanup_depth) { rt_fail(state, 8, NULL); return RT_NIL; }
             return result;
         }
     }
@@ -539,11 +612,11 @@ void rt_print_result(RTState *state, RTValue value) {
         for (size_t i = 0; i < object->length; ++i) printf("%02x", object->as.string.bytes[i]); putchar('"');
     } else if (value == RT_NIL) printf("null");
     else if (value == RT_TRUE || value == RT_FALSE) printf(value == RT_TRUE ? "true" : "false");
-    else printf("\"%s\"", rt_kind(value, RT_CALLBACK) ? "Proc" : state->program->owner);
+    else printf("\"%s\"", (rt_kind(value, RT_CALLBACK) || rt_kind(value, RT_CLOSURE)) ? "Proc" : state->program->owner);
     int same = 0;
     if (rt_pointer(value)) for (int i = 0; i < 16; ++i) if (value == state->external[i]) same = 1;
     printf(",\"same_input\":%s,\"frozen\":%s,\"callbacks\":%llu}\n", same ? "true" : "false",
-           (rt_kind(value, RT_STRING) || rt_kind(value, RT_ARRAY) || rt_kind(value, RT_HASH) || rt_kind(value, RT_CALLBACK)) && rt_object_value(value)->frozen ? "true" : "false", (unsigned long long)state->callbacks);
+           (rt_kind(value, RT_STRING) || rt_kind(value, RT_ARRAY) || rt_kind(value, RT_HASH) || (rt_kind(value, RT_CALLBACK) || rt_kind(value, RT_CLOSURE))) && rt_object_value(value)->frozen ? "true" : "false", (unsigned long long)state->callbacks);
 }
 
 void rt_print_stats(RTState *state) {

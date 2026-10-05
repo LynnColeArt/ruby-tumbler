@@ -32,6 +32,7 @@ The [shared semantic pipeline](docs/semantic-pipeline.md) now preserves Ruby cal
 
 ## Start here
 
+- [Closures and exception unwinding](docs/owned-closures.md): retain shared lexical bindings, collect escaping/cyclic closures, and preserve partial writes through rescue/ensure; 180,236 differential comparisons including earlier regressions.
 - [Actual output bytes and retained buffers](docs/owned-writer.md): preserve destination identity, snapshots and partial writes; compare bytecode, native materialization, and direct fragment writes across fresh, reused, and growing outputs.
 - [Response consumption and derived body views](docs/owned-consumption.md): compile a bounded byte-counting consumer, preserve retained chunks and partial errors, and eliminate the response graph when only a scalar escapes; compare native materialization with fusion.
 - [Shared containers and response graphs](docs/owned-graphs.md): add Arrays/Hashes, iterative cyclic tracing, retained output graphs, and guarded native response construction; verify response data with a Rack host adapter and independently test inline container storage.

@@ -62,7 +62,7 @@ module Tumbler
           size_t count=limit <= 0 ? 0 : (uint64_t)limit < body->length ? (size_t)limit : body->length;
           if (count > 2048) return 0;
           for (size_t i=0;i<count;++i) {
-            if (rt_cancelled) { state->error=8;state->error_name=NULL;return -1; }
+            if (rt_cancelled && !state->cleanup_depth) { state->error=8;state->error_name=NULL;return -1; }
             RTValue chunk=body->as.cells.items[i];
             if (!rt_value_kind(chunk,RT_STRING)) return 0;
             size_t length=((RTObject *)chunk)->length;

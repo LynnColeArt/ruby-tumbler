@@ -43,10 +43,17 @@ Against native materialization, fused reused output uses 7.34–8.84x less CPU a
 eliminates five temporary objects per call; fresh output improves 1.58–1.60x.
 Growing output lowers peak owned heap about 48% but retains identical final
 output storage. The extended branch passes 130,284 differential comparisons.
-Next introduce Ruby-defined closures/captured heap values and exception unwinding
-before a representative Rack body. Classes/modules,
-closures, exception unwinding, native gems, and dynamic source execution remain required
-before considering a compatible replacement runtime. Preserve the production
+The [closure/unwind milestone](owned-closures.md) now supports escaping/nested
+lambdas with shared binding cells and reviewed rescue/else/ensure across native
+writes. Only captured locals are boxed, and closure cycles are reclaimed.
+Fused writer regions within closures use 3.02–5.81x less CPU than native
+materialization and reduce eight allocations to three per call. Large output
+reduces peak accounted heap about 12%, with no consistent RSS reduction.
+The extended branch passes 180,236 differential comparisons. Next measure
+escape analysis for short-lived closures, then introduce a representative Rack
+body. Classes/modules, ordinary blocks/nonlocal control flow, exception objects,
+native gems, and dynamic source execution remain required before considering
+a compatible replacement runtime. Preserve the production
 Rails measurements throughout this research branch.
 
 Initial stage 2 experiment implemented: left-associated chains of read-only String parameters can produce one output allocation under exact-class, built-in-operator, and encoding guards. Temporary roots are released and reused in the conservative path. The [string experiment](string-allocation.md) records about 49–50% less allocated String storage and CPU improvements on the tested micro-workloads; sustained application RAM remains unproven.
