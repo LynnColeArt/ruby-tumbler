@@ -81,12 +81,17 @@ void rt_collect(RTState *state) {
     if (state->threshold < 65536) state->threshold = 65536;
 }
 
+static int rt_inline_container(RTState *state,unsigned kind,size_t payload){
+    size_t limit=(kind==RT_HASH?8:4)*sizeof(RTValue);
+    return state->inline_cells==1 || (state->inline_cells==2 && payload<=limit);
+}
+
 static RTObject *rt_allocate(RTState *state, unsigned kind, size_t payload) {
     if (payload > SIZE_MAX - sizeof(RTObject)) { rt_fail(state, 6, NULL); return NULL; }
     size_t size = sizeof(RTObject) + payload;
     if (state->gc_stress || size > state->threshold || state->heap_bytes > state->threshold - size)
         rt_collect(state);
-    RTObject *object = calloc(1, ((state->inline_cells && (kind == RT_ARRAY || kind == RT_HASH)) || kind == RT_CELL || kind == RT_CLOSURE || kind == RT_HOST_CALLBACK) ? size : sizeof(*object));
+    RTObject *object = calloc(1, (((kind == RT_ARRAY || kind == RT_HASH) && rt_inline_container(state,kind,payload)) || kind == RT_CELL || kind == RT_CLOSURE || kind == RT_HOST_CALLBACK) ? size : sizeof(*object));
     if (!object) { rt_fail(state, 6, NULL); return NULL; }
     object->kind = kind; object->size = size;
     if (kind == RT_ARRAY || kind == RT_HASH) state->container_allocations++;
@@ -870,7 +875,7 @@ int rt_cli(const RTProgram *program, int argc, char **argv) {
     state->escape_enabled = native && (argc < 2 || strcmp(argv[1], "heap-closures"));
     state->borrow_enabled = state->escape_enabled && (argc < 2 || strcmp(argv[1], "heap-calls"));
     state->activation_enabled = !native ? 0 : argc>1 && !strcmp(argv[1],"native-blocks") ? 1 : argc>1 && (!strcmp(argv[1],"block-vm") || !strcmp(argv[1],"heap-calls") || !strcmp(argv[1],"heap-closures")) ? 0 : 2;
-    state->inline_cells = argc > 1 && !strcmp(argv[1], "inline");
+    state->inline_cells = argc>1 && !strcmp(argv[1],"inline") ? 1 : argc>1 && !strcmp(argv[1],"inline-small") ? 2 : 0;
     state->graph_enabled = argc < 2 || strcmp(argv[1], "leaf");
     state->consumer_enabled = argc < 2 || strcmp(argv[1], "consume-vm");
     state->fusion_enabled = state->consumer_enabled && (argc < 2 || strcmp(argv[1], "materialized"));

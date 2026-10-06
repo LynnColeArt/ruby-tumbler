@@ -32,6 +32,7 @@ The [shared semantic pipeline](docs/semantic-pipeline.md) now preserves Ruby cal
 
 ## Start here
 
+- [Container allocator costs](docs/owned-allocations.md): compare separate, unrestricted inline, and bounded inline buffers in one executable; bounded inline uses 14–16% less CPU on small/failing streaming paths, but growing Hashes cost 5% more CPU and retain extra storage. Opt-in; 198,580 comparisons and 4,060 Rack checks pass. The three-experiment optimization round is complete.
 - [Captured-binding lifetimes](docs/owned-bindings.md): select live addressable bindings without snapshotting callback writes; a controlled overlap probe saves 39.5% owned heap, while streaming CPU/RSS do not improve consistently. Opt-in; 502,828 comparisons and 5,800 Rack checks pass.
 - [Cheaper native root checkpoints](docs/owned-checkpoints.md): prove immediate values, reuse unchanged copies, and color root storage; executable text shrinks 1.24%, while CPU changes remain within overlapping ranges and managed heap usage is unchanged. Opt-in; 491,388 comparisons and 5,800 Rack checks pass.
 - [Native values and live root checkpoints](docs/owned-registers.md): keep shared bindings addressable, place temporary values in native variables, and reclaim dead references before return; a controlled overlap probe cuts peak owned heap 39.5%, while streaming CPU/RSS remain unimproved. Opt-in; 481,488 comparisons and 5,800 Rack checks pass.

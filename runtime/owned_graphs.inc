@@ -47,9 +47,10 @@ RTValue rt_array_new(RTState *s, int count, const RTValue *values) {
     s->roots = root.previous;
     if (!o) return RT_NIL;
     if (count) {
-        o->as.cells.items = s->inline_cells ? (RTValue *)(o+1) : malloc((size_t)count*sizeof(RTValue));
+        int packed=rt_inline_container(s,RT_ARRAY,(size_t)count*sizeof(RTValue));
+        o->as.cells.items = packed ? (RTValue *)(o+1) : malloc((size_t)count*sizeof(RTValue));
         if (!o->as.cells.items) { rt_fail(s, 6, NULL); return RT_NIL; }
-        if (!s->inline_cells) s->cell_allocations++;
+        if (!packed) s->cell_allocations++;
         memcpy(o->as.cells.items, values, (size_t)count*sizeof(RTValue));
     }
     o->length = o->as.cells.capacity = (size_t)count;
@@ -60,9 +61,10 @@ RTValue rt_hash_new(RTState *s, size_t capacity) {
     RTObject *o = rt_allocate(s, RT_HASH, capacity*2*sizeof(RTValue));
     if (!o) return RT_NIL;
     if (capacity) {
-        o->as.cells.items = s->inline_cells ? (RTValue *)(o+1) : malloc(capacity*2*sizeof(RTValue));
+        int packed=rt_inline_container(s,RT_HASH,capacity*2*sizeof(RTValue));
+        o->as.cells.items = packed ? (RTValue *)(o+1) : malloc(capacity*2*sizeof(RTValue));
         if (!o->as.cells.items) { rt_fail(s, 6, NULL); return RT_NIL; }
-        if (!s->inline_cells) s->cell_allocations++;
+        if (!packed) s->cell_allocations++;
     }
     o->as.cells.capacity = capacity;
     return (RTValue)o;

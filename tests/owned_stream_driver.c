@@ -44,6 +44,7 @@ int main(int argc,char **argv){
     s->escape_enabled=native && (argc<2 || strcmp(argv[1],"heap-closures"));
     s->borrow_enabled=s->escape_enabled && (argc<2 || strcmp(argv[1],"heap-calls"));
     s->activation_enabled=argc>1 && !strcmp(argv[1],"native-blocks")?1:argc>1 && (!strcmp(argv[1],"block-vm") || !strcmp(argv[1],"heap-calls") || !strcmp(argv[1],"heap-closures"))?0:2;
+    s->inline_cells=argc>1 && !strcmp(argv[1],"inline")?1:argc>1 && !strcmp(argv[1],"inline-small")?2:0;
     s->gc_stress=argc>2;int fail=-1,close_fail=0;
     char *line=NULL;size_t capacity=0;
     while(getline(&line,&capacity,stdin)>0){

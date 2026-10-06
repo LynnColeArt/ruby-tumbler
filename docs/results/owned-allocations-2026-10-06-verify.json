@@ -1,0 +1,3540 @@
+{
+  "schema_version": 1,
+  "date": "2026-10-06",
+  "image": "sha256:aeeb70b16a379d119ac15c63aa097e41b3b2c63f1fe27d4235f5470ae53d569e",
+  "cpu": 4,
+  "source_hashes": {
+    "compiler/owned_activations.rb": "a3756b2a690f9a5bc455521e78911ce1375c8524c87d284538f5ac2a3053d167",
+    "compiler/owned_registers.rb": "36482c1cc8f555c22ad26b949832e92ee2313a61c5c699f9fdcc7fbc4ea539ff",
+    "runtime/owned_activation.h": "575e3d664cfdf42896f257346d22b61c24b11ea54f4627786356ba3bd4a2ddf1",
+    "compiler/owned_runtime.rb": "05b544f94a1656af5e47f20299d2aeaadf58cfbe7f24cf4c47f9124f334923ab",
+    "compiler/owned_escape.rb": "7adc98a68bcbb44fb7c454a785030e1295a81b6f91613d8a698ed273a573f279",
+    "compiler/owned_consumers.rb": "7877ccac81e7585d8543feabd85b1806e16877341819ff218ccaf3949a1405cb",
+    "compiler/owned_writers.rb": "08e7b86d8d1f65bd0b8d058f44d535540aaa6a334b4bbd7033a54a7eee633b29",
+    "runtime/owned_runtime.c": "5bd2e73a049fe808a5b432c7f573906b246c56d8c9bb91d52786d92ea00a87f5",
+    "runtime/owned_runtime.h": "a8309582b479c7ce1015844f21e67579822735a0d66a78a6469ff92c0738b998",
+    "runtime/owned_strings.inc": "56dd916fd9b88d998590dc4f29d7b211fc440e54cc7a8bdff050f8e585a51c74",
+    "runtime/owned_graphs.inc": "cece3668830bc9edb0e273969458cdd36ad7bfe6f29853394e965a462d74e14c",
+    "runtime/owned_graph_print.inc": "94954df5430877941ca98ac2a577b5f96c2c582b9f2f2633c5036376151ac5a2",
+    "tests/owned_runtime_fixture.rb": "658b88a5a66763ac53fbfd74b19cf6a48f409248d39bf7abc857c4a59ed2c032",
+    "tests/owned_runtime_reference.rb": "0af4af4a21f1b84df5a18ae35cd8ae7ee0c9a3a41c2fd1a3e030a70bfcb86c67",
+    "tools/owned_runtime.py": "42c1b71f738370ddf82c13e6e17f4c93ab07c8a1bac1d458b3ad1728caaa6d12",
+    "compiler/class_methods.rb": "330cc9bc47c562cee1ae3eddcb09fcd81b7564a4eef862ba1b4f7b34ce90fc4b",
+    "compiler/tumbler.rb": "392394949b0056381bcac74a9f3a2d4193215fd2d1e39b0b9dfce1c2918a7560",
+    "compiler/semantic_pipeline.rb": "0d553cf97909e9f92529bce532d9d6ba23cd230c31da73d9e8623d07bce9af94",
+    "compiler/integer_fast_path.rb": "932ba6440f50e9fe26a88712da20d2a1d56ff9d23e48340891b905212bf14157",
+    "compiler/typed_calls.rb": "60074689ac2b3b475dc09217c70454eadcf1de181d283402bb17fc4d5ec2969c",
+    "tests/owned_stream_fixture.rb": "4a9da7f8e98fcfefb2f371a16efcc65b62c795d6c77d0d0147c12a99c6cfb10b",
+    "tests/owned_stream_driver.c": "53890e75a519658a98e1f200a5b3761e74f8c63547cf8efd64bbb60fb5de417f",
+    "tests/owned_blocks_roots.c": "d85b9d5138498ec75a2e58b98bef7e99fe61e6bc408cdb8b186420b2c39a9df0",
+    "tests/owned_stream_rack.rb": "b7108388ea3e324f492a407694d57a7fccda3f8e55a701684ef6595722a3ef82",
+    "tools/owned_stream.py": "e68a53ed359c76cb2a850535a53c8c1a7f0284617272ad418ad018467493876a",
+    "tools/owned_blocks.py": "b4ba50cb55d9c86df394fcf20c51e79d6a709800f92317c45200e673a64838be",
+    "tests/owned_activation_cases.rb": "217c50eacd2a8953b1e247c6e209597dc5d7fc116056675382a00c4a2a75fe29",
+    "tests/owned_activation_roots.c": "a32267f16451e69f0f8935f07da5e8705e46eba2dd9ef94992b86df9bbffd49d",
+    "tools/owned_activations.py": "7832a194190c74be277ecf9e52d8513c4615fc48e545dd38a9e051963bdbb261",
+    "tests/owned_register_cases.rb": "7b34a457bc5c722565e701227031694f80f447e2c8b0c99c160ef294f78f25d1",
+    "tests/owned_register_roots.c": "49c50adb515eb52f07c4e5823fdf0c934f341342c5397a3604bd5d945706bc2e",
+    "tools/owned_registers.py": "08f9aaa673885e843f32d400b9bfdfd2c314206bdb42eba67c56814808bd2f55",
+    "compiler/owned_checkpoints.rb": "96711a8d12f728f4d7799f8d806d851eff6fcc25828fb6a704793ae3b5abb3aa",
+    "tests/owned_checkpoint_cases.rb": "0f86258c538345527b2d7bb3c35ce3b20283e8a4dfaaccc92d1c4b5d8a75f278",
+    "tests/owned_checkpoint_roots.c": "5430750de0a417cde15a5838b4739b2563949a1a0805ae4f25c475e3d907b340",
+    "tools/owned_checkpoints.py": "5d78e3c7ccddb3859c938df519f0ddb552ba1cf470bc2b64ba374ec5a7fda754",
+    "tests/owned_binding_cases.rb": "5d68683d15701c6455be31ae8c86dc9de5b6455dbb58e8fbc367bbea5518d22f",
+    "tests/owned_binding_roots.c": "410a2e4d015c3b717946c276f0aec37012bcd63b3d9482b154f8e6598649047f",
+    "tools/owned_bindings.py": "7c696f0f660933b27214e65c4177c7f4f1a02f5daec559143b84bc4bc06e41f3",
+    "tests/owned_allocation_cases.rb": "4cf9c448df939529c50e45f157467aafbc0501793747a7b6bd28d6f75ca06d6c",
+    "tests/owned_allocation_roots.c": "ecd50d51052076d96839b3787500b41ed26567cf4eb6fa566da9316416a79c2f",
+    "tools/owned_allocations.py": "1b4a3fc09d880e677ac4711cbc3212a2404cfe4a7712855a5fc8685f15679d06"
+  },
+  "fixture_sha256": "16e86cdd79a26003ea8aa81803d16c9bf3b4a57795840a3feeb88d940dd92930",
+  "runtime_versions": "ruby 4.0.7 (2026-09-15 revision 229531a6cf) +PRISM [x86_64-linux-musl]\nAlpine clang version 22.1.3\nTarget: x86_64-alpine-linux-musl\nThread model: posix\nInstalledDir: /usr/lib/llvm22/bin\nConfiguration file: /etc/clang22/x86_64-alpine-linux-musl.cfg\n3.2.4\n",
+  "results": {
+    "differential_comparisons": 136320,
+    "differential_per_mode": {
+      "/generic": 5680,
+      "/leaf": 5680,
+      "/uncached": 5680,
+      "/native": 5680,
+      "/inline": 5680,
+      "/consume-vm": 5680,
+      "/materialized": 5680,
+      "/heap-closures": 5680,
+      "/heap-calls": 5680,
+      "/inline-small": 5680,
+      "/block-vm": 5680,
+      "/native-blocks": 5680,
+      "-sanitized/generic": 5680,
+      "-sanitized/leaf": 5680,
+      "-sanitized/uncached": 5680,
+      "-sanitized/native": 5680,
+      "-sanitized/inline": 5680,
+      "-sanitized/consume-vm": 5680,
+      "-sanitized/materialized": 5680,
+      "-sanitized/heap-closures": 5680,
+      "-sanitized/heap-calls": 5680,
+      "-sanitized/inline-small": 5680,
+      "-sanitized/block-vm": 5680,
+      "-sanitized/native-blocks": 5680
+    },
+    "corpus_sha256": "864682eb69b6477a90f896914b7f633d123fb45abad92564cbd8daaf446f566c",
+    "expansion_budget_fallback": {
+      "synchronous": {
+        "elided": [],
+        "rejected": []
+      },
+      "test": {
+        "elided": [],
+        "rejected": [],
+        "fallback": "owned runtime: at most 512 value slots"
+      },
+      "good": {
+        "elided": [
+          {
+            "name": "synchronous@1",
+            "kind": "guarded_method_block",
+            "calls": 1,
+            "line": 1,
+            "guard": "current method body equals reviewed body",
+            "fallback": "heap closure and shared cells"
+          }
+        ],
+        "rejected": []
+      }
+    },
+    "reference_jits": [
+      "off",
+      "yjit"
+    ],
+    "proofs": {
+      "identity": {
+        "elided": [],
+        "rejected": []
+      },
+      "resource": {
+        "elided": [],
+        "rejected": []
+      },
+      "each": {
+        "elided": [
+          {
+            "name": "Array#each@15",
+            "calls": 1,
+            "line": 15,
+            "kind": "array_each_block"
+          }
+        ],
+        "rejected": []
+      },
+      "close": {
+        "elided": [],
+        "rejected": []
+      },
+      "keep": {
+        "elided": [],
+        "rejected": []
+      },
+      "alternate_each": {
+        "elided": [],
+        "rejected": []
+      },
+      "serve": {
+        "elided": [
+          {
+            "name": "each@46",
+            "kind": "guarded_method_block",
+            "calls": 1,
+            "line": 46,
+            "guard": "current method body equals reviewed body",
+            "fallback": "heap closure and shared cells"
+          }
+        ],
+        "rejected": []
+      },
+      "delivered": {
+        "elided": [],
+        "rejected": []
+      },
+      "observe": {
+        "elided": [],
+        "rejected": []
+      },
+      "retained": {
+        "elided": [
+          {
+            "name": "each@83",
+            "kind": "guarded_method_block",
+            "calls": 1,
+            "line": 83,
+            "guard": "current method body equals reviewed body",
+            "fallback": "heap closure and shared cells"
+          }
+        ],
+        "rejected": []
+      },
+      "zero": {
+        "elided": [],
+        "rejected": []
+      },
+      "many": {
+        "elided": [],
+        "rejected": []
+      },
+      "lenient": {
+        "elided": [
+          {
+            "name": "zero@96",
+            "kind": "guarded_method_block",
+            "calls": 1,
+            "line": 96,
+            "guard": "current method body equals reviewed body",
+            "fallback": "heap closure and shared cells"
+          },
+          {
+            "name": "many@96",
+            "kind": "guarded_method_block",
+            "calls": 1,
+            "line": 96,
+            "guard": "current method body equals reviewed body",
+            "fallback": "heap closure and shared cells"
+          },
+          {
+            "name": "many@96",
+            "kind": "guarded_method_block",
+            "calls": 1,
+            "line": 96,
+            "guard": "current method body equals reviewed body",
+            "fallback": "heap closure and shared cells"
+          }
+        ],
+        "rejected": []
+      },
+      "capture": {
+        "elided": [],
+        "rejected": []
+      },
+      "forward": {
+        "elided": [],
+        "rejected": []
+      },
+      "forwarded": {
+        "elided": [],
+        "rejected": [
+          {
+            "name": "forward@105",
+            "reason": "callee can expose incoming block"
+          }
+        ]
+      },
+      "bad_forward": {
+        "elided": [],
+        "rejected": []
+      },
+      "stored": {
+        "elided": [],
+        "rejected": [
+          {
+            "name": "capture@111",
+            "reason": "callee can expose incoming block"
+          }
+        ]
+      },
+      "invoke": {
+        "elided": [],
+        "rejected": []
+      },
+      "lexical": {
+        "elided": [],
+        "rejected": []
+      },
+      "lexical_use": {
+        "elided": [],
+        "rejected": [
+          {
+            "name": "lexical@120",
+            "reason": "callee can expose incoming block"
+          }
+        ]
+      },
+      "given": {
+        "elided": [],
+        "rejected": []
+      },
+      "given_use": {
+        "elided": [
+          {
+            "name": "given@127",
+            "kind": "guarded_method_block",
+            "calls": 1,
+            "line": 127,
+            "guard": "current method body equals reviewed body",
+            "fallback": "heap closure and shared cells"
+          }
+        ],
+        "rejected": []
+      },
+      "mutations": {
+        "elided": [
+          {
+            "name": "Array#each@132",
+            "calls": 1,
+            "line": 132,
+            "kind": "array_each_block"
+          }
+        ],
+        "rejected": []
+      },
+      "local_reset": {
+        "elided": [
+          {
+            "name": "Array#each@144",
+            "calls": 1,
+            "line": 144,
+            "kind": "array_each_block"
+          }
+        ],
+        "rejected": []
+      },
+      "nested": {
+        "elided": [],
+        "rejected": []
+      },
+      "strict": {
+        "elided": [],
+        "rejected": [
+          {
+            "name": "callback",
+            "reason": "binding escapes, is reassigned, or lacks dominance"
+          }
+        ]
+      },
+      "close_twice": {
+        "elided": [],
+        "rejected": []
+      },
+      "reuse": {
+        "elided": [],
+        "rejected": []
+      },
+      "at": {
+        "elided": [],
+        "rejected": []
+      },
+      "count": {
+        "elided": [],
+        "rejected": []
+      },
+      "bridge": {
+        "elided": [
+          {
+            "name": "each@190",
+            "kind": "guarded_method_block",
+            "calls": 1,
+            "line": 190,
+            "guard": "current method body equals reviewed body",
+            "fallback": "heap closure and shared cells"
+          }
+        ],
+        "rejected": []
+      },
+      "synchronous": {
+        "elided": [],
+        "rejected": []
+      },
+      "keeper": {
+        "elided": [],
+        "rejected": []
+      },
+      "retaining_each": {
+        "elided": [],
+        "rejected": []
+      },
+      "shared": {
+        "elided": [
+          {
+            "name": "synchronous@205",
+            "kind": "guarded_method_block",
+            "calls": 1,
+            "line": 205,
+            "guard": "current method body equals reviewed body",
+            "fallback": "heap closure and shared cells"
+          }
+        ],
+        "rejected": []
+      },
+      "aliased": {
+        "elided": [
+          {
+            "name": "synchronous@212",
+            "kind": "guarded_method_block",
+            "calls": 1,
+            "line": 212,
+            "guard": "current method body equals reviewed body",
+            "fallback": "heap closure and shared cells"
+          }
+        ],
+        "rejected": [
+          {
+            "name": "capture@211",
+            "reason": "callee can expose incoming block"
+          }
+        ]
+      },
+      "lexical_borrow": {
+        "elided": [
+          {
+            "name": "synchronous@217",
+            "kind": "guarded_method_block",
+            "calls": 1,
+            "line": 217,
+            "guard": "current method body equals reviewed body",
+            "fallback": "heap closure and shared cells"
+          }
+        ],
+        "rejected": []
+      },
+      "lexical_borrow_use": {
+        "elided": [],
+        "rejected": [
+          {
+            "name": "lexical_borrow@220",
+            "reason": "callee can expose incoming block"
+          }
+        ]
+      },
+      "recursive_borrow": {
+        "elided": [
+          {
+            "name": "synchronous@224",
+            "kind": "guarded_method_block",
+            "calls": 1,
+            "line": 224,
+            "guard": "current method body equals reviewed body",
+            "fallback": "heap closure and shared cells"
+          }
+        ],
+        "rejected": []
+      },
+      "select_argument": {
+        "elided": [],
+        "rejected": []
+      },
+      "argument_guard": {
+        "elided": [
+          {
+            "name": "synchronous@235",
+            "kind": "guarded_method_block",
+            "calls": 1,
+            "line": 235,
+            "guard": "current method body equals reviewed body",
+            "fallback": "heap closure and shared cells"
+          }
+        ],
+        "rejected": []
+      },
+      "fallback_then_borrow": {
+        "elided": [
+          {
+            "name": "synchronous@239",
+            "kind": "guarded_method_block",
+            "calls": 1,
+            "line": 239,
+            "guard": "current method body equals reviewed body",
+            "fallback": "heap closure and shared cells"
+          },
+          {
+            "name": "synchronous@241",
+            "kind": "guarded_method_block",
+            "calls": 1,
+            "line": 241,
+            "guard": "current method body equals reviewed body",
+            "fallback": "heap closure and shared cells"
+          }
+        ],
+        "rejected": []
+      },
+      "native_protected": {
+        "elided": [
+          {
+            "name": "synchronous@247",
+            "kind": "guarded_method_block",
+            "calls": 1,
+            "line": 247,
+            "guard": "current method body equals reviewed body",
+            "fallback": "heap closure and shared cells"
+          }
+        ],
+        "rejected": []
+      },
+      "native_cleanup": {
+        "elided": [
+          {
+            "name": "synchronous@265",
+            "kind": "guarded_method_block",
+            "calls": 1,
+            "line": 265,
+            "guard": "current method body equals reviewed body",
+            "fallback": "heap closure and shared cells"
+          }
+        ],
+        "rejected": []
+      },
+      "checkpoint_dead": {
+        "elided": [],
+        "rejected": []
+      },
+      "checkpoint_rescue": {
+        "elided": [],
+        "rejected": []
+      },
+      "checkpoint_binding": {
+        "elided": [
+          {
+            "name": "synchronous@304",
+            "kind": "guarded_method_block",
+            "calls": 1,
+            "line": 304,
+            "guard": "current method body equals reviewed body",
+            "fallback": "heap closure and shared cells"
+          }
+        ],
+        "rejected": []
+      },
+      "checkpoint_loop": {
+        "elided": [],
+        "rejected": []
+      },
+      "checkpoint_transition": {
+        "elided": [],
+        "rejected": []
+      },
+      "checkpoint_recolor": {
+        "elided": [],
+        "rejected": []
+      },
+      "checkpoint_cache_join": {
+        "elided": [],
+        "rejected": []
+      },
+      "checkpoint_exception_transition": {
+        "elided": [],
+        "rejected": []
+      },
+      "container_exact": {
+        "elided": [],
+        "rejected": []
+      },
+      "container_nested": {
+        "elided": [],
+        "rejected": []
+      },
+      "container_grow": {
+        "elided": [],
+        "rejected": []
+      },
+      "container_empty_grow": {
+        "elided": [],
+        "rejected": []
+      },
+      "container_large": {
+        "elided": [],
+        "rejected": []
+      },
+      "container_large_grow": {
+        "elided": [],
+        "rejected": []
+      },
+      "container_hash_grow": {
+        "elided": [],
+        "rejected": []
+      },
+      "container_alias": {
+        "elided": [],
+        "rejected": []
+      }
+    },
+    "allocation_contracts": {
+      "heap-closures": {
+        "allocations": 11,
+        "instructions": 246,
+        "collections": 0
+      },
+      "heap-calls": {
+        "allocations": 6,
+        "instructions": 258,
+        "collections": 0
+      },
+      "native": {
+        "allocations": 2,
+        "instructions": 258,
+        "collections": 0
+      }
+    },
+    "rack": [
+      {
+        "rack_lint": "passed",
+        "rack_version": "3.2.4",
+        "cases": 290,
+        "mode": "heap-closures",
+        "transport": "synchronous native chunk delivery; Ruby Rack host"
+      },
+      {
+        "rack_lint": "passed",
+        "rack_version": "3.2.4",
+        "cases": 290,
+        "mode": "heap-calls",
+        "transport": "synchronous native chunk delivery; Ruby Rack host"
+      },
+      {
+        "rack_lint": "passed",
+        "rack_version": "3.2.4",
+        "cases": 290,
+        "mode": "native",
+        "transport": "synchronous native chunk delivery; Ruby Rack host"
+      },
+      {
+        "rack_lint": "passed",
+        "rack_version": "3.2.4",
+        "cases": 290,
+        "mode": "heap-closures",
+        "transport": "synchronous native chunk delivery; Ruby Rack host"
+      },
+      {
+        "rack_lint": "passed",
+        "rack_version": "3.2.4",
+        "cases": 290,
+        "mode": "heap-calls",
+        "transport": "synchronous native chunk delivery; Ruby Rack host"
+      },
+      {
+        "rack_lint": "passed",
+        "rack_version": "3.2.4",
+        "cases": 290,
+        "mode": "native",
+        "transport": "synchronous native chunk delivery; Ruby Rack host"
+      },
+      {
+        "rack_lint": "passed",
+        "rack_version": "3.2.4",
+        "cases": 290,
+        "mode": "block-vm",
+        "transport": "synchronous native chunk delivery; Ruby Rack host"
+      },
+      {
+        "rack_lint": "passed",
+        "rack_version": "3.2.4",
+        "cases": 290,
+        "mode": "native-blocks",
+        "transport": "synchronous native chunk delivery; Ruby Rack host"
+      },
+      {
+        "rack_lint": "passed",
+        "rack_version": "3.2.4",
+        "cases": 290,
+        "mode": "block-vm",
+        "transport": "synchronous native chunk delivery; Ruby Rack host"
+      },
+      {
+        "rack_lint": "passed",
+        "rack_version": "3.2.4",
+        "cases": 290,
+        "mode": "native-blocks",
+        "transport": "synchronous native chunk delivery; Ruby Rack host"
+      },
+      {
+        "rack_lint": "passed",
+        "rack_version": "3.2.4",
+        "cases": 290,
+        "mode": "inline",
+        "transport": "synchronous native chunk delivery; Ruby Rack host"
+      },
+      {
+        "rack_lint": "passed",
+        "rack_version": "3.2.4",
+        "cases": 290,
+        "mode": "inline-small",
+        "transport": "synchronous native chunk delivery; Ruby Rack host"
+      },
+      {
+        "rack_lint": "passed",
+        "rack_version": "3.2.4",
+        "cases": 290,
+        "mode": "inline",
+        "transport": "synchronous native chunk delivery; Ruby Rack host"
+      },
+      {
+        "rack_lint": "passed",
+        "rack_version": "3.2.4",
+        "cases": 290,
+        "mode": "inline-small",
+        "transport": "synchronous native chunk delivery; Ruby Rack host"
+      }
+    ],
+    "roots": [
+      {
+        "native_activation_roots_and_unwind": "passed",
+        "controls": [
+          "heap-closures",
+          "heap-calls",
+          "block-vm",
+          "native-blocks",
+          "native"
+        ]
+      },
+      {
+        "register_checkpoint_roots": "passed",
+        "native": 0,
+        "register_layout": 1,
+        "dead_strings_retained_at_callback": 1,
+        "overlapping_allocation_peak_heap_bytes": 166119
+      },
+      {
+        "register_checkpoint_roots": "passed",
+        "native": 1,
+        "register_layout": 1,
+        "dead_strings_retained_at_callback": 0,
+        "overlapping_allocation_peak_heap_bytes": 100518
+      },
+      {
+        "colored_checkpoint_transitions": "passed"
+      }
+    ],
+    "unsupported_syntax_rejections": [
+      "[1].each { break }",
+      "[1].each { next }",
+      "[1].each { return 1 }",
+      "[1].each { |a,b| a }",
+      "[1].each { |a,| a }"
+    ],
+    "sanitizers": [
+      "address",
+      "undefined",
+      "leak"
+    ],
+    "native_activation_contracts": {
+      "block-vm": {
+        "allocations": 2,
+        "instructions": 258,
+        "generic_calls": 8,
+        "native_activations": 0
+      },
+      "native-blocks": {
+        "allocations": 2,
+        "instructions": 258,
+        "generic_calls": 8,
+        "native_activations": 3
+      },
+      "native": {
+        "allocations": 2,
+        "instructions": 258,
+        "generic_calls": 8,
+        "native_activations": 8
+      }
+    },
+    "native_activation_definitions": [
+      {
+        "symbol": "owned_activation_method_0",
+        "compiled": true,
+        "instructions": 3,
+        "slots": 3,
+        "handlers": 0,
+        "placement": {
+          "layout": "registers",
+          "addressable_bindings": 0,
+          "temporary_values": 3,
+          "checkpoint_capacity": 1,
+          "checkpoints": 0,
+          "exceptional_edges": 0,
+          "checkpoint_value_copies": 0,
+          "checkpoint_strategy": "colored-must-facts",
+          "checkpoint_nil_clears": 0,
+          "checkpoint_immediate_omissions": 0,
+          "checkpoint_reused_copies": 0,
+          "permanent_block_roots": 1,
+          "unoptimized_checkpoint_value_copies": 0,
+          "binding_root_strategy": "live-mask",
+          "persistent_binding_entries": 0,
+          "selected_binding_entries": 0
+        }
+      },
+      {
+        "symbol": "owned_activation_method_1",
+        "compiled": true,
+        "instructions": 6,
+        "slots": 7,
+        "handlers": 0,
+        "placement": {
+          "layout": "registers",
+          "addressable_bindings": 0,
+          "temporary_values": 7,
+          "checkpoint_capacity": 3,
+          "checkpoints": 1,
+          "exceptional_edges": 0,
+          "checkpoint_value_copies": 2,
+          "checkpoint_strategy": "colored-must-facts",
+          "checkpoint_nil_clears": 0,
+          "checkpoint_immediate_omissions": 1,
+          "checkpoint_reused_copies": 0,
+          "permanent_block_roots": 1,
+          "unoptimized_checkpoint_value_copies": 4,
+          "binding_root_strategy": "live-mask",
+          "persistent_binding_entries": 0,
+          "selected_binding_entries": 0
+        }
+      },
+      {
+        "symbol": "owned_activation_method_2",
+        "compiled": true,
+        "instructions": 106,
+        "slots": 82,
+        "handlers": 1,
+        "placement": {
+          "layout": "registers",
+          "addressable_bindings": 0,
+          "temporary_values": 82,
+          "checkpoint_capacity": 11,
+          "checkpoints": 15,
+          "exceptional_edges": 67,
+          "checkpoint_value_copies": 30,
+          "checkpoint_strategy": "colored-must-facts",
+          "checkpoint_nil_clears": 0,
+          "checkpoint_immediate_omissions": 31,
+          "checkpoint_reused_copies": 64,
+          "permanent_block_roots": 1,
+          "unoptimized_checkpoint_value_copies": 140,
+          "binding_root_strategy": "live-mask",
+          "persistent_binding_entries": 0,
+          "selected_binding_entries": 0
+        }
+      },
+      {
+        "symbol": "owned_activation_method_3",
+        "compiled": true,
+        "instructions": 46,
+        "slots": 36,
+        "handlers": 0,
+        "placement": {
+          "layout": "registers",
+          "addressable_bindings": 0,
+          "temporary_values": 36,
+          "checkpoint_capacity": 4,
+          "checkpoints": 7,
+          "exceptional_edges": 0,
+          "checkpoint_value_copies": 10,
+          "checkpoint_strategy": "colored-must-facts",
+          "checkpoint_nil_clears": 0,
+          "checkpoint_immediate_omissions": 15,
+          "checkpoint_reused_copies": 10,
+          "permanent_block_roots": 1,
+          "unoptimized_checkpoint_value_copies": 42,
+          "binding_root_strategy": "live-mask",
+          "persistent_binding_entries": 0,
+          "selected_binding_entries": 0
+        }
+      },
+      {
+        "symbol": "owned_activation_method_4",
+        "compiled": true,
+        "instructions": 3,
+        "slots": 4,
+        "handlers": 0,
+        "placement": {
+          "layout": "registers",
+          "addressable_bindings": 0,
+          "temporary_values": 4,
+          "checkpoint_capacity": 1,
+          "checkpoints": 0,
+          "exceptional_edges": 0,
+          "checkpoint_value_copies": 0,
+          "checkpoint_strategy": "colored-must-facts",
+          "checkpoint_nil_clears": 0,
+          "checkpoint_immediate_omissions": 0,
+          "checkpoint_reused_copies": 0,
+          "permanent_block_roots": 1,
+          "unoptimized_checkpoint_value_copies": 0,
+          "binding_root_strategy": "live-mask",
+          "persistent_binding_entries": 0,
+          "selected_binding_entries": 0
+        }
+      },
+      {
+        "symbol": "owned_activation_method_5",
+        "compiled": true,
+        "instructions": 5,
+        "slots": 7,
+        "handlers": 0,
+        "placement": {
+          "layout": "registers",
+          "addressable_bindings": 0,
+          "temporary_values": 7,
+          "checkpoint_capacity": 2,
+          "checkpoints": 1,
+          "exceptional_edges": 0,
+          "checkpoint_value_copies": 1,
+          "checkpoint_strategy": "colored-must-facts",
+          "checkpoint_nil_clears": 0,
+          "checkpoint_immediate_omissions": 0,
+          "checkpoint_reused_copies": 0,
+          "permanent_block_roots": 1,
+          "unoptimized_checkpoint_value_copies": 2,
+          "binding_root_strategy": "live-mask",
+          "persistent_binding_entries": 0,
+          "selected_binding_entries": 0
+        }
+      },
+      {
+        "symbol": "owned_activation_method_6",
+        "compiled": true,
+        "instructions": 22,
+        "slots": 23,
+        "handlers": 1,
+        "placement": {
+          "layout": "registers",
+          "addressable_bindings": 3,
+          "temporary_values": 20,
+          "checkpoint_capacity": 6,
+          "checkpoints": 2,
+          "exceptional_edges": 8,
+          "checkpoint_value_copies": 7,
+          "checkpoint_strategy": "colored-must-facts",
+          "checkpoint_nil_clears": 0,
+          "checkpoint_immediate_omissions": 0,
+          "checkpoint_reused_copies": 0,
+          "permanent_block_roots": 1,
+          "unoptimized_checkpoint_value_copies": 9,
+          "binding_root_strategy": "live-mask",
+          "persistent_binding_entries": 6,
+          "selected_binding_entries": 4
+        }
+      },
+      {
+        "symbol": "owned_activation_method_7",
+        "compiled": true,
+        "instructions": 18,
+        "slots": 14,
+        "handlers": 1,
+        "placement": {
+          "layout": "registers",
+          "addressable_bindings": 0,
+          "temporary_values": 14,
+          "checkpoint_capacity": 4,
+          "checkpoints": 2,
+          "exceptional_edges": 7,
+          "checkpoint_value_copies": 5,
+          "checkpoint_strategy": "colored-must-facts",
+          "checkpoint_nil_clears": 0,
+          "checkpoint_immediate_omissions": 1,
+          "checkpoint_reused_copies": 0,
+          "permanent_block_roots": 1,
+          "unoptimized_checkpoint_value_copies": 8,
+          "binding_root_strategy": "live-mask",
+          "persistent_binding_entries": 0,
+          "selected_binding_entries": 0
+        }
+      },
+      {
+        "symbol": "owned_activation_method_8",
+        "compiled": true,
+        "instructions": 60,
+        "slots": 49,
+        "handlers": 1,
+        "placement": {
+          "layout": "registers",
+          "addressable_bindings": 0,
+          "temporary_values": 49,
+          "checkpoint_capacity": 10,
+          "checkpoints": 9,
+          "exceptional_edges": 11,
+          "checkpoint_value_copies": 34,
+          "checkpoint_strategy": "colored-must-facts",
+          "checkpoint_nil_clears": 0,
+          "checkpoint_immediate_omissions": 0,
+          "checkpoint_reused_copies": 21,
+          "permanent_block_roots": 1,
+          "unoptimized_checkpoint_value_copies": 64,
+          "binding_root_strategy": "live-mask",
+          "persistent_binding_entries": 0,
+          "selected_binding_entries": 0
+        }
+      },
+      {
+        "symbol": "owned_activation_method_9",
+        "compiled": true,
+        "instructions": 30,
+        "slots": 26,
+        "handlers": 1,
+        "placement": {
+          "layout": "registers",
+          "addressable_bindings": 1,
+          "temporary_values": 25,
+          "checkpoint_capacity": 4,
+          "checkpoints": 7,
+          "exceptional_edges": 6,
+          "checkpoint_value_copies": 10,
+          "checkpoint_strategy": "colored-must-facts",
+          "checkpoint_nil_clears": 0,
+          "checkpoint_immediate_omissions": 0,
+          "checkpoint_reused_copies": 3,
+          "permanent_block_roots": 1,
+          "unoptimized_checkpoint_value_copies": 20,
+          "binding_root_strategy": "live-mask",
+          "persistent_binding_entries": 7,
+          "selected_binding_entries": 6
+        }
+      },
+      {
+        "symbol": "owned_activation_method_10",
+        "compiled": true,
+        "instructions": 3,
+        "slots": 2,
+        "handlers": 0,
+        "placement": {
+          "layout": "registers",
+          "addressable_bindings": 0,
+          "temporary_values": 2,
+          "checkpoint_capacity": 1,
+          "checkpoints": 1,
+          "exceptional_edges": 0,
+          "checkpoint_value_copies": 0,
+          "checkpoint_strategy": "colored-must-facts",
+          "checkpoint_nil_clears": 0,
+          "checkpoint_immediate_omissions": 0,
+          "checkpoint_reused_copies": 0,
+          "permanent_block_roots": 1,
+          "unoptimized_checkpoint_value_copies": 1,
+          "binding_root_strategy": "live-mask",
+          "persistent_binding_entries": 0,
+          "selected_binding_entries": 0
+        }
+      },
+      {
+        "symbol": "owned_activation_method_11",
+        "compiled": true,
+        "instructions": 5,
+        "slots": 5,
+        "handlers": 0,
+        "placement": {
+          "layout": "registers",
+          "addressable_bindings": 0,
+          "temporary_values": 5,
+          "checkpoint_capacity": 3,
+          "checkpoints": 1,
+          "exceptional_edges": 0,
+          "checkpoint_value_copies": 2,
+          "checkpoint_strategy": "colored-must-facts",
+          "checkpoint_nil_clears": 0,
+          "checkpoint_immediate_omissions": 0,
+          "checkpoint_reused_copies": 0,
+          "permanent_block_roots": 1,
+          "unoptimized_checkpoint_value_copies": 3,
+          "binding_root_strategy": "live-mask",
+          "persistent_binding_entries": 0,
+          "selected_binding_entries": 0
+        }
+      },
+      {
+        "symbol": "owned_activation_method_12",
+        "compiled": true,
+        "instructions": 11,
+        "slots": 11,
+        "handlers": 0,
+        "placement": {
+          "layout": "registers",
+          "addressable_bindings": 0,
+          "temporary_values": 11,
+          "checkpoint_capacity": 4,
+          "checkpoints": 4,
+          "exceptional_edges": 0,
+          "checkpoint_value_copies": 6,
+          "checkpoint_strategy": "colored-must-facts",
+          "checkpoint_nil_clears": 1,
+          "checkpoint_immediate_omissions": 0,
+          "checkpoint_reused_copies": 4,
+          "permanent_block_roots": 1,
+          "unoptimized_checkpoint_value_copies": 14,
+          "binding_root_strategy": "live-mask",
+          "persistent_binding_entries": 0,
+          "selected_binding_entries": 0
+        }
+      },
+      {
+        "symbol": "owned_activation_method_13",
+        "compiled": true,
+        "instructions": 5,
+        "slots": 4,
+        "handlers": 0,
+        "placement": {
+          "layout": "registers",
+          "addressable_bindings": 0,
+          "temporary_values": 4,
+          "checkpoint_capacity": 1,
+          "checkpoints": 0,
+          "exceptional_edges": 0,
+          "checkpoint_value_copies": 0,
+          "checkpoint_strategy": "colored-must-facts",
+          "checkpoint_nil_clears": 0,
+          "checkpoint_immediate_omissions": 0,
+          "checkpoint_reused_copies": 0,
+          "permanent_block_roots": 1,
+          "unoptimized_checkpoint_value_copies": 0,
+          "binding_root_strategy": "live-mask",
+          "persistent_binding_entries": 0,
+          "selected_binding_entries": 0
+        }
+      },
+      {
+        "symbol": "owned_activation_method_14",
+        "compiled": true,
+        "instructions": 8,
+        "slots": 8,
+        "handlers": 0,
+        "placement": {
+          "layout": "registers",
+          "addressable_bindings": 0,
+          "temporary_values": 8,
+          "checkpoint_capacity": 3,
+          "checkpoints": 1,
+          "exceptional_edges": 0,
+          "checkpoint_value_copies": 2,
+          "checkpoint_strategy": "colored-must-facts",
+          "checkpoint_nil_clears": 0,
+          "checkpoint_immediate_omissions": 0,
+          "checkpoint_reused_copies": 0,
+          "permanent_block_roots": 1,
+          "unoptimized_checkpoint_value_copies": 3,
+          "binding_root_strategy": "live-mask",
+          "persistent_binding_entries": 0,
+          "selected_binding_entries": 0
+        }
+      },
+      {
+        "symbol": "owned_activation_method_15",
+        "compiled": true,
+        "instructions": 6,
+        "slots": 6,
+        "handlers": 0,
+        "placement": {
+          "layout": "registers",
+          "addressable_bindings": 0,
+          "temporary_values": 6,
+          "checkpoint_capacity": 3,
+          "checkpoints": 2,
+          "exceptional_edges": 0,
+          "checkpoint_value_copies": 2,
+          "checkpoint_strategy": "colored-must-facts",
+          "checkpoint_nil_clears": 0,
+          "checkpoint_immediate_omissions": 0,
+          "checkpoint_reused_copies": 1,
+          "permanent_block_roots": 1,
+          "unoptimized_checkpoint_value_copies": 5,
+          "binding_root_strategy": "live-mask",
+          "persistent_binding_entries": 0,
+          "selected_binding_entries": 0
+        }
+      },
+      {
+        "symbol": "owned_activation_method_16",
+        "compiled": true,
+        "instructions": 6,
+        "slots": 6,
+        "handlers": 0,
+        "placement": {
+          "layout": "registers",
+          "addressable_bindings": 0,
+          "temporary_values": 6,
+          "checkpoint_capacity": 3,
+          "checkpoints": 1,
+          "exceptional_edges": 0,
+          "checkpoint_value_copies": 2,
+          "checkpoint_strategy": "colored-must-facts",
+          "checkpoint_nil_clears": 0,
+          "checkpoint_immediate_omissions": 0,
+          "checkpoint_reused_copies": 0,
+          "permanent_block_roots": 1,
+          "unoptimized_checkpoint_value_copies": 3,
+          "binding_root_strategy": "live-mask",
+          "persistent_binding_entries": 0,
+          "selected_binding_entries": 0
+        }
+      },
+      {
+        "symbol": "owned_activation_method_17",
+        "compiled": true,
+        "instructions": 5,
+        "slots": 5,
+        "handlers": 0,
+        "placement": {
+          "layout": "registers",
+          "addressable_bindings": 1,
+          "temporary_values": 4,
+          "checkpoint_capacity": 2,
+          "checkpoints": 2,
+          "exceptional_edges": 0,
+          "checkpoint_value_copies": 1,
+          "checkpoint_strategy": "colored-must-facts",
+          "checkpoint_nil_clears": 0,
+          "checkpoint_immediate_omissions": 0,
+          "checkpoint_reused_copies": 0,
+          "permanent_block_roots": 1,
+          "unoptimized_checkpoint_value_copies": 3,
+          "binding_root_strategy": "live-mask",
+          "persistent_binding_entries": 2,
+          "selected_binding_entries": 1
+        }
+      },
+      {
+        "symbol": "owned_activation_method_18",
+        "compiled": true,
+        "instructions": 5,
+        "slots": 6,
+        "handlers": 0,
+        "placement": {
+          "layout": "registers",
+          "addressable_bindings": 0,
+          "temporary_values": 6,
+          "checkpoint_capacity": 3,
+          "checkpoints": 1,
+          "exceptional_edges": 0,
+          "checkpoint_value_copies": 2,
+          "checkpoint_strategy": "colored-must-facts",
+          "checkpoint_nil_clears": 0,
+          "checkpoint_immediate_omissions": 0,
+          "checkpoint_reused_copies": 0,
+          "permanent_block_roots": 1,
+          "unoptimized_checkpoint_value_copies": 3,
+          "binding_root_strategy": "live-mask",
+          "persistent_binding_entries": 0,
+          "selected_binding_entries": 0
+        }
+      },
+      {
+        "symbol": "owned_activation_method_19",
+        "compiled": true,
+        "instructions": 3,
+        "slots": 2,
+        "handlers": 0,
+        "placement": {
+          "layout": "registers",
+          "addressable_bindings": 0,
+          "temporary_values": 2,
+          "checkpoint_capacity": 1,
+          "checkpoints": 1,
+          "exceptional_edges": 0,
+          "checkpoint_value_copies": 0,
+          "checkpoint_strategy": "colored-must-facts",
+          "checkpoint_nil_clears": 0,
+          "checkpoint_immediate_omissions": 0,
+          "checkpoint_reused_copies": 0,
+          "permanent_block_roots": 1,
+          "unoptimized_checkpoint_value_copies": 1,
+          "binding_root_strategy": "live-mask",
+          "persistent_binding_entries": 0,
+          "selected_binding_entries": 0
+        }
+      },
+      {
+        "symbol": "owned_activation_method_20",
+        "compiled": true,
+        "instructions": 9,
+        "slots": 8,
+        "handlers": 0,
+        "placement": {
+          "layout": "registers",
+          "addressable_bindings": 0,
+          "temporary_values": 8,
+          "checkpoint_capacity": 2,
+          "checkpoints": 3,
+          "exceptional_edges": 0,
+          "checkpoint_value_copies": 2,
+          "checkpoint_strategy": "colored-must-facts",
+          "checkpoint_nil_clears": 0,
+          "checkpoint_immediate_omissions": 0,
+          "checkpoint_reused_copies": 0,
+          "permanent_block_roots": 1,
+          "unoptimized_checkpoint_value_copies": 5,
+          "binding_root_strategy": "live-mask",
+          "persistent_binding_entries": 0,
+          "selected_binding_entries": 0
+        }
+      },
+      {
+        "symbol": "owned_activation_method_21",
+        "compiled": true,
+        "instructions": 3,
+        "slots": 2,
+        "handlers": 0,
+        "placement": {
+          "layout": "registers",
+          "addressable_bindings": 0,
+          "temporary_values": 2,
+          "checkpoint_capacity": 1,
+          "checkpoints": 0,
+          "exceptional_edges": 0,
+          "checkpoint_value_copies": 0,
+          "checkpoint_strategy": "colored-must-facts",
+          "checkpoint_nil_clears": 0,
+          "checkpoint_immediate_omissions": 0,
+          "checkpoint_reused_copies": 0,
+          "permanent_block_roots": 1,
+          "unoptimized_checkpoint_value_copies": 0,
+          "binding_root_strategy": "live-mask",
+          "persistent_binding_entries": 0,
+          "selected_binding_entries": 0
+        }
+      },
+      {
+        "symbol": "owned_activation_method_22",
+        "compiled": true,
+        "instructions": 7,
+        "slots": 6,
+        "handlers": 0,
+        "placement": {
+          "layout": "registers",
+          "addressable_bindings": 0,
+          "temporary_values": 6,
+          "checkpoint_capacity": 3,
+          "checkpoints": 3,
+          "exceptional_edges": 0,
+          "checkpoint_value_copies": 2,
+          "checkpoint_strategy": "colored-must-facts",
+          "checkpoint_nil_clears": 0,
+          "checkpoint_immediate_omissions": 0,
+          "checkpoint_reused_copies": 1,
+          "permanent_block_roots": 1,
+          "unoptimized_checkpoint_value_copies": 6,
+          "binding_root_strategy": "live-mask",
+          "persistent_binding_entries": 0,
+          "selected_binding_entries": 0
+        }
+      },
+      {
+        "symbol": "owned_activation_method_23",
+        "compiled": true,
+        "instructions": 72,
+        "slots": 57,
+        "handlers": 0,
+        "placement": {
+          "layout": "registers",
+          "addressable_bindings": 0,
+          "temporary_values": 57,
+          "checkpoint_capacity": 9,
+          "checkpoints": 12,
+          "exceptional_edges": 0,
+          "checkpoint_value_copies": 22,
+          "checkpoint_strategy": "colored-must-facts",
+          "checkpoint_nil_clears": 0,
+          "checkpoint_immediate_omissions": 7,
+          "checkpoint_reused_copies": 51,
+          "permanent_block_roots": 1,
+          "unoptimized_checkpoint_value_copies": 92,
+          "binding_root_strategy": "live-mask",
+          "persistent_binding_entries": 0,
+          "selected_binding_entries": 0
+        }
+      },
+      {
+        "symbol": "owned_activation_method_24",
+        "compiled": true,
+        "instructions": 31,
+        "slots": 24,
+        "handlers": 0,
+        "placement": {
+          "layout": "registers",
+          "addressable_bindings": 0,
+          "temporary_values": 24,
+          "checkpoint_capacity": 7,
+          "checkpoints": 3,
+          "exceptional_edges": 0,
+          "checkpoint_value_copies": 8,
+          "checkpoint_strategy": "colored-must-facts",
+          "checkpoint_nil_clears": 0,
+          "checkpoint_immediate_omissions": 3,
+          "checkpoint_reused_copies": 1,
+          "permanent_block_roots": 1,
+          "unoptimized_checkpoint_value_copies": 15,
+          "binding_root_strategy": "live-mask",
+          "persistent_binding_entries": 0,
+          "selected_binding_entries": 0
+        }
+      },
+      {
+        "symbol": "owned_activation_method_25",
+        "compiled": true,
+        "instructions": 11,
+        "slots": 11,
+        "handlers": 0,
+        "placement": {
+          "layout": "registers",
+          "addressable_bindings": 1,
+          "temporary_values": 10,
+          "checkpoint_capacity": 3,
+          "checkpoints": 4,
+          "exceptional_edges": 0,
+          "checkpoint_value_copies": 4,
+          "checkpoint_strategy": "colored-must-facts",
+          "checkpoint_nil_clears": 0,
+          "checkpoint_immediate_omissions": 0,
+          "checkpoint_reused_copies": 2,
+          "permanent_block_roots": 1,
+          "unoptimized_checkpoint_value_copies": 10,
+          "binding_root_strategy": "live-mask",
+          "persistent_binding_entries": 4,
+          "selected_binding_entries": 4
+        }
+      },
+      {
+        "symbol": "owned_activation_method_26",
+        "compiled": true,
+        "instructions": 9,
+        "slots": 9,
+        "handlers": 0,
+        "placement": {
+          "layout": "registers",
+          "addressable_bindings": 0,
+          "temporary_values": 9,
+          "checkpoint_capacity": 3,
+          "checkpoints": 2,
+          "exceptional_edges": 0,
+          "checkpoint_value_copies": 3,
+          "checkpoint_strategy": "colored-must-facts",
+          "checkpoint_nil_clears": 0,
+          "checkpoint_immediate_omissions": 0,
+          "checkpoint_reused_copies": 0,
+          "permanent_block_roots": 1,
+          "unoptimized_checkpoint_value_copies": 5,
+          "binding_root_strategy": "live-mask",
+          "persistent_binding_entries": 0,
+          "selected_binding_entries": 0
+        }
+      },
+      {
+        "symbol": "owned_activation_method_27",
+        "compiled": true,
+        "instructions": 16,
+        "slots": 16,
+        "handlers": 0,
+        "placement": {
+          "layout": "registers",
+          "addressable_bindings": 0,
+          "temporary_values": 16,
+          "checkpoint_capacity": 3,
+          "checkpoints": 5,
+          "exceptional_edges": 0,
+          "checkpoint_value_copies": 6,
+          "checkpoint_strategy": "colored-must-facts",
+          "checkpoint_nil_clears": 0,
+          "checkpoint_immediate_omissions": 0,
+          "checkpoint_reused_copies": 2,
+          "permanent_block_roots": 1,
+          "unoptimized_checkpoint_value_copies": 13,
+          "binding_root_strategy": "live-mask",
+          "persistent_binding_entries": 0,
+          "selected_binding_entries": 0
+        }
+      },
+      {
+        "symbol": "owned_activation_method_28",
+        "compiled": true,
+        "instructions": 31,
+        "slots": 26,
+        "handlers": 1,
+        "placement": {
+          "layout": "registers",
+          "addressable_bindings": 0,
+          "temporary_values": 26,
+          "checkpoint_capacity": 6,
+          "checkpoints": 5,
+          "exceptional_edges": 8,
+          "checkpoint_value_copies": 13,
+          "checkpoint_strategy": "colored-must-facts",
+          "checkpoint_nil_clears": 0,
+          "checkpoint_immediate_omissions": 0,
+          "checkpoint_reused_copies": 6,
+          "permanent_block_roots": 1,
+          "unoptimized_checkpoint_value_copies": 24,
+          "binding_root_strategy": "live-mask",
+          "persistent_binding_entries": 0,
+          "selected_binding_entries": 0
+        }
+      },
+      {
+        "symbol": "owned_activation_method_29",
+        "compiled": true,
+        "instructions": 5,
+        "slots": 6,
+        "handlers": 0,
+        "placement": {
+          "layout": "registers",
+          "addressable_bindings": 0,
+          "temporary_values": 6,
+          "checkpoint_capacity": 3,
+          "checkpoints": 1,
+          "exceptional_edges": 0,
+          "checkpoint_value_copies": 2,
+          "checkpoint_strategy": "colored-must-facts",
+          "checkpoint_nil_clears": 0,
+          "checkpoint_immediate_omissions": 0,
+          "checkpoint_reused_copies": 0,
+          "permanent_block_roots": 1,
+          "unoptimized_checkpoint_value_copies": 3,
+          "binding_root_strategy": "live-mask",
+          "persistent_binding_entries": 0,
+          "selected_binding_entries": 0
+        }
+      },
+      {
+        "symbol": "owned_activation_method_30",
+        "compiled": true,
+        "instructions": 27,
+        "slots": 25,
+        "handlers": 0,
+        "placement": {
+          "layout": "registers",
+          "addressable_bindings": 0,
+          "temporary_values": 25,
+          "checkpoint_capacity": 7,
+          "checkpoints": 6,
+          "exceptional_edges": 0,
+          "checkpoint_value_copies": 11,
+          "checkpoint_strategy": "colored-must-facts",
+          "checkpoint_nil_clears": 0,
+          "checkpoint_immediate_omissions": 2,
+          "checkpoint_reused_copies": 10,
+          "permanent_block_roots": 1,
+          "unoptimized_checkpoint_value_copies": 29,
+          "binding_root_strategy": "live-mask",
+          "persistent_binding_entries": 0,
+          "selected_binding_entries": 0
+        }
+      },
+      {
+        "symbol": "owned_activation_method_31",
+        "compiled": true,
+        "instructions": 6,
+        "slots": 7,
+        "handlers": 0,
+        "placement": {
+          "layout": "registers",
+          "addressable_bindings": 0,
+          "temporary_values": 7,
+          "checkpoint_capacity": 3,
+          "checkpoints": 1,
+          "exceptional_edges": 0,
+          "checkpoint_value_copies": 2,
+          "checkpoint_strategy": "colored-must-facts",
+          "checkpoint_nil_clears": 0,
+          "checkpoint_immediate_omissions": 0,
+          "checkpoint_reused_copies": 0,
+          "permanent_block_roots": 1,
+          "unoptimized_checkpoint_value_copies": 3,
+          "binding_root_strategy": "live-mask",
+          "persistent_binding_entries": 0,
+          "selected_binding_entries": 0
+        }
+      },
+      {
+        "symbol": "owned_activation_method_32",
+        "compiled": true,
+        "instructions": 4,
+        "slots": 4,
+        "handlers": 0,
+        "placement": {
+          "layout": "registers",
+          "addressable_bindings": 0,
+          "temporary_values": 4,
+          "checkpoint_capacity": 2,
+          "checkpoints": 1,
+          "exceptional_edges": 0,
+          "checkpoint_value_copies": 1,
+          "checkpoint_strategy": "colored-must-facts",
+          "checkpoint_nil_clears": 0,
+          "checkpoint_immediate_omissions": 0,
+          "checkpoint_reused_copies": 0,
+          "permanent_block_roots": 1,
+          "unoptimized_checkpoint_value_copies": 2,
+          "binding_root_strategy": "live-mask",
+          "persistent_binding_entries": 0,
+          "selected_binding_entries": 0
+        }
+      },
+      {
+        "symbol": "owned_activation_method_33",
+        "compiled": true,
+        "instructions": 5,
+        "slots": 5,
+        "handlers": 0,
+        "placement": {
+          "layout": "registers",
+          "addressable_bindings": 0,
+          "temporary_values": 5,
+          "checkpoint_capacity": 1,
+          "checkpoints": 0,
+          "exceptional_edges": 0,
+          "checkpoint_value_copies": 0,
+          "checkpoint_strategy": "colored-must-facts",
+          "checkpoint_nil_clears": 0,
+          "checkpoint_immediate_omissions": 0,
+          "checkpoint_reused_copies": 0,
+          "permanent_block_roots": 1,
+          "unoptimized_checkpoint_value_copies": 0,
+          "binding_root_strategy": "live-mask",
+          "persistent_binding_entries": 0,
+          "selected_binding_entries": 0
+        }
+      },
+      {
+        "symbol": "owned_activation_method_34",
+        "compiled": true,
+        "instructions": 19,
+        "slots": 18,
+        "handlers": 0,
+        "placement": {
+          "layout": "registers",
+          "addressable_bindings": 0,
+          "temporary_values": 18,
+          "checkpoint_capacity": 4,
+          "checkpoints": 3,
+          "exceptional_edges": 0,
+          "checkpoint_value_copies": 6,
+          "checkpoint_strategy": "colored-must-facts",
+          "checkpoint_nil_clears": 0,
+          "checkpoint_immediate_omissions": 2,
+          "checkpoint_reused_copies": 2,
+          "permanent_block_roots": 1,
+          "unoptimized_checkpoint_value_copies": 13,
+          "binding_root_strategy": "live-mask",
+          "persistent_binding_entries": 0,
+          "selected_binding_entries": 0
+        }
+      },
+      {
+        "symbol": "owned_activation_method_35",
+        "compiled": true,
+        "instructions": 16,
+        "slots": 15,
+        "handlers": 0,
+        "placement": {
+          "layout": "registers",
+          "addressable_bindings": 1,
+          "temporary_values": 14,
+          "checkpoint_capacity": 3,
+          "checkpoints": 2,
+          "exceptional_edges": 0,
+          "checkpoint_value_copies": 3,
+          "checkpoint_strategy": "colored-must-facts",
+          "checkpoint_nil_clears": 0,
+          "checkpoint_immediate_omissions": 0,
+          "checkpoint_reused_copies": 0,
+          "permanent_block_roots": 1,
+          "unoptimized_checkpoint_value_copies": 5,
+          "binding_root_strategy": "live-mask",
+          "persistent_binding_entries": 2,
+          "selected_binding_entries": 1
+        }
+      },
+      {
+        "symbol": "owned_activation_method_36",
+        "compiled": true,
+        "instructions": 17,
+        "slots": 16,
+        "handlers": 0,
+        "placement": {
+          "layout": "registers",
+          "addressable_bindings": 1,
+          "temporary_values": 15,
+          "checkpoint_capacity": 3,
+          "checkpoints": 3,
+          "exceptional_edges": 0,
+          "checkpoint_value_copies": 3,
+          "checkpoint_strategy": "colored-must-facts",
+          "checkpoint_nil_clears": 0,
+          "checkpoint_immediate_omissions": 0,
+          "checkpoint_reused_copies": 2,
+          "permanent_block_roots": 1,
+          "unoptimized_checkpoint_value_copies": 8,
+          "binding_root_strategy": "live-mask",
+          "persistent_binding_entries": 3,
+          "selected_binding_entries": 3
+        }
+      },
+      {
+        "symbol": "owned_activation_method_37",
+        "compiled": true,
+        "instructions": 5,
+        "slots": 5,
+        "handlers": 0,
+        "placement": {
+          "layout": "registers",
+          "addressable_bindings": 0,
+          "temporary_values": 5,
+          "checkpoint_capacity": 2,
+          "checkpoints": 1,
+          "exceptional_edges": 0,
+          "checkpoint_value_copies": 1,
+          "checkpoint_strategy": "colored-must-facts",
+          "checkpoint_nil_clears": 0,
+          "checkpoint_immediate_omissions": 0,
+          "checkpoint_reused_copies": 0,
+          "permanent_block_roots": 1,
+          "unoptimized_checkpoint_value_copies": 2,
+          "binding_root_strategy": "live-mask",
+          "persistent_binding_entries": 0,
+          "selected_binding_entries": 0
+        }
+      },
+      {
+        "symbol": "owned_activation_method_38",
+        "compiled": true,
+        "instructions": 6,
+        "slots": 6,
+        "handlers": 0,
+        "placement": {
+          "layout": "registers",
+          "addressable_bindings": 0,
+          "temporary_values": 6,
+          "checkpoint_capacity": 3,
+          "checkpoints": 2,
+          "exceptional_edges": 0,
+          "checkpoint_value_copies": 2,
+          "checkpoint_strategy": "colored-must-facts",
+          "checkpoint_nil_clears": 0,
+          "checkpoint_immediate_omissions": 0,
+          "checkpoint_reused_copies": 1,
+          "permanent_block_roots": 1,
+          "unoptimized_checkpoint_value_copies": 5,
+          "binding_root_strategy": "live-mask",
+          "persistent_binding_entries": 0,
+          "selected_binding_entries": 0
+        }
+      },
+      {
+        "symbol": "owned_activation_method_39",
+        "compiled": true,
+        "instructions": 18,
+        "slots": 16,
+        "handlers": 0,
+        "placement": {
+          "layout": "registers",
+          "addressable_bindings": 1,
+          "temporary_values": 15,
+          "checkpoint_capacity": 4,
+          "checkpoints": 3,
+          "exceptional_edges": 0,
+          "checkpoint_value_copies": 5,
+          "checkpoint_strategy": "colored-must-facts",
+          "checkpoint_nil_clears": 0,
+          "checkpoint_immediate_omissions": 1,
+          "checkpoint_reused_copies": 1,
+          "permanent_block_roots": 1,
+          "unoptimized_checkpoint_value_copies": 10,
+          "binding_root_strategy": "live-mask",
+          "persistent_binding_entries": 3,
+          "selected_binding_entries": 2
+        }
+      },
+      {
+        "symbol": "owned_activation_method_40",
+        "compiled": true,
+        "instructions": 6,
+        "slots": 7,
+        "handlers": 0,
+        "placement": {
+          "layout": "registers",
+          "addressable_bindings": 0,
+          "temporary_values": 7,
+          "checkpoint_capacity": 4,
+          "checkpoints": 1,
+          "exceptional_edges": 0,
+          "checkpoint_value_copies": 3,
+          "checkpoint_strategy": "colored-must-facts",
+          "checkpoint_nil_clears": 0,
+          "checkpoint_immediate_omissions": 0,
+          "checkpoint_reused_copies": 0,
+          "permanent_block_roots": 1,
+          "unoptimized_checkpoint_value_copies": 4,
+          "binding_root_strategy": "live-mask",
+          "persistent_binding_entries": 0,
+          "selected_binding_entries": 0
+        }
+      },
+      {
+        "symbol": "owned_activation_method_41",
+        "compiled": true,
+        "instructions": 8,
+        "slots": 9,
+        "handlers": 0,
+        "placement": {
+          "layout": "registers",
+          "addressable_bindings": 1,
+          "temporary_values": 8,
+          "checkpoint_capacity": 3,
+          "checkpoints": 2,
+          "exceptional_edges": 0,
+          "checkpoint_value_copies": 3,
+          "checkpoint_strategy": "colored-must-facts",
+          "checkpoint_nil_clears": 0,
+          "checkpoint_immediate_omissions": 0,
+          "checkpoint_reused_copies": 0,
+          "permanent_block_roots": 1,
+          "unoptimized_checkpoint_value_copies": 5,
+          "binding_root_strategy": "live-mask",
+          "persistent_binding_entries": 2,
+          "selected_binding_entries": 2
+        }
+      },
+      {
+        "symbol": "owned_activation_method_42",
+        "compiled": true,
+        "instructions": 20,
+        "slots": 20,
+        "handlers": 0,
+        "placement": {
+          "layout": "registers",
+          "addressable_bindings": 1,
+          "temporary_values": 19,
+          "checkpoint_capacity": 4,
+          "checkpoints": 3,
+          "exceptional_edges": 0,
+          "checkpoint_value_copies": 7,
+          "checkpoint_strategy": "colored-must-facts",
+          "checkpoint_nil_clears": 0,
+          "checkpoint_immediate_omissions": 0,
+          "checkpoint_reused_copies": 1,
+          "permanent_block_roots": 1,
+          "unoptimized_checkpoint_value_copies": 11,
+          "binding_root_strategy": "live-mask",
+          "persistent_binding_entries": 3,
+          "selected_binding_entries": 3
+        }
+      },
+      {
+        "symbol": "owned_activation_method_43",
+        "compiled": true,
+        "instructions": 13,
+        "slots": 15,
+        "handlers": 0,
+        "placement": {
+          "layout": "registers",
+          "addressable_bindings": 3,
+          "temporary_values": 12,
+          "checkpoint_capacity": 3,
+          "checkpoints": 3,
+          "exceptional_edges": 0,
+          "checkpoint_value_copies": 4,
+          "checkpoint_strategy": "colored-must-facts",
+          "checkpoint_nil_clears": 0,
+          "checkpoint_immediate_omissions": 0,
+          "checkpoint_reused_copies": 0,
+          "permanent_block_roots": 1,
+          "unoptimized_checkpoint_value_copies": 7,
+          "binding_root_strategy": "live-mask",
+          "persistent_binding_entries": 9,
+          "selected_binding_entries": 6
+        }
+      },
+      {
+        "symbol": "owned_activation_method_44",
+        "compiled": true,
+        "instructions": 37,
+        "slots": 25,
+        "handlers": 2,
+        "placement": {
+          "layout": "registers",
+          "addressable_bindings": 3,
+          "temporary_values": 22,
+          "checkpoint_capacity": 3,
+          "checkpoints": 5,
+          "exceptional_edges": 24,
+          "checkpoint_value_copies": 8,
+          "checkpoint_strategy": "colored-must-facts",
+          "checkpoint_nil_clears": 0,
+          "checkpoint_immediate_omissions": 0,
+          "checkpoint_reused_copies": 0,
+          "permanent_block_roots": 1,
+          "unoptimized_checkpoint_value_copies": 13,
+          "binding_root_strategy": "live-mask",
+          "persistent_binding_entries": 15,
+          "selected_binding_entries": 9
+        }
+      },
+      {
+        "symbol": "owned_activation_method_45",
+        "compiled": true,
+        "instructions": 15,
+        "slots": 15,
+        "handlers": 0,
+        "placement": {
+          "layout": "registers",
+          "addressable_bindings": 0,
+          "temporary_values": 15,
+          "checkpoint_capacity": 4,
+          "checkpoints": 3,
+          "exceptional_edges": 0,
+          "checkpoint_value_copies": 5,
+          "checkpoint_strategy": "colored-must-facts",
+          "checkpoint_nil_clears": 0,
+          "checkpoint_immediate_omissions": 1,
+          "checkpoint_reused_copies": 1,
+          "permanent_block_roots": 1,
+          "unoptimized_checkpoint_value_copies": 10,
+          "binding_root_strategy": "live-mask",
+          "persistent_binding_entries": 0,
+          "selected_binding_entries": 0
+        }
+      },
+      {
+        "symbol": "owned_activation_method_46",
+        "compiled": true,
+        "instructions": 43,
+        "slots": 30,
+        "handlers": 2,
+        "placement": {
+          "layout": "registers",
+          "addressable_bindings": 0,
+          "temporary_values": 30,
+          "checkpoint_capacity": 5,
+          "checkpoints": 4,
+          "exceptional_edges": 29,
+          "checkpoint_value_copies": 10,
+          "checkpoint_strategy": "colored-must-facts",
+          "checkpoint_nil_clears": 0,
+          "checkpoint_immediate_omissions": 8,
+          "checkpoint_reused_copies": 3,
+          "permanent_block_roots": 1,
+          "unoptimized_checkpoint_value_copies": 25,
+          "binding_root_strategy": "live-mask",
+          "persistent_binding_entries": 0,
+          "selected_binding_entries": 0
+        }
+      },
+      {
+        "symbol": "owned_activation_method_47",
+        "compiled": true,
+        "instructions": 14,
+        "slots": 15,
+        "handlers": 0,
+        "placement": {
+          "layout": "registers",
+          "addressable_bindings": 2,
+          "temporary_values": 13,
+          "checkpoint_capacity": 4,
+          "checkpoints": 3,
+          "exceptional_edges": 0,
+          "checkpoint_value_copies": 5,
+          "checkpoint_strategy": "colored-must-facts",
+          "checkpoint_nil_clears": 0,
+          "checkpoint_immediate_omissions": 1,
+          "checkpoint_reused_copies": 0,
+          "permanent_block_roots": 1,
+          "unoptimized_checkpoint_value_copies": 9,
+          "binding_root_strategy": "live-mask",
+          "persistent_binding_entries": 6,
+          "selected_binding_entries": 5
+        }
+      },
+      {
+        "symbol": "owned_activation_method_48",
+        "compiled": true,
+        "instructions": 41,
+        "slots": 37,
+        "handlers": 0,
+        "placement": {
+          "layout": "registers",
+          "addressable_bindings": 0,
+          "temporary_values": 37,
+          "checkpoint_capacity": 8,
+          "checkpoints": 7,
+          "exceptional_edges": 0,
+          "checkpoint_value_copies": 15,
+          "checkpoint_strategy": "colored-must-facts",
+          "checkpoint_nil_clears": 0,
+          "checkpoint_immediate_omissions": 3,
+          "checkpoint_reused_copies": 27,
+          "permanent_block_roots": 1,
+          "unoptimized_checkpoint_value_copies": 52,
+          "binding_root_strategy": "live-mask",
+          "persistent_binding_entries": 0,
+          "selected_binding_entries": 0
+        }
+      },
+      {
+        "symbol": "owned_activation_method_49",
+        "compiled": true,
+        "instructions": 21,
+        "slots": 19,
+        "handlers": 0,
+        "placement": {
+          "layout": "registers",
+          "addressable_bindings": 0,
+          "temporary_values": 19,
+          "checkpoint_capacity": 4,
+          "checkpoints": 2,
+          "exceptional_edges": 0,
+          "checkpoint_value_copies": 5,
+          "checkpoint_strategy": "colored-must-facts",
+          "checkpoint_nil_clears": 0,
+          "checkpoint_immediate_omissions": 1,
+          "checkpoint_reused_copies": 0,
+          "permanent_block_roots": 1,
+          "unoptimized_checkpoint_value_copies": 8,
+          "binding_root_strategy": "live-mask",
+          "persistent_binding_entries": 0,
+          "selected_binding_entries": 0
+        }
+      },
+      {
+        "symbol": "owned_activation_method_50",
+        "compiled": true,
+        "instructions": 47,
+        "slots": 41,
+        "handlers": 0,
+        "placement": {
+          "layout": "registers",
+          "addressable_bindings": 0,
+          "temporary_values": 41,
+          "checkpoint_capacity": 8,
+          "checkpoints": 7,
+          "exceptional_edges": 0,
+          "checkpoint_value_copies": 16,
+          "checkpoint_strategy": "colored-must-facts",
+          "checkpoint_nil_clears": 0,
+          "checkpoint_immediate_omissions": 3,
+          "checkpoint_reused_copies": 27,
+          "permanent_block_roots": 1,
+          "unoptimized_checkpoint_value_copies": 53,
+          "binding_root_strategy": "live-mask",
+          "persistent_binding_entries": 0,
+          "selected_binding_entries": 0
+        }
+      },
+      {
+        "symbol": "owned_activation_method_51",
+        "compiled": true,
+        "instructions": 31,
+        "slots": 30,
+        "handlers": 0,
+        "placement": {
+          "layout": "registers",
+          "addressable_bindings": 0,
+          "temporary_values": 30,
+          "checkpoint_capacity": 6,
+          "checkpoints": 6,
+          "exceptional_edges": 0,
+          "checkpoint_value_copies": 17,
+          "checkpoint_strategy": "colored-must-facts",
+          "checkpoint_nil_clears": 0,
+          "checkpoint_immediate_omissions": 1,
+          "checkpoint_reused_copies": 8,
+          "permanent_block_roots": 1,
+          "unoptimized_checkpoint_value_copies": 32,
+          "binding_root_strategy": "live-mask",
+          "persistent_binding_entries": 0,
+          "selected_binding_entries": 0
+        }
+      },
+      {
+        "symbol": "owned_activation_method_52",
+        "compiled": true,
+        "instructions": 43,
+        "slots": 30,
+        "handlers": 2,
+        "placement": {
+          "layout": "registers",
+          "addressable_bindings": 0,
+          "temporary_values": 30,
+          "checkpoint_capacity": 5,
+          "checkpoints": 4,
+          "exceptional_edges": 29,
+          "checkpoint_value_copies": 10,
+          "checkpoint_strategy": "colored-must-facts",
+          "checkpoint_nil_clears": 0,
+          "checkpoint_immediate_omissions": 8,
+          "checkpoint_reused_copies": 2,
+          "permanent_block_roots": 1,
+          "unoptimized_checkpoint_value_copies": 24,
+          "binding_root_strategy": "live-mask",
+          "persistent_binding_entries": 0,
+          "selected_binding_entries": 0
+        }
+      },
+      {
+        "symbol": "owned_activation_method_53",
+        "compiled": true,
+        "instructions": 6,
+        "slots": 6,
+        "handlers": 0,
+        "placement": {
+          "layout": "registers",
+          "addressable_bindings": 0,
+          "temporary_values": 6,
+          "checkpoint_capacity": 4,
+          "checkpoints": 1,
+          "exceptional_edges": 0,
+          "checkpoint_value_copies": 3,
+          "checkpoint_strategy": "colored-must-facts",
+          "checkpoint_nil_clears": 0,
+          "checkpoint_immediate_omissions": 0,
+          "checkpoint_reused_copies": 0,
+          "permanent_block_roots": 1,
+          "unoptimized_checkpoint_value_copies": 4,
+          "binding_root_strategy": "live-mask",
+          "persistent_binding_entries": 0,
+          "selected_binding_entries": 0
+        }
+      },
+      {
+        "symbol": "owned_activation_method_54",
+        "compiled": true,
+        "instructions": 12,
+        "slots": 12,
+        "handlers": 0,
+        "placement": {
+          "layout": "registers",
+          "addressable_bindings": 0,
+          "temporary_values": 12,
+          "checkpoint_capacity": 6,
+          "checkpoints": 5,
+          "exceptional_edges": 0,
+          "checkpoint_value_copies": 9,
+          "checkpoint_strategy": "colored-must-facts",
+          "checkpoint_nil_clears": 1,
+          "checkpoint_immediate_omissions": 0,
+          "checkpoint_reused_copies": 9,
+          "permanent_block_roots": 1,
+          "unoptimized_checkpoint_value_copies": 23,
+          "binding_root_strategy": "live-mask",
+          "persistent_binding_entries": 0,
+          "selected_binding_entries": 0
+        }
+      },
+      {
+        "symbol": "owned_activation_method_55",
+        "compiled": true,
+        "instructions": 27,
+        "slots": 25,
+        "handlers": 0,
+        "placement": {
+          "layout": "registers",
+          "addressable_bindings": 0,
+          "temporary_values": 25,
+          "checkpoint_capacity": 7,
+          "checkpoints": 4,
+          "exceptional_edges": 0,
+          "checkpoint_value_copies": 12,
+          "checkpoint_strategy": "colored-must-facts",
+          "checkpoint_nil_clears": 0,
+          "checkpoint_immediate_omissions": 1,
+          "checkpoint_reused_copies": 9,
+          "permanent_block_roots": 1,
+          "unoptimized_checkpoint_value_copies": 26,
+          "binding_root_strategy": "live-mask",
+          "persistent_binding_entries": 0,
+          "selected_binding_entries": 0
+        }
+      },
+      {
+        "symbol": "owned_activation_method_56",
+        "compiled": true,
+        "instructions": 24,
+        "slots": 22,
+        "handlers": 0,
+        "placement": {
+          "layout": "registers",
+          "addressable_bindings": 0,
+          "temporary_values": 22,
+          "checkpoint_capacity": 7,
+          "checkpoints": 4,
+          "exceptional_edges": 0,
+          "checkpoint_value_copies": 9,
+          "checkpoint_strategy": "colored-must-facts",
+          "checkpoint_nil_clears": 0,
+          "checkpoint_immediate_omissions": 1,
+          "checkpoint_reused_copies": 9,
+          "permanent_block_roots": 1,
+          "unoptimized_checkpoint_value_copies": 23,
+          "binding_root_strategy": "live-mask",
+          "persistent_binding_entries": 0,
+          "selected_binding_entries": 0
+        }
+      },
+      {
+        "symbol": "owned_activation_method_57",
+        "compiled": true,
+        "instructions": 19,
+        "slots": 19,
+        "handlers": 0,
+        "placement": {
+          "layout": "registers",
+          "addressable_bindings": 0,
+          "temporary_values": 19,
+          "checkpoint_capacity": 17,
+          "checkpoints": 1,
+          "exceptional_edges": 0,
+          "checkpoint_value_copies": 16,
+          "checkpoint_strategy": "colored-must-facts",
+          "checkpoint_nil_clears": 0,
+          "checkpoint_immediate_omissions": 0,
+          "checkpoint_reused_copies": 0,
+          "permanent_block_roots": 1,
+          "unoptimized_checkpoint_value_copies": 17,
+          "binding_root_strategy": "live-mask",
+          "persistent_binding_entries": 0,
+          "selected_binding_entries": 0
+        }
+      },
+      {
+        "symbol": "owned_activation_method_58",
+        "compiled": true,
+        "instructions": 11,
+        "slots": 11,
+        "handlers": 0,
+        "placement": {
+          "layout": "registers",
+          "addressable_bindings": 0,
+          "temporary_values": 11,
+          "checkpoint_capacity": 4,
+          "checkpoints": 2,
+          "exceptional_edges": 0,
+          "checkpoint_value_copies": 5,
+          "checkpoint_strategy": "colored-must-facts",
+          "checkpoint_nil_clears": 0,
+          "checkpoint_immediate_omissions": 0,
+          "checkpoint_reused_copies": 0,
+          "permanent_block_roots": 1,
+          "unoptimized_checkpoint_value_copies": 7,
+          "binding_root_strategy": "live-mask",
+          "persistent_binding_entries": 0,
+          "selected_binding_entries": 0
+        }
+      },
+      {
+        "symbol": "owned_activation_method_59",
+        "compiled": true,
+        "instructions": 28,
+        "slots": 26,
+        "handlers": 0,
+        "placement": {
+          "layout": "registers",
+          "addressable_bindings": 0,
+          "temporary_values": 26,
+          "checkpoint_capacity": 7,
+          "checkpoints": 7,
+          "exceptional_edges": 0,
+          "checkpoint_value_copies": 11,
+          "checkpoint_strategy": "colored-must-facts",
+          "checkpoint_nil_clears": 4,
+          "checkpoint_immediate_omissions": 16,
+          "checkpoint_reused_copies": 19,
+          "permanent_block_roots": 1,
+          "unoptimized_checkpoint_value_copies": 53,
+          "binding_root_strategy": "live-mask",
+          "persistent_binding_entries": 0,
+          "selected_binding_entries": 0
+        }
+      },
+      {
+        "symbol": "owned_activation_method_60",
+        "compiled": true,
+        "instructions": 22,
+        "slots": 23,
+        "handlers": 0,
+        "placement": {
+          "layout": "registers",
+          "addressable_bindings": 0,
+          "temporary_values": 23,
+          "checkpoint_capacity": 6,
+          "checkpoints": 5,
+          "exceptional_edges": 0,
+          "checkpoint_value_copies": 12,
+          "checkpoint_strategy": "colored-must-facts",
+          "checkpoint_nil_clears": 0,
+          "checkpoint_immediate_omissions": 0,
+          "checkpoint_reused_copies": 6,
+          "permanent_block_roots": 1,
+          "unoptimized_checkpoint_value_copies": 23,
+          "binding_root_strategy": "live-mask",
+          "persistent_binding_entries": 0,
+          "selected_binding_entries": 0
+        }
+      },
+      {
+        "symbol": "owned_activation_closure_0",
+        "compiled": true,
+        "instructions": 43,
+        "slots": 37,
+        "handlers": 0,
+        "placement": {
+          "layout": "registers",
+          "addressable_bindings": 4,
+          "temporary_values": 33,
+          "checkpoint_capacity": 4,
+          "checkpoints": 7,
+          "exceptional_edges": 0,
+          "checkpoint_value_copies": 11,
+          "checkpoint_strategy": "colored-must-facts",
+          "checkpoint_nil_clears": 0,
+          "checkpoint_immediate_omissions": 4,
+          "checkpoint_reused_copies": 5,
+          "permanent_block_roots": 1,
+          "unoptimized_checkpoint_value_copies": 27,
+          "binding_root_strategy": "live-mask",
+          "persistent_binding_entries": 28,
+          "selected_binding_entries": 14
+        }
+      },
+      {
+        "symbol": "owned_activation_closure_1",
+        "compiled": true,
+        "instructions": 20,
+        "slots": 19,
+        "handlers": 0,
+        "placement": {
+          "layout": "registers",
+          "addressable_bindings": 3,
+          "temporary_values": 16,
+          "checkpoint_capacity": 4,
+          "checkpoints": 3,
+          "exceptional_edges": 0,
+          "checkpoint_value_copies": 6,
+          "checkpoint_strategy": "colored-must-facts",
+          "checkpoint_nil_clears": 0,
+          "checkpoint_immediate_omissions": 2,
+          "checkpoint_reused_copies": 0,
+          "permanent_block_roots": 1,
+          "unoptimized_checkpoint_value_copies": 11,
+          "binding_root_strategy": "live-mask",
+          "persistent_binding_entries": 9,
+          "selected_binding_entries": 4
+        }
+      },
+      {
+        "symbol": "owned_activation_closure_2",
+        "compiled": true,
+        "instructions": 5,
+        "slots": 6,
+        "handlers": 0,
+        "placement": {
+          "layout": "registers",
+          "addressable_bindings": 1,
+          "temporary_values": 5,
+          "checkpoint_capacity": 3,
+          "checkpoints": 1,
+          "exceptional_edges": 0,
+          "checkpoint_value_copies": 2,
+          "checkpoint_strategy": "colored-must-facts",
+          "checkpoint_nil_clears": 0,
+          "checkpoint_immediate_omissions": 0,
+          "checkpoint_reused_copies": 0,
+          "permanent_block_roots": 1,
+          "unoptimized_checkpoint_value_copies": 3,
+          "binding_root_strategy": "live-mask",
+          "persistent_binding_entries": 1,
+          "selected_binding_entries": 0
+        }
+      },
+      {
+        "symbol": "owned_activation_closure_3",
+        "compiled": true,
+        "instructions": 3,
+        "slots": 3,
+        "handlers": 0,
+        "placement": {
+          "layout": "registers",
+          "addressable_bindings": 0,
+          "temporary_values": 3,
+          "checkpoint_capacity": 1,
+          "checkpoints": 0,
+          "exceptional_edges": 0,
+          "checkpoint_value_copies": 0,
+          "checkpoint_strategy": "colored-must-facts",
+          "checkpoint_nil_clears": 0,
+          "checkpoint_immediate_omissions": 0,
+          "checkpoint_reused_copies": 0,
+          "permanent_block_roots": 1,
+          "unoptimized_checkpoint_value_copies": 0,
+          "binding_root_strategy": "live-mask",
+          "persistent_binding_entries": 0,
+          "selected_binding_entries": 0
+        }
+      },
+      {
+        "symbol": "owned_activation_closure_4",
+        "compiled": true,
+        "instructions": 3,
+        "slots": 3,
+        "handlers": 0,
+        "placement": {
+          "layout": "registers",
+          "addressable_bindings": 0,
+          "temporary_values": 3,
+          "checkpoint_capacity": 1,
+          "checkpoints": 0,
+          "exceptional_edges": 0,
+          "checkpoint_value_copies": 0,
+          "checkpoint_strategy": "colored-must-facts",
+          "checkpoint_nil_clears": 0,
+          "checkpoint_immediate_omissions": 0,
+          "checkpoint_reused_copies": 0,
+          "permanent_block_roots": 1,
+          "unoptimized_checkpoint_value_copies": 0,
+          "binding_root_strategy": "live-mask",
+          "persistent_binding_entries": 0,
+          "selected_binding_entries": 0
+        }
+      },
+      {
+        "symbol": "owned_activation_closure_5",
+        "compiled": true,
+        "instructions": 3,
+        "slots": 2,
+        "handlers": 0,
+        "placement": {
+          "layout": "registers",
+          "addressable_bindings": 0,
+          "temporary_values": 2,
+          "checkpoint_capacity": 1,
+          "checkpoints": 0,
+          "exceptional_edges": 0,
+          "checkpoint_value_copies": 0,
+          "checkpoint_strategy": "colored-must-facts",
+          "checkpoint_nil_clears": 0,
+          "checkpoint_immediate_omissions": 0,
+          "checkpoint_reused_copies": 0,
+          "permanent_block_roots": 1,
+          "unoptimized_checkpoint_value_copies": 0,
+          "binding_root_strategy": "live-mask",
+          "persistent_binding_entries": 0,
+          "selected_binding_entries": 0
+        }
+      },
+      {
+        "symbol": "owned_activation_closure_6",
+        "compiled": true,
+        "instructions": 3,
+        "slots": 3,
+        "handlers": 0,
+        "placement": {
+          "layout": "registers",
+          "addressable_bindings": 0,
+          "temporary_values": 3,
+          "checkpoint_capacity": 1,
+          "checkpoints": 0,
+          "exceptional_edges": 0,
+          "checkpoint_value_copies": 0,
+          "checkpoint_strategy": "colored-must-facts",
+          "checkpoint_nil_clears": 0,
+          "checkpoint_immediate_omissions": 0,
+          "checkpoint_reused_copies": 0,
+          "permanent_block_roots": 1,
+          "unoptimized_checkpoint_value_copies": 0,
+          "binding_root_strategy": "live-mask",
+          "persistent_binding_entries": 0,
+          "selected_binding_entries": 0
+        }
+      },
+      {
+        "symbol": "owned_activation_closure_7",
+        "compiled": true,
+        "instructions": 6,
+        "slots": 7,
+        "handlers": 0,
+        "placement": {
+          "layout": "registers",
+          "addressable_bindings": 1,
+          "temporary_values": 6,
+          "checkpoint_capacity": 3,
+          "checkpoints": 1,
+          "exceptional_edges": 0,
+          "checkpoint_value_copies": 2,
+          "checkpoint_strategy": "colored-must-facts",
+          "checkpoint_nil_clears": 0,
+          "checkpoint_immediate_omissions": 1,
+          "checkpoint_reused_copies": 0,
+          "permanent_block_roots": 1,
+          "unoptimized_checkpoint_value_copies": 4,
+          "binding_root_strategy": "live-mask",
+          "persistent_binding_entries": 1,
+          "selected_binding_entries": 0
+        }
+      },
+      {
+        "symbol": "owned_activation_closure_8",
+        "compiled": true,
+        "instructions": 4,
+        "slots": 3,
+        "handlers": 0,
+        "placement": {
+          "layout": "registers",
+          "addressable_bindings": 0,
+          "temporary_values": 3,
+          "checkpoint_capacity": 2,
+          "checkpoints": 1,
+          "exceptional_edges": 0,
+          "checkpoint_value_copies": 1,
+          "checkpoint_strategy": "colored-must-facts",
+          "checkpoint_nil_clears": 0,
+          "checkpoint_immediate_omissions": 0,
+          "checkpoint_reused_copies": 0,
+          "permanent_block_roots": 1,
+          "unoptimized_checkpoint_value_copies": 2,
+          "binding_root_strategy": "live-mask",
+          "persistent_binding_entries": 0,
+          "selected_binding_entries": 0
+        }
+      },
+      {
+        "symbol": "owned_activation_closure_9",
+        "compiled": true,
+        "instructions": 3,
+        "slots": 3,
+        "handlers": 0,
+        "placement": {
+          "layout": "registers",
+          "addressable_bindings": 0,
+          "temporary_values": 3,
+          "checkpoint_capacity": 1,
+          "checkpoints": 0,
+          "exceptional_edges": 0,
+          "checkpoint_value_copies": 0,
+          "checkpoint_strategy": "colored-must-facts",
+          "checkpoint_nil_clears": 0,
+          "checkpoint_immediate_omissions": 0,
+          "checkpoint_reused_copies": 0,
+          "permanent_block_roots": 1,
+          "unoptimized_checkpoint_value_copies": 0,
+          "binding_root_strategy": "live-mask",
+          "persistent_binding_entries": 0,
+          "selected_binding_entries": 0
+        }
+      },
+      {
+        "symbol": "owned_activation_closure_10",
+        "compiled": true,
+        "instructions": 3,
+        "slots": 2,
+        "handlers": 0,
+        "placement": {
+          "layout": "registers",
+          "addressable_bindings": 0,
+          "temporary_values": 2,
+          "checkpoint_capacity": 1,
+          "checkpoints": 0,
+          "exceptional_edges": 0,
+          "checkpoint_value_copies": 0,
+          "checkpoint_strategy": "colored-must-facts",
+          "checkpoint_nil_clears": 0,
+          "checkpoint_immediate_omissions": 0,
+          "checkpoint_reused_copies": 0,
+          "permanent_block_roots": 1,
+          "unoptimized_checkpoint_value_copies": 0,
+          "binding_root_strategy": "live-mask",
+          "persistent_binding_entries": 0,
+          "selected_binding_entries": 0
+        }
+      },
+      {
+        "symbol": "owned_activation_closure_11",
+        "compiled": true,
+        "instructions": 52,
+        "slots": 42,
+        "handlers": 0,
+        "placement": {
+          "layout": "registers",
+          "addressable_bindings": 3,
+          "temporary_values": 39,
+          "checkpoint_capacity": 3,
+          "checkpoints": 9,
+          "exceptional_edges": 0,
+          "checkpoint_value_copies": 12,
+          "checkpoint_strategy": "colored-must-facts",
+          "checkpoint_nil_clears": 0,
+          "checkpoint_immediate_omissions": 5,
+          "checkpoint_reused_copies": 0,
+          "permanent_block_roots": 1,
+          "unoptimized_checkpoint_value_copies": 26,
+          "binding_root_strategy": "live-mask",
+          "persistent_binding_entries": 27,
+          "selected_binding_entries": 16
+        }
+      },
+      {
+        "symbol": "owned_activation_closure_12",
+        "compiled": true,
+        "instructions": 15,
+        "slots": 13,
+        "handlers": 0,
+        "placement": {
+          "layout": "registers",
+          "addressable_bindings": 1,
+          "temporary_values": 12,
+          "checkpoint_capacity": 3,
+          "checkpoints": 1,
+          "exceptional_edges": 0,
+          "checkpoint_value_copies": 2,
+          "checkpoint_strategy": "colored-must-facts",
+          "checkpoint_nil_clears": 0,
+          "checkpoint_immediate_omissions": 0,
+          "checkpoint_reused_copies": 0,
+          "permanent_block_roots": 1,
+          "unoptimized_checkpoint_value_copies": 3,
+          "binding_root_strategy": "live-mask",
+          "persistent_binding_entries": 1,
+          "selected_binding_entries": 0
+        }
+      },
+      {
+        "symbol": "owned_activation_closure_13",
+        "compiled": true,
+        "instructions": 6,
+        "slots": 7,
+        "handlers": 0,
+        "placement": {
+          "layout": "registers",
+          "addressable_bindings": 1,
+          "temporary_values": 6,
+          "checkpoint_capacity": 3,
+          "checkpoints": 3,
+          "exceptional_edges": 0,
+          "checkpoint_value_copies": 3,
+          "checkpoint_strategy": "colored-must-facts",
+          "checkpoint_nil_clears": 0,
+          "checkpoint_immediate_omissions": 0,
+          "checkpoint_reused_copies": 1,
+          "permanent_block_roots": 1,
+          "unoptimized_checkpoint_value_copies": 7,
+          "binding_root_strategy": "live-mask",
+          "persistent_binding_entries": 3,
+          "selected_binding_entries": 2
+        }
+      },
+      {
+        "symbol": "owned_activation_closure_14",
+        "compiled": true,
+        "instructions": 5,
+        "slots": 6,
+        "handlers": 0,
+        "placement": {
+          "layout": "registers",
+          "addressable_bindings": 1,
+          "temporary_values": 5,
+          "checkpoint_capacity": 3,
+          "checkpoints": 1,
+          "exceptional_edges": 0,
+          "checkpoint_value_copies": 2,
+          "checkpoint_strategy": "colored-must-facts",
+          "checkpoint_nil_clears": 0,
+          "checkpoint_immediate_omissions": 0,
+          "checkpoint_reused_copies": 0,
+          "permanent_block_roots": 1,
+          "unoptimized_checkpoint_value_copies": 3,
+          "binding_root_strategy": "live-mask",
+          "persistent_binding_entries": 1,
+          "selected_binding_entries": 0
+        }
+      },
+      {
+        "symbol": "owned_activation_closure_15",
+        "compiled": true,
+        "instructions": 3,
+        "slots": 3,
+        "handlers": 0,
+        "placement": {
+          "layout": "registers",
+          "addressable_bindings": 0,
+          "temporary_values": 3,
+          "checkpoint_capacity": 1,
+          "checkpoints": 0,
+          "exceptional_edges": 0,
+          "checkpoint_value_copies": 0,
+          "checkpoint_strategy": "colored-must-facts",
+          "checkpoint_nil_clears": 0,
+          "checkpoint_immediate_omissions": 0,
+          "checkpoint_reused_copies": 0,
+          "permanent_block_roots": 1,
+          "unoptimized_checkpoint_value_copies": 0,
+          "binding_root_strategy": "live-mask",
+          "persistent_binding_entries": 0,
+          "selected_binding_entries": 0
+        }
+      },
+      {
+        "symbol": "owned_activation_closure_16",
+        "compiled": true,
+        "instructions": 4,
+        "slots": 4,
+        "handlers": 0,
+        "placement": {
+          "layout": "registers",
+          "addressable_bindings": 0,
+          "temporary_values": 4,
+          "checkpoint_capacity": 2,
+          "checkpoints": 1,
+          "exceptional_edges": 0,
+          "checkpoint_value_copies": 1,
+          "checkpoint_strategy": "colored-must-facts",
+          "checkpoint_nil_clears": 0,
+          "checkpoint_immediate_omissions": 0,
+          "checkpoint_reused_copies": 0,
+          "permanent_block_roots": 1,
+          "unoptimized_checkpoint_value_copies": 2,
+          "binding_root_strategy": "live-mask",
+          "persistent_binding_entries": 0,
+          "selected_binding_entries": 0
+        }
+      },
+      {
+        "symbol": "owned_activation_closure_17",
+        "compiled": true,
+        "instructions": 5,
+        "slots": 6,
+        "handlers": 0,
+        "placement": {
+          "layout": "registers",
+          "addressable_bindings": 1,
+          "temporary_values": 5,
+          "checkpoint_capacity": 3,
+          "checkpoints": 1,
+          "exceptional_edges": 0,
+          "checkpoint_value_copies": 2,
+          "checkpoint_strategy": "colored-must-facts",
+          "checkpoint_nil_clears": 0,
+          "checkpoint_immediate_omissions": 0,
+          "checkpoint_reused_copies": 0,
+          "permanent_block_roots": 1,
+          "unoptimized_checkpoint_value_copies": 3,
+          "binding_root_strategy": "live-mask",
+          "persistent_binding_entries": 1,
+          "selected_binding_entries": 0
+        }
+      },
+      {
+        "symbol": "owned_activation_closure_18",
+        "compiled": true,
+        "instructions": 5,
+        "slots": 6,
+        "handlers": 0,
+        "placement": {
+          "layout": "registers",
+          "addressable_bindings": 1,
+          "temporary_values": 5,
+          "checkpoint_capacity": 3,
+          "checkpoints": 1,
+          "exceptional_edges": 0,
+          "checkpoint_value_copies": 2,
+          "checkpoint_strategy": "colored-must-facts",
+          "checkpoint_nil_clears": 0,
+          "checkpoint_immediate_omissions": 0,
+          "checkpoint_reused_copies": 0,
+          "permanent_block_roots": 1,
+          "unoptimized_checkpoint_value_copies": 3,
+          "binding_root_strategy": "live-mask",
+          "persistent_binding_entries": 1,
+          "selected_binding_entries": 0
+        }
+      },
+      {
+        "symbol": "owned_activation_closure_19",
+        "compiled": true,
+        "instructions": 5,
+        "slots": 5,
+        "handlers": 0,
+        "placement": {
+          "layout": "registers",
+          "addressable_bindings": 1,
+          "temporary_values": 4,
+          "checkpoint_capacity": 1,
+          "checkpoints": 0,
+          "exceptional_edges": 0,
+          "checkpoint_value_copies": 0,
+          "checkpoint_strategy": "colored-must-facts",
+          "checkpoint_nil_clears": 0,
+          "checkpoint_immediate_omissions": 0,
+          "checkpoint_reused_copies": 0,
+          "permanent_block_roots": 1,
+          "unoptimized_checkpoint_value_copies": 0,
+          "binding_root_strategy": "live-mask",
+          "persistent_binding_entries": 0,
+          "selected_binding_entries": 0
+        }
+      },
+      {
+        "symbol": "owned_activation_closure_20",
+        "compiled": true,
+        "instructions": 7,
+        "slots": 7,
+        "handlers": 0,
+        "placement": {
+          "layout": "registers",
+          "addressable_bindings": 0,
+          "temporary_values": 7,
+          "checkpoint_capacity": 3,
+          "checkpoints": 2,
+          "exceptional_edges": 0,
+          "checkpoint_value_copies": 3,
+          "checkpoint_strategy": "colored-must-facts",
+          "checkpoint_nil_clears": 0,
+          "checkpoint_immediate_omissions": 2,
+          "checkpoint_reused_copies": 1,
+          "permanent_block_roots": 1,
+          "unoptimized_checkpoint_value_copies": 8,
+          "binding_root_strategy": "live-mask",
+          "persistent_binding_entries": 0,
+          "selected_binding_entries": 0
+        }
+      },
+      {
+        "symbol": "owned_activation_closure_21",
+        "compiled": true,
+        "instructions": 3,
+        "slots": 3,
+        "handlers": 0,
+        "placement": {
+          "layout": "registers",
+          "addressable_bindings": 0,
+          "temporary_values": 3,
+          "checkpoint_capacity": 1,
+          "checkpoints": 0,
+          "exceptional_edges": 0,
+          "checkpoint_value_copies": 0,
+          "checkpoint_strategy": "colored-must-facts",
+          "checkpoint_nil_clears": 0,
+          "checkpoint_immediate_omissions": 0,
+          "checkpoint_reused_copies": 0,
+          "permanent_block_roots": 1,
+          "unoptimized_checkpoint_value_copies": 0,
+          "binding_root_strategy": "live-mask",
+          "persistent_binding_entries": 0,
+          "selected_binding_entries": 0
+        }
+      },
+      {
+        "symbol": "owned_activation_closure_22",
+        "compiled": true,
+        "instructions": 8,
+        "slots": 9,
+        "handlers": 0,
+        "placement": {
+          "layout": "registers",
+          "addressable_bindings": 1,
+          "temporary_values": 8,
+          "checkpoint_capacity": 3,
+          "checkpoints": 2,
+          "exceptional_edges": 0,
+          "checkpoint_value_copies": 3,
+          "checkpoint_strategy": "colored-must-facts",
+          "checkpoint_nil_clears": 0,
+          "checkpoint_immediate_omissions": 1,
+          "checkpoint_reused_copies": 0,
+          "permanent_block_roots": 1,
+          "unoptimized_checkpoint_value_copies": 6,
+          "binding_root_strategy": "live-mask",
+          "persistent_binding_entries": 2,
+          "selected_binding_entries": 1
+        }
+      },
+      {
+        "symbol": "owned_activation_closure_23",
+        "compiled": true,
+        "instructions": 5,
+        "slots": 6,
+        "handlers": 0,
+        "placement": {
+          "layout": "registers",
+          "addressable_bindings": 1,
+          "temporary_values": 5,
+          "checkpoint_capacity": 3,
+          "checkpoints": 1,
+          "exceptional_edges": 0,
+          "checkpoint_value_copies": 2,
+          "checkpoint_strategy": "colored-must-facts",
+          "checkpoint_nil_clears": 0,
+          "checkpoint_immediate_omissions": 0,
+          "checkpoint_reused_copies": 0,
+          "permanent_block_roots": 1,
+          "unoptimized_checkpoint_value_copies": 3,
+          "binding_root_strategy": "live-mask",
+          "persistent_binding_entries": 1,
+          "selected_binding_entries": 0
+        }
+      },
+      {
+        "symbol": "owned_activation_closure_24",
+        "compiled": true,
+        "instructions": 5,
+        "slots": 6,
+        "handlers": 0,
+        "placement": {
+          "layout": "registers",
+          "addressable_bindings": 1,
+          "temporary_values": 5,
+          "checkpoint_capacity": 3,
+          "checkpoints": 1,
+          "exceptional_edges": 0,
+          "checkpoint_value_copies": 2,
+          "checkpoint_strategy": "colored-must-facts",
+          "checkpoint_nil_clears": 0,
+          "checkpoint_immediate_omissions": 0,
+          "checkpoint_reused_copies": 0,
+          "permanent_block_roots": 1,
+          "unoptimized_checkpoint_value_copies": 3,
+          "binding_root_strategy": "live-mask",
+          "persistent_binding_entries": 1,
+          "selected_binding_entries": 0
+        }
+      },
+      {
+        "symbol": "owned_activation_closure_25",
+        "compiled": true,
+        "instructions": 5,
+        "slots": 5,
+        "handlers": 0,
+        "placement": {
+          "layout": "registers",
+          "addressable_bindings": 1,
+          "temporary_values": 4,
+          "checkpoint_capacity": 1,
+          "checkpoints": 0,
+          "exceptional_edges": 0,
+          "checkpoint_value_copies": 0,
+          "checkpoint_strategy": "colored-must-facts",
+          "checkpoint_nil_clears": 0,
+          "checkpoint_immediate_omissions": 0,
+          "checkpoint_reused_copies": 0,
+          "permanent_block_roots": 1,
+          "unoptimized_checkpoint_value_copies": 0,
+          "binding_root_strategy": "live-mask",
+          "persistent_binding_entries": 0,
+          "selected_binding_entries": 0
+        }
+      },
+      {
+        "symbol": "owned_activation_closure_26",
+        "compiled": true,
+        "instructions": 46,
+        "slots": 32,
+        "handlers": 2,
+        "placement": {
+          "layout": "registers",
+          "addressable_bindings": 3,
+          "temporary_values": 29,
+          "checkpoint_capacity": 4,
+          "checkpoints": 4,
+          "exceptional_edges": 37,
+          "checkpoint_value_copies": 11,
+          "checkpoint_strategy": "colored-must-facts",
+          "checkpoint_nil_clears": 0,
+          "checkpoint_immediate_omissions": 4,
+          "checkpoint_reused_copies": 1,
+          "permanent_block_roots": 1,
+          "unoptimized_checkpoint_value_copies": 20,
+          "binding_root_strategy": "live-mask",
+          "persistent_binding_entries": 12,
+          "selected_binding_entries": 6
+        }
+      },
+      {
+        "symbol": "owned_activation_closure_27",
+        "compiled": true,
+        "instructions": 31,
+        "slots": 24,
+        "handlers": 1,
+        "placement": {
+          "layout": "registers",
+          "addressable_bindings": 3,
+          "temporary_values": 21,
+          "checkpoint_capacity": 3,
+          "checkpoints": 2,
+          "exceptional_edges": 14,
+          "checkpoint_value_copies": 4,
+          "checkpoint_strategy": "colored-must-facts",
+          "checkpoint_nil_clears": 0,
+          "checkpoint_immediate_omissions": 5,
+          "checkpoint_reused_copies": 0,
+          "permanent_block_roots": 1,
+          "unoptimized_checkpoint_value_copies": 11,
+          "binding_root_strategy": "live-mask",
+          "persistent_binding_entries": 6,
+          "selected_binding_entries": 4
+        }
+      },
+      {
+        "symbol": "owned_activation_closure_28",
+        "compiled": true,
+        "instructions": 11,
+        "slots": 12,
+        "handlers": 0,
+        "placement": {
+          "layout": "registers",
+          "addressable_bindings": 2,
+          "temporary_values": 10,
+          "checkpoint_capacity": 3,
+          "checkpoints": 2,
+          "exceptional_edges": 0,
+          "checkpoint_value_copies": 3,
+          "checkpoint_strategy": "colored-must-facts",
+          "checkpoint_nil_clears": 0,
+          "checkpoint_immediate_omissions": 1,
+          "checkpoint_reused_copies": 0,
+          "permanent_block_roots": 1,
+          "unoptimized_checkpoint_value_copies": 6,
+          "binding_root_strategy": "live-mask",
+          "persistent_binding_entries": 4,
+          "selected_binding_entries": 3
+        }
+      },
+      {
+        "symbol": "owned_activation_closure_29",
+        "compiled": true,
+        "instructions": 20,
+        "slots": 19,
+        "handlers": 0,
+        "placement": {
+          "layout": "registers",
+          "addressable_bindings": 3,
+          "temporary_values": 16,
+          "checkpoint_capacity": 4,
+          "checkpoints": 3,
+          "exceptional_edges": 0,
+          "checkpoint_value_copies": 6,
+          "checkpoint_strategy": "colored-must-facts",
+          "checkpoint_nil_clears": 0,
+          "checkpoint_immediate_omissions": 2,
+          "checkpoint_reused_copies": 0,
+          "permanent_block_roots": 1,
+          "unoptimized_checkpoint_value_copies": 11,
+          "binding_root_strategy": "live-mask",
+          "persistent_binding_entries": 9,
+          "selected_binding_entries": 4
+        }
+      },
+      {
+        "symbol": "owned_activation_closure_30",
+        "compiled": true,
+        "instructions": 5,
+        "slots": 6,
+        "handlers": 0,
+        "placement": {
+          "layout": "registers",
+          "addressable_bindings": 1,
+          "temporary_values": 5,
+          "checkpoint_capacity": 3,
+          "checkpoints": 1,
+          "exceptional_edges": 0,
+          "checkpoint_value_copies": 2,
+          "checkpoint_strategy": "colored-must-facts",
+          "checkpoint_nil_clears": 0,
+          "checkpoint_immediate_omissions": 0,
+          "checkpoint_reused_copies": 0,
+          "permanent_block_roots": 1,
+          "unoptimized_checkpoint_value_copies": 3,
+          "binding_root_strategy": "live-mask",
+          "persistent_binding_entries": 1,
+          "selected_binding_entries": 0
+        }
+      },
+      {
+        "symbol": "owned_activation_closure_31",
+        "compiled": true,
+        "instructions": 3,
+        "slots": 3,
+        "handlers": 0,
+        "placement": {
+          "layout": "registers",
+          "addressable_bindings": 0,
+          "temporary_values": 3,
+          "checkpoint_capacity": 1,
+          "checkpoints": 0,
+          "exceptional_edges": 0,
+          "checkpoint_value_copies": 0,
+          "checkpoint_strategy": "colored-must-facts",
+          "checkpoint_nil_clears": 0,
+          "checkpoint_immediate_omissions": 0,
+          "checkpoint_reused_copies": 0,
+          "permanent_block_roots": 1,
+          "unoptimized_checkpoint_value_copies": 0,
+          "binding_root_strategy": "live-mask",
+          "persistent_binding_entries": 0,
+          "selected_binding_entries": 0
+        }
+      },
+      {
+        "symbol": "owned_activation_closure_32",
+        "compiled": true,
+        "instructions": 3,
+        "slots": 3,
+        "handlers": 0,
+        "placement": {
+          "layout": "registers",
+          "addressable_bindings": 0,
+          "temporary_values": 3,
+          "checkpoint_capacity": 1,
+          "checkpoints": 0,
+          "exceptional_edges": 0,
+          "checkpoint_value_copies": 0,
+          "checkpoint_strategy": "colored-must-facts",
+          "checkpoint_nil_clears": 0,
+          "checkpoint_immediate_omissions": 0,
+          "checkpoint_reused_copies": 0,
+          "permanent_block_roots": 1,
+          "unoptimized_checkpoint_value_copies": 0,
+          "binding_root_strategy": "live-mask",
+          "persistent_binding_entries": 0,
+          "selected_binding_entries": 0
+        }
+      },
+      {
+        "symbol": "owned_activation_closure_33",
+        "compiled": true,
+        "instructions": 3,
+        "slots": 2,
+        "handlers": 0,
+        "placement": {
+          "layout": "registers",
+          "addressable_bindings": 0,
+          "temporary_values": 2,
+          "checkpoint_capacity": 1,
+          "checkpoints": 0,
+          "exceptional_edges": 0,
+          "checkpoint_value_copies": 0,
+          "checkpoint_strategy": "colored-must-facts",
+          "checkpoint_nil_clears": 0,
+          "checkpoint_immediate_omissions": 0,
+          "checkpoint_reused_copies": 0,
+          "permanent_block_roots": 1,
+          "unoptimized_checkpoint_value_copies": 0,
+          "binding_root_strategy": "live-mask",
+          "persistent_binding_entries": 0,
+          "selected_binding_entries": 0
+        }
+      },
+      {
+        "symbol": "owned_activation_closure_34",
+        "compiled": true,
+        "instructions": 3,
+        "slots": 2,
+        "handlers": 0,
+        "placement": {
+          "layout": "registers",
+          "addressable_bindings": 0,
+          "temporary_values": 2,
+          "checkpoint_capacity": 1,
+          "checkpoints": 0,
+          "exceptional_edges": 0,
+          "checkpoint_value_copies": 0,
+          "checkpoint_strategy": "colored-must-facts",
+          "checkpoint_nil_clears": 0,
+          "checkpoint_immediate_omissions": 0,
+          "checkpoint_reused_copies": 0,
+          "permanent_block_roots": 1,
+          "unoptimized_checkpoint_value_copies": 0,
+          "binding_root_strategy": "live-mask",
+          "persistent_binding_entries": 0,
+          "selected_binding_entries": 0
+        }
+      },
+      {
+        "symbol": "owned_activation_closure_35",
+        "compiled": true,
+        "instructions": 4,
+        "slots": 4,
+        "handlers": 0,
+        "placement": {
+          "layout": "registers",
+          "addressable_bindings": 0,
+          "temporary_values": 4,
+          "checkpoint_capacity": 2,
+          "checkpoints": 1,
+          "exceptional_edges": 0,
+          "checkpoint_value_copies": 1,
+          "checkpoint_strategy": "colored-must-facts",
+          "checkpoint_nil_clears": 0,
+          "checkpoint_immediate_omissions": 0,
+          "checkpoint_reused_copies": 0,
+          "permanent_block_roots": 1,
+          "unoptimized_checkpoint_value_copies": 2,
+          "binding_root_strategy": "live-mask",
+          "persistent_binding_entries": 0,
+          "selected_binding_entries": 0
+        }
+      },
+      {
+        "symbol": "owned_activation_closure_36",
+        "compiled": true,
+        "instructions": 5,
+        "slots": 6,
+        "handlers": 0,
+        "placement": {
+          "layout": "registers",
+          "addressable_bindings": 1,
+          "temporary_values": 5,
+          "checkpoint_capacity": 3,
+          "checkpoints": 1,
+          "exceptional_edges": 0,
+          "checkpoint_value_copies": 2,
+          "checkpoint_strategy": "colored-must-facts",
+          "checkpoint_nil_clears": 0,
+          "checkpoint_immediate_omissions": 0,
+          "checkpoint_reused_copies": 0,
+          "permanent_block_roots": 1,
+          "unoptimized_checkpoint_value_copies": 3,
+          "binding_root_strategy": "live-mask",
+          "persistent_binding_entries": 1,
+          "selected_binding_entries": 0
+        }
+      },
+      {
+        "symbol": "owned_activation_closure_37",
+        "compiled": true,
+        "instructions": 5,
+        "slots": 6,
+        "handlers": 0,
+        "placement": {
+          "layout": "registers",
+          "addressable_bindings": 1,
+          "temporary_values": 5,
+          "checkpoint_capacity": 3,
+          "checkpoints": 1,
+          "exceptional_edges": 0,
+          "checkpoint_value_copies": 2,
+          "checkpoint_strategy": "colored-must-facts",
+          "checkpoint_nil_clears": 0,
+          "checkpoint_immediate_omissions": 0,
+          "checkpoint_reused_copies": 0,
+          "permanent_block_roots": 1,
+          "unoptimized_checkpoint_value_copies": 3,
+          "binding_root_strategy": "live-mask",
+          "persistent_binding_entries": 1,
+          "selected_binding_entries": 0
+        }
+      },
+      {
+        "symbol": "owned_activation_closure_38",
+        "compiled": true,
+        "instructions": 5,
+        "slots": 5,
+        "handlers": 0,
+        "placement": {
+          "layout": "registers",
+          "addressable_bindings": 1,
+          "temporary_values": 4,
+          "checkpoint_capacity": 1,
+          "checkpoints": 0,
+          "exceptional_edges": 0,
+          "checkpoint_value_copies": 0,
+          "checkpoint_strategy": "colored-must-facts",
+          "checkpoint_nil_clears": 0,
+          "checkpoint_immediate_omissions": 0,
+          "checkpoint_reused_copies": 0,
+          "permanent_block_roots": 1,
+          "unoptimized_checkpoint_value_copies": 0,
+          "binding_root_strategy": "live-mask",
+          "persistent_binding_entries": 0,
+          "selected_binding_entries": 0
+        }
+      },
+      {
+        "symbol": "owned_activation_closure_39",
+        "compiled": true,
+        "instructions": 7,
+        "slots": 7,
+        "handlers": 0,
+        "placement": {
+          "layout": "registers",
+          "addressable_bindings": 0,
+          "temporary_values": 7,
+          "checkpoint_capacity": 3,
+          "checkpoints": 2,
+          "exceptional_edges": 0,
+          "checkpoint_value_copies": 3,
+          "checkpoint_strategy": "colored-must-facts",
+          "checkpoint_nil_clears": 0,
+          "checkpoint_immediate_omissions": 2,
+          "checkpoint_reused_copies": 1,
+          "permanent_block_roots": 1,
+          "unoptimized_checkpoint_value_copies": 8,
+          "binding_root_strategy": "live-mask",
+          "persistent_binding_entries": 0,
+          "selected_binding_entries": 0
+        }
+      },
+      {
+        "symbol": "owned_activation_closure_40",
+        "compiled": true,
+        "instructions": 8,
+        "slots": 9,
+        "handlers": 0,
+        "placement": {
+          "layout": "registers",
+          "addressable_bindings": 1,
+          "temporary_values": 8,
+          "checkpoint_capacity": 3,
+          "checkpoints": 2,
+          "exceptional_edges": 0,
+          "checkpoint_value_copies": 3,
+          "checkpoint_strategy": "colored-must-facts",
+          "checkpoint_nil_clears": 0,
+          "checkpoint_immediate_omissions": 1,
+          "checkpoint_reused_copies": 0,
+          "permanent_block_roots": 1,
+          "unoptimized_checkpoint_value_copies": 6,
+          "binding_root_strategy": "live-mask",
+          "persistent_binding_entries": 2,
+          "selected_binding_entries": 1
+        }
+      },
+      {
+        "symbol": "owned_activation_closure_41",
+        "compiled": true,
+        "instructions": 5,
+        "slots": 6,
+        "handlers": 0,
+        "placement": {
+          "layout": "registers",
+          "addressable_bindings": 1,
+          "temporary_values": 5,
+          "checkpoint_capacity": 3,
+          "checkpoints": 1,
+          "exceptional_edges": 0,
+          "checkpoint_value_copies": 2,
+          "checkpoint_strategy": "colored-must-facts",
+          "checkpoint_nil_clears": 0,
+          "checkpoint_immediate_omissions": 0,
+          "checkpoint_reused_copies": 0,
+          "permanent_block_roots": 1,
+          "unoptimized_checkpoint_value_copies": 3,
+          "binding_root_strategy": "live-mask",
+          "persistent_binding_entries": 1,
+          "selected_binding_entries": 0
+        }
+      },
+      {
+        "symbol": "owned_activation_closure_42",
+        "compiled": true,
+        "instructions": 5,
+        "slots": 6,
+        "handlers": 0,
+        "placement": {
+          "layout": "registers",
+          "addressable_bindings": 1,
+          "temporary_values": 5,
+          "checkpoint_capacity": 3,
+          "checkpoints": 1,
+          "exceptional_edges": 0,
+          "checkpoint_value_copies": 2,
+          "checkpoint_strategy": "colored-must-facts",
+          "checkpoint_nil_clears": 0,
+          "checkpoint_immediate_omissions": 0,
+          "checkpoint_reused_copies": 0,
+          "permanent_block_roots": 1,
+          "unoptimized_checkpoint_value_copies": 3,
+          "binding_root_strategy": "live-mask",
+          "persistent_binding_entries": 1,
+          "selected_binding_entries": 0
+        }
+      },
+      {
+        "symbol": "owned_activation_closure_43",
+        "compiled": true,
+        "instructions": 5,
+        "slots": 5,
+        "handlers": 0,
+        "placement": {
+          "layout": "registers",
+          "addressable_bindings": 1,
+          "temporary_values": 4,
+          "checkpoint_capacity": 1,
+          "checkpoints": 0,
+          "exceptional_edges": 0,
+          "checkpoint_value_copies": 0,
+          "checkpoint_strategy": "colored-must-facts",
+          "checkpoint_nil_clears": 0,
+          "checkpoint_immediate_omissions": 0,
+          "checkpoint_reused_copies": 0,
+          "permanent_block_roots": 1,
+          "unoptimized_checkpoint_value_copies": 0,
+          "binding_root_strategy": "live-mask",
+          "persistent_binding_entries": 0,
+          "selected_binding_entries": 0
+        }
+      },
+      {
+        "symbol": "owned_activation_closure_44",
+        "compiled": true,
+        "instructions": 46,
+        "slots": 32,
+        "handlers": 2,
+        "placement": {
+          "layout": "registers",
+          "addressable_bindings": 3,
+          "temporary_values": 29,
+          "checkpoint_capacity": 4,
+          "checkpoints": 4,
+          "exceptional_edges": 37,
+          "checkpoint_value_copies": 11,
+          "checkpoint_strategy": "colored-must-facts",
+          "checkpoint_nil_clears": 0,
+          "checkpoint_immediate_omissions": 4,
+          "checkpoint_reused_copies": 1,
+          "permanent_block_roots": 1,
+          "unoptimized_checkpoint_value_copies": 20,
+          "binding_root_strategy": "live-mask",
+          "persistent_binding_entries": 12,
+          "selected_binding_entries": 6
+        }
+      },
+      {
+        "symbol": "owned_activation_closure_45",
+        "compiled": true,
+        "instructions": 31,
+        "slots": 24,
+        "handlers": 1,
+        "placement": {
+          "layout": "registers",
+          "addressable_bindings": 3,
+          "temporary_values": 21,
+          "checkpoint_capacity": 3,
+          "checkpoints": 2,
+          "exceptional_edges": 14,
+          "checkpoint_value_copies": 4,
+          "checkpoint_strategy": "colored-must-facts",
+          "checkpoint_nil_clears": 0,
+          "checkpoint_immediate_omissions": 5,
+          "checkpoint_reused_copies": 0,
+          "permanent_block_roots": 1,
+          "unoptimized_checkpoint_value_copies": 11,
+          "binding_root_strategy": "live-mask",
+          "persistent_binding_entries": 6,
+          "selected_binding_entries": 4
+        }
+      },
+      {
+        "symbol": "owned_activation_closure_46",
+        "compiled": true,
+        "instructions": 11,
+        "slots": 12,
+        "handlers": 0,
+        "placement": {
+          "layout": "registers",
+          "addressable_bindings": 2,
+          "temporary_values": 10,
+          "checkpoint_capacity": 3,
+          "checkpoints": 2,
+          "exceptional_edges": 0,
+          "checkpoint_value_copies": 3,
+          "checkpoint_strategy": "colored-must-facts",
+          "checkpoint_nil_clears": 0,
+          "checkpoint_immediate_omissions": 1,
+          "checkpoint_reused_copies": 0,
+          "permanent_block_roots": 1,
+          "unoptimized_checkpoint_value_copies": 6,
+          "binding_root_strategy": "live-mask",
+          "persistent_binding_entries": 4,
+          "selected_binding_entries": 3
+        }
+      }
+    ],
+    "native_roots": [
+      {
+        "native_activation_roots_and_unwind": "passed",
+        "controls": [
+          "heap-closures",
+          "heap-calls",
+          "block-vm",
+          "native-blocks",
+          "native"
+        ]
+      },
+      {
+        "register_checkpoint_roots": "passed",
+        "native": 0,
+        "register_layout": 1,
+        "dead_strings_retained_at_callback": 1,
+        "overlapping_allocation_peak_heap_bytes": 166119
+      },
+      {
+        "register_checkpoint_roots": "passed",
+        "native": 1,
+        "register_layout": 1,
+        "dead_strings_retained_at_callback": 0,
+        "overlapping_allocation_peak_heap_bytes": 100518
+      },
+      {
+        "colored_checkpoint_transitions": "passed"
+      }
+    ],
+    "assembled_fixture_sha256": "16e86cdd79a26003ea8aa81803d16c9bf3b4a57795840a3feeb88d940dd92930",
+    "container_root_probes": [
+      {
+        "container_policy_roots": "passed",
+        "policy": 0,
+        "buffer_allocator_calls": 4,
+        "retained_heap_bytes": 768
+      },
+      {
+        "container_policy_roots": "passed",
+        "policy": 1,
+        "buffer_allocator_calls": 2,
+        "retained_heap_bytes": 1088
+      },
+      {
+        "container_policy_roots": "passed",
+        "policy": 2,
+        "buffer_allocator_calls": 3,
+        "retained_heap_bytes": 832
+      }
+    ],
+    "container_allocator_contracts": {
+      "container_exact": {
+        "native": {
+          "allocations": 1,
+          "cell_allocations": 1,
+          "container_allocations": 1
+        },
+        "inline": {
+          "allocations": 1,
+          "cell_allocations": 0,
+          "container_allocations": 1
+        },
+        "inline-small": {
+          "allocations": 1,
+          "cell_allocations": 0,
+          "container_allocations": 1
+        }
+      },
+      "container_large": {
+        "native": {
+          "allocations": 1,
+          "cell_allocations": 1,
+          "container_allocations": 1
+        },
+        "inline": {
+          "allocations": 1,
+          "cell_allocations": 0,
+          "container_allocations": 1
+        },
+        "inline-small": {
+          "allocations": 1,
+          "cell_allocations": 1,
+          "container_allocations": 1
+        }
+      },
+      "container_large_grow": {
+        "native": {
+          "allocations": 1,
+          "cell_allocations": 2,
+          "container_allocations": 1
+        },
+        "inline": {
+          "allocations": 1,
+          "cell_allocations": 1,
+          "container_allocations": 1
+        },
+        "inline-small": {
+          "allocations": 1,
+          "cell_allocations": 2,
+          "container_allocations": 1
+        }
+      }
+    }
+  }
+}

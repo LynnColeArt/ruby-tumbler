@@ -102,9 +102,16 @@ bindings through live masks, preserving callback writes and escaping-cell tracin
 A captured-String overlap probe saves 39.5% owned heap, but streaming CPU ranges
 overlap, peak RSS rises 8–12 KiB and text grows 0.29%. It stays opt-in after
 502,828 comparisons, 5,800 Rack checks, GC/sanitizer probes and the Rails baseline.
-This completes two of three experiments in the current optimization round.
-Next isolate container host allocation costs, then move to general
-instance-object dispatch and native Rack network I/O.
+The [container allocation experiment](owned-allocations.md) now compares separate,
+unrestricted inline and bounded inline storage in the same executable. Bounded
+inline removes two buffer allocator calls per streaming iteration and reduces
+small/failure CPU 14–16%, with identical managed heap and 8–12 KiB lower peak RSS.
+It avoids large Array spill waste, but growing Hashes use 5% more CPU and retain
+64 extra bytes. All policies remain available; separate storage stays default.
+It passes 198,580 comparisons, 4,060 Rack checks, GC/sanitizer probes and the
+Rails baseline. This completes all three experiments in the current optimization
+round. Next move to general instance-object dispatch and native Rack network I/O;
+further checkpoint/allocator parameter tuning is outside this round.
 Classes/modules,
 nonlocal block control flow, exception objects, native gems, and dynamic source execution remain required before considering
 a compatible replacement runtime. Preserve the production Rails measurements

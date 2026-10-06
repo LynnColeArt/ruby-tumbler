@@ -115,6 +115,7 @@ struct RTState {
     uint64_t revision;
     unsigned changed_core;
     int core_modes[RT_CORE_COUNT], core_private[RT_CORE_COUNT];
+    /* inline_cells: 0 separate, 1 all initial payloads, 2 at most four entries. */
     int native_enabled, cache_enabled, graph_enabled, consumer_enabled, fusion_enabled, inline_cells, gc_stress, error, depth, self_frozen, cleanup_depth, escape_enabled, borrow_enabled, activation_enabled;
     const char *error_name;
     uint64_t operation_steps;
