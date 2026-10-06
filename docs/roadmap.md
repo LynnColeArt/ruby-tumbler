@@ -83,9 +83,17 @@ lowering surrounding methods reduces component CPU 14–17%, with unchanged
 allocations/collections, 54–66 KiB more peak RSS, and 67% more executable text
 against an identical-source prior build. It passes 358,618 differential
 comparisons, 2,900 Rack lint cases, native root/unwind probes and the Rails
-baseline. Next replace unnecessary slot movement with SSA values and rooted
-checkpoints, measure precise root liveness/code size, and isolate container host
-allocation costs before general instance-object dispatch and network I/O. Classes/modules,
+baseline.
+The [root checkpoint experiment](owned-registers.md) now places temporary values
+in native variables and preserves addressable shared bindings. Exceptional-edge
+liveness lets a controlled overlap probe reclaim a dead 64 KiB String before
+return, reducing peak owned heap 39.5%. Streaming success CPU remains tied with
+native slots, the failure CPU median is about 1.5% higher, RSS does not meaningfully improve,
+and executable text grows 0.2%. It stays opt-in after 481,488 differential
+comparisons, 5,800 streaming Rack checks, native GC/unwind probes and the Rails
+baseline. Next coalesce/color root checkpoints, exclude proven immediate values,
+measure binding liveness and isolate container host allocation costs before
+general instance-object dispatch and network I/O. Classes/modules,
 nonlocal block control flow, exception objects, native gems, and dynamic source execution remain required before considering
 a compatible replacement runtime. Preserve the production Rails measurements
 throughout this research branch.

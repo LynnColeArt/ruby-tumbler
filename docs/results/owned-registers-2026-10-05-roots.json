@@ -1,0 +1,96 @@
+{
+  "schema_version": 1,
+  "date": "2026-10-05",
+  "image": "sha256:aeeb70b16a379d119ac15c63aa097e41b3b2c63f1fe27d4235f5470ae53d569e",
+  "cpu": 4,
+  "source_hashes": {
+    "compiler/owned_activations.rb": "a57aee9ccb5f5435b7e02449fdcba1453cff4fbbc0456b0a13887de287fdaeaa",
+    "compiler/owned_registers.rb": "419506511b770c0c65b439510e2ad0583296af1b7a5e30d310698f68bfade9b2",
+    "runtime/owned_activation.h": "575e3d664cfdf42896f257346d22b61c24b11ea54f4627786356ba3bd4a2ddf1",
+    "compiler/owned_runtime.rb": "583b05b0867d32b7ff44ff055913c90e6102117abd3304353e4f8038969bf875",
+    "compiler/owned_escape.rb": "7adc98a68bcbb44fb7c454a785030e1295a81b6f91613d8a698ed273a573f279",
+    "compiler/owned_consumers.rb": "7877ccac81e7585d8543feabd85b1806e16877341819ff218ccaf3949a1405cb",
+    "compiler/owned_writers.rb": "08e7b86d8d1f65bd0b8d058f44d535540aaa6a334b4bbd7033a54a7eee633b29",
+    "runtime/owned_runtime.c": "9255de4f4490763348839cffbd6f6d102a6862c4e9b87ed69f69271a757b81d2",
+    "runtime/owned_runtime.h": "913b7e648843387129ae703db2e607273ac1402e6c7e8d174cffb77ac265adfa",
+    "runtime/owned_strings.inc": "56dd916fd9b88d998590dc4f29d7b211fc440e54cc7a8bdff050f8e585a51c74",
+    "runtime/owned_graphs.inc": "9857cc9a51e9d180a2466ddb57e55244b2322d7c173085a3c14ce7474467a54b",
+    "runtime/owned_graph_print.inc": "94954df5430877941ca98ac2a577b5f96c2c582b9f2f2633c5036376151ac5a2",
+    "tests/owned_runtime_fixture.rb": "658b88a5a66763ac53fbfd74b19cf6a48f409248d39bf7abc857c4a59ed2c032",
+    "tests/owned_runtime_reference.rb": "0af4af4a21f1b84df5a18ae35cd8ae7ee0c9a3a41c2fd1a3e030a70bfcb86c67",
+    "tools/owned_runtime.py": "42c1b71f738370ddf82c13e6e17f4c93ab07c8a1bac1d458b3ad1728caaa6d12",
+    "compiler/class_methods.rb": "330cc9bc47c562cee1ae3eddcb09fcd81b7564a4eef862ba1b4f7b34ce90fc4b",
+    "compiler/tumbler.rb": "392394949b0056381bcac74a9f3a2d4193215fd2d1e39b0b9dfce1c2918a7560",
+    "compiler/semantic_pipeline.rb": "0d553cf97909e9f92529bce532d9d6ba23cd230c31da73d9e8623d07bce9af94",
+    "compiler/integer_fast_path.rb": "932ba6440f50e9fe26a88712da20d2a1d56ff9d23e48340891b905212bf14157",
+    "compiler/typed_calls.rb": "60074689ac2b3b475dc09217c70454eadcf1de181d283402bb17fc4d5ec2969c",
+    "tests/owned_stream_fixture.rb": "4a9da7f8e98fcfefb2f371a16efcc65b62c795d6c77d0d0147c12a99c6cfb10b",
+    "tests/owned_stream_driver.c": "cdf3dcd6d2a93bf53a9a461b169fc5097c7af890930924a46f8f4f117f8e20da",
+    "tests/owned_blocks_roots.c": "d85b9d5138498ec75a2e58b98bef7e99fe61e6bc408cdb8b186420b2c39a9df0",
+    "tests/owned_stream_rack.rb": "b7108388ea3e324f492a407694d57a7fccda3f8e55a701684ef6595722a3ef82",
+    "tools/owned_stream.py": "e68a53ed359c76cb2a850535a53c8c1a7f0284617272ad418ad018467493876a",
+    "tools/owned_blocks.py": "b4ba50cb55d9c86df394fcf20c51e79d6a709800f92317c45200e673a64838be",
+    "tests/owned_activation_cases.rb": "217c50eacd2a8953b1e247c6e209597dc5d7fc116056675382a00c4a2a75fe29",
+    "tests/owned_activation_roots.c": "a32267f16451e69f0f8935f07da5e8705e46eba2dd9ef94992b86df9bbffd49d",
+    "tools/owned_activations.py": "7832a194190c74be277ecf9e52d8513c4615fc48e545dd38a9e051963bdbb261",
+    "tests/owned_register_cases.rb": "7b34a457bc5c722565e701227031694f80f447e2c8b0c99c160ef294f78f25d1",
+    "tests/owned_register_roots.c": "7acb5437aeddd7db97dcc9d47c7d096b48ad9378dc64ba21fae8a27e7307c861",
+    "tools/owned_registers.py": "b84a6584f21ee04190a3482bfe860e1f175482767ee81384a0cb17827f7adb2c"
+  },
+  "fixture_sha256": "f7ccb244a38c251e1b6693475b57a58d98fb33e611a8556614c5d2b96427321f",
+  "runtime_versions": "ruby 4.0.7 (2026-09-15 revision 229531a6cf) +PRISM [x86_64-linux-musl]\nAlpine clang version 22.1.3\nTarget: x86_64-alpine-linux-musl\nThread model: posix\nInstalledDir: /usr/lib/llvm22/bin\nConfiguration file: /etc/clang22/x86_64-alpine-linux-musl.cfg\n3.2.4\n",
+  "results": {
+    "registers": [
+      {
+        "native_activation_roots_and_unwind": "passed",
+        "controls": [
+          "heap-closures",
+          "heap-calls",
+          "block-vm",
+          "native-blocks",
+          "native"
+        ]
+      },
+      {
+        "register_checkpoint_roots": "passed",
+        "native": 0,
+        "register_layout": 1,
+        "dead_strings_retained_at_callback": 1,
+        "overlapping_allocation_peak_heap_bytes": 165985
+      },
+      {
+        "register_checkpoint_roots": "passed",
+        "native": 1,
+        "register_layout": 1,
+        "dead_strings_retained_at_callback": 0,
+        "overlapping_allocation_peak_heap_bytes": 100384
+      }
+    ],
+    "slots": [
+      {
+        "native_activation_roots_and_unwind": "passed",
+        "controls": [
+          "heap-closures",
+          "heap-calls",
+          "block-vm",
+          "native-blocks",
+          "native"
+        ]
+      },
+      {
+        "register_checkpoint_roots": "passed",
+        "native": 0,
+        "register_layout": 0,
+        "dead_strings_retained_at_callback": 1,
+        "overlapping_allocation_peak_heap_bytes": 165985
+      },
+      {
+        "register_checkpoint_roots": "passed",
+        "native": 1,
+        "register_layout": 0,
+        "dead_strings_retained_at_callback": 1,
+        "overlapping_allocation_peak_heap_bytes": 165985
+      }
+    ]
+  }
+}

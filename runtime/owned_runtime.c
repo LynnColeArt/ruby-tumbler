@@ -429,14 +429,14 @@ RTValue *rt_binding(RTValue *slot) {
 
 /* Isolate variable frame storage from ordinary VM activations. Call arguments
  * have already been evaluated; lookup is checked before executing any callee. */
-RTValue rt_borrowed_invoke(RTState *state, const RTInstruction *code, RTValue *slots, RTValue block) {
+RTValue rt_borrowed_call(RTState *state, const RTInstruction *code, RTValue **bindings, const RTValue *args, RTValue block) {
     const RTBorrowSite *site=&state->program->borrow_sites[code->a];
     RTValue captures[18]; captures[0]=rt_box(site->closure); captures[1]=block;
     RTObject cells[site->capture_count ? site->capture_count : 1], closure={0};
-    RTValue args[16], result=RT_NIL;
+    RTValue result=RT_NIL;
     int borrowed=state->borrow_enabled && state->bodies[code->id]==code->id;
     for(int i=0;i<site->capture_count && !state->error;++i) {
-        RTValue *binding=&slots[site->captures[i]];
+        RTValue *binding=bindings[i];
         if(borrowed) {
             cells[i]=(RTObject){0}; cells[i].kind=RT_BORROWED_CELL; cells[i].length=1; cells[i].as.cells.items=binding;
             captures[i+2]=(RTValue)&cells[i];
@@ -450,11 +450,18 @@ RTValue rt_borrowed_invoke(RTState *state, const RTInstruction *code, RTValue *s
         if(borrowed) { closure.kind=RT_BORROWED_CLOSURE; closure.length=site->capture_count+2; closure.as.cells.items=captures; callback=(RTValue)&closure; }
         else callback=rt_environment(state,RT_CLOSURE,site->capture_count+2,captures);
         RTRoot root={state->roots,&callback,1}; state->roots=&root;
-        for(int i=0;i<code->argc;++i) args[i]=slots[code->arguments[i]];
         result=rt_invoke_block(state,code->id,code->argc,args,0,callback);
         state->roots=root.previous;
     }
     return result;
+}
+
+RTValue rt_borrowed_invoke(RTState *state, const RTInstruction *code, RTValue *slots, RTValue block) {
+    const RTBorrowSite *site=&state->program->borrow_sites[code->a];
+    RTValue *bindings[16], args[16];
+    for(int i=0;i<site->capture_count;++i)bindings[i]=&slots[site->captures[i]];
+    for(int i=0;i<code->argc;++i)args[i]=slots[code->arguments[i]];
+    return rt_borrowed_call(state,code,bindings,args,block);
 }
 
 static RTValue rt_execute_environment(RTState *state, const RTDefinition *definition, RTValue *parameters, RTValue environment, RTValue block) {

@@ -39,11 +39,11 @@ def corpus():
         lines += ['define synchronous synchronous']
     return lines
 
-def verify(image,cpu):
+def verify(image,cpu,roots_source='tests/owned_activation_roots.c'):
     assemble()
     original=blocks.corpus;activation_corpus=corpus()
     blocks.BASE=BASE;blocks.REF_ENV=REF_ENV;blocks.MODES+=('block-vm','native-blocks')
-    blocks.ROOTS_SOURCE='tests/owned_activation_roots.c';blocks.ROOTS_KEY='native_activation_roots_and_unwind'
+    blocks.ROOTS_SOURCE=roots_source;blocks.ROOTS_KEY='native_activation_roots_and_unwind'
     blocks.corpus=lambda:activation_corpus
     try:
         result=blocks.verify(image,cpu)

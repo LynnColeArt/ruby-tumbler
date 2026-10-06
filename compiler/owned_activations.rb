@@ -1,4 +1,5 @@
 # frozen_string_literal: true
+require_relative 'owned_registers'
 
 module Tumbler
   # Specialize the existing instruction implementation into static C labels.
@@ -6,7 +7,8 @@ module Tumbler
   # no inferred effect reordering and no fallback once an activation has begun.
   class OwnedActivation
     attr_reader :report
-    def initialize
+    def initialize(registers: false, borrow_sites: [])
+      @registers, @borrow_sites = registers, borrow_sites
       source = File.read(File.join(__dir__, '..', 'runtime', 'owned_runtime.c'))
       @prologue = source.split('/* activation prologue */', 2).last.split('/* activation steps */', 2).first
       @epilogue = source.split('/* activation epilogue */', 2).last.split("\n}", 2).first
@@ -29,10 +31,20 @@ module Tumbler
         return nil
       end
       count = bytecode.code.length
+      placement = nil
+      placement_fallback = nil
+      if @registers
+        begin
+          placement = OwnedRegisters.new(bytecode, @borrow_sites)
+        rescue Unsupported => error
+          placement_fallback = error.message
+        end
+      end
       instructions = bytecode.code.each_with_index.map do |instruction, i|
         op = instruction[:op]
         target = "op_#{instruction[:id]}"
         body = @bodies.fetch(op).dup
+        body = placement.body(body, instruction) if placement
         # These jumps have no new side effect after their entry safepoint.
         body.gsub!('pc = code->id; continue;', "goto #{target};")
         if %w[RT_JUMP RT_BRANCH RT_RESCUE RT_EACH_NEXT].include?(op)
@@ -57,6 +69,7 @@ module Tumbler
               static const RTInstruction instruction=#{literal};
               const RTInstruction *code=&instruction;
               (void)code;
+              #{placement ? placement.checkpoint(i) : ''}
               do { #{body} } while(0);
               if(state->error)goto unwind;
               goto op_#{i+1};
@@ -64,13 +77,14 @@ module Tumbler
         C
       end
       targets = bytecode.code.select { |i| i[:op] == 'RT_PROTECT' }.map { |i| i[:id] }.uniq
-      @report << {symbol: symbol, compiled: true, instructions: count, slots: bytecode.slots, handlers: targets.length}
+      @report << {symbol: symbol, compiled: true, instructions: count, slots: bytecode.slots, handlers: targets.length,
+                  placement: placement ? placement.report : {layout: 'slots', fallback: placement_fallback}}
       result = <<~C
         static RTValue #{symbol}(RTState *state, const RTDefinition *definition, RTValue *parameters, RTValue environment, RTValue block) {
           (void)definition;
           static const int capture_slots[] = {#{bytecode.captures.empty? ? '0' : bytecode.captures.values.map { |c| c[:slot] }.join(',')}};
           (void)capture_slots;
-          #{@prologue}
+          #{placement ? placement.prologue : @prologue}
           state->native_activations++;
           RTValue args[16]; (void)args; (void)pending;
           goto op_0;

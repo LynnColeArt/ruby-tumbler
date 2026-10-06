@@ -1,7 +1,10 @@
 #include "owned_runtime.h"
 #include <assert.h>
 #define main stream_fixture_cli
-#include "../build/owned-activations/program.c"
+#ifndef TUMBLER_STREAM_PROGRAM
+#define TUMBLER_STREAM_PROGRAM "../build/owned-activations/program.c"
+#endif
+#include TUMBLER_STREAM_PROGRAM
 #undef main
 
 static RTValue cancel_after_chunk(RTState *s,void *context,int argc,const RTValue *args){
@@ -9,7 +12,10 @@ static RTValue cancel_after_chunk(RTState *s,void *context,int argc,const RTValu
     rt_builtin(s,RT_B_PUSH,retained,1,args);rt_collect(s);
     rt_cancelled=1;return RT_NIL;
 }
-int main(void){
+#ifndef TUMBLER_ACTIVATION_ROOTS_ENTRY
+#define TUMBLER_ACTIVATION_ROOTS_ENTRY main
+#endif
+int TUMBLER_ACTIVATION_ROOTS_ENTRY(void){
     for(int mode=0;mode<5;++mode){
         RTState *s=rt_create(&program,1,1);assert(s && !s->error);
         s->escape_enabled=mode!=0;s->borrow_enabled=mode>=2;s->activation_enabled=mode==3?1:mode==4?2:0;s->gc_stress=1;
@@ -47,4 +53,5 @@ int main(void){
         rt_destroy(s);
     }
     puts("{\"native_activation_roots_and_unwind\":\"passed\",\"controls\":[\"heap-closures\",\"heap-calls\",\"block-vm\",\"native-blocks\",\"native\"]}");
+    return 0;
 }
