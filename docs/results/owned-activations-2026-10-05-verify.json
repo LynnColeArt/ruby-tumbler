@@ -1,0 +1,1245 @@
+{
+  "schema_version": 1,
+  "date": "2026-10-05",
+  "image": "sha256:aeeb70b16a379d119ac15c63aa097e41b3b2c63f1fe27d4235f5470ae53d569e",
+  "cpu": 4,
+  "source_hashes": {
+    "compiler/owned_activations.rb": "823f5a1e486469da873a804a4049b886f8134b31114a71054c59bbeaf28c18c8",
+    "runtime/owned_activation.h": "f18f252131664ee43618ba42432d72fa7e491cb9d9ac1ce2b77ea4af8671ecab",
+    "compiler/owned_runtime.rb": "148249936198398306fa88f8a5dcfb91a42130b747cebb99f448b379d740bab7",
+    "compiler/owned_escape.rb": "7adc98a68bcbb44fb7c454a785030e1295a81b6f91613d8a698ed273a573f279",
+    "compiler/owned_consumers.rb": "7877ccac81e7585d8543feabd85b1806e16877341819ff218ccaf3949a1405cb",
+    "compiler/owned_writers.rb": "08e7b86d8d1f65bd0b8d058f44d535540aaa6a334b4bbd7033a54a7eee633b29",
+    "runtime/owned_runtime.c": "8552f7b6df1865cce0f691358a8bcab3ec295b8d5d2916dbc1b57f3bd7d19245",
+    "runtime/owned_runtime.h": "913b7e648843387129ae703db2e607273ac1402e6c7e8d174cffb77ac265adfa",
+    "runtime/owned_strings.inc": "56dd916fd9b88d998590dc4f29d7b211fc440e54cc7a8bdff050f8e585a51c74",
+    "runtime/owned_graphs.inc": "9857cc9a51e9d180a2466ddb57e55244b2322d7c173085a3c14ce7474467a54b",
+    "runtime/owned_graph_print.inc": "94954df5430877941ca98ac2a577b5f96c2c582b9f2f2633c5036376151ac5a2",
+    "tests/owned_runtime_fixture.rb": "658b88a5a66763ac53fbfd74b19cf6a48f409248d39bf7abc857c4a59ed2c032",
+    "tests/owned_runtime_reference.rb": "0af4af4a21f1b84df5a18ae35cd8ae7ee0c9a3a41c2fd1a3e030a70bfcb86c67",
+    "tools/owned_runtime.py": "5b3665b7b23bdb67fbe33fea45ea34523a9ea2aab53353d3f85054b9798e8791",
+    "compiler/class_methods.rb": "330cc9bc47c562cee1ae3eddcb09fcd81b7564a4eef862ba1b4f7b34ce90fc4b",
+    "compiler/tumbler.rb": "392394949b0056381bcac74a9f3a2d4193215fd2d1e39b0b9dfce1c2918a7560",
+    "compiler/semantic_pipeline.rb": "0d553cf97909e9f92529bce532d9d6ba23cd230c31da73d9e8623d07bce9af94",
+    "compiler/integer_fast_path.rb": "932ba6440f50e9fe26a88712da20d2a1d56ff9d23e48340891b905212bf14157",
+    "compiler/typed_calls.rb": "60074689ac2b3b475dc09217c70454eadcf1de181d283402bb17fc4d5ec2969c",
+    "tests/owned_stream_fixture.rb": "4a9da7f8e98fcfefb2f371a16efcc65b62c795d6c77d0d0147c12a99c6cfb10b",
+    "tests/owned_stream_driver.c": "cdf3dcd6d2a93bf53a9a461b169fc5097c7af890930924a46f8f4f117f8e20da",
+    "tests/owned_blocks_roots.c": "d85b9d5138498ec75a2e58b98bef7e99fe61e6bc408cdb8b186420b2c39a9df0",
+    "tests/owned_stream_rack.rb": "b7108388ea3e324f492a407694d57a7fccda3f8e55a701684ef6595722a3ef82",
+    "tools/owned_stream.py": "e68a53ed359c76cb2a850535a53c8c1a7f0284617272ad418ad018467493876a",
+    "tools/owned_blocks.py": "b4ba50cb55d9c86df394fcf20c51e79d6a709800f92317c45200e673a64838be",
+    "tests/owned_activation_cases.rb": "217c50eacd2a8953b1e247c6e209597dc5d7fc116056675382a00c4a2a75fe29",
+    "tests/owned_activation_roots.c": "1fd3a0b901298e4f00f3475eddb0084fd6bba7e03f60e62e8a56a52eab4e33c1",
+    "tools/owned_activations.py": "2f3d48ef44d5bffc81b43fe8ab0c2d34b2d7a416aac3ee038b84fdc29c40d7dd"
+  },
+  "runtime_versions": "ruby 4.0.7 (2026-09-15 revision 229531a6cf) +PRISM [x86_64-linux-musl]\nAlpine clang version 22.1.3\nTarget: x86_64-alpine-linux-musl\nThread model: posix\nInstalledDir: /usr/lib/llvm22/bin\nConfiguration file: /etc/clang22/x86_64-alpine-linux-musl.cfg\n3.2.4\n",
+  "results": {
+    "differential_comparisons": 106590,
+    "differential_per_mode": {
+      "/generic": 4845,
+      "/leaf": 4845,
+      "/uncached": 4845,
+      "/native": 4845,
+      "/inline": 4845,
+      "/consume-vm": 4845,
+      "/materialized": 4845,
+      "/heap-closures": 4845,
+      "/heap-calls": 4845,
+      "/block-vm": 4845,
+      "/native-blocks": 4845,
+      "-sanitized/generic": 4845,
+      "-sanitized/leaf": 4845,
+      "-sanitized/uncached": 4845,
+      "-sanitized/native": 4845,
+      "-sanitized/inline": 4845,
+      "-sanitized/consume-vm": 4845,
+      "-sanitized/materialized": 4845,
+      "-sanitized/heap-closures": 4845,
+      "-sanitized/heap-calls": 4845,
+      "-sanitized/block-vm": 4845,
+      "-sanitized/native-blocks": 4845
+    },
+    "corpus_sha256": "6385dae382119e99fdc4dff2da65c9b22957b6fa2a62a023b3945d877f7d79d2",
+    "expansion_budget_fallback": {
+      "synchronous": {
+        "elided": [],
+        "rejected": []
+      },
+      "test": {
+        "elided": [],
+        "rejected": [],
+        "fallback": "owned runtime: at most 512 value slots"
+      },
+      "good": {
+        "elided": [
+          {
+            "name": "synchronous@1",
+            "kind": "guarded_method_block",
+            "calls": 1,
+            "line": 1,
+            "guard": "current method body equals reviewed body",
+            "fallback": "heap closure and shared cells"
+          }
+        ],
+        "rejected": []
+      }
+    },
+    "reference_jits": [
+      "off",
+      "yjit"
+    ],
+    "proofs": {
+      "identity": {
+        "elided": [],
+        "rejected": []
+      },
+      "resource": {
+        "elided": [],
+        "rejected": []
+      },
+      "each": {
+        "elided": [
+          {
+            "name": "Array#each@15",
+            "calls": 1,
+            "line": 15,
+            "kind": "array_each_block"
+          }
+        ],
+        "rejected": []
+      },
+      "close": {
+        "elided": [],
+        "rejected": []
+      },
+      "keep": {
+        "elided": [],
+        "rejected": []
+      },
+      "alternate_each": {
+        "elided": [],
+        "rejected": []
+      },
+      "serve": {
+        "elided": [
+          {
+            "name": "each@46",
+            "kind": "guarded_method_block",
+            "calls": 1,
+            "line": 46,
+            "guard": "current method body equals reviewed body",
+            "fallback": "heap closure and shared cells"
+          }
+        ],
+        "rejected": []
+      },
+      "delivered": {
+        "elided": [],
+        "rejected": []
+      },
+      "observe": {
+        "elided": [],
+        "rejected": []
+      },
+      "retained": {
+        "elided": [
+          {
+            "name": "each@83",
+            "kind": "guarded_method_block",
+            "calls": 1,
+            "line": 83,
+            "guard": "current method body equals reviewed body",
+            "fallback": "heap closure and shared cells"
+          }
+        ],
+        "rejected": []
+      },
+      "zero": {
+        "elided": [],
+        "rejected": []
+      },
+      "many": {
+        "elided": [],
+        "rejected": []
+      },
+      "lenient": {
+        "elided": [
+          {
+            "name": "zero@96",
+            "kind": "guarded_method_block",
+            "calls": 1,
+            "line": 96,
+            "guard": "current method body equals reviewed body",
+            "fallback": "heap closure and shared cells"
+          },
+          {
+            "name": "many@96",
+            "kind": "guarded_method_block",
+            "calls": 1,
+            "line": 96,
+            "guard": "current method body equals reviewed body",
+            "fallback": "heap closure and shared cells"
+          },
+          {
+            "name": "many@96",
+            "kind": "guarded_method_block",
+            "calls": 1,
+            "line": 96,
+            "guard": "current method body equals reviewed body",
+            "fallback": "heap closure and shared cells"
+          }
+        ],
+        "rejected": []
+      },
+      "capture": {
+        "elided": [],
+        "rejected": []
+      },
+      "forward": {
+        "elided": [],
+        "rejected": []
+      },
+      "forwarded": {
+        "elided": [],
+        "rejected": [
+          {
+            "name": "forward@105",
+            "reason": "callee can expose incoming block"
+          }
+        ]
+      },
+      "bad_forward": {
+        "elided": [],
+        "rejected": []
+      },
+      "stored": {
+        "elided": [],
+        "rejected": [
+          {
+            "name": "capture@111",
+            "reason": "callee can expose incoming block"
+          }
+        ]
+      },
+      "invoke": {
+        "elided": [],
+        "rejected": []
+      },
+      "lexical": {
+        "elided": [],
+        "rejected": []
+      },
+      "lexical_use": {
+        "elided": [],
+        "rejected": [
+          {
+            "name": "lexical@120",
+            "reason": "callee can expose incoming block"
+          }
+        ]
+      },
+      "given": {
+        "elided": [],
+        "rejected": []
+      },
+      "given_use": {
+        "elided": [
+          {
+            "name": "given@127",
+            "kind": "guarded_method_block",
+            "calls": 1,
+            "line": 127,
+            "guard": "current method body equals reviewed body",
+            "fallback": "heap closure and shared cells"
+          }
+        ],
+        "rejected": []
+      },
+      "mutations": {
+        "elided": [
+          {
+            "name": "Array#each@132",
+            "calls": 1,
+            "line": 132,
+            "kind": "array_each_block"
+          }
+        ],
+        "rejected": []
+      },
+      "local_reset": {
+        "elided": [
+          {
+            "name": "Array#each@144",
+            "calls": 1,
+            "line": 144,
+            "kind": "array_each_block"
+          }
+        ],
+        "rejected": []
+      },
+      "nested": {
+        "elided": [],
+        "rejected": []
+      },
+      "strict": {
+        "elided": [],
+        "rejected": [
+          {
+            "name": "callback",
+            "reason": "binding escapes, is reassigned, or lacks dominance"
+          }
+        ]
+      },
+      "close_twice": {
+        "elided": [],
+        "rejected": []
+      },
+      "reuse": {
+        "elided": [],
+        "rejected": []
+      },
+      "at": {
+        "elided": [],
+        "rejected": []
+      },
+      "count": {
+        "elided": [],
+        "rejected": []
+      },
+      "bridge": {
+        "elided": [
+          {
+            "name": "each@190",
+            "kind": "guarded_method_block",
+            "calls": 1,
+            "line": 190,
+            "guard": "current method body equals reviewed body",
+            "fallback": "heap closure and shared cells"
+          }
+        ],
+        "rejected": []
+      },
+      "synchronous": {
+        "elided": [],
+        "rejected": []
+      },
+      "keeper": {
+        "elided": [],
+        "rejected": []
+      },
+      "retaining_each": {
+        "elided": [],
+        "rejected": []
+      },
+      "shared": {
+        "elided": [
+          {
+            "name": "synchronous@205",
+            "kind": "guarded_method_block",
+            "calls": 1,
+            "line": 205,
+            "guard": "current method body equals reviewed body",
+            "fallback": "heap closure and shared cells"
+          }
+        ],
+        "rejected": []
+      },
+      "aliased": {
+        "elided": [
+          {
+            "name": "synchronous@212",
+            "kind": "guarded_method_block",
+            "calls": 1,
+            "line": 212,
+            "guard": "current method body equals reviewed body",
+            "fallback": "heap closure and shared cells"
+          }
+        ],
+        "rejected": [
+          {
+            "name": "capture@211",
+            "reason": "callee can expose incoming block"
+          }
+        ]
+      },
+      "lexical_borrow": {
+        "elided": [
+          {
+            "name": "synchronous@217",
+            "kind": "guarded_method_block",
+            "calls": 1,
+            "line": 217,
+            "guard": "current method body equals reviewed body",
+            "fallback": "heap closure and shared cells"
+          }
+        ],
+        "rejected": []
+      },
+      "lexical_borrow_use": {
+        "elided": [],
+        "rejected": [
+          {
+            "name": "lexical_borrow@220",
+            "reason": "callee can expose incoming block"
+          }
+        ]
+      },
+      "recursive_borrow": {
+        "elided": [
+          {
+            "name": "synchronous@224",
+            "kind": "guarded_method_block",
+            "calls": 1,
+            "line": 224,
+            "guard": "current method body equals reviewed body",
+            "fallback": "heap closure and shared cells"
+          }
+        ],
+        "rejected": []
+      },
+      "select_argument": {
+        "elided": [],
+        "rejected": []
+      },
+      "argument_guard": {
+        "elided": [
+          {
+            "name": "synchronous@235",
+            "kind": "guarded_method_block",
+            "calls": 1,
+            "line": 235,
+            "guard": "current method body equals reviewed body",
+            "fallback": "heap closure and shared cells"
+          }
+        ],
+        "rejected": []
+      },
+      "fallback_then_borrow": {
+        "elided": [
+          {
+            "name": "synchronous@239",
+            "kind": "guarded_method_block",
+            "calls": 1,
+            "line": 239,
+            "guard": "current method body equals reviewed body",
+            "fallback": "heap closure and shared cells"
+          },
+          {
+            "name": "synchronous@241",
+            "kind": "guarded_method_block",
+            "calls": 1,
+            "line": 241,
+            "guard": "current method body equals reviewed body",
+            "fallback": "heap closure and shared cells"
+          }
+        ],
+        "rejected": []
+      },
+      "native_protected": {
+        "elided": [
+          {
+            "name": "synchronous@247",
+            "kind": "guarded_method_block",
+            "calls": 1,
+            "line": 247,
+            "guard": "current method body equals reviewed body",
+            "fallback": "heap closure and shared cells"
+          }
+        ],
+        "rejected": []
+      },
+      "native_cleanup": {
+        "elided": [
+          {
+            "name": "synchronous@265",
+            "kind": "guarded_method_block",
+            "calls": 1,
+            "line": 265,
+            "guard": "current method body equals reviewed body",
+            "fallback": "heap closure and shared cells"
+          }
+        ],
+        "rejected": []
+      }
+    },
+    "allocation_contracts": {
+      "heap-closures": {
+        "allocations": 11,
+        "instructions": 246,
+        "collections": 0
+      },
+      "heap-calls": {
+        "allocations": 6,
+        "instructions": 258,
+        "collections": 0
+      },
+      "native": {
+        "allocations": 2,
+        "instructions": 258,
+        "collections": 0
+      }
+    },
+    "rack": [
+      {
+        "rack_lint": "passed",
+        "rack_version": "3.2.4",
+        "cases": 290,
+        "mode": "heap-closures",
+        "transport": "synchronous native chunk delivery; Ruby Rack host"
+      },
+      {
+        "rack_lint": "passed",
+        "rack_version": "3.2.4",
+        "cases": 290,
+        "mode": "heap-calls",
+        "transport": "synchronous native chunk delivery; Ruby Rack host"
+      },
+      {
+        "rack_lint": "passed",
+        "rack_version": "3.2.4",
+        "cases": 290,
+        "mode": "native",
+        "transport": "synchronous native chunk delivery; Ruby Rack host"
+      },
+      {
+        "rack_lint": "passed",
+        "rack_version": "3.2.4",
+        "cases": 290,
+        "mode": "heap-closures",
+        "transport": "synchronous native chunk delivery; Ruby Rack host"
+      },
+      {
+        "rack_lint": "passed",
+        "rack_version": "3.2.4",
+        "cases": 290,
+        "mode": "heap-calls",
+        "transport": "synchronous native chunk delivery; Ruby Rack host"
+      },
+      {
+        "rack_lint": "passed",
+        "rack_version": "3.2.4",
+        "cases": 290,
+        "mode": "native",
+        "transport": "synchronous native chunk delivery; Ruby Rack host"
+      },
+      {
+        "rack_lint": "passed",
+        "rack_version": "3.2.4",
+        "cases": 290,
+        "mode": "block-vm",
+        "transport": "synchronous native chunk delivery; Ruby Rack host"
+      },
+      {
+        "rack_lint": "passed",
+        "rack_version": "3.2.4",
+        "cases": 290,
+        "mode": "native-blocks",
+        "transport": "synchronous native chunk delivery; Ruby Rack host"
+      },
+      {
+        "rack_lint": "passed",
+        "rack_version": "3.2.4",
+        "cases": 290,
+        "mode": "block-vm",
+        "transport": "synchronous native chunk delivery; Ruby Rack host"
+      },
+      {
+        "rack_lint": "passed",
+        "rack_version": "3.2.4",
+        "cases": 290,
+        "mode": "native-blocks",
+        "transport": "synchronous native chunk delivery; Ruby Rack host"
+      }
+    ],
+    "roots": [
+      {
+        "native_activation_roots_and_unwind": "passed",
+        "controls": [
+          "heap-closures",
+          "heap-calls",
+          "block-vm",
+          "native-blocks",
+          "native"
+        ]
+      }
+    ],
+    "unsupported_syntax_rejections": [
+      "[1].each { break }",
+      "[1].each { next }",
+      "[1].each { return 1 }",
+      "[1].each { |a,b| a }",
+      "[1].each { |a,| a }"
+    ],
+    "sanitizers": [
+      "address",
+      "undefined",
+      "leak"
+    ],
+    "native_activation_contracts": {
+      "block-vm": {
+        "allocations": 2,
+        "instructions": 258,
+        "generic_calls": 8,
+        "native_activations": 0
+      },
+      "native-blocks": {
+        "allocations": 2,
+        "instructions": 258,
+        "generic_calls": 8,
+        "native_activations": 3
+      },
+      "native": {
+        "allocations": 2,
+        "instructions": 258,
+        "generic_calls": 8,
+        "native_activations": 8
+      }
+    },
+    "native_activation_definitions": [
+      {
+        "symbol": "owned_activation_method_0",
+        "compiled": true,
+        "instructions": 3,
+        "slots": 3,
+        "handlers": 0
+      },
+      {
+        "symbol": "owned_activation_method_1",
+        "compiled": true,
+        "instructions": 6,
+        "slots": 7,
+        "handlers": 0
+      },
+      {
+        "symbol": "owned_activation_method_2",
+        "compiled": true,
+        "instructions": 106,
+        "slots": 82,
+        "handlers": 1
+      },
+      {
+        "symbol": "owned_activation_method_3",
+        "compiled": true,
+        "instructions": 46,
+        "slots": 36,
+        "handlers": 0
+      },
+      {
+        "symbol": "owned_activation_method_4",
+        "compiled": true,
+        "instructions": 3,
+        "slots": 4,
+        "handlers": 0
+      },
+      {
+        "symbol": "owned_activation_method_5",
+        "compiled": true,
+        "instructions": 5,
+        "slots": 7,
+        "handlers": 0
+      },
+      {
+        "symbol": "owned_activation_method_6",
+        "compiled": true,
+        "instructions": 22,
+        "slots": 23,
+        "handlers": 1
+      },
+      {
+        "symbol": "owned_activation_method_7",
+        "compiled": true,
+        "instructions": 18,
+        "slots": 14,
+        "handlers": 1
+      },
+      {
+        "symbol": "owned_activation_method_8",
+        "compiled": true,
+        "instructions": 60,
+        "slots": 49,
+        "handlers": 1
+      },
+      {
+        "symbol": "owned_activation_method_9",
+        "compiled": true,
+        "instructions": 30,
+        "slots": 26,
+        "handlers": 1
+      },
+      {
+        "symbol": "owned_activation_method_10",
+        "compiled": true,
+        "instructions": 3,
+        "slots": 2,
+        "handlers": 0
+      },
+      {
+        "symbol": "owned_activation_method_11",
+        "compiled": true,
+        "instructions": 5,
+        "slots": 5,
+        "handlers": 0
+      },
+      {
+        "symbol": "owned_activation_method_12",
+        "compiled": true,
+        "instructions": 11,
+        "slots": 11,
+        "handlers": 0
+      },
+      {
+        "symbol": "owned_activation_method_13",
+        "compiled": true,
+        "instructions": 5,
+        "slots": 4,
+        "handlers": 0
+      },
+      {
+        "symbol": "owned_activation_method_14",
+        "compiled": true,
+        "instructions": 8,
+        "slots": 8,
+        "handlers": 0
+      },
+      {
+        "symbol": "owned_activation_method_15",
+        "compiled": true,
+        "instructions": 6,
+        "slots": 6,
+        "handlers": 0
+      },
+      {
+        "symbol": "owned_activation_method_16",
+        "compiled": true,
+        "instructions": 6,
+        "slots": 6,
+        "handlers": 0
+      },
+      {
+        "symbol": "owned_activation_method_17",
+        "compiled": true,
+        "instructions": 5,
+        "slots": 5,
+        "handlers": 0
+      },
+      {
+        "symbol": "owned_activation_method_18",
+        "compiled": true,
+        "instructions": 5,
+        "slots": 6,
+        "handlers": 0
+      },
+      {
+        "symbol": "owned_activation_method_19",
+        "compiled": true,
+        "instructions": 3,
+        "slots": 2,
+        "handlers": 0
+      },
+      {
+        "symbol": "owned_activation_method_20",
+        "compiled": true,
+        "instructions": 9,
+        "slots": 8,
+        "handlers": 0
+      },
+      {
+        "symbol": "owned_activation_method_21",
+        "compiled": true,
+        "instructions": 3,
+        "slots": 2,
+        "handlers": 0
+      },
+      {
+        "symbol": "owned_activation_method_22",
+        "compiled": true,
+        "instructions": 7,
+        "slots": 6,
+        "handlers": 0
+      },
+      {
+        "symbol": "owned_activation_method_23",
+        "compiled": true,
+        "instructions": 72,
+        "slots": 57,
+        "handlers": 0
+      },
+      {
+        "symbol": "owned_activation_method_24",
+        "compiled": true,
+        "instructions": 31,
+        "slots": 24,
+        "handlers": 0
+      },
+      {
+        "symbol": "owned_activation_method_25",
+        "compiled": true,
+        "instructions": 11,
+        "slots": 11,
+        "handlers": 0
+      },
+      {
+        "symbol": "owned_activation_method_26",
+        "compiled": true,
+        "instructions": 9,
+        "slots": 9,
+        "handlers": 0
+      },
+      {
+        "symbol": "owned_activation_method_27",
+        "compiled": true,
+        "instructions": 16,
+        "slots": 16,
+        "handlers": 0
+      },
+      {
+        "symbol": "owned_activation_method_28",
+        "compiled": true,
+        "instructions": 31,
+        "slots": 26,
+        "handlers": 1
+      },
+      {
+        "symbol": "owned_activation_method_29",
+        "compiled": true,
+        "instructions": 5,
+        "slots": 6,
+        "handlers": 0
+      },
+      {
+        "symbol": "owned_activation_method_30",
+        "compiled": true,
+        "instructions": 27,
+        "slots": 25,
+        "handlers": 0
+      },
+      {
+        "symbol": "owned_activation_method_31",
+        "compiled": true,
+        "instructions": 6,
+        "slots": 7,
+        "handlers": 0
+      },
+      {
+        "symbol": "owned_activation_method_32",
+        "compiled": true,
+        "instructions": 4,
+        "slots": 4,
+        "handlers": 0
+      },
+      {
+        "symbol": "owned_activation_method_33",
+        "compiled": true,
+        "instructions": 5,
+        "slots": 5,
+        "handlers": 0
+      },
+      {
+        "symbol": "owned_activation_method_34",
+        "compiled": true,
+        "instructions": 19,
+        "slots": 18,
+        "handlers": 0
+      },
+      {
+        "symbol": "owned_activation_method_35",
+        "compiled": true,
+        "instructions": 16,
+        "slots": 15,
+        "handlers": 0
+      },
+      {
+        "symbol": "owned_activation_method_36",
+        "compiled": true,
+        "instructions": 17,
+        "slots": 16,
+        "handlers": 0
+      },
+      {
+        "symbol": "owned_activation_method_37",
+        "compiled": true,
+        "instructions": 5,
+        "slots": 5,
+        "handlers": 0
+      },
+      {
+        "symbol": "owned_activation_method_38",
+        "compiled": true,
+        "instructions": 6,
+        "slots": 6,
+        "handlers": 0
+      },
+      {
+        "symbol": "owned_activation_method_39",
+        "compiled": true,
+        "instructions": 18,
+        "slots": 16,
+        "handlers": 0
+      },
+      {
+        "symbol": "owned_activation_method_40",
+        "compiled": true,
+        "instructions": 6,
+        "slots": 7,
+        "handlers": 0
+      },
+      {
+        "symbol": "owned_activation_method_41",
+        "compiled": true,
+        "instructions": 8,
+        "slots": 9,
+        "handlers": 0
+      },
+      {
+        "symbol": "owned_activation_method_42",
+        "compiled": true,
+        "instructions": 20,
+        "slots": 20,
+        "handlers": 0
+      },
+      {
+        "symbol": "owned_activation_method_43",
+        "compiled": true,
+        "instructions": 13,
+        "slots": 15,
+        "handlers": 0
+      },
+      {
+        "symbol": "owned_activation_method_44",
+        "compiled": true,
+        "instructions": 37,
+        "slots": 25,
+        "handlers": 2
+      },
+      {
+        "symbol": "owned_activation_closure_0",
+        "compiled": true,
+        "instructions": 43,
+        "slots": 37,
+        "handlers": 0
+      },
+      {
+        "symbol": "owned_activation_closure_1",
+        "compiled": true,
+        "instructions": 20,
+        "slots": 19,
+        "handlers": 0
+      },
+      {
+        "symbol": "owned_activation_closure_2",
+        "compiled": true,
+        "instructions": 5,
+        "slots": 6,
+        "handlers": 0
+      },
+      {
+        "symbol": "owned_activation_closure_3",
+        "compiled": true,
+        "instructions": 3,
+        "slots": 3,
+        "handlers": 0
+      },
+      {
+        "symbol": "owned_activation_closure_4",
+        "compiled": true,
+        "instructions": 3,
+        "slots": 3,
+        "handlers": 0
+      },
+      {
+        "symbol": "owned_activation_closure_5",
+        "compiled": true,
+        "instructions": 3,
+        "slots": 2,
+        "handlers": 0
+      },
+      {
+        "symbol": "owned_activation_closure_6",
+        "compiled": true,
+        "instructions": 3,
+        "slots": 3,
+        "handlers": 0
+      },
+      {
+        "symbol": "owned_activation_closure_7",
+        "compiled": true,
+        "instructions": 6,
+        "slots": 7,
+        "handlers": 0
+      },
+      {
+        "symbol": "owned_activation_closure_8",
+        "compiled": true,
+        "instructions": 4,
+        "slots": 3,
+        "handlers": 0
+      },
+      {
+        "symbol": "owned_activation_closure_9",
+        "compiled": true,
+        "instructions": 3,
+        "slots": 3,
+        "handlers": 0
+      },
+      {
+        "symbol": "owned_activation_closure_10",
+        "compiled": true,
+        "instructions": 3,
+        "slots": 2,
+        "handlers": 0
+      },
+      {
+        "symbol": "owned_activation_closure_11",
+        "compiled": true,
+        "instructions": 52,
+        "slots": 42,
+        "handlers": 0
+      },
+      {
+        "symbol": "owned_activation_closure_12",
+        "compiled": true,
+        "instructions": 15,
+        "slots": 13,
+        "handlers": 0
+      },
+      {
+        "symbol": "owned_activation_closure_13",
+        "compiled": true,
+        "instructions": 6,
+        "slots": 7,
+        "handlers": 0
+      },
+      {
+        "symbol": "owned_activation_closure_14",
+        "compiled": true,
+        "instructions": 5,
+        "slots": 6,
+        "handlers": 0
+      },
+      {
+        "symbol": "owned_activation_closure_15",
+        "compiled": true,
+        "instructions": 3,
+        "slots": 3,
+        "handlers": 0
+      },
+      {
+        "symbol": "owned_activation_closure_16",
+        "compiled": true,
+        "instructions": 4,
+        "slots": 4,
+        "handlers": 0
+      },
+      {
+        "symbol": "owned_activation_closure_17",
+        "compiled": true,
+        "instructions": 5,
+        "slots": 6,
+        "handlers": 0
+      },
+      {
+        "symbol": "owned_activation_closure_18",
+        "compiled": true,
+        "instructions": 5,
+        "slots": 6,
+        "handlers": 0
+      },
+      {
+        "symbol": "owned_activation_closure_19",
+        "compiled": true,
+        "instructions": 5,
+        "slots": 5,
+        "handlers": 0
+      },
+      {
+        "symbol": "owned_activation_closure_20",
+        "compiled": true,
+        "instructions": 7,
+        "slots": 7,
+        "handlers": 0
+      },
+      {
+        "symbol": "owned_activation_closure_21",
+        "compiled": true,
+        "instructions": 3,
+        "slots": 3,
+        "handlers": 0
+      },
+      {
+        "symbol": "owned_activation_closure_22",
+        "compiled": true,
+        "instructions": 8,
+        "slots": 9,
+        "handlers": 0
+      },
+      {
+        "symbol": "owned_activation_closure_23",
+        "compiled": true,
+        "instructions": 5,
+        "slots": 6,
+        "handlers": 0
+      },
+      {
+        "symbol": "owned_activation_closure_24",
+        "compiled": true,
+        "instructions": 5,
+        "slots": 6,
+        "handlers": 0
+      },
+      {
+        "symbol": "owned_activation_closure_25",
+        "compiled": true,
+        "instructions": 5,
+        "slots": 5,
+        "handlers": 0
+      },
+      {
+        "symbol": "owned_activation_closure_26",
+        "compiled": true,
+        "instructions": 46,
+        "slots": 32,
+        "handlers": 2
+      },
+      {
+        "symbol": "owned_activation_closure_27",
+        "compiled": true,
+        "instructions": 31,
+        "slots": 24,
+        "handlers": 1
+      },
+      {
+        "symbol": "owned_activation_closure_28",
+        "compiled": true,
+        "instructions": 20,
+        "slots": 19,
+        "handlers": 0
+      },
+      {
+        "symbol": "owned_activation_closure_29",
+        "compiled": true,
+        "instructions": 5,
+        "slots": 6,
+        "handlers": 0
+      },
+      {
+        "symbol": "owned_activation_closure_30",
+        "compiled": true,
+        "instructions": 3,
+        "slots": 3,
+        "handlers": 0
+      },
+      {
+        "symbol": "owned_activation_closure_31",
+        "compiled": true,
+        "instructions": 3,
+        "slots": 3,
+        "handlers": 0
+      },
+      {
+        "symbol": "owned_activation_closure_32",
+        "compiled": true,
+        "instructions": 3,
+        "slots": 2,
+        "handlers": 0
+      },
+      {
+        "symbol": "owned_activation_closure_33",
+        "compiled": true,
+        "instructions": 3,
+        "slots": 2,
+        "handlers": 0
+      },
+      {
+        "symbol": "owned_activation_closure_34",
+        "compiled": true,
+        "instructions": 4,
+        "slots": 4,
+        "handlers": 0
+      },
+      {
+        "symbol": "owned_activation_closure_35",
+        "compiled": true,
+        "instructions": 5,
+        "slots": 6,
+        "handlers": 0
+      },
+      {
+        "symbol": "owned_activation_closure_36",
+        "compiled": true,
+        "instructions": 5,
+        "slots": 6,
+        "handlers": 0
+      },
+      {
+        "symbol": "owned_activation_closure_37",
+        "compiled": true,
+        "instructions": 5,
+        "slots": 5,
+        "handlers": 0
+      },
+      {
+        "symbol": "owned_activation_closure_38",
+        "compiled": true,
+        "instructions": 7,
+        "slots": 7,
+        "handlers": 0
+      },
+      {
+        "symbol": "owned_activation_closure_39",
+        "compiled": true,
+        "instructions": 8,
+        "slots": 9,
+        "handlers": 0
+      },
+      {
+        "symbol": "owned_activation_closure_40",
+        "compiled": true,
+        "instructions": 5,
+        "slots": 6,
+        "handlers": 0
+      },
+      {
+        "symbol": "owned_activation_closure_41",
+        "compiled": true,
+        "instructions": 5,
+        "slots": 6,
+        "handlers": 0
+      },
+      {
+        "symbol": "owned_activation_closure_42",
+        "compiled": true,
+        "instructions": 5,
+        "slots": 5,
+        "handlers": 0
+      },
+      {
+        "symbol": "owned_activation_closure_43",
+        "compiled": true,
+        "instructions": 46,
+        "slots": 32,
+        "handlers": 2
+      },
+      {
+        "symbol": "owned_activation_closure_44",
+        "compiled": true,
+        "instructions": 31,
+        "slots": 24,
+        "handlers": 1
+      }
+    ],
+    "native_roots": [
+      {
+        "native_activation_roots_and_unwind": "passed",
+        "controls": [
+          "heap-closures",
+          "heap-calls",
+          "block-vm",
+          "native-blocks",
+          "native"
+        ]
+      }
+    ],
+    "assembled_fixture_sha256": "be82c10940a6213a5a6efae74b4ae50fab595f44dda3295c7b031b14e6cd0bfc"
+  }
+}

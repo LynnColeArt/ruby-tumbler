@@ -85,9 +85,9 @@ def verify(image,cpu):
         for mode in ('heap-closures','heap-calls','native'):
             rack+=execute(image,['ruby','tests/owned_stream_rack.rb',BASE+suffix+'/stream_driver',mode],cpu=cpu,env=SAN_ENV)
     probe='work/owned-blocks-roots'
-    run(command(image,['clang','-O1','-g','-Iruntime','-fsanitize=address,undefined','-fno-omit-frame-pointer','runtime/owned_runtime.c','tests/owned_blocks_roots.c','-fno-sanitize-link-runtime','-lasan','-lubsan','-o',probe],writable=True),True)
+    run(command(image,['clang','-O1','-g','-Iruntime','-fsanitize=address,undefined','-fno-omit-frame-pointer','runtime/owned_runtime.c',globals().get('ROOTS_SOURCE','tests/owned_blocks_roots.c'),'-fno-sanitize-link-runtime','-lasan','-lubsan','-o',probe],writable=True),True)
     roots=execute(image,[probe],cpu=cpu,env=SAN_ENV)
-    assert roots[0]['borrowed_cancel_and_replacement']=='passed'
+    assert roots[0][globals().get('ROOTS_KEY','borrowed_cancel_and_replacement')]=='passed'
     # Unsupported nonlocal/autosplat syntax must reject before executing Ruby.
     rejected=[]
     for body in ('[1].each { break }','[1].each { next }','[1].each { return 1 }','[1].each { |a,b| a }','[1].each { |a,| a }'):

@@ -75,9 +75,17 @@ writer call. Compared with optimized Array iteration and heap application blocks
 all three measured workloads use 18–24% less CPU across two rotated sets, with
 no meaningful peak heap/RSS saving. The extended branch passes 334,738 differential comparisons, 1,740 Rack
 lint cases through a compiled application block, native retention/cancellation
-and resource-budget probes, and the Rails regression suite. Next profile the
-remaining small-body CPU gap and test native yield/block continuations before
-introducing general instance-object dispatch and network I/O. Classes/modules,
+and resource-budget probes, and the Rails regression suite.
+The [native activation experiment](owned-activations.md) now specializes shared
+VM instruction bodies into native control flow with rooted frames and the same
+unwinding and per-instruction checks. Native blocks alone improve little;
+lowering surrounding methods reduces component CPU 14–17%, with unchanged
+allocations/collections, 54–66 KiB more peak RSS, and 67% more executable text
+against an identical-source prior build. It passes 358,618 differential
+comparisons, 2,900 Rack lint cases, native root/unwind probes and the Rails
+baseline. Next replace unnecessary slot movement with SSA values and rooted
+checkpoints, measure precise root liveness/code size, and isolate container host
+allocation costs before general instance-object dispatch and network I/O. Classes/modules,
 nonlocal block control flow, exception objects, native gems, and dynamic source execution remain required before considering
 a compatible replacement runtime. Preserve the production Rails measurements
 throughout this research branch.

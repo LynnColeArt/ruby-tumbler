@@ -114,6 +114,10 @@ records the unchanged application tests.
 
 ## Next experiment
 
+The subsequent [native activation experiment](owned-activations.md) implements
+the instruction-dispatch experiment below and measures block versus method
+lowering separately. It gains CPU while increasing executable size and RSS.
+
 Allocations alone no longer explain the small-body CPU gap: the successful
 streaming path now creates only the two resource Arrays. Profile interpreter
 dispatch and activation setup, then test native yield/block continuations against

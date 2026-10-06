@@ -4,7 +4,10 @@
 #include <string.h>
 #include <stdlib.h>
 #define main stream_fixture_cli
-#include "../build/owned-stream/program.c"
+#ifndef TUMBLER_STREAM_PROGRAM
+#define TUMBLER_STREAM_PROGRAM "../build/owned-stream/program.c"
+#endif
+#include TUMBLER_STREAM_PROGRAM
 #undef main
 
 /* A synchronous consumer acknowledgement is the backpressure boundary. This
@@ -40,6 +43,7 @@ int main(int argc,char **argv){
     RTState *s=rt_create(&program,native,1);assert(s && !s->error);
     s->escape_enabled=native && (argc<2 || strcmp(argv[1],"heap-closures"));
     s->borrow_enabled=s->escape_enabled && (argc<2 || strcmp(argv[1],"heap-calls"));
+    s->activation_enabled=argc>1 && !strcmp(argv[1],"native-blocks")?1:argc>1 && (!strcmp(argv[1],"block-vm") || !strcmp(argv[1],"heap-calls") || !strcmp(argv[1],"heap-closures"))?0:2;
     s->gc_stress=argc>2;int fail=-1,close_fail=0;
     char *line=NULL;size_t capacity=0;
     while(getline(&line,&capacity,stdin)>0){

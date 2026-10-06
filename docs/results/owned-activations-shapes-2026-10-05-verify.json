@@ -1,0 +1,293 @@
+{
+  "date": "2026-10-06",
+  "image": "sha256:aeeb70b16a379d119ac15c63aa097e41b3b2c63f1fe27d4235f5470ae53d569e",
+  "cpu": 4,
+  "source_hashes": {
+    "compiler/owned_activations.rb": "823f5a1e486469da873a804a4049b886f8134b31114a71054c59bbeaf28c18c8",
+    "runtime/owned_activation.h": "f18f252131664ee43618ba42432d72fa7e491cb9d9ac1ce2b77ea4af8671ecab",
+    "compiler/owned_runtime.rb": "148249936198398306fa88f8a5dcfb91a42130b747cebb99f448b379d740bab7",
+    "compiler/owned_escape.rb": "7adc98a68bcbb44fb7c454a785030e1295a81b6f91613d8a698ed273a573f279",
+    "compiler/owned_consumers.rb": "7877ccac81e7585d8543feabd85b1806e16877341819ff218ccaf3949a1405cb",
+    "compiler/owned_writers.rb": "08e7b86d8d1f65bd0b8d058f44d535540aaa6a334b4bbd7033a54a7eee633b29",
+    "runtime/owned_runtime.c": "8552f7b6df1865cce0f691358a8bcab3ec295b8d5d2916dbc1b57f3bd7d19245",
+    "runtime/owned_runtime.h": "913b7e648843387129ae703db2e607273ac1402e6c7e8d174cffb77ac265adfa",
+    "runtime/owned_strings.inc": "56dd916fd9b88d998590dc4f29d7b211fc440e54cc7a8bdff050f8e585a51c74",
+    "runtime/owned_graphs.inc": "9857cc9a51e9d180a2466ddb57e55244b2322d7c173085a3c14ce7474467a54b",
+    "runtime/owned_graph_print.inc": "94954df5430877941ca98ac2a577b5f96c2c582b9f2f2633c5036376151ac5a2",
+    "tests/owned_runtime_fixture.rb": "658b88a5a66763ac53fbfd74b19cf6a48f409248d39bf7abc857c4a59ed2c032",
+    "tests/owned_runtime_reference.rb": "0af4af4a21f1b84df5a18ae35cd8ae7ee0c9a3a41c2fd1a3e030a70bfcb86c67",
+    "tools/owned_runtime.py": "5b3665b7b23bdb67fbe33fea45ea34523a9ea2aab53353d3f85054b9798e8791",
+    "compiler/class_methods.rb": "330cc9bc47c562cee1ae3eddcb09fcd81b7564a4eef862ba1b4f7b34ce90fc4b",
+    "compiler/tumbler.rb": "392394949b0056381bcac74a9f3a2d4193215fd2d1e39b0b9dfce1c2918a7560",
+    "compiler/semantic_pipeline.rb": "0d553cf97909e9f92529bce532d9d6ba23cd230c31da73d9e8623d07bce9af94",
+    "compiler/integer_fast_path.rb": "932ba6440f50e9fe26a88712da20d2a1d56ff9d23e48340891b905212bf14157",
+    "compiler/typed_calls.rb": "60074689ac2b3b475dc09217c70454eadcf1de181d283402bb17fc4d5ec2969c",
+    "tests/owned_consumption_renamed.rb": "35a34368095288608c59654b1090c52e66719ea53f1417de5d7368bbc10a11d3",
+    "tools/owned_consumption_shapes.py": "62725719dd148d43d720b1e9dc7be496cd30e13db1d1e7c24a1a117663063941"
+  },
+  "results": {
+    "differential_per_mode": {
+      "/generic": 16,
+      "/consume-vm": 16,
+      "/materialized": 16,
+      "/native": 16,
+      "-sanitized/generic": 16,
+      "-sanitized/consume-vm": 16,
+      "-sanitized/materialized": 16,
+      "-sanitized/native": 16
+    },
+    "differential_comparisons": 128,
+    "recognized_methods": {
+      "coating": {
+        "name": "coating",
+        "scalar": null,
+        "string": "owned_string_0",
+        "dependencies": [
+          "coating"
+        ],
+        "escape": {
+          "elided": [],
+          "rejected": []
+        },
+        "core_mask": 256,
+        "slots": 7,
+        "instructions": 7,
+        "graph": false,
+        "consumer": false,
+        "fusion": false,
+        "writer": false,
+        "writer_fusion": false,
+        "try_value": "NULL"
+      },
+      "build": {
+        "name": "build",
+        "scalar": null,
+        "string": "owned_graph_1",
+        "dependencies": [
+          "build",
+          "coating"
+        ],
+        "escape": {
+          "elided": [],
+          "rejected": []
+        },
+        "core_mask": 8389376,
+        "slots": 15,
+        "instructions": 15,
+        "graph": true,
+        "consumer": false,
+        "fusion": false,
+        "writer": false,
+        "writer_fusion": false,
+        "try_value": "NULL"
+      },
+      "tally": {
+        "name": "tally",
+        "scalar": null,
+        "string": "NULL",
+        "dependencies": [
+          "tally"
+        ],
+        "escape": {
+          "elided": [],
+          "rejected": []
+        },
+        "core_mask": 134220297,
+        "slots": 36,
+        "instructions": 41,
+        "graph": false,
+        "consumer": true,
+        "fusion": false,
+        "writer": false,
+        "writer_fusion": false,
+        "try_value": "owned_consumer_2"
+      },
+      "end_to_end": {
+        "name": "end_to_end",
+        "scalar": null,
+        "string": "NULL",
+        "dependencies": [
+          "end_to_end",
+          "tally",
+          "build",
+          "coating"
+        ],
+        "escape": {
+          "elided": [],
+          "rejected": []
+        },
+        "core_mask": 142609161,
+        "slots": 9,
+        "instructions": 8,
+        "graph": false,
+        "consumer": false,
+        "fusion": true,
+        "writer": false,
+        "writer_fusion": false,
+        "try_value": "owned_fused_3"
+      },
+      "escaping": {
+        "name": "escaping",
+        "scalar": null,
+        "string": "NULL",
+        "dependencies": [
+          "escaping"
+        ],
+        "escape": {
+          "elided": [],
+          "rejected": []
+        },
+        "core_mask": 0,
+        "slots": 10,
+        "instructions": 9,
+        "graph": false,
+        "consumer": false,
+        "fusion": false,
+        "writer": false,
+        "writer_fusion": false,
+        "try_value": "NULL"
+      },
+      "effectful": {
+        "name": "effectful",
+        "scalar": null,
+        "string": "NULL",
+        "dependencies": [
+          "effectful"
+        ],
+        "escape": {
+          "elided": [],
+          "rejected": []
+        },
+        "core_mask": 0,
+        "slots": 39,
+        "instructions": 43,
+        "graph": false,
+        "consumer": false,
+        "fusion": false,
+        "writer": false,
+        "writer_fusion": false,
+        "try_value": "NULL"
+      }
+    },
+    "escaped_identity_and_allocation_control": [
+      {
+        "kind": "string",
+        "value": "616263",
+        "same_input": true,
+        "frozen": false,
+        "callbacks": 0
+      },
+      {
+        "native_calls": 2,
+        "generic_calls": 1,
+        "guard_scans": 2,
+        "cache_hits": 0,
+        "bailouts": 0,
+        "allocations": 10,
+        "collections": 0,
+        "heap_bytes": 727,
+        "peak_heap_bytes": 727,
+        "live_objects": 10,
+        "peak_objects": 10,
+        "revision": 1,
+        "instructions": 9,
+        "native_activations": 1,
+        "callbacks": 0,
+        "root_frames": 0,
+        "frame_depth": 0,
+        "graph_calls": 1,
+        "marked_objects": 0,
+        "traced_edges": 0,
+        "buffer_growths": 0,
+        "container_allocations": 3,
+        "cell_allocations": 3,
+        "consumer_calls": 0,
+        "fusion_calls": 0,
+        "writer_calls": 0,
+        "writer_fusion_calls": 0,
+        "string_growths": 0,
+        "bytes_written": 0
+      },
+      {
+        "kind": "string",
+        "value": "5b6162635d",
+        "same_input": false,
+        "frozen": false,
+        "callbacks": 0
+      },
+      {
+        "native_calls": 4,
+        "generic_calls": 2,
+        "guard_scans": 2,
+        "cache_hits": 2,
+        "bailouts": 0,
+        "allocations": 15,
+        "collections": 0,
+        "heap_bytes": 1111,
+        "peak_heap_bytes": 1111,
+        "live_objects": 15,
+        "peak_objects": 15,
+        "revision": 1,
+        "instructions": 18,
+        "native_activations": 2,
+        "callbacks": 0,
+        "root_frames": 0,
+        "frame_depth": 0,
+        "graph_calls": 2,
+        "marked_objects": 0,
+        "traced_edges": 0,
+        "buffer_growths": 0,
+        "container_allocations": 6,
+        "cell_allocations": 6,
+        "consumer_calls": 0,
+        "fusion_calls": 0,
+        "writer_calls": 0,
+        "writer_fusion_calls": 0,
+        "string_growths": 0,
+        "bytes_written": 0
+      },
+      {
+        "kind": "integer",
+        "value": "8",
+        "same_input": false,
+        "frozen": false,
+        "callbacks": 0
+      },
+      {
+        "native_calls": 5,
+        "generic_calls": 2,
+        "guard_scans": 3,
+        "cache_hits": 2,
+        "bailouts": 0,
+        "allocations": 15,
+        "collections": 0,
+        "heap_bytes": 1111,
+        "peak_heap_bytes": 1111,
+        "live_objects": 15,
+        "peak_objects": 15,
+        "revision": 1,
+        "instructions": 18,
+        "native_activations": 2,
+        "callbacks": 0,
+        "root_frames": 0,
+        "frame_depth": 0,
+        "graph_calls": 2,
+        "marked_objects": 0,
+        "traced_edges": 0,
+        "buffer_growths": 0,
+        "container_allocations": 6,
+        "cell_allocations": 6,
+        "consumer_calls": 0,
+        "fusion_calls": 1,
+        "writer_calls": 0,
+        "writer_fusion_calls": 0,
+        "string_growths": 0,
+        "bytes_written": 0
+      }
+    ],
+    "reference_jits": [
+      "off",
+      "yjit"
+    ]
+  }
+}

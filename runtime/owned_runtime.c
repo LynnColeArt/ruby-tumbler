@@ -11,7 +11,7 @@ volatile sig_atomic_t rt_cancelled;
 static int rt_pointer(RTValue value) { return value && (value & 7) == 0; }
 static RTObject *rt_object_value(RTValue value) { return (RTObject *)value; }
 static int rt_kind(RTValue value, unsigned kind) { return rt_pointer(value) && rt_object_value(value)->kind == kind; }
-static void rt_fail(RTState *state, int error, const char *name) {
+void rt_fail(RTState *state, int error, const char *name) {
     if (!state->error) { state->error = error; state->error_name = name; }
 }
 
@@ -320,7 +320,7 @@ static int rt_proof(RTState *state, int method, const RTNative *native) {
 
 #include "owned_graphs.inc"
 
-static RTValue rt_operator(RTState *state, int op, RTValue left, RTValue right) {
+RTValue rt_operator(RTState *state, int op, RTValue left, RTValue right) {
     if (op == RT_EQ && (rt_kind(left, RT_ARRAY) || rt_kind(left, RT_HASH))) {
         int core = rt_kind(left, RT_ARRAY) ? RT_ARRAY_EQ : RT_HASH_EQ;
         if (state->core_private[core]) { rt_fail(state, 3, "=="); return RT_NIL; }
@@ -361,7 +361,7 @@ static RTValue rt_operator(RTState *state, int op, RTValue left, RTValue right) 
 
 /* Lexical bindings are shared cells, and closures own edges to those cells.
  * Both payloads are inline and traced by the ordinary cycle collector. */
-static RTValue rt_environment(RTState *state, unsigned kind, int count, const RTValue *values) {
+RTValue rt_environment(RTState *state, unsigned kind, int count, const RTValue *values) {
     RTRoot root = {state->roots, (RTValue *)values, (size_t)count}; state->roots = &root;
     RTObject *object = rt_allocate(state, kind, (size_t)count * sizeof(RTValue));
     state->roots = root.previous;
@@ -382,7 +382,7 @@ RTValue rt_host_callback_new(RTState *s, RTValue (*function)(RTState *, void *, 
     return (RTValue)o;
 }
 
-static RTValue rt_callback(RTState *state, RTValue receiver, int argc, const RTValue *arguments) {
+RTValue rt_callback(RTState *state, RTValue receiver, int argc, const RTValue *arguments) {
     if (rt_kind(receiver, RT_CLOSURE) || rt_kind(receiver, RT_BORROWED_CLOSURE)) {
         RTObject *closure = rt_object_value(receiver);
         int id = (int)rt_unbox(closure->as.cells.items[0]);
@@ -422,14 +422,14 @@ static RTValue rt_callback(RTState *state, RTValue receiver, int argc, const RTV
 
 /* A borrowed cell addresses a rooted caller binding, which may already have
  * been promoted by an earlier fallback. Both representations stay live. */
-static RTValue *rt_binding(RTValue *slot) {
+RTValue *rt_binding(RTValue *slot) {
     while (rt_kind(*slot,RT_CELL) || rt_kind(*slot,RT_BORROWED_CELL)) slot=rt_object_value(*slot)->as.cells.items;
     return slot;
 }
 
 /* Isolate variable frame storage from ordinary VM activations. Call arguments
  * have already been evaluated; lookup is checked before executing any callee. */
-static RTValue rt_borrowed_invoke(RTState *state, const RTInstruction *code, RTValue *slots, RTValue block) {
+RTValue rt_borrowed_invoke(RTState *state, const RTInstruction *code, RTValue *slots, RTValue block) {
     const RTBorrowSite *site=&state->program->borrow_sites[code->a];
     RTValue captures[18]; captures[0]=rt_box(site->closure); captures[1]=block;
     RTObject cells[site->capture_count ? site->capture_count : 1], closure={0};
@@ -458,6 +458,9 @@ static RTValue rt_borrowed_invoke(RTState *state, const RTInstruction *code, RTV
 }
 
 static RTValue rt_execute_environment(RTState *state, const RTDefinition *definition, RTValue *parameters, RTValue environment, RTValue block) {
+    if (state->activation_enabled && definition->activation && (environment!=RT_NIL || state->activation_enabled>1))
+        return definition->activation(state,definition,parameters,environment,block);
+    /* activation prologue */
     if (state->depth >= 128) { rt_fail(state, 7, NULL); return RT_NIL; }
     RTValue slots[definition->slots+1];
     for (int i = 0; i < definition->slots; ++i) slots[i] = RT_NIL;
@@ -479,6 +482,7 @@ static RTValue rt_execute_environment(RTState *state, const RTDefinition *defini
     int local_depth = 0;
     int handler_count = 0, pending_count = 0, entry_cleanup_depth = state->cleanup_depth;
     RTValue result = RT_NIL;
+    /* activation steps */
     for (int pc = 0; pc < definition->count;) {
         int opcode = definition->code[pc].op;
         if (state->error && opcode != RT_RESCUE && opcode != RT_PROPAGATE && opcode != RT_ENSURE_ENTER) break;
@@ -489,6 +493,9 @@ static RTValue rt_execute_environment(RTState *state, const RTDefinition *defini
         state->instructions++;
         const RTInstruction *code = &definition->code[pc++];
         RTValue args[16];
+#ifdef TUMBLER_PROFILE
+        state->opcode_counts[code->op]++;
+#endif
         switch (code->op) {
         case RT_INT: slots[code->dst] = rt_box(code->immediate); break;
         case RT_LITERAL:
@@ -601,6 +608,7 @@ static RTValue rt_execute_environment(RTState *state, const RTDefinition *defini
             pc = handlers[handler_count].pc;
         }
     }
+    /* activation epilogue */
     state->cleanup_depth = entry_cleanup_depth;
     state->depth -= local_depth + 1; state->roots = frame.previous;
     return result;
@@ -669,7 +677,7 @@ RTState *rt_create(const RTProgram *program, int native_enabled, int cache_enabl
     RTState *state = calloc(1, sizeof(*state));
     if (!state) return NULL;
     state->program = program; state->native_enabled = native_enabled; state->cache_enabled = cache_enabled;
-    state->consumer_enabled = state->fusion_enabled = 1; state->escape_enabled = state->borrow_enabled = native_enabled;
+    state->consumer_enabled = state->fusion_enabled = 1; state->escape_enabled = state->borrow_enabled = native_enabled; state->activation_enabled=native_enabled?2:0;
     state->inline_cells = 0; state->graph_enabled = 1; state->revision = 1; state->threshold = 65536; state->last = RT_NIL;
     for (int i = 0; i < 16; ++i) state->external[i] = RT_NIL;
     for (int i = 0; i < 32; ++i) state->retained[i] = RT_NIL;
@@ -744,11 +752,17 @@ void rt_print_stats(RTState *state) {
     for (RTRoot *root = state->roots; root; root = root->previous) ++root_frames;
     printf("{\"native_calls\":%llu,\"generic_calls\":%llu,\"guard_scans\":%llu,\"cache_hits\":%llu,\"bailouts\":%llu,"
            "\"allocations\":%llu,\"collections\":%llu,\"heap_bytes\":%zu,\"peak_heap_bytes\":%zu,\"live_objects\":%zu,"
-           "\"peak_objects\":%zu,\"revision\":%llu,\"instructions\":%llu,\"callbacks\":%llu,\"root_frames\":%zu,\"frame_depth\":%d,\"graph_calls\":%llu,\"marked_objects\":%llu,\"traced_edges\":%llu,\"buffer_growths\":%llu,\"container_allocations\":%llu,\"cell_allocations\":%llu,\"consumer_calls\":%llu,\"fusion_calls\":%llu,\"writer_calls\":%llu,\"writer_fusion_calls\":%llu,\"string_growths\":%llu,\"bytes_written\":%llu}\n",
+           "\"peak_objects\":%zu,\"revision\":%llu,\"instructions\":%llu,\"native_activations\":%llu,\"callbacks\":%llu,\"root_frames\":%zu,\"frame_depth\":%d,\"graph_calls\":%llu,\"marked_objects\":%llu,\"traced_edges\":%llu,\"buffer_growths\":%llu,\"container_allocations\":%llu,\"cell_allocations\":%llu,\"consumer_calls\":%llu,\"fusion_calls\":%llu,\"writer_calls\":%llu,\"writer_fusion_calls\":%llu,\"string_growths\":%llu,\"bytes_written\":%llu",
            (unsigned long long)state->native_calls, (unsigned long long)state->generic_calls, (unsigned long long)state->guard_scans,
            (unsigned long long)state->cache_hits, (unsigned long long)state->bailouts, (unsigned long long)state->allocations,
            (unsigned long long)state->collections, state->heap_bytes, state->peak_heap_bytes, state->live_objects, state->peak_objects,
-           (unsigned long long)state->revision, (unsigned long long)state->instructions, (unsigned long long)state->callbacks, root_frames, state->depth, (unsigned long long)state->graph_calls, (unsigned long long)state->marked_objects, (unsigned long long)state->traced_edges, (unsigned long long)state->buffer_growths, (unsigned long long)state->container_allocations, (unsigned long long)state->cell_allocations, (unsigned long long)state->consumer_calls, (unsigned long long)state->fusion_calls, (unsigned long long)state->writer_calls, (unsigned long long)state->writer_fusion_calls, (unsigned long long)state->string_growths, (unsigned long long)state->bytes_written);
+           (unsigned long long)state->revision, (unsigned long long)state->instructions, (unsigned long long)state->native_activations, (unsigned long long)state->callbacks, root_frames, state->depth, (unsigned long long)state->graph_calls, (unsigned long long)state->marked_objects, (unsigned long long)state->traced_edges, (unsigned long long)state->buffer_growths, (unsigned long long)state->container_allocations, (unsigned long long)state->cell_allocations, (unsigned long long)state->consumer_calls, (unsigned long long)state->fusion_calls, (unsigned long long)state->writer_calls, (unsigned long long)state->writer_fusion_calls, (unsigned long long)state->string_growths, (unsigned long long)state->bytes_written);
+#ifdef TUMBLER_PROFILE
+    printf(",\"opcode_counts\":[");
+    for(int i=0;i<RT_OP_COUNT;++i)printf("%s%llu",i?",":"",(unsigned long long)state->opcode_counts[i]);
+    putchar(']');
+#endif
+    puts("}");
 }
 
 static RTValue rt_token(RTState *state, const char *text) {
@@ -840,6 +854,7 @@ int rt_cli(const RTProgram *program, int argc, char **argv) {
     if (!state || state->error) { rt_destroy(state); return 1; }
     state->escape_enabled = native && (argc < 2 || strcmp(argv[1], "heap-closures"));
     state->borrow_enabled = state->escape_enabled && (argc < 2 || strcmp(argv[1], "heap-calls"));
+    state->activation_enabled = !native ? 0 : argc>1 && !strcmp(argv[1],"native-blocks") ? 1 : argc>1 && (!strcmp(argv[1],"block-vm") || !strcmp(argv[1],"heap-calls") || !strcmp(argv[1],"heap-closures")) ? 0 : 2;
     state->inline_cells = argc > 1 && !strcmp(argv[1], "inline");
     state->graph_enabled = argc < 2 || strcmp(argv[1], "leaf");
     state->consumer_enabled = argc < 2 || strcmp(argv[1], "consume-vm");

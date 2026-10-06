@@ -23,7 +23,7 @@ enum { RT_INT, RT_LITERAL, RT_MOVE, RT_BOOL, RT_LOAD_NIL, RT_LOAD_SELF,
        RT_OPERATOR, RT_BYTESIZE, RT_CALL, RT_CALLBACK_CALL, RT_JUMP, RT_BRANCH, RT_RETURN,
        RT_ARRAY_NEW, RT_HASH_NEW, RT_BUILTIN, RT_CELL_GET, RT_CELL_SET, RT_CLOSURE_NEW,
        RT_PROTECT, RT_UNPROTECT, RT_RESCUE, RT_PROPAGATE, RT_ENSURE_ENTER, RT_ENSURE_EXIT, RT_RAISE, RT_LOCAL_ENTER, RT_LOCAL_EXIT,
-       RT_CALL_BLOCK, RT_LOAD_BLOCK, RT_BLOCK_GIVEN, RT_YIELD, RT_EACH, RT_EACH_START, RT_EACH_NEXT, RT_BIND_GET, RT_BIND_SET, RT_CALL_BORROW };
+       RT_CALL_BLOCK, RT_LOAD_BLOCK, RT_BLOCK_GIVEN, RT_YIELD, RT_EACH, RT_EACH_START, RT_EACH_NEXT, RT_BIND_GET, RT_BIND_SET, RT_CALL_BORROW, RT_OP_COUNT };
 enum { RT_ADD, RT_SUB, RT_MUL, RT_LT, RT_LE, RT_GT, RT_GE, RT_EQ, RT_STRING_ADD, RT_STRING_SIZE,
        RT_ARRAY_PUSH, RT_ARRAY_GET, RT_ARRAY_SET, RT_ARRAY_SIZE, RT_HASH_GET, RT_HASH_SET, RT_HASH_SIZE,
        RT_HASH_KEYS, RT_ARRAY_CLEAR, RT_HASH_CLEAR, RT_IDENTITY, RT_FREEZE, RT_FROZEN,
@@ -34,7 +34,10 @@ typedef struct {
     int op, dst, a, b, id, argc, arguments[16];
     int64_t immediate;
 } RTInstruction;
-typedef struct {
+typedef struct RTState RTState;
+struct RTDefinition;
+typedef RTValue (*RTActivationFunction)(RTState *, const struct RTDefinition *, RTValue *, RTValue, RTValue);
+typedef struct RTDefinition {
     const char *name;
     int required, parameters, slots, count;
     RTValue defaults[16];
@@ -43,9 +46,9 @@ typedef struct {
     int capture_count, capture_slots[16];
     int handler_capacity, pending_capacity;
     int strict_arity;
+    RTActivationFunction activation;
 } RTDefinition;
 typedef struct { const unsigned char *bytes; size_t length; } RTLiteral;
-typedef struct RTState RTState;
 typedef int (*RTScalarFunction)(int64_t *, int64_t *, int64_t *);
 typedef RTValue (*RTValueFunction)(RTState *, RTValue *);
 /* Candidate: 1 returns a value, 0 enters bytecode, -1 reports an error.
@@ -108,12 +111,15 @@ struct RTState {
     uint64_t revision;
     unsigned changed_core;
     int core_modes[RT_CORE_COUNT], core_private[RT_CORE_COUNT];
-    int native_enabled, cache_enabled, graph_enabled, consumer_enabled, fusion_enabled, inline_cells, gc_stress, error, depth, self_frozen, cleanup_depth, escape_enabled, borrow_enabled;
+    int native_enabled, cache_enabled, graph_enabled, consumer_enabled, fusion_enabled, inline_cells, gc_stress, error, depth, self_frozen, cleanup_depth, escape_enabled, borrow_enabled, activation_enabled;
     const char *error_name;
     uint64_t operation_steps;
     size_t heap_bytes, peak_heap_bytes, live_objects, peak_objects, threshold;
     uint64_t allocations, collections, native_calls, generic_calls, guard_scans, cache_hits, bailouts, callbacks;
-    uint64_t instructions;
+    uint64_t instructions, native_activations;
+#ifdef TUMBLER_PROFILE
+    uint64_t opcode_counts[RT_OP_COUNT];
+#endif
     uint64_t graph_calls, marked_objects, traced_edges, buffer_growths, container_allocations, cell_allocations;
     uint64_t consumer_calls, fusion_calls;
     uint64_t writer_calls, writer_fusion_calls, string_growths, bytes_written;

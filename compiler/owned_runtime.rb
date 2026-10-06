@@ -108,12 +108,13 @@ module Tumbler
   end
 
   class OwnedBytecode
-    attr_reader :code, :slots, :cell_mask, :captures, :handler_capacity, :pending_capacity
+    attr_reader :code, :slots, :cell_mask, :captures, :handler_capacity, :pending_capacity, :parameter_count
     def initialize(method, names, closures = [], parent = nil, borrow_sites = [], borrowed = false)
       @names, @code, @closures, @parent, @captures = names, [], closures, parent, {}
       locals = (method[:parameters] + method[:locals]).uniq
       @locals = locals.each_with_index.to_h
       @slots = locals.length
+      @parameter_count = method[:parameters].length
       @boxed, @binding_accesses, @dynamic = [], [], []
       @borrow_sites, @borrowed = borrow_sites, borrowed
       if method[:block_parameter]
@@ -506,9 +507,10 @@ module Tumbler
 
   require_relative 'owned_consumers'
   require_relative 'owned_writers'
+  require_relative 'owned_activations'
 
   class OwnedBuild
-    def self.run(source, output, sanitize: false)
+    def self.run(source, output, sanitize: false, profile: false)
       parsed = Prism.parse_file(source)
       raise Unsupported, 'owned runtime: invalid Ruby syntax' unless parsed.success?
       top = parsed.value.statements.body
@@ -613,6 +615,21 @@ module Tumbler
       end
       FileUtils.mkdir_p(output)
       literals = frontend.literals.each_with_index.map { |literal, index| "static const unsigned char literal_#{index}[] = {#{(literal[:bytes] + [0]).join(',')}};" }
+      activation = OwnedActivation.new
+      activation_sources = []
+      activation_symbols = {}
+      escape_bytecodes.each_with_index do |code, index|
+        symbol = "owned_activation_method_#{index}"
+        activation_source = activation.c(code, symbol)
+        activation_sources << activation_source if activation_source
+        activation_symbols[code.object_id] = activation_source ? symbol : 'NULL'
+      end
+      closures.each_with_index do |(_, code), index|
+        symbol = "owned_activation_closure_#{index}"
+        activation_source = activation.c(code, symbol)
+        activation_sources << activation_source if activation_source
+        activation_symbols[code.object_id] = activation_source ? symbol : 'NULL'
+      end
       make_definitions = lambda do |codes, prefix|
         methods.each_with_index.map do |method, index|
           defaults = Array.new(method[:required], 'RT_NIL') + method[:defaults].map do |node|
@@ -622,16 +639,22 @@ module Tumbler
             when 'integer' then "UINT64_C(#{((node[:value] << 1) | 1) & ((1 << 64) - 1)})"
             end
           end
-          "{#{method[:name].to_json}, #{method[:required]}, #{method[:parameters].length}, #{codes[index].slots}, #{codes[index].code.length}, {#{defaults.join(',')}}, #{prefix}_#{index}, UINT64_C(#{codes[index].cell_mask}), 0, {0}, #{codes[index].handler_capacity}, #{codes[index].pending_capacity}, 1}"
+          "{#{method[:name].to_json}, #{method[:required]}, #{method[:parameters].length}, #{codes[index].slots}, #{codes[index].code.length}, {#{defaults.join(',')}}, #{prefix}_#{index}, UINT64_C(#{codes[index].cell_mask}), 0, {0}, #{codes[index].handler_capacity}, #{codes[index].pending_capacity}, 1, #{prefix == 'escape_code' ? activation_symbols.fetch(codes[index].object_id) : 'NULL'}}"
         end
       end
       definitions = make_definitions.call(bytecodes, 'code')
       escape_definitions = make_definitions.call(escape_bytecodes, 'escape_code')
       closure_definitions = closures.each_with_index.map do |(method, bytecode), i|
-        "{\"lambda\", #{method[:parameters].length}, #{method[:parameters].length}, #{bytecode.slots}, #{bytecode.code.length}, {0}, closure_code_#{i}, UINT64_C(#{bytecode.cell_mask}), #{bytecode.captures.length}, {#{bytecode.captures.empty? ? '0' : bytecode.captures.values.map { |c| c[:slot] }.join(',')}}, #{bytecode.handler_capacity}, #{bytecode.pending_capacity}, #{method.fetch(:lambda, true) ? 1 : 0}}"
+        "{\"lambda\", #{method[:parameters].length}, #{method[:parameters].length}, #{bytecode.slots}, #{bytecode.code.length}, {0}, closure_code_#{i}, UINT64_C(#{bytecode.cell_mask}), #{bytecode.captures.length}, {#{bytecode.captures.empty? ? '0' : bytecode.captures.values.map { |c| c[:slot] }.join(',')}}, #{bytecode.handler_capacity}, #{bytecode.pending_capacity}, #{method.fetch(:lambda, true) ? 1 : 0}, #{activation_symbols.fetch(bytecode.object_id)}}"
       end
       program = <<~C
         #include "owned_runtime.h"
+        #include "owned_activation.h"
+        #define rt_kind rt_value_kind
+        #define rt_object_value(value) ((RTObject *)(value))
+        #{activation_sources.join("\n")}
+        #undef rt_kind
+        #undef rt_object_value
         #{declarations.join("\n")}
         #{literals.join("\n")}
         #{bytecodes.each_with_index.map { |bytecode, i| "static const RTInstruction code_#{i}[] = {\n#{bytecode.c}\n};" }.join("\n")}
@@ -651,12 +674,13 @@ module Tumbler
       intrinsics = %w[sadd ssub smul].map { |op| "declare {i64, i1} @llvm.#{op}.with.overflow.i64(i64, i64)" }
       File.write("#{output}/methods.ll", (intrinsics + scalar_ir).join("\n"))
       flags = sanitize ? ['-fsanitize=address,undefined', '-fno-omit-frame-pointer'] : []
+      frontend_flags = flags + (profile ? ['-DTUMBLER_PROFILE=1'] : [])
       invoke = lambda do |*argv|
         stdout, stderr, status = Open3.capture3(*argv)
         raise "#{argv.join(' ')}\n#{stdout}\n#{stderr}" unless status.success?
       end
       ['runtime/owned_runtime.c', "#{output}/program.c"].each_with_index do |path, i|
-        invoke.call('clang', '-O1', '-g', '-Wall', '-Wextra', '-Werror', '-Iruntime', *flags, '-emit-llvm', '-c', path, '-o', "#{output}/unit#{i}.bc")
+        invoke.call('clang', '-O1', '-g', '-Wall', '-Wextra', '-Werror', '-Iruntime', *frontend_flags, '-emit-llvm', '-c', path, '-o', "#{output}/unit#{i}.bc")
       end
       invoke.call('llvm-link', "#{output}/unit0.bc", "#{output}/unit1.bc", "#{output}/methods.ll", '-o', "#{output}/linked.bc")
       invoke.call('opt', '-passes=default<O3>', '-S', "#{output}/linked.bc", '-o', "#{output}/optimized.ll")
@@ -666,7 +690,7 @@ module Tumbler
       sanitizer_link = sanitize ? ['-fno-sanitize-link-runtime', '-lasan', '-lubsan'] : ['-static']
       invoke.call('clang', '-O3', *flags, "#{output}/optimized.ll", *sanitizer_link, '-o', "#{output}/tumbler_owned")
       manifest = {schema_version: 1, owner: frontend.owner, source_sha256: Digest::SHA256.file(source).hexdigest,
-                  sanitized: sanitize, closure_bodies: closures.length, methods: summaries, bytecode: methods.zip(bytecodes).map { |m, b| {name: m[:name], code: b.code} },
+                  sanitized: sanitize, profiled: profile, native_activations: activation.report, closure_bodies: closures.length, methods: summaries, bytecode: methods.zip(bytecodes).map { |m, b| {name: m[:name], code: b.code} },
                   abi: 'Tumbler tagged values; shared nonmoving heap; no CRuby linkage', build: 'LLVM default<O3> over runtime, bytecode tables and scalar/string candidates'}
       File.write("#{output}/manifest.json", JSON.pretty_generate(manifest) + "\n")
       puts JSON.generate(manifest.reject { |key, _| key == :bytecode })
@@ -676,7 +700,7 @@ end
 
 if $PROGRAM_NAME == __FILE__
   begin
-    Tumbler::OwnedBuild.run(ARGV.fetch(0), ARGV.fetch(1), sanitize: ARGV.include?('--sanitize'))
+    Tumbler::OwnedBuild.run(ARGV.fetch(0), ARGV.fetch(1), sanitize: ARGV.include?('--sanitize'), profile: ARGV.include?('--profile'))
   rescue Tumbler::Unsupported => error
     warn error.message
     exit 1

@@ -32,6 +32,7 @@ The [shared semantic pipeline](docs/semantic-pipeline.md) now preserves Ruby cal
 
 ## Start here
 
+- [Native method/block activations](docs/owned-activations.md): specialize reviewed VM instructions into native control flow, preserve roots and unwinding, and isolate block versus method costs; CPU improves 14–17%, with increased code size and RSS.
 - [Guarded application blocks](docs/owned-blocks.md): prove synchronous callee use, borrow rooted caller bindings, and promote to heap closures when replacement methods can retain the block; isolate the change from Array iterator expansion.
 - [Block delivery and Rack body lifetime](docs/owned-stream.md): compile yield/forwarding and Array iteration, preserve streaming failures and close, and compare frame expansion with heap blocks through a Rack host adapter.
 - [Local lambda escape analysis](docs/owned-escape.md): prove direct-only lambdas cannot escape, preserve shared bindings and unwinding, and compare zero-allocation expansion with heap closures.
