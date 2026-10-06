@@ -45,8 +45,16 @@ void rt_collect(RTState *state) {
     for (int i = 0; i < 16; ++i) rt_mark(state, state->external[i]);
     for (int i = 0; i < 32; ++i) rt_mark(state, state->retained[i]);
     rt_mark(state, state->last);
-    for (RTRoot *root = state->roots; root; root = root->previous)
-        for (size_t i = 0; i < root->count; ++i) rt_mark(state, root->values[i]);
+    for (RTRoot *root = state->roots; root; root = root->previous) {
+        if(root->count==RT_ROOT_MASKED){
+            RTBindingRoots *bindings=(RTBindingRoots *)root->values;
+            uint64_t mask=bindings->mask;
+            while(mask){
+                unsigned slot=(unsigned)__builtin_ctzll(mask);
+                rt_mark(state,bindings->values[slot]);mask&=mask-1;
+            }
+        }else for (size_t i = 0; i < root->count; ++i) rt_mark(state, root->values[i]);
+    }
     /* Intrusive gray links avoid both recursive C traversal and scratch-space
      * allocation during GC. Cycles and shared children are visited once. */
     while (state->mark_work) {

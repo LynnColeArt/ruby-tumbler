@@ -1,0 +1,1577 @@
+{
+  "schema_version": 1,
+  "date": "2026-10-06",
+  "image": "sha256:aeeb70b16a379d119ac15c63aa097e41b3b2c63f1fe27d4235f5470ae53d569e",
+  "cpu": 4,
+  "source_hashes": {
+    "compiler/owned_activations.rb": "a3756b2a690f9a5bc455521e78911ce1375c8524c87d284538f5ac2a3053d167",
+    "compiler/owned_registers.rb": "36482c1cc8f555c22ad26b949832e92ee2313a61c5c699f9fdcc7fbc4ea539ff",
+    "runtime/owned_activation.h": "575e3d664cfdf42896f257346d22b61c24b11ea54f4627786356ba3bd4a2ddf1",
+    "compiler/owned_runtime.rb": "05b544f94a1656af5e47f20299d2aeaadf58cfbe7f24cf4c47f9124f334923ab",
+    "compiler/owned_escape.rb": "7adc98a68bcbb44fb7c454a785030e1295a81b6f91613d8a698ed273a573f279",
+    "compiler/owned_consumers.rb": "7877ccac81e7585d8543feabd85b1806e16877341819ff218ccaf3949a1405cb",
+    "compiler/owned_writers.rb": "08e7b86d8d1f65bd0b8d058f44d535540aaa6a334b4bbd7033a54a7eee633b29",
+    "runtime/owned_runtime.c": "bd1b1f41443ac0d9ce4c79884a9ef5b4a0e990e3d28900fa53688ab77461bd67",
+    "runtime/owned_runtime.h": "afdecea506c1dd3b1eb6d0202a87aac6594709eea5e1d63520f283a0188e644b",
+    "runtime/owned_strings.inc": "56dd916fd9b88d998590dc4f29d7b211fc440e54cc7a8bdff050f8e585a51c74",
+    "runtime/owned_graphs.inc": "9857cc9a51e9d180a2466ddb57e55244b2322d7c173085a3c14ce7474467a54b",
+    "runtime/owned_graph_print.inc": "94954df5430877941ca98ac2a577b5f96c2c582b9f2f2633c5036376151ac5a2",
+    "tests/owned_runtime_fixture.rb": "658b88a5a66763ac53fbfd74b19cf6a48f409248d39bf7abc857c4a59ed2c032",
+    "tests/owned_runtime_reference.rb": "0af4af4a21f1b84df5a18ae35cd8ae7ee0c9a3a41c2fd1a3e030a70bfcb86c67",
+    "tools/owned_runtime.py": "42c1b71f738370ddf82c13e6e17f4c93ab07c8a1bac1d458b3ad1728caaa6d12",
+    "compiler/class_methods.rb": "330cc9bc47c562cee1ae3eddcb09fcd81b7564a4eef862ba1b4f7b34ce90fc4b",
+    "compiler/tumbler.rb": "392394949b0056381bcac74a9f3a2d4193215fd2d1e39b0b9dfce1c2918a7560",
+    "compiler/semantic_pipeline.rb": "0d553cf97909e9f92529bce532d9d6ba23cd230c31da73d9e8623d07bce9af94",
+    "compiler/integer_fast_path.rb": "932ba6440f50e9fe26a88712da20d2a1d56ff9d23e48340891b905212bf14157",
+    "compiler/typed_calls.rb": "60074689ac2b3b475dc09217c70454eadcf1de181d283402bb17fc4d5ec2969c",
+    "tests/owned_stream_fixture.rb": "4a9da7f8e98fcfefb2f371a16efcc65b62c795d6c77d0d0147c12a99c6cfb10b",
+    "tests/owned_stream_driver.c": "cdf3dcd6d2a93bf53a9a461b169fc5097c7af890930924a46f8f4f117f8e20da",
+    "tests/owned_blocks_roots.c": "d85b9d5138498ec75a2e58b98bef7e99fe61e6bc408cdb8b186420b2c39a9df0",
+    "tests/owned_stream_rack.rb": "b7108388ea3e324f492a407694d57a7fccda3f8e55a701684ef6595722a3ef82",
+    "tools/owned_stream.py": "e68a53ed359c76cb2a850535a53c8c1a7f0284617272ad418ad018467493876a",
+    "tools/owned_blocks.py": "b4ba50cb55d9c86df394fcf20c51e79d6a709800f92317c45200e673a64838be",
+    "tests/owned_activation_cases.rb": "217c50eacd2a8953b1e247c6e209597dc5d7fc116056675382a00c4a2a75fe29",
+    "tests/owned_activation_roots.c": "a32267f16451e69f0f8935f07da5e8705e46eba2dd9ef94992b86df9bbffd49d",
+    "tools/owned_activations.py": "7832a194190c74be277ecf9e52d8513c4615fc48e545dd38a9e051963bdbb261",
+    "tests/owned_register_cases.rb": "7b34a457bc5c722565e701227031694f80f447e2c8b0c99c160ef294f78f25d1",
+    "tests/owned_register_roots.c": "49c50adb515eb52f07c4e5823fdf0c934f341342c5397a3604bd5d945706bc2e",
+    "tools/owned_registers.py": "08f9aaa673885e843f32d400b9bfdfd2c314206bdb42eba67c56814808bd2f55",
+    "compiler/owned_checkpoints.rb": "96711a8d12f728f4d7799f8d806d851eff6fcc25828fb6a704793ae3b5abb3aa",
+    "tests/owned_checkpoint_cases.rb": "0f86258c538345527b2d7bb3c35ce3b20283e8a4dfaaccc92d1c4b5d8a75f278",
+    "tests/owned_checkpoint_roots.c": "5430750de0a417cde15a5838b4739b2563949a1a0805ae4f25c475e3d907b340",
+    "tools/owned_checkpoints.py": "5d78e3c7ccddb3859c938df519f0ddb552ba1cf470bc2b64ba374ec5a7fda754",
+    "tests/owned_binding_cases.rb": "5d68683d15701c6455be31ae8c86dc9de5b6455dbb58e8fbc367bbea5518d22f",
+    "tests/owned_binding_roots.c": "410a2e4d015c3b717946c276f0aec37012bcd63b3d9482b154f8e6598649047f",
+    "tools/owned_bindings.py": "7c696f0f660933b27214e65c4177c7f4f1a02f5daec559143b84bc4bc06e41f3",
+    "tests/rails_lookup_verify.rb": "954d70c718457e41a48f3db19dbdaa26997e914139a8f3b71f4b01a1440aa38a",
+    "tests/materialized_kernel_verify.rb": "0aaf5e1f535c1b9235b9079f20078b285636a721fd2e1a908603d81b84f9e352",
+    "tests/owned_writer_roots.c": "edaf67e8db76c2d89508e4c1ca44212417109b315c7c749f9218cfa69ff82f10",
+    "tests/rails_tag_verify.rb": "144903916bb8e77bfd701beb6f4203362fdba89145a98958e38a839c8eefe1a4",
+    "tests/owned_consumption_renamed.rb": "35a34368095288608c59654b1090c52e66719ea53f1417de5d7368bbc10a11d3",
+    "tests/template_sink_verify.rb": "9cb91ba37b17c679cfdd85e1ae383133e106ebe9a9c18c6f5e515d22c0263e59",
+    "tests/materialized_union_verify.rb": "01ecd874a87d3333b4c020112b6bfee9f3277e60357fea613512078871e32f9d",
+    "tests/owned_closure_roots.c": "9d28b6fc1e81369fe384404829ba9c0230d9b6f9f8a0a63eb1844a0f26a371e1",
+    "tests/materialized_continuation_verify.rb": "59fd956e920f9a2fdd846828a74580caf75284078b1144dfd0335d7e1df18ea8",
+    "tests/class_dispatch_fixture.rb": "5c1a9aef56c8a4215bc6dd109e8b45dc3a14066509d9373817dd4c461e4a22d4",
+    "tests/rails_renderer_verify.rb": "d5a5586ebfa5ec075ba601f5c9447a1134fec1133242d868f37a4b9956b6fd15",
+    "tests/output_buffer_verify.rb": "9ac00520fc08e8187ee7e40e428994205e16a9df89d639fbd551c5f4d8fab680",
+    "tests/string_continuation_verify.rb": "a9424d1f3147a8ff5fa6005415a1e400c997f04d7c67ae7686eb56ed41d1a624",
+    "tests/class_dispatch_verify.rb": "15ba1063dbe2efa8fb679cb64cf65a8a7e3c31bce271c6c205e49677c8f0e9c1",
+    "tests/owned_rack_contract.rb": "05aafe931e5ad219b7d8707fc4a180d65bf67761835b3224302aa0c487ac605f",
+    "tests/class_roots_fixture.rb": "569fde9d38c871f0c40e941fee33dae6d003fe0f4d25725bb2a4f5e7931eceef",
+    "tests/semantic_verify.rb": "84ca611edafe9d78d5e3fa89f6a257c86a4522c2b04ed7c57089ac85427fe61e",
+    "tests/semantic_fixture.rb": "976de5bbb383392d3711fac18f230aee98c9c03a8c760460dc44e68c049d22f7",
+    "tests/class_roots_verify.rb": "c161b0f2338e8f8bb17ef3217e2712b16ffbaaa13a76f062f4c94f42cb69f682",
+    "tests/continuation_verify.rb": "f03f3cea9f6b35b274f82e3705debf518c50b01933e061af3e24440fc860a51c",
+    "tests/owned_closure_fixture.rb": "fb856c2b5c8cc1da86b34d98dc820ae778b58acb44a52f313a279b35d5d5ab64",
+    "tests/class_constants_verify.rb": "bcab39439796ec11855963808ea3a853e9ec4a68d0946367d9f06c83bffc4e2a",
+    "tests/continuation_fixture.rb": "93a8b222a7b44bcc87a0255c613a4aa5112011d58d96be4c9865cfeb3f000bf0",
+    "tests/owned_escape_roots.c": "f7a424f49eb500ef97ae3a30ae02b3b4f353d1398090759d78408c8b52258625",
+    "tests/materialized_continuation_fixture.rb": "87cceec1ad270a9aeb1fb5c0c6c34d27d5cefed343f4df49826c657fc60824dc",
+    "tests/class_verify.rb": "1edd4a63c717c00be305bb3a17a9cd467f94cf3471fae5088d2ac483bbf2fb2a",
+    "tests/string_sink_fixture.rb": "a5d61f0e562c0320fa9ba1b08292428866df850ec6cd46e2d5121f205f2190f8",
+    "tests/class_fixture.rb": "4ec6f523efcc3eee9b43df25730d1ad9009b53b1d9fd33ef602793938d791a8a",
+    "tests/continuation_bounds.rb": "f4d305ae65e29ba02d9819d85abd1fd7c7ce8a3c5e973221af79996c628ec69c",
+    "tests/owned_escape_fixture.rb": "be24067a6523337808c6e620ae9cc19d983c99105e09d623c47fbbad733e79bb",
+    "tests/tag_sink_verify.rb": "dd7221ef718ee4871a6592e0267addfe937546aed76ea1bcac4696bb1b15e3c1",
+    "tests/owned_graph_roots.c": "6fe4ba2c91c51f3d0869af8f618576464ab0cc267a890bde48fc4d15034cf812",
+    "tests/string_continuation_fixture.rb": "43353c881b008fa83a853ed89bf80ea27f2f19cc878293f5530037119d525b86",
+    "tests/owned_writer_fixture.rb": "b7b6c50d7f0cb7a9da31ed64d596d448aaa8d1a1360cfea883a1951d7678d5fa",
+    "tests/class_constants_fixture.rb": "8dc03529091fc0a9ee7f62e333dc46d2182cb194d9c00d0602693acb26b08866",
+    "tests/owned_stream_roots.c": "0efd02b530e890451aa83f4335a06de0da4c4700a47f8e221a4714beaabe467f",
+    "tests/string_sink_verify.rb": "c68850736b0032c0d4e413bb1bb7c3c002bd5b8095713a86f61d75a8bcc5522b",
+    "tools/rails_dispatch.py": "558b4db5dce0a2932a9df9f08bbe07a9e7f2e46503e41e5c262fd764a051e092",
+    "tools/template_cost_probe.py": "569fc3f65fb93d2d765795012d8352ce65a29097827bf135edc622bfb00ba699",
+    "tools/owned_closures.py": "518a464eb35a35a7e87befc141cb8d5cdaa364f434c86b2c04cc230df8ef95cf",
+    "tools/rails_boundary_audit.py": "c6972d6270b015ed5ae441263d6e7c659fd86b7873d735e0c87ebaa60b59f983",
+    "tools/semantic.py": "8b230816044bdeb07789127a0c241a7ef793bca4c7c1608c740ac209a6de4a2b",
+    "tools/string_sinks.py": "b168de77144c08d12820e79297bc06038e4a27fc352a8638f44b271e360e29ef",
+    "tools/rails.py": "b7821db553aa5383fc720c68dc4b98838fbd1a5867d33f6fcc4f6007b4e37800",
+    "tools/cruby_internals.py": "aa53c7fa77d443312a13f63b906ffa69c23b0ae2b52c85494acc7c19fdab3481",
+    "tools/native.py": "ce4d609e46d120d1d1f4c062a6ecb07140c79185612dc8932bcbf73c8ba5287e",
+    "tools/template_prefix_audit.py": "5b818221413d1cf51a5cbf377b0a7f95a2713656511b1ae715f7da02c870f7ad",
+    "tools/rails_entry.py": "7b6303e675c77060f2aec87f4ec0c234df3bf411ae9fd209143e15d6a1514c70",
+    "tools/rails_steady_audit.py": "8511897bbf5f24ac46e027e52f61f6b1f3a565a29d9eb9ca38c03419079d67e1",
+    "tools/rails_steady.py": "eea58de6e473ff07f33743eddd05b8bc6fa3ff7b7b0a2ee28abd6eb54c22996e",
+    "tools/rails_boundary.py": "a02ed918ab1f4559c578f0b5198763f61b0ce756fc176cbaade0674d9a095a79",
+    "tools/cruby_internals_audit.py": "bc5927b3d0afe5e6a5c58b4f47632be9ff451f56a81e4d1375da25aac6dcab16",
+    "tools/rails_dispatch_audit.py": "524377547114111243c53e336fc6c8c32b7167d7261268e07f6b1c5b808b66a4",
+    "tools/owned_activation_footprint.py": "7fd1041086e1e1c7c1265dd4f0ba5a9822dbe9abbf147d9e5795f98a85484369",
+    "tools/rails_milestone.py": "0505b55d2566ccb100821a7eb5464cbb185e86a0701fee062ca85bfa53063d56",
+    "tools/owned_consumption_shapes.py": "62725719dd148d43d720b1e9dc7be496cd30e13db1d1e7c24a1a117663063941",
+    "tools/baseline.py": "6a099fc75cb9425239a5e87b563f0253b44cb50c3c7b7d03d0aeb2e2c555b023",
+    "tools/continuations.py": "0de903a1d6aa89023850cb89a1ee1119df9f9b7a247909a736ce52306fe953ee",
+    "tools/string_continuations.py": "e738e4bef2ade737a72d5887bc79b65b5eca4a212adcb604066dfa1c245c4665",
+    "tools/output_buffer.py": "66a03a703afc71952ba8e4641c8cc3af3051b2d8e01496acf41bc84323ca44f2",
+    "tools/materialized_rails.py": "a883f46dc5b7240696a190e587bccaf22634f221332fe179bed380a85f63201f",
+    "tools/template_sinks.py": "74ca62257e62515fbe7c274c733183f179718d42ed49ca71c59da43930391520",
+    "tools/owned_graphs.py": "18253d6630253fd0e5c5a79b0a3200e01e5013b6bb71313f33f95d59895f605f",
+    "tools/materialized_continuations.py": "79150c20c4efe424cb9d01f5c74754a8c70e3158a2ce3d0c0061310b7c749234",
+    "tools/tag_sinks.py": "76ed243873afe1764e4913b760ad71b03e1cbd7d8896b9ebe6da8737cbb2ede7",
+    "tools/root_probe.py": "a19423bbba824c93d457aa7b55263a418db7076f0d340f388e9b7931ba3ee7b2",
+    "tools/rails_entry_audit.py": "aef97050341ea76f51000966d34d2616ecc149b93a6e1df79478b4bda453522e",
+    "tools/owned_escape.py": "b4d0672af2432b1e350832f9d51bcc5beffe961eaba2d1d0c4ce174b33cdc32c",
+    "tools/rails_static_lookup.py": "ba1209ff1a2f7b37d1c00b6ad746cf85a3ac489fd75b9f962a4f7147d82ca4e0",
+    "tools/owned_consumption.py": "7b75a7421fde0b098f090ea9a428cf439fa7f41900f7592c40ef57301102c359",
+    "tools/owned_writer.py": "230f0ea028a16fd8c66a251f587ebc75cbd8ea2ef013afae4cdad83488bbb923"
+  },
+  "fixture_sha256": "e9881c453ee048e72917d266e2c3e9b5761ffa124095e71c94702fc6a6a7f6d1",
+  "runtime_versions": "ruby 4.0.7 (2026-09-15 revision 229531a6cf) +PRISM [x86_64-linux-musl]\nAlpine clang version 22.1.3\nTarget: x86_64-alpine-linux-musl\nThread model: posix\nInstalledDir: /usr/lib/llvm22/bin\nConfiguration file: /etc/clang22/x86_64-alpine-linux-musl.cfg\n3.2.4\n",
+  "results": {
+    "activation_layout": "live-bindings",
+    "suites": {
+      "owned_writer": {
+        "differential_per_mode": {
+          "/generic": 4945,
+          "/leaf": 4945,
+          "/uncached": 4945,
+          "/native": 4945,
+          "/inline": 4945,
+          "/consume-vm": 4945,
+          "/materialized": 4945,
+          "-sanitized/generic": 4945,
+          "-sanitized/leaf": 4945,
+          "-sanitized/uncached": 4945,
+          "-sanitized/native": 4945,
+          "-sanitized/inline": 4945,
+          "-sanitized/consume-vm": 4945,
+          "-sanitized/materialized": 4945
+        },
+        "differential_comparisons": 69230,
+        "corpus_sha256": "cd9c0ef17aa020415693890672d5eacca2abe58567d7f3ac412e28caa68b5225",
+        "reference_jits": [
+          "off",
+          "yjit"
+        ],
+        "allocation_and_alias_contracts": {
+          "generic": {
+            "initial": {
+              "allocations": 11,
+              "instructions": 169,
+              "writer_calls": 0,
+              "writer_fusion_calls": 0,
+              "string_growths": 1,
+              "bytes_written": 24
+            },
+            "reuse": {
+              "allocations": 11,
+              "instructions": 173,
+              "writer_calls": 0,
+              "writer_fusion_calls": 0,
+              "string_growths": 0,
+              "bytes_written": 24
+            },
+            "aliased": {
+              "allocations": 11,
+              "instructions": 169,
+              "writer_calls": 0,
+              "writer_fusion_calls": 0,
+              "string_growths": 2,
+              "bytes_written": 35
+            }
+          },
+          "consume-vm": {
+            "initial": {
+              "allocations": 5,
+              "instructions": 120,
+              "writer_calls": 0,
+              "writer_fusion_calls": 0,
+              "string_growths": 1,
+              "bytes_written": 24
+            },
+            "reuse": {
+              "allocations": 5,
+              "instructions": 124,
+              "writer_calls": 0,
+              "writer_fusion_calls": 0,
+              "string_growths": 0,
+              "bytes_written": 24
+            },
+            "aliased": {
+              "allocations": 5,
+              "instructions": 120,
+              "writer_calls": 0,
+              "writer_fusion_calls": 0,
+              "string_growths": 2,
+              "bytes_written": 35
+            }
+          },
+          "materialized": {
+            "initial": {
+              "allocations": 5,
+              "instructions": 9,
+              "writer_calls": 1,
+              "writer_fusion_calls": 0,
+              "string_growths": 1,
+              "bytes_written": 24
+            },
+            "reuse": {
+              "allocations": 5,
+              "instructions": 13,
+              "writer_calls": 1,
+              "writer_fusion_calls": 0,
+              "string_growths": 0,
+              "bytes_written": 24
+            },
+            "aliased": {
+              "allocations": 5,
+              "instructions": 9,
+              "writer_calls": 1,
+              "writer_fusion_calls": 0,
+              "string_growths": 2,
+              "bytes_written": 35
+            }
+          },
+          "native": {
+            "initial": {
+              "allocations": 0,
+              "instructions": 0,
+              "writer_calls": 0,
+              "writer_fusion_calls": 1,
+              "string_growths": 1,
+              "bytes_written": 24
+            },
+            "reuse": {
+              "allocations": 0,
+              "instructions": 4,
+              "writer_calls": 0,
+              "writer_fusion_calls": 1,
+              "string_growths": 0,
+              "bytes_written": 24
+            },
+            "aliased": {
+              "allocations": 5,
+              "instructions": 9,
+              "writer_calls": 1,
+              "writer_fusion_calls": 0,
+              "string_growths": 2,
+              "bytes_written": 35
+            }
+          }
+        },
+        "retained_capacity_and_lifetimes": {
+          "generic": {
+            "baseline": {
+              "native_calls": 0,
+              "generic_calls": 0,
+              "guard_scans": 0,
+              "cache_hits": 0,
+              "bailouts": 0,
+              "allocations": 8,
+              "collections": 1,
+              "heap_bytes": 565,
+              "peak_heap_bytes": 565,
+              "live_objects": 8,
+              "peak_objects": 8,
+              "revision": 1,
+              "instructions": 0,
+              "native_activations": 0,
+              "callbacks": 0,
+              "root_frames": 0,
+              "frame_depth": 0,
+              "graph_calls": 0,
+              "marked_objects": 8,
+              "traced_edges": 0,
+              "buffer_growths": 0,
+              "container_allocations": 0,
+              "cell_allocations": 0,
+              "consumer_calls": 0,
+              "fusion_calls": 0,
+              "writer_calls": 0,
+              "writer_fusion_calls": 0,
+              "string_growths": 0,
+              "bytes_written": 0
+            },
+            "output_retained": {
+              "native_calls": 0,
+              "generic_calls": 9,
+              "guard_scans": 0,
+              "cache_hits": 0,
+              "bailouts": 0,
+              "allocations": 21,
+              "collections": 2,
+              "heap_bytes": 661,
+              "peak_heap_bytes": 1562,
+              "live_objects": 9,
+              "peak_objects": 21,
+              "revision": 1,
+              "instructions": 182,
+              "native_activations": 0,
+              "callbacks": 0,
+              "root_frames": 0,
+              "frame_depth": 0,
+              "graph_calls": 0,
+              "marked_objects": 17,
+              "traced_edges": 0,
+              "buffer_growths": 0,
+              "container_allocations": 3,
+              "cell_allocations": 3,
+              "consumer_calls": 0,
+              "fusion_calls": 0,
+              "writer_calls": 0,
+              "writer_fusion_calls": 0,
+              "string_growths": 1,
+              "bytes_written": 24
+            },
+            "output_cleared": {
+              "native_calls": 0,
+              "generic_calls": 11,
+              "guard_scans": 0,
+              "cache_hits": 0,
+              "bailouts": 0,
+              "allocations": 21,
+              "collections": 3,
+              "heap_bytes": 661,
+              "peak_heap_bytes": 1562,
+              "live_objects": 9,
+              "peak_objects": 21,
+              "revision": 1,
+              "instructions": 189,
+              "native_activations": 0,
+              "callbacks": 0,
+              "root_frames": 0,
+              "frame_depth": 0,
+              "graph_calls": 0,
+              "marked_objects": 26,
+              "traced_edges": 0,
+              "buffer_growths": 0,
+              "container_allocations": 3,
+              "cell_allocations": 3,
+              "consumer_calls": 0,
+              "fusion_calls": 0,
+              "writer_calls": 0,
+              "writer_fusion_calls": 0,
+              "string_growths": 1,
+              "bytes_written": 24
+            },
+            "released": {
+              "native_calls": 0,
+              "generic_calls": 11,
+              "guard_scans": 0,
+              "cache_hits": 0,
+              "bailouts": 0,
+              "allocations": 21,
+              "collections": 4,
+              "heap_bytes": 565,
+              "peak_heap_bytes": 1562,
+              "live_objects": 8,
+              "peak_objects": 21,
+              "revision": 1,
+              "instructions": 189,
+              "native_activations": 0,
+              "callbacks": 0,
+              "root_frames": 0,
+              "frame_depth": 0,
+              "graph_calls": 0,
+              "marked_objects": 34,
+              "traced_edges": 0,
+              "buffer_growths": 0,
+              "container_allocations": 3,
+              "cell_allocations": 3,
+              "consumer_calls": 0,
+              "fusion_calls": 0,
+              "writer_calls": 0,
+              "writer_fusion_calls": 0,
+              "string_growths": 1,
+              "bytes_written": 24
+            }
+          },
+          "materialized": {
+            "baseline": {
+              "native_calls": 0,
+              "generic_calls": 0,
+              "guard_scans": 0,
+              "cache_hits": 0,
+              "bailouts": 0,
+              "allocations": 8,
+              "collections": 1,
+              "heap_bytes": 565,
+              "peak_heap_bytes": 565,
+              "live_objects": 8,
+              "peak_objects": 8,
+              "revision": 1,
+              "instructions": 0,
+              "native_activations": 0,
+              "callbacks": 0,
+              "root_frames": 0,
+              "frame_depth": 0,
+              "graph_calls": 0,
+              "marked_objects": 8,
+              "traced_edges": 0,
+              "buffer_growths": 0,
+              "container_allocations": 0,
+              "cell_allocations": 0,
+              "consumer_calls": 0,
+              "fusion_calls": 0,
+              "writer_calls": 0,
+              "writer_fusion_calls": 0,
+              "string_growths": 0,
+              "bytes_written": 0
+            },
+            "output_retained": {
+              "native_calls": 5,
+              "generic_calls": 2,
+              "guard_scans": 4,
+              "cache_hits": 1,
+              "bailouts": 0,
+              "allocations": 15,
+              "collections": 2,
+              "heap_bytes": 661,
+              "peak_heap_bytes": 1144,
+              "live_objects": 9,
+              "peak_objects": 15,
+              "revision": 1,
+              "instructions": 17,
+              "native_activations": 2,
+              "callbacks": 0,
+              "root_frames": 0,
+              "frame_depth": 0,
+              "graph_calls": 1,
+              "marked_objects": 17,
+              "traced_edges": 0,
+              "buffer_growths": 0,
+              "container_allocations": 3,
+              "cell_allocations": 3,
+              "consumer_calls": 0,
+              "fusion_calls": 0,
+              "writer_calls": 1,
+              "writer_fusion_calls": 0,
+              "string_growths": 1,
+              "bytes_written": 24
+            },
+            "output_cleared": {
+              "native_calls": 6,
+              "generic_calls": 3,
+              "guard_scans": 5,
+              "cache_hits": 1,
+              "bailouts": 0,
+              "allocations": 15,
+              "collections": 3,
+              "heap_bytes": 661,
+              "peak_heap_bytes": 1144,
+              "live_objects": 9,
+              "peak_objects": 15,
+              "revision": 1,
+              "instructions": 21,
+              "native_activations": 3,
+              "callbacks": 0,
+              "root_frames": 0,
+              "frame_depth": 0,
+              "graph_calls": 1,
+              "marked_objects": 26,
+              "traced_edges": 0,
+              "buffer_growths": 0,
+              "container_allocations": 3,
+              "cell_allocations": 3,
+              "consumer_calls": 0,
+              "fusion_calls": 0,
+              "writer_calls": 1,
+              "writer_fusion_calls": 0,
+              "string_growths": 1,
+              "bytes_written": 24
+            },
+            "released": {
+              "native_calls": 6,
+              "generic_calls": 3,
+              "guard_scans": 5,
+              "cache_hits": 1,
+              "bailouts": 0,
+              "allocations": 15,
+              "collections": 4,
+              "heap_bytes": 565,
+              "peak_heap_bytes": 1144,
+              "live_objects": 8,
+              "peak_objects": 15,
+              "revision": 1,
+              "instructions": 21,
+              "native_activations": 3,
+              "callbacks": 0,
+              "root_frames": 0,
+              "frame_depth": 0,
+              "graph_calls": 1,
+              "marked_objects": 34,
+              "traced_edges": 0,
+              "buffer_growths": 0,
+              "container_allocations": 3,
+              "cell_allocations": 3,
+              "consumer_calls": 0,
+              "fusion_calls": 0,
+              "writer_calls": 1,
+              "writer_fusion_calls": 0,
+              "string_growths": 1,
+              "bytes_written": 24
+            }
+          },
+          "native": {
+            "baseline": {
+              "native_calls": 0,
+              "generic_calls": 0,
+              "guard_scans": 0,
+              "cache_hits": 0,
+              "bailouts": 0,
+              "allocations": 8,
+              "collections": 1,
+              "heap_bytes": 565,
+              "peak_heap_bytes": 565,
+              "live_objects": 8,
+              "peak_objects": 8,
+              "revision": 1,
+              "instructions": 0,
+              "native_activations": 0,
+              "callbacks": 0,
+              "root_frames": 0,
+              "frame_depth": 0,
+              "graph_calls": 0,
+              "marked_objects": 8,
+              "traced_edges": 0,
+              "buffer_growths": 0,
+              "container_allocations": 0,
+              "cell_allocations": 0,
+              "consumer_calls": 0,
+              "fusion_calls": 0,
+              "writer_calls": 0,
+              "writer_fusion_calls": 0,
+              "string_growths": 0,
+              "bytes_written": 0
+            },
+            "output_retained": {
+              "native_calls": 2,
+              "generic_calls": 1,
+              "guard_scans": 2,
+              "cache_hits": 0,
+              "bailouts": 0,
+              "allocations": 10,
+              "collections": 2,
+              "heap_bytes": 661,
+              "peak_heap_bytes": 728,
+              "live_objects": 9,
+              "peak_objects": 10,
+              "revision": 1,
+              "instructions": 8,
+              "native_activations": 1,
+              "callbacks": 0,
+              "root_frames": 0,
+              "frame_depth": 0,
+              "graph_calls": 0,
+              "marked_objects": 17,
+              "traced_edges": 0,
+              "buffer_growths": 0,
+              "container_allocations": 0,
+              "cell_allocations": 0,
+              "consumer_calls": 0,
+              "fusion_calls": 0,
+              "writer_calls": 0,
+              "writer_fusion_calls": 1,
+              "string_growths": 1,
+              "bytes_written": 24
+            },
+            "output_cleared": {
+              "native_calls": 3,
+              "generic_calls": 2,
+              "guard_scans": 3,
+              "cache_hits": 0,
+              "bailouts": 0,
+              "allocations": 10,
+              "collections": 3,
+              "heap_bytes": 661,
+              "peak_heap_bytes": 728,
+              "live_objects": 9,
+              "peak_objects": 10,
+              "revision": 1,
+              "instructions": 12,
+              "native_activations": 2,
+              "callbacks": 0,
+              "root_frames": 0,
+              "frame_depth": 0,
+              "graph_calls": 0,
+              "marked_objects": 26,
+              "traced_edges": 0,
+              "buffer_growths": 0,
+              "container_allocations": 0,
+              "cell_allocations": 0,
+              "consumer_calls": 0,
+              "fusion_calls": 0,
+              "writer_calls": 0,
+              "writer_fusion_calls": 1,
+              "string_growths": 1,
+              "bytes_written": 24
+            },
+            "released": {
+              "native_calls": 3,
+              "generic_calls": 2,
+              "guard_scans": 3,
+              "cache_hits": 0,
+              "bailouts": 0,
+              "allocations": 10,
+              "collections": 4,
+              "heap_bytes": 565,
+              "peak_heap_bytes": 728,
+              "live_objects": 8,
+              "peak_objects": 10,
+              "revision": 1,
+              "instructions": 12,
+              "native_activations": 2,
+              "callbacks": 0,
+              "root_frames": 0,
+              "frame_depth": 0,
+              "graph_calls": 0,
+              "marked_objects": 34,
+              "traced_edges": 0,
+              "buffer_growths": 0,
+              "container_allocations": 0,
+              "cell_allocations": 0,
+              "consumer_calls": 0,
+              "fusion_calls": 0,
+              "writer_calls": 0,
+              "writer_fusion_calls": 1,
+              "string_growths": 1,
+              "bytes_written": 24
+            }
+          }
+        },
+        "primitive_roots_and_cancellation": [
+          {
+            "writer_primitive_roots": "passed",
+            "cancellation": "passed",
+            "committed_prefix_bytes": 851968
+          }
+        ],
+        "recognized_methods": {
+          "identity": {
+            "name": "identity",
+            "scalar": null,
+            "string": "owned_string_0",
+            "dependencies": [
+              "identity"
+            ],
+            "escape": {
+              "elided": [],
+              "rejected": []
+            },
+            "core_mask": 0,
+            "slots": 3,
+            "instructions": 3,
+            "graph": false,
+            "consumer": false,
+            "fusion": false,
+            "writer": false,
+            "writer_fusion": false,
+            "try_value": "NULL"
+          },
+          "decorate": {
+            "name": "decorate",
+            "scalar": null,
+            "string": "owned_string_1",
+            "dependencies": [
+              "decorate"
+            ],
+            "escape": {
+              "elided": [],
+              "rejected": []
+            },
+            "core_mask": 256,
+            "slots": 7,
+            "instructions": 7,
+            "graph": false,
+            "consumer": false,
+            "fusion": false,
+            "writer": false,
+            "writer_fusion": false,
+            "try_value": "NULL"
+          },
+          "alternate_decorate": {
+            "name": "alternate_decorate",
+            "scalar": null,
+            "string": "owned_string_2",
+            "dependencies": [
+              "alternate_decorate"
+            ],
+            "escape": {
+              "elided": [],
+              "rejected": []
+            },
+            "core_mask": 0,
+            "slots": 3,
+            "instructions": 3,
+            "graph": false,
+            "consumer": false,
+            "fusion": false,
+            "writer": false,
+            "writer_fusion": false,
+            "try_value": "NULL"
+          },
+          "render": {
+            "name": "render",
+            "scalar": null,
+            "string": "owned_string_3",
+            "dependencies": [
+              "render",
+              "decorate"
+            ],
+            "escape": {
+              "elided": [],
+              "rejected": []
+            },
+            "core_mask": 256,
+            "slots": 9,
+            "instructions": 9,
+            "graph": false,
+            "consumer": false,
+            "fusion": false,
+            "writer": false,
+            "writer_fusion": false,
+            "try_value": "NULL"
+          },
+          "response": {
+            "name": "response",
+            "scalar": null,
+            "string": "owned_graph_4",
+            "dependencies": [
+              "response",
+              "decorate",
+              "render"
+            ],
+            "escape": {
+              "elided": [],
+              "rejected": []
+            },
+            "core_mask": 8389376,
+            "slots": 16,
+            "instructions": 16,
+            "graph": true,
+            "consumer": false,
+            "fusion": false,
+            "writer": false,
+            "writer_fusion": false,
+            "try_value": "NULL"
+          },
+          "parts": {
+            "name": "parts",
+            "scalar": null,
+            "string": "owned_graph_5",
+            "dependencies": [
+              "parts",
+              "decorate",
+              "render"
+            ],
+            "escape": {
+              "elided": [],
+              "rejected": []
+            },
+            "core_mask": 256,
+            "slots": 17,
+            "instructions": 17,
+            "graph": true,
+            "consumer": false,
+            "fusion": false,
+            "writer": false,
+            "writer_fusion": false,
+            "try_value": "NULL"
+          },
+          "emit": {
+            "name": "emit",
+            "scalar": null,
+            "string": "NULL",
+            "dependencies": [
+              "emit"
+            ],
+            "escape": {
+              "elided": [],
+              "rejected": []
+            },
+            "core_mask": 671090697,
+            "slots": 32,
+            "instructions": 35,
+            "graph": false,
+            "consumer": false,
+            "fusion": false,
+            "writer": true,
+            "writer_fusion": false,
+            "try_value": "owned_writer_6"
+          },
+          "write": {
+            "name": "write",
+            "scalar": null,
+            "string": "NULL",
+            "dependencies": [
+              "write",
+              "emit",
+              "response",
+              "decorate",
+              "render"
+            ],
+            "escape": {
+              "elided": [],
+              "rejected": []
+            },
+            "core_mask": 679480073,
+            "slots": 11,
+            "instructions": 9,
+            "graph": false,
+            "consumer": false,
+            "fusion": false,
+            "writer": false,
+            "writer_fusion": true,
+            "try_value": "owned_writer_fused_7"
+          },
+          "write_parts": {
+            "name": "write_parts",
+            "scalar": null,
+            "string": "NULL",
+            "dependencies": [
+              "write_parts",
+              "emit",
+              "parts",
+              "decorate",
+              "render"
+            ],
+            "escape": {
+              "elided": [],
+              "rejected": []
+            },
+            "core_mask": 671090953,
+            "slots": 11,
+            "instructions": 9,
+            "graph": false,
+            "consumer": false,
+            "fusion": false,
+            "writer": false,
+            "writer_fusion": true,
+            "try_value": "owned_writer_fused_8"
+          },
+          "empty_response": {
+            "name": "empty_response",
+            "scalar": null,
+            "string": "owned_graph_9",
+            "dependencies": [
+              "empty_response"
+            ],
+            "escape": {
+              "elided": [],
+              "rejected": []
+            },
+            "core_mask": 0,
+            "slots": 6,
+            "instructions": 6,
+            "graph": true,
+            "consumer": false,
+            "fusion": false,
+            "writer": false,
+            "writer_fusion": false,
+            "try_value": "NULL"
+          },
+          "write_empty": {
+            "name": "write_empty",
+            "scalar": null,
+            "string": "NULL",
+            "dependencies": [
+              "write_empty",
+              "emit",
+              "empty_response"
+            ],
+            "escape": {
+              "elided": [],
+              "rejected": []
+            },
+            "core_mask": 671090697,
+            "slots": 11,
+            "instructions": 9,
+            "graph": false,
+            "consumer": false,
+            "fusion": false,
+            "writer": false,
+            "writer_fusion": true,
+            "try_value": "owned_writer_fused_10"
+          },
+          "empty": {
+            "name": "empty",
+            "scalar": null,
+            "string": "owned_string_11",
+            "dependencies": [
+              "empty"
+            ],
+            "escape": {
+              "elided": [],
+              "rejected": []
+            },
+            "core_mask": 256,
+            "slots": 4,
+            "instructions": 5,
+            "graph": false,
+            "consumer": false,
+            "fusion": false,
+            "writer": false,
+            "writer_fusion": false,
+            "try_value": "NULL"
+          },
+          "fresh": {
+            "name": "fresh",
+            "scalar": null,
+            "string": "NULL",
+            "dependencies": [
+              "fresh"
+            ],
+            "escape": {
+              "elided": [],
+              "rejected": []
+            },
+            "core_mask": 0,
+            "slots": 9,
+            "instructions": 8,
+            "graph": false,
+            "consumer": false,
+            "fusion": false,
+            "writer": false,
+            "writer_fusion": false,
+            "try_value": "NULL"
+          },
+          "fresh_parts": {
+            "name": "fresh_parts",
+            "scalar": null,
+            "string": "NULL",
+            "dependencies": [
+              "fresh_parts"
+            ],
+            "escape": {
+              "elided": [],
+              "rejected": []
+            },
+            "core_mask": 0,
+            "slots": 9,
+            "instructions": 8,
+            "graph": false,
+            "consumer": false,
+            "fusion": false,
+            "writer": false,
+            "writer_fusion": false,
+            "try_value": "NULL"
+          },
+          "reuse": {
+            "name": "reuse",
+            "scalar": null,
+            "string": "NULL",
+            "dependencies": [
+              "reuse"
+            ],
+            "escape": {
+              "elided": [],
+              "rejected": []
+            },
+            "core_mask": 0,
+            "slots": 11,
+            "instructions": 9,
+            "graph": false,
+            "consumer": false,
+            "fusion": false,
+            "writer": false,
+            "writer_fusion": false,
+            "try_value": "NULL"
+          },
+          "reuse_parts": {
+            "name": "reuse_parts",
+            "scalar": null,
+            "string": "NULL",
+            "dependencies": [
+              "reuse_parts"
+            ],
+            "escape": {
+              "elided": [],
+              "rejected": []
+            },
+            "core_mask": 0,
+            "slots": 11,
+            "instructions": 9,
+            "graph": false,
+            "consumer": false,
+            "fusion": false,
+            "writer": false,
+            "writer_fusion": false,
+            "try_value": "NULL"
+          },
+          "after": {
+            "name": "after",
+            "scalar": null,
+            "string": "NULL",
+            "dependencies": [
+              "after"
+            ],
+            "escape": {
+              "elided": [],
+              "rejected": []
+            },
+            "core_mask": 0,
+            "slots": 13,
+            "instructions": 10,
+            "graph": false,
+            "consumer": false,
+            "fusion": false,
+            "writer": false,
+            "writer_fusion": false,
+            "try_value": "NULL"
+          },
+          "after_destination": {
+            "name": "after_destination",
+            "scalar": null,
+            "string": "NULL",
+            "dependencies": [
+              "after_destination"
+            ],
+            "escape": {
+              "elided": [],
+              "rejected": []
+            },
+            "core_mask": 0,
+            "slots": 13,
+            "instructions": 10,
+            "graph": false,
+            "consumer": false,
+            "fusion": false,
+            "writer": false,
+            "writer_fusion": false,
+            "try_value": "NULL"
+          },
+          "effectful": {
+            "name": "effectful",
+            "scalar": null,
+            "string": "NULL",
+            "dependencies": [
+              "effectful"
+            ],
+            "escape": {
+              "elided": [],
+              "rejected": []
+            },
+            "core_mask": 0,
+            "slots": 36,
+            "instructions": 38,
+            "graph": false,
+            "consumer": false,
+            "fusion": false,
+            "writer": false,
+            "writer_fusion": false,
+            "try_value": "NULL"
+          },
+          "append": {
+            "name": "append",
+            "scalar": null,
+            "string": "NULL",
+            "dependencies": [
+              "append"
+            ],
+            "escape": {
+              "elided": [],
+              "rejected": []
+            },
+            "core_mask": 0,
+            "slots": 6,
+            "instructions": 5,
+            "graph": false,
+            "consumer": false,
+            "fusion": false,
+            "writer": false,
+            "writer_fusion": false,
+            "try_value": "NULL"
+          },
+          "clear": {
+            "name": "clear",
+            "scalar": null,
+            "string": "NULL",
+            "dependencies": [
+              "clear"
+            ],
+            "escape": {
+              "elided": [],
+              "rejected": []
+            },
+            "core_mask": 0,
+            "slots": 4,
+            "instructions": 4,
+            "graph": false,
+            "consumer": false,
+            "fusion": false,
+            "writer": false,
+            "writer_fusion": false,
+            "try_value": "NULL"
+          },
+          "at": {
+            "name": "at",
+            "scalar": null,
+            "string": "NULL",
+            "dependencies": [
+              "at"
+            ],
+            "escape": {
+              "elided": [],
+              "rejected": []
+            },
+            "core_mask": 0,
+            "slots": 6,
+            "instructions": 5,
+            "graph": false,
+            "consumer": false,
+            "fusion": false,
+            "writer": false,
+            "writer_fusion": false,
+            "try_value": "NULL"
+          },
+          "put": {
+            "name": "put",
+            "scalar": null,
+            "string": "NULL",
+            "dependencies": [
+              "put"
+            ],
+            "escape": {
+              "elided": [],
+              "rejected": []
+            },
+            "core_mask": 0,
+            "slots": 8,
+            "instructions": 7,
+            "graph": false,
+            "consumer": false,
+            "fusion": false,
+            "writer": false,
+            "writer_fusion": false,
+            "try_value": "NULL"
+          },
+          "push": {
+            "name": "push",
+            "scalar": null,
+            "string": "NULL",
+            "dependencies": [
+              "push"
+            ],
+            "escape": {
+              "elided": [],
+              "rejected": []
+            },
+            "core_mask": 0,
+            "slots": 6,
+            "instructions": 5,
+            "graph": false,
+            "consumer": false,
+            "fusion": false,
+            "writer": false,
+            "writer_fusion": false,
+            "try_value": "NULL"
+          },
+          "array": {
+            "name": "array",
+            "scalar": null,
+            "string": "owned_graph_24",
+            "dependencies": [
+              "array"
+            ],
+            "escape": {
+              "elided": [],
+              "rejected": []
+            },
+            "core_mask": 0,
+            "slots": 4,
+            "instructions": 4,
+            "graph": true,
+            "consumer": false,
+            "fusion": false,
+            "writer": false,
+            "writer_fusion": false,
+            "try_value": "NULL"
+          },
+          "empty_array": {
+            "name": "empty_array",
+            "scalar": null,
+            "string": "owned_graph_25",
+            "dependencies": [
+              "empty_array"
+            ],
+            "escape": {
+              "elided": [],
+              "rejected": []
+            },
+            "core_mask": 0,
+            "slots": 2,
+            "instructions": 3,
+            "graph": true,
+            "consumer": false,
+            "fusion": false,
+            "writer": false,
+            "writer_fusion": false,
+            "try_value": "NULL"
+          },
+          "hash": {
+            "name": "hash",
+            "scalar": null,
+            "string": "owned_graph_26",
+            "dependencies": [
+              "hash"
+            ],
+            "escape": {
+              "elided": [],
+              "rejected": []
+            },
+            "core_mask": 0,
+            "slots": 7,
+            "instructions": 6,
+            "graph": true,
+            "consumer": false,
+            "fusion": false,
+            "writer": false,
+            "writer_fusion": false,
+            "try_value": "NULL"
+          },
+          "freeze_of": {
+            "name": "freeze_of",
+            "scalar": null,
+            "string": "NULL",
+            "dependencies": [
+              "freeze_of"
+            ],
+            "escape": {
+              "elided": [],
+              "rejected": []
+            },
+            "core_mask": 0,
+            "slots": 4,
+            "instructions": 4,
+            "graph": false,
+            "consumer": false,
+            "fusion": false,
+            "writer": false,
+            "writer_fusion": false,
+            "try_value": "NULL"
+          },
+          "equal_identity": {
+            "name": "equal_identity",
+            "scalar": null,
+            "string": "NULL",
+            "dependencies": [
+              "equal_identity"
+            ],
+            "escape": {
+              "elided": [],
+              "rejected": []
+            },
+            "core_mask": 0,
+            "slots": 6,
+            "instructions": 5,
+            "graph": false,
+            "consumer": false,
+            "fusion": false,
+            "writer": false,
+            "writer_fusion": false,
+            "try_value": "NULL"
+          }
+        },
+        "sanitizers": [
+          "address",
+          "undefined",
+          "leak"
+        ],
+        "unsupported_integer_shift": [
+          {
+            "error": "TumblerUnsupportedOperand",
+            "name": "<<",
+            "callbacks": 0
+          },
+          {},
+          {
+            "native_calls": 0,
+            "generic_calls": 1,
+            "guard_scans": 0,
+            "cache_hits": 0,
+            "bailouts": 0,
+            "allocations": 8,
+            "collections": 1,
+            "heap_bytes": 565,
+            "peak_heap_bytes": 565,
+            "live_objects": 8,
+            "peak_objects": 8,
+            "revision": 1,
+            "instructions": 3,
+            "native_activations": 1,
+            "callbacks": 0,
+            "root_frames": 0,
+            "frame_depth": 0,
+            "graph_calls": 0,
+            "marked_objects": 8,
+            "traced_edges": 0,
+            "buffer_growths": 0,
+            "container_allocations": 0,
+            "cell_allocations": 0,
+            "consumer_calls": 0,
+            "fusion_calls": 0,
+            "writer_calls": 0,
+            "writer_fusion_calls": 0,
+            "string_growths": 0,
+            "bytes_written": 0
+          }
+        ]
+      },
+      "owned_consumption_shapes": {
+        "differential_per_mode": {
+          "/generic": 16,
+          "/consume-vm": 16,
+          "/materialized": 16,
+          "/native": 16,
+          "-sanitized/generic": 16,
+          "-sanitized/consume-vm": 16,
+          "-sanitized/materialized": 16,
+          "-sanitized/native": 16
+        },
+        "differential_comparisons": 128,
+        "recognized_methods": {
+          "coating": {
+            "name": "coating",
+            "scalar": null,
+            "string": "owned_string_0",
+            "dependencies": [
+              "coating"
+            ],
+            "escape": {
+              "elided": [],
+              "rejected": []
+            },
+            "core_mask": 256,
+            "slots": 7,
+            "instructions": 7,
+            "graph": false,
+            "consumer": false,
+            "fusion": false,
+            "writer": false,
+            "writer_fusion": false,
+            "try_value": "NULL"
+          },
+          "build": {
+            "name": "build",
+            "scalar": null,
+            "string": "owned_graph_1",
+            "dependencies": [
+              "build",
+              "coating"
+            ],
+            "escape": {
+              "elided": [],
+              "rejected": []
+            },
+            "core_mask": 8389376,
+            "slots": 15,
+            "instructions": 15,
+            "graph": true,
+            "consumer": false,
+            "fusion": false,
+            "writer": false,
+            "writer_fusion": false,
+            "try_value": "NULL"
+          },
+          "tally": {
+            "name": "tally",
+            "scalar": null,
+            "string": "NULL",
+            "dependencies": [
+              "tally"
+            ],
+            "escape": {
+              "elided": [],
+              "rejected": []
+            },
+            "core_mask": 134220297,
+            "slots": 36,
+            "instructions": 41,
+            "graph": false,
+            "consumer": true,
+            "fusion": false,
+            "writer": false,
+            "writer_fusion": false,
+            "try_value": "owned_consumer_2"
+          },
+          "end_to_end": {
+            "name": "end_to_end",
+            "scalar": null,
+            "string": "NULL",
+            "dependencies": [
+              "end_to_end",
+              "tally",
+              "build",
+              "coating"
+            ],
+            "escape": {
+              "elided": [],
+              "rejected": []
+            },
+            "core_mask": 142609161,
+            "slots": 9,
+            "instructions": 8,
+            "graph": false,
+            "consumer": false,
+            "fusion": true,
+            "writer": false,
+            "writer_fusion": false,
+            "try_value": "owned_fused_3"
+          },
+          "escaping": {
+            "name": "escaping",
+            "scalar": null,
+            "string": "NULL",
+            "dependencies": [
+              "escaping"
+            ],
+            "escape": {
+              "elided": [],
+              "rejected": []
+            },
+            "core_mask": 0,
+            "slots": 10,
+            "instructions": 9,
+            "graph": false,
+            "consumer": false,
+            "fusion": false,
+            "writer": false,
+            "writer_fusion": false,
+            "try_value": "NULL"
+          },
+          "effectful": {
+            "name": "effectful",
+            "scalar": null,
+            "string": "NULL",
+            "dependencies": [
+              "effectful"
+            ],
+            "escape": {
+              "elided": [],
+              "rejected": []
+            },
+            "core_mask": 0,
+            "slots": 39,
+            "instructions": 43,
+            "graph": false,
+            "consumer": false,
+            "fusion": false,
+            "writer": false,
+            "writer_fusion": false,
+            "try_value": "NULL"
+          }
+        },
+        "escaped_identity_and_allocation_control": [
+          {
+            "kind": "string",
+            "value": "616263",
+            "same_input": true,
+            "frozen": false,
+            "callbacks": 0
+          },
+          {
+            "native_calls": 2,
+            "generic_calls": 1,
+            "guard_scans": 2,
+            "cache_hits": 0,
+            "bailouts": 0,
+            "allocations": 10,
+            "collections": 0,
+            "heap_bytes": 727,
+            "peak_heap_bytes": 727,
+            "live_objects": 10,
+            "peak_objects": 10,
+            "revision": 1,
+            "instructions": 9,
+            "native_activations": 1,
+            "callbacks": 0,
+            "root_frames": 0,
+            "frame_depth": 0,
+            "graph_calls": 1,
+            "marked_objects": 0,
+            "traced_edges": 0,
+            "buffer_growths": 0,
+            "container_allocations": 3,
+            "cell_allocations": 3,
+            "consumer_calls": 0,
+            "fusion_calls": 0,
+            "writer_calls": 0,
+            "writer_fusion_calls": 0,
+            "string_growths": 0,
+            "bytes_written": 0
+          },
+          {
+            "kind": "string",
+            "value": "5b6162635d",
+            "same_input": false,
+            "frozen": false,
+            "callbacks": 0
+          },
+          {
+            "native_calls": 4,
+            "generic_calls": 2,
+            "guard_scans": 2,
+            "cache_hits": 2,
+            "bailouts": 0,
+            "allocations": 15,
+            "collections": 0,
+            "heap_bytes": 1111,
+            "peak_heap_bytes": 1111,
+            "live_objects": 15,
+            "peak_objects": 15,
+            "revision": 1,
+            "instructions": 18,
+            "native_activations": 2,
+            "callbacks": 0,
+            "root_frames": 0,
+            "frame_depth": 0,
+            "graph_calls": 2,
+            "marked_objects": 0,
+            "traced_edges": 0,
+            "buffer_growths": 0,
+            "container_allocations": 6,
+            "cell_allocations": 6,
+            "consumer_calls": 0,
+            "fusion_calls": 0,
+            "writer_calls": 0,
+            "writer_fusion_calls": 0,
+            "string_growths": 0,
+            "bytes_written": 0
+          },
+          {
+            "kind": "integer",
+            "value": "8",
+            "same_input": false,
+            "frozen": false,
+            "callbacks": 0
+          },
+          {
+            "native_calls": 5,
+            "generic_calls": 2,
+            "guard_scans": 3,
+            "cache_hits": 2,
+            "bailouts": 0,
+            "allocations": 15,
+            "collections": 0,
+            "heap_bytes": 1111,
+            "peak_heap_bytes": 1111,
+            "live_objects": 15,
+            "peak_objects": 15,
+            "revision": 1,
+            "instructions": 18,
+            "native_activations": 2,
+            "callbacks": 0,
+            "root_frames": 0,
+            "frame_depth": 0,
+            "graph_calls": 2,
+            "marked_objects": 0,
+            "traced_edges": 0,
+            "buffer_growths": 0,
+            "container_allocations": 6,
+            "cell_allocations": 6,
+            "consumer_calls": 0,
+            "fusion_calls": 1,
+            "writer_calls": 0,
+            "writer_fusion_calls": 0,
+            "string_growths": 0,
+            "bytes_written": 0
+          }
+        ],
+        "reference_jits": [
+          "off",
+          "yjit"
+        ]
+      }
+    }
+  }
+}

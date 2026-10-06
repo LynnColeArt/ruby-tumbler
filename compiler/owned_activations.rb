@@ -7,9 +7,10 @@ module Tumbler
   # no inferred effect reordering and no fallback once an activation has begun.
   class OwnedActivation
     attr_reader :report
-    def initialize(registers: false, borrow_sites: [], compact: false)
+    def initialize(registers: false, borrow_sites: [], compact: false, live_bindings: false)
       @registers, @borrow_sites = registers, borrow_sites
       @compact = compact
+      @live_bindings = live_bindings
       source = File.read(File.join(__dir__, '..', 'runtime', 'owned_runtime.c'))
       @prologue = source.split('/* activation prologue */', 2).last.split('/* activation steps */', 2).first
       @epilogue = source.split('/* activation epilogue */', 2).last.split("\n}", 2).first
@@ -36,7 +37,7 @@ module Tumbler
       placement_fallback = nil
       if @registers
         begin
-          placement = OwnedRegisters.new(bytecode, @borrow_sites, compact: @compact)
+          placement = OwnedRegisters.new(bytecode, @borrow_sites, compact: @compact, live_bindings: @live_bindings)
         rescue Unsupported => error
           placement_fallback = error.message
         end

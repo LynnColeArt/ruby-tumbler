@@ -92,6 +92,10 @@ typedef struct RTObject {
 static inline int rt_value_kind(RTValue value, unsigned kind) {
     return value && (value & 7) == 0 && ((RTObject *)value)->kind == kind;
 }
+/* Masked roots keep selected addressable bindings live through callback writes.
+ * The ordinary contiguous-root ABI keeps its three fields. */
+#define RT_ROOT_MASKED SIZE_MAX
+typedef struct { RTValue *values; uint64_t mask; } RTBindingRoots;
 typedef struct RTRoot {
     struct RTRoot *previous;
     RTValue *values;

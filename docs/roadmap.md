@@ -97,9 +97,14 @@ generated checkpoint copies and shrinks executable text 1.24%; CPU medians
 change −0.6%/−2.3%/+0.9% with overlapping ranges, while managed heap usage is
 unchanged. Peak RSS is 4–8 KiB lower in this component. It remains opt-in after
 491,388 comparisons, 5,800 Rack checks, GC/sanitizer probes and the Rails baseline.
-This completes the first of three experiments in the current optimization round.
-Next measure captured-binding liveness and isolate container host allocation
-costs, then move to general instance-object dispatch and native Rack network I/O.
+The [binding lifetime experiment](owned-bindings.md) now selects addressable
+bindings through live masks, preserving callback writes and escaping-cell tracing.
+A captured-String overlap probe saves 39.5% owned heap, but streaming CPU ranges
+overlap, peak RSS rises 8–12 KiB and text grows 0.29%. It stays opt-in after
+502,828 comparisons, 5,800 Rack checks, GC/sanitizer probes and the Rails baseline.
+This completes two of three experiments in the current optimization round.
+Next isolate container host allocation costs, then move to general
+instance-object dispatch and native Rack network I/O.
 Classes/modules,
 nonlocal block control flow, exception objects, native gems, and dynamic source execution remain required before considering
 a compatible replacement runtime. Preserve the production Rails measurements

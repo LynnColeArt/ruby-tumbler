@@ -14,7 +14,7 @@ module Tumbler
     COLLECTING = %w[RT_LITERAL RT_CLOSURE_NEW RT_YIELD RT_EACH RT_OPERATOR
                     RT_ARRAY_NEW RT_HASH_NEW RT_BUILTIN RT_CALL_BORROW
                     RT_CALL RT_CALL_BLOCK RT_CALLBACK_CALL].freeze
-    def initialize(bytecode, borrow_sites, compact: false)
+    def initialize(bytecode, borrow_sites, compact: false, live_bindings: false)
       @bytecode, @code, @sites = bytecode, bytecode.code, borrow_sites
       unknown = @code.map { |i| i[:op] }.uniq - PURE - COLLECTING
       raise Unsupported, "unclassified root effects: #{unknown.join(',')}" unless unknown.empty?
@@ -26,6 +26,8 @@ module Tumbler
         @bindings.concat(@sites.fetch(i[:a])[:captures]) if i[:op] == 'RT_CALL_BORROW'
       end
       @bindings = @bindings.uniq.sort
+      @live_bindings = live_bindings && @bindings.length <= 64
+      @binding_strategy = live_bindings ? (@live_bindings ? 'live-mask' : 'persistent-overflow') : 'persistent'
       @locations = bytecode.slots.times.to_h { |i| [i, @bindings.include?(i) ? "bindings[#{@bindings.index(i)}]" : "v#{i}"] }
       @normal = @code.each_with_index.map do |ins, pc|
         case ins[:op]
@@ -94,8 +96,13 @@ module Tumbler
       values.each_with_index.map { |value, i| "roots[#{i}]=#{value};" }.join + "frame.count=#{values.length};"
     end
     def checkpoint(pc)
-      return @compact.checkpoint(pc) if @compact
-      @checkpoints.include?(pc) ? roots(@live[pc]) : ''
+      return '' unless @checkpoints.include?(pc)
+      text = @compact ? @compact.checkpoint(pc) : roots(@live[pc])
+      text += "binding_roots.mask=UINT64_C(#{binding_mask(@live[pc])});" if @live_bindings && @bindings.any?
+      text
+    end
+    def binding_mask(live)
+      @bindings.each_with_index.sum { |slot, index| live.include?(slot) ? 1 << index : 0 }
     end
     def prologue
       b = @bytecode
@@ -109,7 +116,7 @@ module Tumbler
         (void)parameters;(void)block;
         RTValue roots[#{@root_capacity}];
         RTRoot frame={state->roots,roots,0};
-        #{@bindings.empty? ? 'state->roots=&frame;' : "RTRoot binding_frame={&frame,bindings,#{@bindings.length}};state->roots=&binding_frame;"}
+        #{@bindings.empty? ? 'state->roots=&frame;' : (@live_bindings ? "RTBindingRoots binding_roots={bindings,UINT64_C(#{(1 << @bindings.length)-1})};RTRoot binding_frame={&frame,(RTValue *)&binding_roots,RT_ROOT_MASKED};state->roots=&binding_frame;" : "RTRoot binding_frame={&frame,bindings,#{@bindings.length}};state->roots=&binding_frame;")}
         if(rt_value_kind(environment,RT_CLOSURE)||rt_value_kind(environment,RT_BORROWED_CLOSURE)){
           RTObject *closure=(RTObject *)environment;
           #{b.captures.values.each_with_index.map { |c, i| "#{@locations.fetch(c[:slot])}=closure->as.cells.items[#{i+2}];" }.join}
@@ -145,6 +152,9 @@ module Tumbler
        checkpoint_capacity: @root_capacity, checkpoints: @checkpoints.length, exceptional_edges: @exceptions.sum(&:length),
        checkpoint_value_copies: @checkpoints.sum { |pc| (@live[pc] - @bindings).length + 1 }}
       result.merge!(@compact.report.merge(unoptimized_checkpoint_value_copies: result[:checkpoint_value_copies])) if @compact
+      result.merge!(binding_root_strategy: @binding_strategy,
+                    persistent_binding_entries: @checkpoints.length * @bindings.length,
+                    selected_binding_entries: @checkpoints.sum { |pc| @live_bindings ? (@bindings & @live[pc]).length : @bindings.length })
       result
     end
   end

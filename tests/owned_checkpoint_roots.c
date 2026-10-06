@@ -1,7 +1,10 @@
 #define TUMBLER_REGISTER_ROOTS_ENTRY register_roots_main
 #include "owned_register_roots.c"
 
-int main(void){
+#ifndef TUMBLER_CHECKPOINT_ROOTS_ENTRY
+#define TUMBLER_CHECKPOINT_ROOTS_ENTRY main
+#endif
+int TUMBLER_CHECKPOINT_ROOTS_ENTRY(void){
     register_roots_main();
     for(int mode=0;mode<2;++mode){
         RTState *s=rt_create(&program,1,1);assert(s && !s->error);

@@ -1,0 +1,8 @@
+{
+  "image": "sha256:aeeb70b16a379d119ac15c63aa097e41b3b2c63f1fe27d4235f5470ae53d569e",
+  "summary": "12 runs, 48 assertions, 0 failures, 0 errors, 0 skips",
+  "stdout": "\nRun options: --seed 50564\n\n# Running:\n\n............\n\nFinished in 0.744328s, 16.1219 runs/s, 64.4877 assertions/s.\n12 runs, 48 assertions, 0 failures, 0 errors, 0 skips\n",
+  "stderr": "`/` is not writable.\nBundler will use `/tmp/bundler20261006-8-qo12px8' as your home directory temporarily.\n`/` is not writable.\nBundler will use `/tmp/bundler20261006-1-6pst031' as your home directory temporarily.\n",
+  "date": "2026-10-06",
+  "command": "python3 tools/rails_milestone.py upstream-test"
+}
