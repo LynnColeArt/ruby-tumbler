@@ -186,4 +186,60 @@ class OwnedRuntimeFixture
     end
     resource(chunks, [])
   end
+  def bridge(resource, fail_at = -1)
+    each(resource, fail_at) { |chunk| yield chunk }
+  end
+  # Interprocedural block lifetime controls.
+  def synchronous(value)
+    yield value
+  end
+  def keeper(value, &callback)
+    callback
+  end
+  def retaining_each(resource, fail_at = -1, hook = nil, &callback)
+    resource[1] << callback if resource[1]
+    callback
+  end
+  def shared(value)
+    binding = value
+    result = synchronous(value) { |item| [binding, item] }
+    binding = 'rebound'
+    [result, binding]
+  end
+  def aliased(value)
+    binding = value
+    escaped = capture { |item| [binding, item] }
+    synchronous(value) { |item| binding = item }
+    binding = 'last'
+    escaped
+  end
+  def lexical_borrow(value)
+    synchronous(value) { |item| [item, block_given?, yield(item)] }
+  end
+  def lexical_borrow_use(value)
+    lexical_borrow(value) { |item| item }
+  end
+  def recursive_borrow(depth, hook)
+    if depth > 0
+      synchronous(depth) { |item| recursive_borrow(item - 1, hook) }
+    else
+      hook.call(depth)
+      depth
+    end
+  end
+  def select_argument(value, hook)
+    hook.call(value)
+    value
+  end
+  def argument_guard(value, hook)
+    synchronous(select_argument(value, hook)) { |item| [value, item] }
+  end
+  def fallback_then_borrow(value, hook)
+    binding = value
+    result = synchronous(value) { |item| [binding, item] }
+    hook.call(value)
+    synchronous('changed') { |item| binding = item }
+    binding = 'final'
+    result
+  end
 end

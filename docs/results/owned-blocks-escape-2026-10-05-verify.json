@@ -1,0 +1,623 @@
+{
+  "schema_version": 1,
+  "date": "2026-10-05",
+  "image": "sha256:aeeb70b16a379d119ac15c63aa097e41b3b2c63f1fe27d4235f5470ae53d569e",
+  "cpu": 4,
+  "source_hashes": {
+    "compiler/owned_runtime.rb": "3bb8fdd3dc7c0f4e0e2c12a3de5d2987bce31d63e0dfac793dcf13a920ff31dc",
+    "compiler/owned_escape.rb": "7adc98a68bcbb44fb7c454a785030e1295a81b6f91613d8a698ed273a573f279",
+    "compiler/owned_consumers.rb": "7877ccac81e7585d8543feabd85b1806e16877341819ff218ccaf3949a1405cb",
+    "compiler/owned_writers.rb": "08e7b86d8d1f65bd0b8d058f44d535540aaa6a334b4bbd7033a54a7eee633b29",
+    "runtime/owned_runtime.c": "731f94e186ce5628efd8517815ad32964556a7c04fa92a69a9740cb845016633",
+    "runtime/owned_runtime.h": "dd69bf4985b59e04fde67ebcc8099fc2ccd2d0153adc72cb2d1bc84f577a732a",
+    "runtime/owned_strings.inc": "56dd916fd9b88d998590dc4f29d7b211fc440e54cc7a8bdff050f8e585a51c74",
+    "runtime/owned_graphs.inc": "9857cc9a51e9d180a2466ddb57e55244b2322d7c173085a3c14ce7474467a54b",
+    "runtime/owned_graph_print.inc": "94954df5430877941ca98ac2a577b5f96c2c582b9f2f2633c5036376151ac5a2",
+    "tests/owned_runtime_fixture.rb": "658b88a5a66763ac53fbfd74b19cf6a48f409248d39bf7abc857c4a59ed2c032",
+    "tests/owned_runtime_reference.rb": "0af4af4a21f1b84df5a18ae35cd8ae7ee0c9a3a41c2fd1a3e030a70bfcb86c67",
+    "tools/owned_runtime.py": "f667cfa3a7963470395eed051e376f224811d08af3893aea4d9ab9dd6dfda692",
+    "compiler/class_methods.rb": "330cc9bc47c562cee1ae3eddcb09fcd81b7564a4eef862ba1b4f7b34ce90fc4b",
+    "compiler/tumbler.rb": "392394949b0056381bcac74a9f3a2d4193215fd2d1e39b0b9dfce1c2918a7560",
+    "compiler/semantic_pipeline.rb": "0d553cf97909e9f92529bce532d9d6ba23cd230c31da73d9e8623d07bce9af94",
+    "compiler/integer_fast_path.rb": "932ba6440f50e9fe26a88712da20d2a1d56ff9d23e48340891b905212bf14157",
+    "compiler/typed_calls.rb": "60074689ac2b3b475dc09217c70454eadcf1de181d283402bb17fc4d5ec2969c",
+    "tests/owned_escape_fixture.rb": "be24067a6523337808c6e620ae9cc19d983c99105e09d623c47fbbad733e79bb",
+    "tests/owned_escape_roots.c": "f7a424f49eb500ef97ae3a30ae02b3b4f353d1398090759d78408c8b52258625",
+    "tools/owned_escape.py": "b4d0672af2432b1e350832f9d51bcc5beffe961eaba2d1d0c4ce174b33cdc32c",
+    "tools/owned_closures.py": "518a464eb35a35a7e87befc141cb8d5cdaa364f434c86b2c04cc230df8ef95cf",
+    "tests/owned_closure_fixture.rb": "fb856c2b5c8cc1da86b34d98dc820ae778b58acb44a52f313a279b35d5d5ab64"
+  },
+  "runtime_versions": "ruby 4.0.7 (2026-09-15 revision 229531a6cf) +PRISM [x86_64-linux-musl]\nAlpine clang version 22.1.3\nTarget: x86_64-alpine-linux-musl\nThread model: posix\nInstalledDir: /usr/lib/llvm22/bin\nConfiguration file: /etc/clang22/x86_64-alpine-linux-musl.cfg\nLLVM (http://llvm.org/):\n  LLVM version 22.1.3\n  Optimized build.\n  Default target: x86_64-alpine-linux-musl\n  Host CPU: znver3\n",
+  "results": {
+    "expansion_budget_fallback": {
+      "elided": [],
+      "rejected": [],
+      "fallback": "owned runtime: at most 512 value slots"
+    },
+    "differential_comparisons": 64656,
+    "differential_per_mode": {
+      "/generic": 4041,
+      "/leaf": 4041,
+      "/uncached": 4041,
+      "/native": 4041,
+      "/inline": 4041,
+      "/consume-vm": 4041,
+      "/materialized": 4041,
+      "/heap-closures": 4041,
+      "-sanitized/generic": 4041,
+      "-sanitized/leaf": 4041,
+      "-sanitized/uncached": 4041,
+      "-sanitized/native": 4041,
+      "-sanitized/inline": 4041,
+      "-sanitized/consume-vm": 4041,
+      "-sanitized/materialized": 4041,
+      "-sanitized/heap-closures": 4041
+    },
+    "corpus_sha256": "df1d3b8d4771da5afdcedb6dbf2cd19e0a718b396c4337ac1cf0c98dd45b2109",
+    "reference_jits": [
+      "off",
+      "yjit"
+    ],
+    "proofs": {
+      "identity": {
+        "elided": [],
+        "rejected": []
+      },
+      "decorate": {
+        "elided": [],
+        "rejected": []
+      },
+      "alternate_decorate": {
+        "elided": [],
+        "rejected": []
+      },
+      "render": {
+        "elided": [],
+        "rejected": []
+      },
+      "response": {
+        "elided": [],
+        "rejected": []
+      },
+      "parts": {
+        "elided": [],
+        "rejected": []
+      },
+      "emit": {
+        "elided": [],
+        "rejected": []
+      },
+      "write": {
+        "elided": [],
+        "rejected": []
+      },
+      "write_parts": {
+        "elided": [],
+        "rejected": []
+      },
+      "empty_response": {
+        "elided": [],
+        "rejected": []
+      },
+      "write_empty": {
+        "elided": [],
+        "rejected": []
+      },
+      "empty": {
+        "elided": [],
+        "rejected": []
+      },
+      "fresh": {
+        "elided": [],
+        "rejected": []
+      },
+      "fresh_parts": {
+        "elided": [],
+        "rejected": []
+      },
+      "reuse": {
+        "elided": [],
+        "rejected": []
+      },
+      "reuse_parts": {
+        "elided": [],
+        "rejected": []
+      },
+      "after": {
+        "elided": [],
+        "rejected": []
+      },
+      "after_destination": {
+        "elided": [],
+        "rejected": []
+      },
+      "effectful": {
+        "elided": [],
+        "rejected": []
+      },
+      "append": {
+        "elided": [],
+        "rejected": []
+      },
+      "clear": {
+        "elided": [],
+        "rejected": []
+      },
+      "at": {
+        "elided": [],
+        "rejected": []
+      },
+      "put": {
+        "elided": [],
+        "rejected": []
+      },
+      "push": {
+        "elided": [],
+        "rejected": []
+      },
+      "array": {
+        "elided": [],
+        "rejected": []
+      },
+      "empty_array": {
+        "elided": [],
+        "rejected": []
+      },
+      "hash": {
+        "elided": [],
+        "rejected": []
+      },
+      "freeze_of": {
+        "elided": [],
+        "rejected": []
+      },
+      "equal_identity": {
+        "elided": [],
+        "rejected": []
+      },
+      "invoke": {
+        "elided": [],
+        "rejected": []
+      },
+      "make_writer": {
+        "elided": [],
+        "rejected": []
+      },
+      "bindings": {
+        "elided": [],
+        "rejected": [
+          {
+            "name": "read",
+            "reason": "binding escapes, is reassigned, or lacks dominance"
+          },
+          {
+            "name": "set",
+            "reason": "binding escapes, is reassigned, or lacks dominance"
+          }
+        ]
+      },
+      "nested": {
+        "elided": [],
+        "rejected": []
+      },
+      "cycle": {
+        "elided": [],
+        "rejected": [
+          {
+            "name": "callback",
+            "reason": "binding escapes, is reassigned, or lacks dominance"
+          }
+        ]
+      },
+      "exercise": {
+        "elided": [
+          {
+            "name": "callback",
+            "calls": 3,
+            "line": 133
+          }
+        ],
+        "rejected": []
+      },
+      "recover_native": {
+        "elided": [],
+        "rejected": []
+      },
+      "ensure_error": {
+        "elided": [],
+        "rejected": []
+      },
+      "unmatched": {
+        "elided": [],
+        "rejected": []
+      },
+      "otherwise": {
+        "elided": [],
+        "rejected": []
+      },
+      "tail": {
+        "elided": [],
+        "rejected": []
+      },
+      "local_run": {
+        "elided": [
+          {
+            "name": "callback",
+            "calls": 1,
+            "line": 215
+          }
+        ],
+        "rejected": []
+      },
+      "rescued_run": {
+        "elided": [
+          {
+            "name": "callback",
+            "calls": 1,
+            "line": 221
+          }
+        ],
+        "rejected": []
+      },
+      "boxed_parameter": {
+        "elided": [
+          {
+            "name": "read",
+            "calls": 1,
+            "line": 231
+          }
+        ],
+        "rejected": []
+      },
+      "shadow": {
+        "elided": [
+          {
+            "name": "callback",
+            "calls": 1,
+            "line": 237
+          }
+        ],
+        "rejected": []
+      },
+      "cleanup_call": {
+        "elided": [],
+        "rejected": []
+      },
+      "local_bindings": {
+        "elided": [
+          {
+            "name": "reader",
+            "calls": 2,
+            "line": 249
+          },
+          {
+            "name": "setter",
+            "calls": 1,
+            "line": 250
+          }
+        ],
+        "rejected": []
+      },
+      "repeat_local": {
+        "elided": [
+          {
+            "name": "callback",
+            "calls": 2,
+            "line": 259
+          }
+        ],
+        "rejected": []
+      },
+      "nested_calls": {
+        "elided": [
+          {
+            "name": "callback",
+            "calls": 2,
+            "line": 277
+          }
+        ],
+        "rejected": []
+      },
+      "arity_order": {
+        "elided": [
+          {
+            "name": "callback",
+            "calls": 1,
+            "line": 282
+          }
+        ],
+        "rejected": []
+      },
+      "local_protected": {
+        "elided": [
+          {
+            "name": "callback",
+            "calls": 1,
+            "line": 294
+          }
+        ],
+        "rejected": []
+      },
+      "mixed_bindings": {
+        "elided": [
+          {
+            "name": "setter",
+            "calls": 1,
+            "line": 314
+          }
+        ],
+        "rejected": [
+          {
+            "name": "escaping",
+            "reason": "binding escapes, is reassigned, or lacks dominance"
+          }
+        ]
+      },
+      "escaping_alias": {
+        "elided": [],
+        "rejected": [
+          {
+            "name": "callback",
+            "reason": "binding escapes, is reassigned, or lacks dominance"
+          }
+        ]
+      },
+      "inspect_local": {
+        "elided": [],
+        "rejected": [
+          {
+            "name": "callback",
+            "reason": "binding escapes, is reassigned, or lacks dominance"
+          }
+        ]
+      },
+      "reassigned": {
+        "elided": [],
+        "rejected": [
+          {
+            "name": "callback",
+            "reason": "binding escapes, is reassigned, or lacks dominance"
+          },
+          {
+            "name": "callback",
+            "reason": "binding escapes, is reassigned, or lacks dominance"
+          }
+        ]
+      },
+      "preceding_read": {
+        "elided": [],
+        "rejected": [
+          {
+            "name": "callback",
+            "reason": "binding escapes, is reassigned, or lacks dominance"
+          }
+        ]
+      },
+      "captured_callable": {
+        "elided": [
+          {
+            "name": "outer",
+            "calls": 1,
+            "line": 348
+          }
+        ],
+        "rejected": [
+          {
+            "name": "callback",
+            "reason": "binding escapes, is reassigned, or lacks dominance"
+          }
+        ]
+      },
+      "bounded_calls": {
+        "elided": [
+          {
+            "name": "callback",
+            "calls": 1,
+            "line": 353
+          }
+        ],
+        "rejected": []
+      },
+      "reset_binding": {
+        "elided": [
+          {
+            "name": "callback",
+            "calls": 1,
+            "line": 365
+          }
+        ],
+        "rejected": []
+      },
+      "local_cleanup": {
+        "elided": [
+          {
+            "name": "callback",
+            "calls": 1,
+            "line": 370
+          }
+        ],
+        "rejected": []
+      },
+      "zero_arguments": {
+        "elided": [
+          {
+            "name": "callback",
+            "calls": 1,
+            "line": 378
+          }
+        ],
+        "rejected": []
+      },
+      "call_zero": {
+        "elided": [],
+        "rejected": []
+      },
+      "nested_parameter": {
+        "elided": [],
+        "rejected": []
+      }
+    },
+    "allocation_contracts": {
+      "heap-closures": [
+        {
+          "allocations": 3,
+          "instructions": 17,
+          "writer_fusion_calls": 1,
+          "bytes_written": 21
+        },
+        {
+          "allocations": 3,
+          "instructions": 30,
+          "writer_fusion_calls": 1,
+          "bytes_written": 22
+        }
+      ],
+      "native": [
+        {
+          "allocations": 0,
+          "instructions": 16,
+          "writer_fusion_calls": 1,
+          "bytes_written": 21
+        },
+        {
+          "allocations": 0,
+          "instructions": 28,
+          "writer_fusion_calls": 1,
+          "bytes_written": 22
+        }
+      ],
+      "materialized": [
+        {
+          "allocations": 5,
+          "instructions": 25,
+          "writer_fusion_calls": 0,
+          "bytes_written": 21
+        },
+        {
+          "allocations": 5,
+          "instructions": 37,
+          "writer_fusion_calls": 0,
+          "bytes_written": 22
+        }
+      ]
+    },
+    "logical_call_depth": {
+      "heap-closures": [
+        {
+          "kind": "string",
+          "value": "",
+          "same_input": true,
+          "frozen": false,
+          "callbacks": 0
+        },
+        {
+          "error": "SystemStackError",
+          "name": null,
+          "callbacks": 0
+        },
+        {
+          "kind": "string",
+          "value": "2e2e2e2e2e2e2e2e2e2e2e2e2e2e2e2e2e2e2e2e2e2e2e2e2e2e2e2e2e2e2e2e2e2e2e2e2e2e2e2e2e2e2e2e2e2e2e2e2e2e2e2e2e2e2e2e2e2e2e2e2e2e2e2e",
+          "same_input": true,
+          "frozen": false,
+          "callbacks": 0
+        },
+        {},
+        {
+          "native_calls": 2,
+          "generic_calls": 128,
+          "guard_scans": 1,
+          "cache_hits": 1,
+          "bailouts": 0,
+          "allocations": 160,
+          "collections": 1,
+          "heap_bytes": 2396,
+          "peak_heap_bytes": 12636,
+          "live_objects": 32,
+          "peak_objects": 160,
+          "revision": 1,
+          "instructions": 1216,
+          "callbacks": 0,
+          "root_frames": 0,
+          "frame_depth": 0,
+          "graph_calls": 0,
+          "marked_objects": 32,
+          "traced_edges": 0,
+          "buffer_growths": 0,
+          "container_allocations": 0,
+          "cell_allocations": 0,
+          "consumer_calls": 0,
+          "fusion_calls": 0,
+          "writer_calls": 0,
+          "writer_fusion_calls": 0,
+          "string_growths": 3,
+          "bytes_written": 64
+        }
+      ],
+      "native": [
+        {
+          "kind": "string",
+          "value": "",
+          "same_input": true,
+          "frozen": false,
+          "callbacks": 0
+        },
+        {
+          "error": "SystemStackError",
+          "name": null,
+          "callbacks": 0
+        },
+        {
+          "kind": "string",
+          "value": "2e2e2e2e2e2e2e2e2e2e2e2e2e2e2e2e2e2e2e2e2e2e2e2e2e2e2e2e2e2e2e2e2e2e2e2e2e2e2e2e2e2e2e2e2e2e2e2e2e2e2e2e2e2e2e2e2e2e2e2e2e2e2e2e",
+          "same_input": true,
+          "frozen": false,
+          "callbacks": 0
+        },
+        {},
+        {
+          "native_calls": 2,
+          "generic_calls": 64,
+          "guard_scans": 1,
+          "cache_hits": 1,
+          "bailouts": 0,
+          "allocations": 32,
+          "collections": 1,
+          "heap_bytes": 2396,
+          "peak_heap_bytes": 2396,
+          "live_objects": 32,
+          "peak_objects": 32,
+          "revision": 1,
+          "instructions": 1088,
+          "callbacks": 0,
+          "root_frames": 0,
+          "frame_depth": 0,
+          "graph_calls": 0,
+          "marked_objects": 32,
+          "traced_edges": 0,
+          "buffer_growths": 0,
+          "container_allocations": 0,
+          "cell_allocations": 0,
+          "consumer_calls": 0,
+          "fusion_calls": 0,
+          "writer_calls": 0,
+          "writer_fusion_calls": 0,
+          "string_growths": 3,
+          "bytes_written": 64
+        }
+      ]
+    },
+    "local_gc_and_cancellation": [
+      {
+        "local_roots_and_unwind": "passed",
+        "committed_prefix_bytes": 1048576,
+        "cleanup_bytes": 16
+      }
+    ],
+    "sanitizers": [
+      "address",
+      "undefined",
+      "leak"
+    ]
+  }
+}

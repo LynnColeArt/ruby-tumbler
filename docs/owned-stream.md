@@ -153,7 +153,9 @@ python3 tools/owned_stream.py verify --cpu 4
 python3 tools/owned_stream.py benchmark --cpu 4 --repeat 4
 ```
 
-Next prove whether a block passed to a known compiled body method can remain in
+The subsequent [guarded application-block experiment](owned-blocks.md) implements
+the next proof and measures it against a separate heap-application-block control.
+The original next experiment was to prove whether a block passed to a known compiled body method can remain in
 its caller frame too. That requires a callee escape/effect summary, guarded
 method lookup, and a heap path for replacement methods that retain the block.
 Use the same streaming/failure/retention corpus to prevent replay or dangling

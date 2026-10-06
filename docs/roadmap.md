@@ -66,11 +66,19 @@ case uses 1.44x less CPU, while small CPU is flat and the failed case uses 3.2%
 more. Peak heap/RSS do not materially improve, and Ruby/YJIT remains much faster
 on the small and failed fixtures. It passes 318,860 differential comparisons, 1,160 Rack
 lint cases through a synchronous Ruby host adapter, native cancellation/root
-probes, 437 shared frontend checks, and the Rails regression suite. Next prove
-interprocedural block escape through the known body method, then introduce
-general instance-object dispatch and network I/O. Classes/modules, nonlocal block
-control flow, exception objects,
-native gems, and dynamic source execution remain required before considering
+probes, 437 shared frontend checks, and the Rails regression suite.
+The subsequent [application-block experiment](owned-blocks.md) now proves
+synchronous callee use, checks live body lookup at the call boundary, and borrows
+rooted caller bindings. Replacements that can retain the block get a heap closure
+and shared cells before entry. Allocations fall from six to two per streaming
+writer call. Compared with optimized Array iteration and heap application blocks,
+all three measured workloads use 18–24% less CPU across two rotated sets, with
+no meaningful peak heap/RSS saving. The extended branch passes 334,738 differential comparisons, 1,740 Rack
+lint cases through a compiled application block, native retention/cancellation
+and resource-budget probes, and the Rails regression suite. Next profile the
+remaining small-body CPU gap and test native yield/block continuations before
+introducing general instance-object dispatch and network I/O. Classes/modules,
+nonlocal block control flow, exception objects, native gems, and dynamic source execution remain required before considering
 a compatible replacement runtime. Preserve the production Rails measurements
 throughout this research branch.
 

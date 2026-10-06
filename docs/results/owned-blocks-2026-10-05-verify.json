@@ -1,0 +1,515 @@
+{
+  "schema_version": 1,
+  "date": "2026-10-05",
+  "image": "sha256:aeeb70b16a379d119ac15c63aa097e41b3b2c63f1fe27d4235f5470ae53d569e",
+  "cpu": 4,
+  "source_hashes": {
+    "compiler/owned_runtime.rb": "3bb8fdd3dc7c0f4e0e2c12a3de5d2987bce31d63e0dfac793dcf13a920ff31dc",
+    "compiler/owned_escape.rb": "7adc98a68bcbb44fb7c454a785030e1295a81b6f91613d8a698ed273a573f279",
+    "compiler/owned_consumers.rb": "7877ccac81e7585d8543feabd85b1806e16877341819ff218ccaf3949a1405cb",
+    "compiler/owned_writers.rb": "08e7b86d8d1f65bd0b8d058f44d535540aaa6a334b4bbd7033a54a7eee633b29",
+    "runtime/owned_runtime.c": "731f94e186ce5628efd8517815ad32964556a7c04fa92a69a9740cb845016633",
+    "runtime/owned_runtime.h": "dd69bf4985b59e04fde67ebcc8099fc2ccd2d0153adc72cb2d1bc84f577a732a",
+    "runtime/owned_strings.inc": "56dd916fd9b88d998590dc4f29d7b211fc440e54cc7a8bdff050f8e585a51c74",
+    "runtime/owned_graphs.inc": "9857cc9a51e9d180a2466ddb57e55244b2322d7c173085a3c14ce7474467a54b",
+    "runtime/owned_graph_print.inc": "94954df5430877941ca98ac2a577b5f96c2c582b9f2f2633c5036376151ac5a2",
+    "tests/owned_runtime_fixture.rb": "658b88a5a66763ac53fbfd74b19cf6a48f409248d39bf7abc857c4a59ed2c032",
+    "tests/owned_runtime_reference.rb": "0af4af4a21f1b84df5a18ae35cd8ae7ee0c9a3a41c2fd1a3e030a70bfcb86c67",
+    "tools/owned_runtime.py": "f667cfa3a7963470395eed051e376f224811d08af3893aea4d9ab9dd6dfda692",
+    "compiler/class_methods.rb": "330cc9bc47c562cee1ae3eddcb09fcd81b7564a4eef862ba1b4f7b34ce90fc4b",
+    "compiler/tumbler.rb": "392394949b0056381bcac74a9f3a2d4193215fd2d1e39b0b9dfce1c2918a7560",
+    "compiler/semantic_pipeline.rb": "0d553cf97909e9f92529bce532d9d6ba23cd230c31da73d9e8623d07bce9af94",
+    "compiler/integer_fast_path.rb": "932ba6440f50e9fe26a88712da20d2a1d56ff9d23e48340891b905212bf14157",
+    "compiler/typed_calls.rb": "60074689ac2b3b475dc09217c70454eadcf1de181d283402bb17fc4d5ec2969c",
+    "tests/owned_stream_fixture.rb": "4a9da7f8e98fcfefb2f371a16efcc65b62c795d6c77d0d0147c12a99c6cfb10b",
+    "tests/owned_stream_driver.c": "47ef84113e7dfd25a21aa0e1d80d7ee9eccc0a55f7445fa722f15b64b6aa16fe",
+    "tests/owned_blocks_roots.c": "d85b9d5138498ec75a2e58b98bef7e99fe61e6bc408cdb8b186420b2c39a9df0",
+    "tests/owned_stream_rack.rb": "b7108388ea3e324f492a407694d57a7fccda3f8e55a701684ef6595722a3ef82",
+    "tools/owned_stream.py": "e68a53ed359c76cb2a850535a53c8c1a7f0284617272ad418ad018467493876a",
+    "tools/owned_blocks.py": "66b55155b57fae698bd5160e8794fc96e4e4ff5ab5087c6c8c0e6e074c45b6bd"
+  },
+  "runtime_versions": "ruby 4.0.7 (2026-09-15 revision 229531a6cf) +PRISM [x86_64-linux-musl]\nAlpine clang version 22.1.3\nTarget: x86_64-alpine-linux-musl\nThread model: posix\nInstalledDir: /usr/lib/llvm22/bin\nConfiguration file: /etc/clang22/x86_64-alpine-linux-musl.cfg\n3.2.4\n",
+  "results": {
+    "differential_comparisons": 82710,
+    "differential_per_mode": {
+      "/generic": 4595,
+      "/leaf": 4595,
+      "/uncached": 4595,
+      "/native": 4595,
+      "/inline": 4595,
+      "/consume-vm": 4595,
+      "/materialized": 4595,
+      "/heap-closures": 4595,
+      "/heap-calls": 4595,
+      "-sanitized/generic": 4595,
+      "-sanitized/leaf": 4595,
+      "-sanitized/uncached": 4595,
+      "-sanitized/native": 4595,
+      "-sanitized/inline": 4595,
+      "-sanitized/consume-vm": 4595,
+      "-sanitized/materialized": 4595,
+      "-sanitized/heap-closures": 4595,
+      "-sanitized/heap-calls": 4595
+    },
+    "corpus_sha256": "ee373d35b4791a5f3bc7aae3eea1475ce87aabe12599db29fe0293048f1248c9",
+    "expansion_budget_fallback": {
+      "synchronous": {
+        "elided": [],
+        "rejected": []
+      },
+      "test": {
+        "elided": [],
+        "rejected": [],
+        "fallback": "owned runtime: at most 512 value slots"
+      },
+      "good": {
+        "elided": [
+          {
+            "name": "synchronous@1",
+            "kind": "guarded_method_block",
+            "calls": 1,
+            "line": 1,
+            "guard": "current method body equals reviewed body",
+            "fallback": "heap closure and shared cells"
+          }
+        ],
+        "rejected": []
+      }
+    },
+    "reference_jits": [
+      "off",
+      "yjit"
+    ],
+    "proofs": {
+      "identity": {
+        "elided": [],
+        "rejected": []
+      },
+      "resource": {
+        "elided": [],
+        "rejected": []
+      },
+      "each": {
+        "elided": [
+          {
+            "name": "Array#each@15",
+            "calls": 1,
+            "line": 15,
+            "kind": "array_each_block"
+          }
+        ],
+        "rejected": []
+      },
+      "close": {
+        "elided": [],
+        "rejected": []
+      },
+      "keep": {
+        "elided": [],
+        "rejected": []
+      },
+      "alternate_each": {
+        "elided": [],
+        "rejected": []
+      },
+      "serve": {
+        "elided": [
+          {
+            "name": "each@46",
+            "kind": "guarded_method_block",
+            "calls": 1,
+            "line": 46,
+            "guard": "current method body equals reviewed body",
+            "fallback": "heap closure and shared cells"
+          }
+        ],
+        "rejected": []
+      },
+      "delivered": {
+        "elided": [],
+        "rejected": []
+      },
+      "observe": {
+        "elided": [],
+        "rejected": []
+      },
+      "retained": {
+        "elided": [
+          {
+            "name": "each@83",
+            "kind": "guarded_method_block",
+            "calls": 1,
+            "line": 83,
+            "guard": "current method body equals reviewed body",
+            "fallback": "heap closure and shared cells"
+          }
+        ],
+        "rejected": []
+      },
+      "zero": {
+        "elided": [],
+        "rejected": []
+      },
+      "many": {
+        "elided": [],
+        "rejected": []
+      },
+      "lenient": {
+        "elided": [
+          {
+            "name": "zero@96",
+            "kind": "guarded_method_block",
+            "calls": 1,
+            "line": 96,
+            "guard": "current method body equals reviewed body",
+            "fallback": "heap closure and shared cells"
+          },
+          {
+            "name": "many@96",
+            "kind": "guarded_method_block",
+            "calls": 1,
+            "line": 96,
+            "guard": "current method body equals reviewed body",
+            "fallback": "heap closure and shared cells"
+          },
+          {
+            "name": "many@96",
+            "kind": "guarded_method_block",
+            "calls": 1,
+            "line": 96,
+            "guard": "current method body equals reviewed body",
+            "fallback": "heap closure and shared cells"
+          }
+        ],
+        "rejected": []
+      },
+      "capture": {
+        "elided": [],
+        "rejected": []
+      },
+      "forward": {
+        "elided": [],
+        "rejected": []
+      },
+      "forwarded": {
+        "elided": [],
+        "rejected": [
+          {
+            "name": "forward@105",
+            "reason": "callee can expose incoming block"
+          }
+        ]
+      },
+      "bad_forward": {
+        "elided": [],
+        "rejected": []
+      },
+      "stored": {
+        "elided": [],
+        "rejected": [
+          {
+            "name": "capture@111",
+            "reason": "callee can expose incoming block"
+          }
+        ]
+      },
+      "invoke": {
+        "elided": [],
+        "rejected": []
+      },
+      "lexical": {
+        "elided": [],
+        "rejected": []
+      },
+      "lexical_use": {
+        "elided": [],
+        "rejected": [
+          {
+            "name": "lexical@120",
+            "reason": "callee can expose incoming block"
+          }
+        ]
+      },
+      "given": {
+        "elided": [],
+        "rejected": []
+      },
+      "given_use": {
+        "elided": [
+          {
+            "name": "given@127",
+            "kind": "guarded_method_block",
+            "calls": 1,
+            "line": 127,
+            "guard": "current method body equals reviewed body",
+            "fallback": "heap closure and shared cells"
+          }
+        ],
+        "rejected": []
+      },
+      "mutations": {
+        "elided": [
+          {
+            "name": "Array#each@132",
+            "calls": 1,
+            "line": 132,
+            "kind": "array_each_block"
+          }
+        ],
+        "rejected": []
+      },
+      "local_reset": {
+        "elided": [
+          {
+            "name": "Array#each@144",
+            "calls": 1,
+            "line": 144,
+            "kind": "array_each_block"
+          }
+        ],
+        "rejected": []
+      },
+      "nested": {
+        "elided": [],
+        "rejected": []
+      },
+      "strict": {
+        "elided": [],
+        "rejected": [
+          {
+            "name": "callback",
+            "reason": "binding escapes, is reassigned, or lacks dominance"
+          }
+        ]
+      },
+      "close_twice": {
+        "elided": [],
+        "rejected": []
+      },
+      "reuse": {
+        "elided": [],
+        "rejected": []
+      },
+      "at": {
+        "elided": [],
+        "rejected": []
+      },
+      "count": {
+        "elided": [],
+        "rejected": []
+      },
+      "bridge": {
+        "elided": [
+          {
+            "name": "each@190",
+            "kind": "guarded_method_block",
+            "calls": 1,
+            "line": 190,
+            "guard": "current method body equals reviewed body",
+            "fallback": "heap closure and shared cells"
+          }
+        ],
+        "rejected": []
+      },
+      "synchronous": {
+        "elided": [],
+        "rejected": []
+      },
+      "keeper": {
+        "elided": [],
+        "rejected": []
+      },
+      "retaining_each": {
+        "elided": [],
+        "rejected": []
+      },
+      "shared": {
+        "elided": [
+          {
+            "name": "synchronous@205",
+            "kind": "guarded_method_block",
+            "calls": 1,
+            "line": 205,
+            "guard": "current method body equals reviewed body",
+            "fallback": "heap closure and shared cells"
+          }
+        ],
+        "rejected": []
+      },
+      "aliased": {
+        "elided": [
+          {
+            "name": "synchronous@212",
+            "kind": "guarded_method_block",
+            "calls": 1,
+            "line": 212,
+            "guard": "current method body equals reviewed body",
+            "fallback": "heap closure and shared cells"
+          }
+        ],
+        "rejected": [
+          {
+            "name": "capture@211",
+            "reason": "callee can expose incoming block"
+          }
+        ]
+      },
+      "lexical_borrow": {
+        "elided": [
+          {
+            "name": "synchronous@217",
+            "kind": "guarded_method_block",
+            "calls": 1,
+            "line": 217,
+            "guard": "current method body equals reviewed body",
+            "fallback": "heap closure and shared cells"
+          }
+        ],
+        "rejected": []
+      },
+      "lexical_borrow_use": {
+        "elided": [],
+        "rejected": [
+          {
+            "name": "lexical_borrow@220",
+            "reason": "callee can expose incoming block"
+          }
+        ]
+      },
+      "recursive_borrow": {
+        "elided": [
+          {
+            "name": "synchronous@224",
+            "kind": "guarded_method_block",
+            "calls": 1,
+            "line": 224,
+            "guard": "current method body equals reviewed body",
+            "fallback": "heap closure and shared cells"
+          }
+        ],
+        "rejected": []
+      },
+      "select_argument": {
+        "elided": [],
+        "rejected": []
+      },
+      "argument_guard": {
+        "elided": [
+          {
+            "name": "synchronous@235",
+            "kind": "guarded_method_block",
+            "calls": 1,
+            "line": 235,
+            "guard": "current method body equals reviewed body",
+            "fallback": "heap closure and shared cells"
+          }
+        ],
+        "rejected": []
+      },
+      "fallback_then_borrow": {
+        "elided": [
+          {
+            "name": "synchronous@239",
+            "kind": "guarded_method_block",
+            "calls": 1,
+            "line": 239,
+            "guard": "current method body equals reviewed body",
+            "fallback": "heap closure and shared cells"
+          },
+          {
+            "name": "synchronous@241",
+            "kind": "guarded_method_block",
+            "calls": 1,
+            "line": 241,
+            "guard": "current method body equals reviewed body",
+            "fallback": "heap closure and shared cells"
+          }
+        ],
+        "rejected": []
+      }
+    },
+    "allocation_contracts": {
+      "heap-closures": {
+        "allocations": 11,
+        "instructions": 246,
+        "collections": 0
+      },
+      "heap-calls": {
+        "allocations": 6,
+        "instructions": 258,
+        "collections": 0
+      },
+      "native": {
+        "allocations": 2,
+        "instructions": 258,
+        "collections": 0
+      }
+    },
+    "rack": [
+      {
+        "rack_lint": "passed",
+        "rack_version": "3.2.4",
+        "cases": 290,
+        "mode": "heap-closures",
+        "transport": "synchronous native chunk delivery; Ruby Rack host"
+      },
+      {
+        "rack_lint": "passed",
+        "rack_version": "3.2.4",
+        "cases": 290,
+        "mode": "heap-calls",
+        "transport": "synchronous native chunk delivery; Ruby Rack host"
+      },
+      {
+        "rack_lint": "passed",
+        "rack_version": "3.2.4",
+        "cases": 290,
+        "mode": "native",
+        "transport": "synchronous native chunk delivery; Ruby Rack host"
+      },
+      {
+        "rack_lint": "passed",
+        "rack_version": "3.2.4",
+        "cases": 290,
+        "mode": "heap-closures",
+        "transport": "synchronous native chunk delivery; Ruby Rack host"
+      },
+      {
+        "rack_lint": "passed",
+        "rack_version": "3.2.4",
+        "cases": 290,
+        "mode": "heap-calls",
+        "transport": "synchronous native chunk delivery; Ruby Rack host"
+      },
+      {
+        "rack_lint": "passed",
+        "rack_version": "3.2.4",
+        "cases": 290,
+        "mode": "native",
+        "transport": "synchronous native chunk delivery; Ruby Rack host"
+      }
+    ],
+    "roots": [
+      {
+        "borrowed_cancel_and_replacement": "passed",
+        "controls": [
+          "heap-closures",
+          "heap-calls",
+          "native"
+        ]
+      }
+    ],
+    "unsupported_syntax_rejections": [
+      "[1].each { break }",
+      "[1].each { next }",
+      "[1].each { return 1 }",
+      "[1].each { |a,b| a }",
+      "[1].each { |a,| a }"
+    ],
+    "sanitizers": [
+      "address",
+      "undefined",
+      "leak"
+    ]
+  }
+}

@@ -39,6 +39,7 @@ int main(int argc,char **argv){
     int native=argc<2 || strcmp(argv[1],"generic");
     RTState *s=rt_create(&program,native,1);assert(s && !s->error);
     s->escape_enabled=native && (argc<2 || strcmp(argv[1],"heap-closures"));
+    s->borrow_enabled=s->escape_enabled && (argc<2 || strcmp(argv[1],"heap-calls"));
     s->gc_stress=argc>2;int fail=-1,close_fail=0;
     char *line=NULL;size_t capacity=0;
     while(getline(&line,&capacity,stdin)>0){
@@ -60,7 +61,7 @@ int main(int argc,char **argv){
             s->retained[1]=rt_host_callback_new(s,deliver,NULL,s->retained[0]);completion(s);
         }else if(!strcmp(cmd,"each")){
             RTValue args[]={s->retained[0],rt_box(fail)};
-            rt_invoke_block(s,rt_find_method(s,"each"),2,args,1,s->retained[1]);completion(s);
+            rt_invoke_block(s,rt_find_method(s,"bridge"),2,args,1,s->retained[1]);completion(s);
         }else if(!strcmp(cmd,"close")){
             RTValue args[]={s->retained[0],close_fail?RT_TRUE:RT_FALSE};
             rt_invoke(s,rt_find_method(s,"close"),2,args,1);rt_collect(s);completion(s);

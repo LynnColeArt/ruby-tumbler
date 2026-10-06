@@ -1,0 +1,1203 @@
+{
+  "schema_version": 1,
+  "date": "2026-10-06",
+  "image": "sha256:aeeb70b16a379d119ac15c63aa097e41b3b2c63f1fe27d4235f5470ae53d569e",
+  "cpu": 4,
+  "source_hashes": {
+    "compiler/owned_runtime.rb": "3bb8fdd3dc7c0f4e0e2c12a3de5d2987bce31d63e0dfac793dcf13a920ff31dc",
+    "compiler/owned_escape.rb": "7adc98a68bcbb44fb7c454a785030e1295a81b6f91613d8a698ed273a573f279",
+    "compiler/owned_consumers.rb": "7877ccac81e7585d8543feabd85b1806e16877341819ff218ccaf3949a1405cb",
+    "compiler/owned_writers.rb": "08e7b86d8d1f65bd0b8d058f44d535540aaa6a334b4bbd7033a54a7eee633b29",
+    "runtime/owned_runtime.c": "731f94e186ce5628efd8517815ad32964556a7c04fa92a69a9740cb845016633",
+    "runtime/owned_runtime.h": "dd69bf4985b59e04fde67ebcc8099fc2ccd2d0153adc72cb2d1bc84f577a732a",
+    "runtime/owned_strings.inc": "56dd916fd9b88d998590dc4f29d7b211fc440e54cc7a8bdff050f8e585a51c74",
+    "runtime/owned_graphs.inc": "9857cc9a51e9d180a2466ddb57e55244b2322d7c173085a3c14ce7474467a54b",
+    "runtime/owned_graph_print.inc": "94954df5430877941ca98ac2a577b5f96c2c582b9f2f2633c5036376151ac5a2",
+    "tests/owned_runtime_fixture.rb": "658b88a5a66763ac53fbfd74b19cf6a48f409248d39bf7abc857c4a59ed2c032",
+    "tests/owned_runtime_reference.rb": "0af4af4a21f1b84df5a18ae35cd8ae7ee0c9a3a41c2fd1a3e030a70bfcb86c67",
+    "tools/owned_runtime.py": "f667cfa3a7963470395eed051e376f224811d08af3893aea4d9ab9dd6dfda692",
+    "compiler/class_methods.rb": "330cc9bc47c562cee1ae3eddcb09fcd81b7564a4eef862ba1b4f7b34ce90fc4b",
+    "compiler/tumbler.rb": "392394949b0056381bcac74a9f3a2d4193215fd2d1e39b0b9dfce1c2918a7560",
+    "compiler/semantic_pipeline.rb": "0d553cf97909e9f92529bce532d9d6ba23cd230c31da73d9e8623d07bce9af94",
+    "compiler/integer_fast_path.rb": "932ba6440f50e9fe26a88712da20d2a1d56ff9d23e48340891b905212bf14157",
+    "compiler/typed_calls.rb": "60074689ac2b3b475dc09217c70454eadcf1de181d283402bb17fc4d5ec2969c",
+    "tests/owned_writer_fixture.rb": "b7b6c50d7f0cb7a9da31ed64d596d448aaa8d1a1360cfea883a1951d7678d5fa",
+    "tests/owned_writer_roots.c": "edaf67e8db76c2d89508e4c1ca44212417109b315c7c749f9218cfa69ff82f10",
+    "tools/owned_writer.py": "230f0ea028a16fd8c66a251f587ebc75cbd8ea2ef013afae4cdad83488bbb923"
+  },
+  "runtime_versions": "ruby 4.0.7 (2026-09-15 revision 229531a6cf) +PRISM [x86_64-linux-musl]\nAlpine clang version 22.1.3\nTarget: x86_64-alpine-linux-musl\nThread model: posix\nInstalledDir: /usr/lib/llvm22/bin\nConfiguration file: /etc/clang22/x86_64-alpine-linux-musl.cfg\nLLVM (http://llvm.org/):\n  LLVM version 22.1.3\n  Optimized build.\n  Default target: x86_64-alpine-linux-musl\n  Host CPU: znver3\n",
+  "results": {
+    "differential_per_mode": {
+      "/generic": 4945,
+      "/leaf": 4945,
+      "/uncached": 4945,
+      "/native": 4945,
+      "/inline": 4945,
+      "/consume-vm": 4945,
+      "/materialized": 4945,
+      "-sanitized/generic": 4945,
+      "-sanitized/leaf": 4945,
+      "-sanitized/uncached": 4945,
+      "-sanitized/native": 4945,
+      "-sanitized/inline": 4945,
+      "-sanitized/consume-vm": 4945,
+      "-sanitized/materialized": 4945
+    },
+    "differential_comparisons": 69230,
+    "corpus_sha256": "cd9c0ef17aa020415693890672d5eacca2abe58567d7f3ac412e28caa68b5225",
+    "reference_jits": [
+      "off",
+      "yjit"
+    ],
+    "allocation_and_alias_contracts": {
+      "generic": {
+        "initial": {
+          "allocations": 11,
+          "instructions": 169,
+          "writer_calls": 0,
+          "writer_fusion_calls": 0,
+          "string_growths": 1,
+          "bytes_written": 24
+        },
+        "reuse": {
+          "allocations": 11,
+          "instructions": 173,
+          "writer_calls": 0,
+          "writer_fusion_calls": 0,
+          "string_growths": 0,
+          "bytes_written": 24
+        },
+        "aliased": {
+          "allocations": 11,
+          "instructions": 169,
+          "writer_calls": 0,
+          "writer_fusion_calls": 0,
+          "string_growths": 2,
+          "bytes_written": 35
+        }
+      },
+      "consume-vm": {
+        "initial": {
+          "allocations": 5,
+          "instructions": 120,
+          "writer_calls": 0,
+          "writer_fusion_calls": 0,
+          "string_growths": 1,
+          "bytes_written": 24
+        },
+        "reuse": {
+          "allocations": 5,
+          "instructions": 124,
+          "writer_calls": 0,
+          "writer_fusion_calls": 0,
+          "string_growths": 0,
+          "bytes_written": 24
+        },
+        "aliased": {
+          "allocations": 5,
+          "instructions": 120,
+          "writer_calls": 0,
+          "writer_fusion_calls": 0,
+          "string_growths": 2,
+          "bytes_written": 35
+        }
+      },
+      "materialized": {
+        "initial": {
+          "allocations": 5,
+          "instructions": 9,
+          "writer_calls": 1,
+          "writer_fusion_calls": 0,
+          "string_growths": 1,
+          "bytes_written": 24
+        },
+        "reuse": {
+          "allocations": 5,
+          "instructions": 13,
+          "writer_calls": 1,
+          "writer_fusion_calls": 0,
+          "string_growths": 0,
+          "bytes_written": 24
+        },
+        "aliased": {
+          "allocations": 5,
+          "instructions": 9,
+          "writer_calls": 1,
+          "writer_fusion_calls": 0,
+          "string_growths": 2,
+          "bytes_written": 35
+        }
+      },
+      "native": {
+        "initial": {
+          "allocations": 0,
+          "instructions": 0,
+          "writer_calls": 0,
+          "writer_fusion_calls": 1,
+          "string_growths": 1,
+          "bytes_written": 24
+        },
+        "reuse": {
+          "allocations": 0,
+          "instructions": 4,
+          "writer_calls": 0,
+          "writer_fusion_calls": 1,
+          "string_growths": 0,
+          "bytes_written": 24
+        },
+        "aliased": {
+          "allocations": 5,
+          "instructions": 9,
+          "writer_calls": 1,
+          "writer_fusion_calls": 0,
+          "string_growths": 2,
+          "bytes_written": 35
+        }
+      }
+    },
+    "retained_capacity_and_lifetimes": {
+      "generic": {
+        "baseline": {
+          "native_calls": 0,
+          "generic_calls": 0,
+          "guard_scans": 0,
+          "cache_hits": 0,
+          "bailouts": 0,
+          "allocations": 8,
+          "collections": 1,
+          "heap_bytes": 565,
+          "peak_heap_bytes": 565,
+          "live_objects": 8,
+          "peak_objects": 8,
+          "revision": 1,
+          "instructions": 0,
+          "callbacks": 0,
+          "root_frames": 0,
+          "frame_depth": 0,
+          "graph_calls": 0,
+          "marked_objects": 8,
+          "traced_edges": 0,
+          "buffer_growths": 0,
+          "container_allocations": 0,
+          "cell_allocations": 0,
+          "consumer_calls": 0,
+          "fusion_calls": 0,
+          "writer_calls": 0,
+          "writer_fusion_calls": 0,
+          "string_growths": 0,
+          "bytes_written": 0
+        },
+        "output_retained": {
+          "native_calls": 0,
+          "generic_calls": 9,
+          "guard_scans": 0,
+          "cache_hits": 0,
+          "bailouts": 0,
+          "allocations": 21,
+          "collections": 2,
+          "heap_bytes": 661,
+          "peak_heap_bytes": 1562,
+          "live_objects": 9,
+          "peak_objects": 21,
+          "revision": 1,
+          "instructions": 182,
+          "callbacks": 0,
+          "root_frames": 0,
+          "frame_depth": 0,
+          "graph_calls": 0,
+          "marked_objects": 17,
+          "traced_edges": 0,
+          "buffer_growths": 0,
+          "container_allocations": 3,
+          "cell_allocations": 3,
+          "consumer_calls": 0,
+          "fusion_calls": 0,
+          "writer_calls": 0,
+          "writer_fusion_calls": 0,
+          "string_growths": 1,
+          "bytes_written": 24
+        },
+        "output_cleared": {
+          "native_calls": 0,
+          "generic_calls": 11,
+          "guard_scans": 0,
+          "cache_hits": 0,
+          "bailouts": 0,
+          "allocations": 21,
+          "collections": 3,
+          "heap_bytes": 661,
+          "peak_heap_bytes": 1562,
+          "live_objects": 9,
+          "peak_objects": 21,
+          "revision": 1,
+          "instructions": 189,
+          "callbacks": 0,
+          "root_frames": 0,
+          "frame_depth": 0,
+          "graph_calls": 0,
+          "marked_objects": 26,
+          "traced_edges": 0,
+          "buffer_growths": 0,
+          "container_allocations": 3,
+          "cell_allocations": 3,
+          "consumer_calls": 0,
+          "fusion_calls": 0,
+          "writer_calls": 0,
+          "writer_fusion_calls": 0,
+          "string_growths": 1,
+          "bytes_written": 24
+        },
+        "released": {
+          "native_calls": 0,
+          "generic_calls": 11,
+          "guard_scans": 0,
+          "cache_hits": 0,
+          "bailouts": 0,
+          "allocations": 21,
+          "collections": 4,
+          "heap_bytes": 565,
+          "peak_heap_bytes": 1562,
+          "live_objects": 8,
+          "peak_objects": 21,
+          "revision": 1,
+          "instructions": 189,
+          "callbacks": 0,
+          "root_frames": 0,
+          "frame_depth": 0,
+          "graph_calls": 0,
+          "marked_objects": 34,
+          "traced_edges": 0,
+          "buffer_growths": 0,
+          "container_allocations": 3,
+          "cell_allocations": 3,
+          "consumer_calls": 0,
+          "fusion_calls": 0,
+          "writer_calls": 0,
+          "writer_fusion_calls": 0,
+          "string_growths": 1,
+          "bytes_written": 24
+        }
+      },
+      "materialized": {
+        "baseline": {
+          "native_calls": 0,
+          "generic_calls": 0,
+          "guard_scans": 0,
+          "cache_hits": 0,
+          "bailouts": 0,
+          "allocations": 8,
+          "collections": 1,
+          "heap_bytes": 565,
+          "peak_heap_bytes": 565,
+          "live_objects": 8,
+          "peak_objects": 8,
+          "revision": 1,
+          "instructions": 0,
+          "callbacks": 0,
+          "root_frames": 0,
+          "frame_depth": 0,
+          "graph_calls": 0,
+          "marked_objects": 8,
+          "traced_edges": 0,
+          "buffer_growths": 0,
+          "container_allocations": 0,
+          "cell_allocations": 0,
+          "consumer_calls": 0,
+          "fusion_calls": 0,
+          "writer_calls": 0,
+          "writer_fusion_calls": 0,
+          "string_growths": 0,
+          "bytes_written": 0
+        },
+        "output_retained": {
+          "native_calls": 5,
+          "generic_calls": 2,
+          "guard_scans": 4,
+          "cache_hits": 1,
+          "bailouts": 0,
+          "allocations": 15,
+          "collections": 2,
+          "heap_bytes": 661,
+          "peak_heap_bytes": 1144,
+          "live_objects": 9,
+          "peak_objects": 15,
+          "revision": 1,
+          "instructions": 17,
+          "callbacks": 0,
+          "root_frames": 0,
+          "frame_depth": 0,
+          "graph_calls": 1,
+          "marked_objects": 17,
+          "traced_edges": 0,
+          "buffer_growths": 0,
+          "container_allocations": 3,
+          "cell_allocations": 3,
+          "consumer_calls": 0,
+          "fusion_calls": 0,
+          "writer_calls": 1,
+          "writer_fusion_calls": 0,
+          "string_growths": 1,
+          "bytes_written": 24
+        },
+        "output_cleared": {
+          "native_calls": 6,
+          "generic_calls": 3,
+          "guard_scans": 5,
+          "cache_hits": 1,
+          "bailouts": 0,
+          "allocations": 15,
+          "collections": 3,
+          "heap_bytes": 661,
+          "peak_heap_bytes": 1144,
+          "live_objects": 9,
+          "peak_objects": 15,
+          "revision": 1,
+          "instructions": 21,
+          "callbacks": 0,
+          "root_frames": 0,
+          "frame_depth": 0,
+          "graph_calls": 1,
+          "marked_objects": 26,
+          "traced_edges": 0,
+          "buffer_growths": 0,
+          "container_allocations": 3,
+          "cell_allocations": 3,
+          "consumer_calls": 0,
+          "fusion_calls": 0,
+          "writer_calls": 1,
+          "writer_fusion_calls": 0,
+          "string_growths": 1,
+          "bytes_written": 24
+        },
+        "released": {
+          "native_calls": 6,
+          "generic_calls": 3,
+          "guard_scans": 5,
+          "cache_hits": 1,
+          "bailouts": 0,
+          "allocations": 15,
+          "collections": 4,
+          "heap_bytes": 565,
+          "peak_heap_bytes": 1144,
+          "live_objects": 8,
+          "peak_objects": 15,
+          "revision": 1,
+          "instructions": 21,
+          "callbacks": 0,
+          "root_frames": 0,
+          "frame_depth": 0,
+          "graph_calls": 1,
+          "marked_objects": 34,
+          "traced_edges": 0,
+          "buffer_growths": 0,
+          "container_allocations": 3,
+          "cell_allocations": 3,
+          "consumer_calls": 0,
+          "fusion_calls": 0,
+          "writer_calls": 1,
+          "writer_fusion_calls": 0,
+          "string_growths": 1,
+          "bytes_written": 24
+        }
+      },
+      "native": {
+        "baseline": {
+          "native_calls": 0,
+          "generic_calls": 0,
+          "guard_scans": 0,
+          "cache_hits": 0,
+          "bailouts": 0,
+          "allocations": 8,
+          "collections": 1,
+          "heap_bytes": 565,
+          "peak_heap_bytes": 565,
+          "live_objects": 8,
+          "peak_objects": 8,
+          "revision": 1,
+          "instructions": 0,
+          "callbacks": 0,
+          "root_frames": 0,
+          "frame_depth": 0,
+          "graph_calls": 0,
+          "marked_objects": 8,
+          "traced_edges": 0,
+          "buffer_growths": 0,
+          "container_allocations": 0,
+          "cell_allocations": 0,
+          "consumer_calls": 0,
+          "fusion_calls": 0,
+          "writer_calls": 0,
+          "writer_fusion_calls": 0,
+          "string_growths": 0,
+          "bytes_written": 0
+        },
+        "output_retained": {
+          "native_calls": 2,
+          "generic_calls": 1,
+          "guard_scans": 2,
+          "cache_hits": 0,
+          "bailouts": 0,
+          "allocations": 10,
+          "collections": 2,
+          "heap_bytes": 661,
+          "peak_heap_bytes": 728,
+          "live_objects": 9,
+          "peak_objects": 10,
+          "revision": 1,
+          "instructions": 8,
+          "callbacks": 0,
+          "root_frames": 0,
+          "frame_depth": 0,
+          "graph_calls": 0,
+          "marked_objects": 17,
+          "traced_edges": 0,
+          "buffer_growths": 0,
+          "container_allocations": 0,
+          "cell_allocations": 0,
+          "consumer_calls": 0,
+          "fusion_calls": 0,
+          "writer_calls": 0,
+          "writer_fusion_calls": 1,
+          "string_growths": 1,
+          "bytes_written": 24
+        },
+        "output_cleared": {
+          "native_calls": 3,
+          "generic_calls": 2,
+          "guard_scans": 3,
+          "cache_hits": 0,
+          "bailouts": 0,
+          "allocations": 10,
+          "collections": 3,
+          "heap_bytes": 661,
+          "peak_heap_bytes": 728,
+          "live_objects": 9,
+          "peak_objects": 10,
+          "revision": 1,
+          "instructions": 12,
+          "callbacks": 0,
+          "root_frames": 0,
+          "frame_depth": 0,
+          "graph_calls": 0,
+          "marked_objects": 26,
+          "traced_edges": 0,
+          "buffer_growths": 0,
+          "container_allocations": 0,
+          "cell_allocations": 0,
+          "consumer_calls": 0,
+          "fusion_calls": 0,
+          "writer_calls": 0,
+          "writer_fusion_calls": 1,
+          "string_growths": 1,
+          "bytes_written": 24
+        },
+        "released": {
+          "native_calls": 3,
+          "generic_calls": 2,
+          "guard_scans": 3,
+          "cache_hits": 0,
+          "bailouts": 0,
+          "allocations": 10,
+          "collections": 4,
+          "heap_bytes": 565,
+          "peak_heap_bytes": 728,
+          "live_objects": 8,
+          "peak_objects": 10,
+          "revision": 1,
+          "instructions": 12,
+          "callbacks": 0,
+          "root_frames": 0,
+          "frame_depth": 0,
+          "graph_calls": 0,
+          "marked_objects": 34,
+          "traced_edges": 0,
+          "buffer_growths": 0,
+          "container_allocations": 0,
+          "cell_allocations": 0,
+          "consumer_calls": 0,
+          "fusion_calls": 0,
+          "writer_calls": 0,
+          "writer_fusion_calls": 1,
+          "string_growths": 1,
+          "bytes_written": 24
+        }
+      }
+    },
+    "primitive_roots_and_cancellation": [
+      {
+        "writer_primitive_roots": "passed",
+        "cancellation": "passed",
+        "committed_prefix_bytes": 327680
+      }
+    ],
+    "recognized_methods": {
+      "identity": {
+        "name": "identity",
+        "scalar": null,
+        "string": "owned_string_0",
+        "dependencies": [
+          "identity"
+        ],
+        "escape": {
+          "elided": [],
+          "rejected": []
+        },
+        "core_mask": 0,
+        "slots": 3,
+        "instructions": 3,
+        "graph": false,
+        "consumer": false,
+        "fusion": false,
+        "writer": false,
+        "writer_fusion": false,
+        "try_value": "NULL"
+      },
+      "decorate": {
+        "name": "decorate",
+        "scalar": null,
+        "string": "owned_string_1",
+        "dependencies": [
+          "decorate"
+        ],
+        "escape": {
+          "elided": [],
+          "rejected": []
+        },
+        "core_mask": 256,
+        "slots": 7,
+        "instructions": 7,
+        "graph": false,
+        "consumer": false,
+        "fusion": false,
+        "writer": false,
+        "writer_fusion": false,
+        "try_value": "NULL"
+      },
+      "alternate_decorate": {
+        "name": "alternate_decorate",
+        "scalar": null,
+        "string": "owned_string_2",
+        "dependencies": [
+          "alternate_decorate"
+        ],
+        "escape": {
+          "elided": [],
+          "rejected": []
+        },
+        "core_mask": 0,
+        "slots": 3,
+        "instructions": 3,
+        "graph": false,
+        "consumer": false,
+        "fusion": false,
+        "writer": false,
+        "writer_fusion": false,
+        "try_value": "NULL"
+      },
+      "render": {
+        "name": "render",
+        "scalar": null,
+        "string": "owned_string_3",
+        "dependencies": [
+          "render",
+          "decorate"
+        ],
+        "escape": {
+          "elided": [],
+          "rejected": []
+        },
+        "core_mask": 256,
+        "slots": 9,
+        "instructions": 9,
+        "graph": false,
+        "consumer": false,
+        "fusion": false,
+        "writer": false,
+        "writer_fusion": false,
+        "try_value": "NULL"
+      },
+      "response": {
+        "name": "response",
+        "scalar": null,
+        "string": "owned_graph_4",
+        "dependencies": [
+          "response",
+          "decorate",
+          "render"
+        ],
+        "escape": {
+          "elided": [],
+          "rejected": []
+        },
+        "core_mask": 8389376,
+        "slots": 16,
+        "instructions": 16,
+        "graph": true,
+        "consumer": false,
+        "fusion": false,
+        "writer": false,
+        "writer_fusion": false,
+        "try_value": "NULL"
+      },
+      "parts": {
+        "name": "parts",
+        "scalar": null,
+        "string": "owned_graph_5",
+        "dependencies": [
+          "parts",
+          "decorate",
+          "render"
+        ],
+        "escape": {
+          "elided": [],
+          "rejected": []
+        },
+        "core_mask": 256,
+        "slots": 17,
+        "instructions": 17,
+        "graph": true,
+        "consumer": false,
+        "fusion": false,
+        "writer": false,
+        "writer_fusion": false,
+        "try_value": "NULL"
+      },
+      "emit": {
+        "name": "emit",
+        "scalar": null,
+        "string": "NULL",
+        "dependencies": [
+          "emit"
+        ],
+        "escape": {
+          "elided": [],
+          "rejected": []
+        },
+        "core_mask": 671090697,
+        "slots": 32,
+        "instructions": 35,
+        "graph": false,
+        "consumer": false,
+        "fusion": false,
+        "writer": true,
+        "writer_fusion": false,
+        "try_value": "owned_writer_6"
+      },
+      "write": {
+        "name": "write",
+        "scalar": null,
+        "string": "NULL",
+        "dependencies": [
+          "write",
+          "emit",
+          "response",
+          "decorate",
+          "render"
+        ],
+        "escape": {
+          "elided": [],
+          "rejected": []
+        },
+        "core_mask": 679480073,
+        "slots": 11,
+        "instructions": 9,
+        "graph": false,
+        "consumer": false,
+        "fusion": false,
+        "writer": false,
+        "writer_fusion": true,
+        "try_value": "owned_writer_fused_7"
+      },
+      "write_parts": {
+        "name": "write_parts",
+        "scalar": null,
+        "string": "NULL",
+        "dependencies": [
+          "write_parts",
+          "emit",
+          "parts",
+          "decorate",
+          "render"
+        ],
+        "escape": {
+          "elided": [],
+          "rejected": []
+        },
+        "core_mask": 671090953,
+        "slots": 11,
+        "instructions": 9,
+        "graph": false,
+        "consumer": false,
+        "fusion": false,
+        "writer": false,
+        "writer_fusion": true,
+        "try_value": "owned_writer_fused_8"
+      },
+      "empty_response": {
+        "name": "empty_response",
+        "scalar": null,
+        "string": "owned_graph_9",
+        "dependencies": [
+          "empty_response"
+        ],
+        "escape": {
+          "elided": [],
+          "rejected": []
+        },
+        "core_mask": 0,
+        "slots": 6,
+        "instructions": 6,
+        "graph": true,
+        "consumer": false,
+        "fusion": false,
+        "writer": false,
+        "writer_fusion": false,
+        "try_value": "NULL"
+      },
+      "write_empty": {
+        "name": "write_empty",
+        "scalar": null,
+        "string": "NULL",
+        "dependencies": [
+          "write_empty",
+          "emit",
+          "empty_response"
+        ],
+        "escape": {
+          "elided": [],
+          "rejected": []
+        },
+        "core_mask": 671090697,
+        "slots": 11,
+        "instructions": 9,
+        "graph": false,
+        "consumer": false,
+        "fusion": false,
+        "writer": false,
+        "writer_fusion": true,
+        "try_value": "owned_writer_fused_10"
+      },
+      "empty": {
+        "name": "empty",
+        "scalar": null,
+        "string": "owned_string_11",
+        "dependencies": [
+          "empty"
+        ],
+        "escape": {
+          "elided": [],
+          "rejected": []
+        },
+        "core_mask": 256,
+        "slots": 4,
+        "instructions": 5,
+        "graph": false,
+        "consumer": false,
+        "fusion": false,
+        "writer": false,
+        "writer_fusion": false,
+        "try_value": "NULL"
+      },
+      "fresh": {
+        "name": "fresh",
+        "scalar": null,
+        "string": "NULL",
+        "dependencies": [
+          "fresh"
+        ],
+        "escape": {
+          "elided": [],
+          "rejected": []
+        },
+        "core_mask": 0,
+        "slots": 9,
+        "instructions": 8,
+        "graph": false,
+        "consumer": false,
+        "fusion": false,
+        "writer": false,
+        "writer_fusion": false,
+        "try_value": "NULL"
+      },
+      "fresh_parts": {
+        "name": "fresh_parts",
+        "scalar": null,
+        "string": "NULL",
+        "dependencies": [
+          "fresh_parts"
+        ],
+        "escape": {
+          "elided": [],
+          "rejected": []
+        },
+        "core_mask": 0,
+        "slots": 9,
+        "instructions": 8,
+        "graph": false,
+        "consumer": false,
+        "fusion": false,
+        "writer": false,
+        "writer_fusion": false,
+        "try_value": "NULL"
+      },
+      "reuse": {
+        "name": "reuse",
+        "scalar": null,
+        "string": "NULL",
+        "dependencies": [
+          "reuse"
+        ],
+        "escape": {
+          "elided": [],
+          "rejected": []
+        },
+        "core_mask": 0,
+        "slots": 11,
+        "instructions": 9,
+        "graph": false,
+        "consumer": false,
+        "fusion": false,
+        "writer": false,
+        "writer_fusion": false,
+        "try_value": "NULL"
+      },
+      "reuse_parts": {
+        "name": "reuse_parts",
+        "scalar": null,
+        "string": "NULL",
+        "dependencies": [
+          "reuse_parts"
+        ],
+        "escape": {
+          "elided": [],
+          "rejected": []
+        },
+        "core_mask": 0,
+        "slots": 11,
+        "instructions": 9,
+        "graph": false,
+        "consumer": false,
+        "fusion": false,
+        "writer": false,
+        "writer_fusion": false,
+        "try_value": "NULL"
+      },
+      "after": {
+        "name": "after",
+        "scalar": null,
+        "string": "NULL",
+        "dependencies": [
+          "after"
+        ],
+        "escape": {
+          "elided": [],
+          "rejected": []
+        },
+        "core_mask": 0,
+        "slots": 13,
+        "instructions": 10,
+        "graph": false,
+        "consumer": false,
+        "fusion": false,
+        "writer": false,
+        "writer_fusion": false,
+        "try_value": "NULL"
+      },
+      "after_destination": {
+        "name": "after_destination",
+        "scalar": null,
+        "string": "NULL",
+        "dependencies": [
+          "after_destination"
+        ],
+        "escape": {
+          "elided": [],
+          "rejected": []
+        },
+        "core_mask": 0,
+        "slots": 13,
+        "instructions": 10,
+        "graph": false,
+        "consumer": false,
+        "fusion": false,
+        "writer": false,
+        "writer_fusion": false,
+        "try_value": "NULL"
+      },
+      "effectful": {
+        "name": "effectful",
+        "scalar": null,
+        "string": "NULL",
+        "dependencies": [
+          "effectful"
+        ],
+        "escape": {
+          "elided": [],
+          "rejected": []
+        },
+        "core_mask": 0,
+        "slots": 36,
+        "instructions": 38,
+        "graph": false,
+        "consumer": false,
+        "fusion": false,
+        "writer": false,
+        "writer_fusion": false,
+        "try_value": "NULL"
+      },
+      "append": {
+        "name": "append",
+        "scalar": null,
+        "string": "NULL",
+        "dependencies": [
+          "append"
+        ],
+        "escape": {
+          "elided": [],
+          "rejected": []
+        },
+        "core_mask": 0,
+        "slots": 6,
+        "instructions": 5,
+        "graph": false,
+        "consumer": false,
+        "fusion": false,
+        "writer": false,
+        "writer_fusion": false,
+        "try_value": "NULL"
+      },
+      "clear": {
+        "name": "clear",
+        "scalar": null,
+        "string": "NULL",
+        "dependencies": [
+          "clear"
+        ],
+        "escape": {
+          "elided": [],
+          "rejected": []
+        },
+        "core_mask": 0,
+        "slots": 4,
+        "instructions": 4,
+        "graph": false,
+        "consumer": false,
+        "fusion": false,
+        "writer": false,
+        "writer_fusion": false,
+        "try_value": "NULL"
+      },
+      "at": {
+        "name": "at",
+        "scalar": null,
+        "string": "NULL",
+        "dependencies": [
+          "at"
+        ],
+        "escape": {
+          "elided": [],
+          "rejected": []
+        },
+        "core_mask": 0,
+        "slots": 6,
+        "instructions": 5,
+        "graph": false,
+        "consumer": false,
+        "fusion": false,
+        "writer": false,
+        "writer_fusion": false,
+        "try_value": "NULL"
+      },
+      "put": {
+        "name": "put",
+        "scalar": null,
+        "string": "NULL",
+        "dependencies": [
+          "put"
+        ],
+        "escape": {
+          "elided": [],
+          "rejected": []
+        },
+        "core_mask": 0,
+        "slots": 8,
+        "instructions": 7,
+        "graph": false,
+        "consumer": false,
+        "fusion": false,
+        "writer": false,
+        "writer_fusion": false,
+        "try_value": "NULL"
+      },
+      "push": {
+        "name": "push",
+        "scalar": null,
+        "string": "NULL",
+        "dependencies": [
+          "push"
+        ],
+        "escape": {
+          "elided": [],
+          "rejected": []
+        },
+        "core_mask": 0,
+        "slots": 6,
+        "instructions": 5,
+        "graph": false,
+        "consumer": false,
+        "fusion": false,
+        "writer": false,
+        "writer_fusion": false,
+        "try_value": "NULL"
+      },
+      "array": {
+        "name": "array",
+        "scalar": null,
+        "string": "owned_graph_24",
+        "dependencies": [
+          "array"
+        ],
+        "escape": {
+          "elided": [],
+          "rejected": []
+        },
+        "core_mask": 0,
+        "slots": 4,
+        "instructions": 4,
+        "graph": true,
+        "consumer": false,
+        "fusion": false,
+        "writer": false,
+        "writer_fusion": false,
+        "try_value": "NULL"
+      },
+      "empty_array": {
+        "name": "empty_array",
+        "scalar": null,
+        "string": "owned_graph_25",
+        "dependencies": [
+          "empty_array"
+        ],
+        "escape": {
+          "elided": [],
+          "rejected": []
+        },
+        "core_mask": 0,
+        "slots": 2,
+        "instructions": 3,
+        "graph": true,
+        "consumer": false,
+        "fusion": false,
+        "writer": false,
+        "writer_fusion": false,
+        "try_value": "NULL"
+      },
+      "hash": {
+        "name": "hash",
+        "scalar": null,
+        "string": "owned_graph_26",
+        "dependencies": [
+          "hash"
+        ],
+        "escape": {
+          "elided": [],
+          "rejected": []
+        },
+        "core_mask": 0,
+        "slots": 7,
+        "instructions": 6,
+        "graph": true,
+        "consumer": false,
+        "fusion": false,
+        "writer": false,
+        "writer_fusion": false,
+        "try_value": "NULL"
+      },
+      "freeze_of": {
+        "name": "freeze_of",
+        "scalar": null,
+        "string": "NULL",
+        "dependencies": [
+          "freeze_of"
+        ],
+        "escape": {
+          "elided": [],
+          "rejected": []
+        },
+        "core_mask": 0,
+        "slots": 4,
+        "instructions": 4,
+        "graph": false,
+        "consumer": false,
+        "fusion": false,
+        "writer": false,
+        "writer_fusion": false,
+        "try_value": "NULL"
+      },
+      "equal_identity": {
+        "name": "equal_identity",
+        "scalar": null,
+        "string": "NULL",
+        "dependencies": [
+          "equal_identity"
+        ],
+        "escape": {
+          "elided": [],
+          "rejected": []
+        },
+        "core_mask": 0,
+        "slots": 6,
+        "instructions": 5,
+        "graph": false,
+        "consumer": false,
+        "fusion": false,
+        "writer": false,
+        "writer_fusion": false,
+        "try_value": "NULL"
+      }
+    },
+    "sanitizers": [
+      "address",
+      "undefined",
+      "leak"
+    ],
+    "unsupported_integer_shift": [
+      {
+        "error": "TumblerUnsupportedOperand",
+        "name": "<<",
+        "callbacks": 0
+      },
+      {},
+      {
+        "native_calls": 0,
+        "generic_calls": 1,
+        "guard_scans": 0,
+        "cache_hits": 0,
+        "bailouts": 0,
+        "allocations": 8,
+        "collections": 1,
+        "heap_bytes": 565,
+        "peak_heap_bytes": 565,
+        "live_objects": 8,
+        "peak_objects": 8,
+        "revision": 1,
+        "instructions": 3,
+        "callbacks": 0,
+        "root_frames": 0,
+        "frame_depth": 0,
+        "graph_calls": 0,
+        "marked_objects": 8,
+        "traced_edges": 0,
+        "buffer_growths": 0,
+        "container_allocations": 0,
+        "cell_allocations": 0,
+        "consumer_calls": 0,
+        "fusion_calls": 0,
+        "writer_calls": 0,
+        "writer_fusion_calls": 0,
+        "string_growths": 0,
+        "bytes_written": 0
+      }
+    ]
+  }
+}

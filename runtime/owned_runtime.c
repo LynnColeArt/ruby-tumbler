@@ -18,6 +18,12 @@ static void rt_fail(RTState *state, int error, const char *name) {
 static void rt_mark(RTState *state, RTValue value) {
     if (rt_pointer(value)) {
         RTObject *object = rt_object_value(value);
+        /* Frame descriptors are traced but never linked into the managed heap.
+         * Proofs prohibit publication; their lifetime spans this synchronous call. */
+        if (object->kind == RT_BORROWED_CELL || object->kind == RT_BORROWED_CLOSURE) {
+            for (size_t i=0;i<object->length;++i) { rt_mark(state,object->as.cells.items[i]); state->traced_edges++; }
+            return;
+        }
         if (object->marked) return;
         object->marked = 1;
         object->mark_next = state->mark_work;
@@ -377,7 +383,7 @@ RTValue rt_host_callback_new(RTState *s, RTValue (*function)(RTState *, void *, 
 }
 
 static RTValue rt_callback(RTState *state, RTValue receiver, int argc, const RTValue *arguments) {
-    if (rt_kind(receiver, RT_CLOSURE)) {
+    if (rt_kind(receiver, RT_CLOSURE) || rt_kind(receiver, RT_BORROWED_CLOSURE)) {
         RTObject *closure = rt_object_value(receiver);
         int id = (int)rt_unbox(closure->as.cells.items[0]);
         const RTDefinition *definition = &state->program->closures[id];
@@ -408,7 +414,47 @@ static RTValue rt_callback(RTState *state, RTValue receiver, int argc, const RTV
         rt_collect(state);
     }
     if (mode == 6) rt_fail(state, 4, NULL);
+    if (mode == 7) rt_define(state, rt_find_method(state, "each"), rt_find_method(state, "retaining_each"));
+    if (mode == 8) rt_define(state, rt_find_method(state, "synchronous"), rt_find_method(state, "keeper"));
+    if (mode == 9) rt_define(state, rt_find_method(state, "synchronous"), rt_find_method(state, "synchronous"));
     return RT_NIL;
+}
+
+/* A borrowed cell addresses a rooted caller binding, which may already have
+ * been promoted by an earlier fallback. Both representations stay live. */
+static RTValue *rt_binding(RTValue *slot) {
+    while (rt_kind(*slot,RT_CELL) || rt_kind(*slot,RT_BORROWED_CELL)) slot=rt_object_value(*slot)->as.cells.items;
+    return slot;
+}
+
+/* Isolate variable frame storage from ordinary VM activations. Call arguments
+ * have already been evaluated; lookup is checked before executing any callee. */
+static RTValue rt_borrowed_invoke(RTState *state, const RTInstruction *code, RTValue *slots, RTValue block) {
+    const RTBorrowSite *site=&state->program->borrow_sites[code->a];
+    RTValue captures[18]; captures[0]=rt_box(site->closure); captures[1]=block;
+    RTObject cells[site->capture_count ? site->capture_count : 1], closure={0};
+    RTValue args[16], result=RT_NIL;
+    int borrowed=state->borrow_enabled && state->bodies[code->id]==code->id;
+    for(int i=0;i<site->capture_count && !state->error;++i) {
+        RTValue *binding=&slots[site->captures[i]];
+        if(borrowed) {
+            cells[i]=(RTObject){0}; cells[i].kind=RT_BORROWED_CELL; cells[i].length=1; cells[i].as.cells.items=binding;
+            captures[i+2]=(RTValue)&cells[i];
+        } else {
+            if(!rt_kind(*binding,RT_CELL)) *binding=rt_environment(state,RT_CELL,1,binding);
+            captures[i+2]=*binding;
+        }
+    }
+    RTValue callback=RT_NIL;
+    if(!state->error) {
+        if(borrowed) { closure.kind=RT_BORROWED_CLOSURE; closure.length=site->capture_count+2; closure.as.cells.items=captures; callback=(RTValue)&closure; }
+        else callback=rt_environment(state,RT_CLOSURE,site->capture_count+2,captures);
+        RTRoot root={state->roots,&callback,1}; state->roots=&root;
+        for(int i=0;i<code->argc;++i) args[i]=slots[code->arguments[i]];
+        result=rt_invoke_block(state,code->id,code->argc,args,0,callback);
+        state->roots=root.previous;
+    }
+    return result;
 }
 
 static RTValue rt_execute_environment(RTState *state, const RTDefinition *definition, RTValue *parameters, RTValue environment, RTValue block) {
@@ -418,7 +464,7 @@ static RTValue rt_execute_environment(RTState *state, const RTDefinition *defini
     for (int i = 0; i < definition->parameters; ++i) slots[i] = parameters[i];
     slots[definition->slots]=block;
     RTRoot frame = {state->roots, slots, (size_t)definition->slots+1}; state->roots = &frame;
-    if (rt_kind(environment, RT_CLOSURE)) {
+    if (rt_kind(environment, RT_CLOSURE) || rt_kind(environment, RT_BORROWED_CLOSURE)) {
         RTObject *closure = rt_object_value(environment);
         for (int i = 0; i < definition->capture_count; ++i)
             slots[definition->capture_slots[i]] = closure->as.cells.items[i + 2];
@@ -453,8 +499,10 @@ static RTValue rt_execute_environment(RTState *state, const RTDefinition *defini
             }
             break;
         case RT_MOVE: slots[code->dst] = slots[code->a]; break;
-        case RT_CELL_GET: slots[code->dst] = rt_object_value(slots[code->a])->as.cells.items[0]; break;
-        case RT_CELL_SET: rt_object_value(slots[code->a])->as.cells.items[0] = slots[code->b]; break;
+        case RT_CELL_GET:
+        case RT_BIND_GET: slots[code->dst] = *rt_binding(&slots[code->a]); break;
+        case RT_CELL_SET:
+        case RT_BIND_SET: *rt_binding(&slots[code->a]) = slots[code->b]; break;
         case RT_CLOSURE_NEW: {
             RTValue captures[18]; captures[0] = rt_box(code->id); captures[1]=block;
             for (int i = 0; i < code->argc; ++i) captures[i + 2] = slots[code->arguments[i]];
@@ -529,6 +577,7 @@ static RTValue rt_execute_environment(RTState *state, const RTDefinition *defini
         case RT_BUILTIN:
             for (int i=0;i<code->argc;++i) args[i]=slots[code->arguments[i]];
             slots[code->dst]=code->immediate ? rt_hash_set(state,slots[code->a],args[0],args[1]) : rt_builtin(state,code->id,slots[code->a],code->argc,args); break;
+        case RT_CALL_BORROW: slots[code->dst]=rt_borrowed_invoke(state,code,slots,block); break;
         case RT_CALL:
         case RT_CALL_BLOCK:
             for (int i = 0; i < code->argc; ++i) args[i] = slots[code->arguments[i]];
@@ -565,7 +614,7 @@ RTValue rt_invoke(RTState *state, int method, int argc, const RTValue *arguments
 }
 RTValue rt_invoke_block(RTState *state, int method, int argc, const RTValue *arguments, int public_call, RTValue block) {
     if (state->error) return RT_NIL;
-    if(block!=RT_NIL && !rt_kind(block,RT_CLOSURE) && !rt_kind(block,RT_CALLBACK) && !rt_kind(block,RT_HOST_CALLBACK)){rt_fail(state,1,NULL);return RT_NIL;}
+    if(block!=RT_NIL && !rt_kind(block,RT_CLOSURE) && !rt_kind(block,RT_BORROWED_CLOSURE) && !rt_kind(block,RT_CALLBACK) && !rt_kind(block,RT_HOST_CALLBACK)){rt_fail(state,1,NULL);return RT_NIL;}
     if (rt_cancelled && !state->cleanup_depth) { rt_fail(state, 8, NULL); return RT_NIL; }
     if (method < 0 || method >= state->program->method_count || state->bodies[method] < 0 || (public_call && state->visibility[method])) {
         rt_fail(state, 3, method >= 0 && method < state->program->method_count ? state->program->definitions[method].name : "unknown");
@@ -620,7 +669,7 @@ RTState *rt_create(const RTProgram *program, int native_enabled, int cache_enabl
     RTState *state = calloc(1, sizeof(*state));
     if (!state) return NULL;
     state->program = program; state->native_enabled = native_enabled; state->cache_enabled = cache_enabled;
-    state->consumer_enabled = state->fusion_enabled = 1; state->escape_enabled = native_enabled;
+    state->consumer_enabled = state->fusion_enabled = 1; state->escape_enabled = state->borrow_enabled = native_enabled;
     state->inline_cells = 0; state->graph_enabled = 1; state->revision = 1; state->threshold = 65536; state->last = RT_NIL;
     for (int i = 0; i < 16; ++i) state->external[i] = RT_NIL;
     for (int i = 0; i < 32; ++i) state->retained[i] = RT_NIL;
@@ -714,7 +763,7 @@ static RTValue rt_token(RTState *state, const char *text) {
     }
     if (!strncmp(text, "c:", 2)) {
         char *end = NULL; long mode = strtol(text+2, &end, 10);
-        if (end == text+2 || *end || mode < 0 || mode > 6) { rt_fail(state, 2, NULL); return RT_NIL; }
+        if (end == text+2 || *end || mode < 0 || mode > 9 || (mode > 6 && rt_find_method(state,mode==7?"retaining_each":"keeper")<0)) { rt_fail(state, 2, NULL); return RT_NIL; }
         RTObject *object = rt_allocate(state, RT_CALLBACK, 0);
         if (!object) return RT_NIL; object->as.callback = (int)mode; return (RTValue)object;
     }
@@ -790,6 +839,7 @@ int rt_cli(const RTProgram *program, int argc, char **argv) {
     RTState *state = rt_create(program, native, cache);
     if (!state || state->error) { rt_destroy(state); return 1; }
     state->escape_enabled = native && (argc < 2 || strcmp(argv[1], "heap-closures"));
+    state->borrow_enabled = state->escape_enabled && (argc < 2 || strcmp(argv[1], "heap-calls"));
     state->inline_cells = argc > 1 && !strcmp(argv[1], "inline");
     state->graph_enabled = argc < 2 || strcmp(argv[1], "leaf");
     state->consumer_enabled = argc < 2 || strcmp(argv[1], "consume-vm");

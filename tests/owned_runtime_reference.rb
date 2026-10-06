@@ -61,6 +61,9 @@ class OwnedReference
       when 4 then GC.start; GC.compact
       when 5 then arguments.fetch(0).replace('after'); GC.start; GC.compact
       when 6 then raise 'callback failed'
+      when 7 then define('each', 'retaining_each')
+      when 8 then define('synchronous', 'keeper')
+      when 9 then define('synchronous', 'synchronous')
       end
       nil
     end

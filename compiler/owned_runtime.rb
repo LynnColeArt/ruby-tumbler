@@ -109,12 +109,13 @@ module Tumbler
 
   class OwnedBytecode
     attr_reader :code, :slots, :cell_mask, :captures, :handler_capacity, :pending_capacity
-    def initialize(method, names, closures = [], parent = nil)
+    def initialize(method, names, closures = [], parent = nil, borrow_sites = [], borrowed = false)
       @names, @code, @closures, @parent, @captures = names, [], closures, parent, {}
       locals = (method[:parameters] + method[:locals]).uniq
       @locals = locals.each_with_index.to_h
       @slots = locals.length
-      @boxed, @binding_accesses = [], []
+      @boxed, @binding_accesses, @dynamic = [], [], []
+      @borrow_sites, @borrowed = borrow_sites, borrowed
       if method[:block_parameter]
         block = slot
         emit('RT_LOAD_BLOCK', dst: block)
@@ -126,8 +127,9 @@ module Tumbler
       raise Unsupported, 'captured locals must be among the first 64 local slots' if @boxed.any? { |i| i >= 64 }
       @cell_mask = @boxed.sum { |i| 1 << i }
       @binding_accesses.each do |index, binding, depth, write|
-        if depth > 0 || @boxed.include?(binding)
-          @code[index][:op] = write ? 'RT_CELL_SET' : 'RT_CELL_GET'
+        if depth > 0 || @boxed.include?(binding) || @dynamic.include?(binding)
+          dynamic = depth.zero? && @dynamic.include?(binding) && !@boxed.include?(binding)
+          @code[index][:op] = dynamic ? (write ? 'RT_BIND_SET' : 'RT_BIND_GET') : (write ? 'RT_CELL_SET' : 'RT_CELL_GET')
           if write
             @code[index][:b] = @code[index].delete(:a)
             @code[index][:a] = @code[index].delete(:dst)
@@ -146,12 +148,13 @@ module Tumbler
       end
       raise Unsupported, 'invalid outer local depth' unless @parent
       key = [name, depth]
-      @captures[key] ||= {slot: slot, source: @parent.capture_binding(name, depth - 1)}
+      @captures[key] ||= {slot: slot, source: @parent.capture_binding(name, depth - 1, @borrowed)}
       @captures.fetch(key)[:slot]
     end
-    def capture_binding(name, depth)
+    def capture_binding(name, depth, borrowed = false)
       binding = binding_slot(name, depth)
-      @boxed |= [binding] if depth.zero?
+      (borrowed ? @dynamic : @boxed).push(binding) if depth.zero?
+      @boxed.uniq!
       binding
     end
     def slot
@@ -260,7 +263,7 @@ module Tumbler
         @closures << nil
         child_method = {parameters: node[:parameters], locals: node[:locals], body: node[:body], lambda: node.fetch(:lambda, true)}
         raise Unsupported, 'lambdas are limited to 16 parameters' if node[:parameters].length > 16
-        child = OwnedBytecode.new(child_method, @names, @closures, self)
+        child = OwnedBytecode.new(child_method, @names, @closures, self, @borrow_sites)
         raise Unsupported, 'lambdas are limited to 16 captured cells' if child.captures.length > 16
         @closures[id] = [child_method, child]
         emit('RT_CLOSURE_NEW', dst: dst, id: id, argc: child.captures.length, arguments: child.captures.values.map { |c| c[:source] })
@@ -298,10 +301,23 @@ module Tumbler
         raise Unsupported, 'owned runtime: keyword/context send' unless node[:keywords].empty? && !node[:context]
         receiver = expression(node[:receiver])
         arguments = node[:arguments].map { |child| expression(child) }
-        passed_block = node[:block] && expression(node[:block])
+        passed_block = node[:block] && !node[:borrow_block] && expression(node[:block])
         raise Unsupported, 'owned runtime: at most 16 arguments' if arguments.length > 16
         if %w[implicit self].include?(node[:dispatch]) && @names.include?(node[:name])
-          emit(passed_block ? 'RT_CALL_BLOCK' : 'RT_CALL', dst: dst, a: passed_block || 0, id: @names.index(node[:name]), argc: arguments.length, arguments: arguments)
+          if node[:borrow_block]
+            block = node[:block]
+            id = @closures.length
+            @closures << nil
+            child_method = {parameters: block[:parameters], locals: block[:locals], body: block[:body], lambda: false}
+            child = OwnedBytecode.new(child_method, @names, @closures, self, @borrow_sites, true)
+            raise Unsupported, 'borrowed blocks are limited to 16 captures' if child.captures.length > 16
+            @closures[id] = [child_method, child]
+            site = @borrow_sites.length
+            @borrow_sites << {closure: id, captures: child.captures.values.map { |c| c[:source] }}
+            emit('RT_CALL_BORROW', dst: dst, a: site, id: @names.index(node[:name]), argc: arguments.length, arguments: arguments)
+          else
+            emit(passed_block ? 'RT_CALL_BLOCK' : 'RT_CALL', dst: dst, a: passed_block || 0, id: @names.index(node[:name]), argc: arguments.length, arguments: arguments)
+          end
         elsif node[:dispatch] == 'explicit' && node[:name] == 'each' && arguments.empty?
           emit('RT_EACH', dst: dst, a: receiver, b: passed_block || 0, immediate: passed_block ? 1 : 0)
         elsif passed_block
@@ -510,18 +526,21 @@ module Tumbler
       closures = []
       bytecodes = methods.map { |method| OwnedBytecode.new(method, names, closures) }
       raise Unsupported, 'at most 256 lambda bodies' if closures.length > 256
-      escape_plans = methods.map { |m| OwnedEscape.new(m) }
+      borrow_sites = []
+      escape_plans = methods.map { |m| OwnedEscape.new(m, methods) }
       escape_bytecodes = escape_plans.each_with_index.map do |plan, i|
         next bytecodes[i] if plan.report[:elided].empty?
         saved = closures.length
+        saved_sites = borrow_sites.length
         begin
-          code = OwnedBytecode.new(plan.method, names, closures)
+          code = OwnedBytecode.new(plan.method, names, closures, nil, borrow_sites)
           if closures.length > 256 || code.code.count { |n| n[:op] == 'RT_PROTECT' } > 64 || code.code.count { |n| n[:op] == 'RT_ENSURE_ENTER' } > 64
             raise Unsupported, 'local expansion exceeds closure/handler resource bounds'
           end
           code
         rescue Unsupported => error
           closures.slice!(saved..)
+          borrow_sites.slice!(saved_sites..)
           plan.report[:fallback] = error.message
           plan.report[:elided] = []
           bytecodes[i]
@@ -624,7 +643,8 @@ module Tumbler
         static const RTDefinition escape_definitions[] = {#{escape_definitions.join(",\n")}};
         static const RTNative native[] = {#{entries.join(",\n")}};
         static const RTDefinition closures[] = {#{closure_definitions.empty? ? '{0}' : closure_definitions.join(",\n")}};
-        static const RTProgram program = {#{methods.length}, #{frontend.literals.length}, definitions, literals, native, #{frontend.owner.to_json}, #{closures.length}, closures, escape_definitions};
+        static const RTBorrowSite borrow_sites[] = {#{borrow_sites.empty? ? '{0}' : borrow_sites.map { |site| "{#{site[:closure]}, #{site[:captures].length}, {#{site[:captures].empty? ? '0' : site[:captures].join(',')}}}" }.join(',')}};
+        static const RTProgram program = {#{methods.length}, #{frontend.literals.length}, definitions, literals, native, #{frontend.owner.to_json}, #{closures.length}, closures, escape_definitions, borrow_sites};
         int main(int argc, char **argv) { return rt_cli(&program, argc, argv); }
       C
       File.write("#{output}/program.c", program)
