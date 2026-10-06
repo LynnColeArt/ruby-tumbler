@@ -91,9 +91,16 @@ return, reducing peak owned heap 39.5%. Streaming success CPU remains tied with
 native slots, the failure CPU median is about 1.5% higher, RSS does not meaningfully improve,
 and executable text grows 0.2%. It stays opt-in after 481,488 differential
 comparisons, 5,800 streaming Rack checks, native GC/unwind probes and the Rails
-baseline. Next coalesce/color root checkpoints, exclude proven immediate values,
-measure binding liveness and isolate container host allocation costs before
-general instance-object dispatch and network I/O. Classes/modules,
+baseline. The [cheaper checkpoint experiment](owned-checkpoints.md) now omits
+proven immediates, colors root storage and reuses unchanged copies. It reduces
+generated checkpoint copies and shrinks executable text 1.24%; CPU medians
+change −0.6%/−2.3%/+0.9% with overlapping ranges, while managed heap usage is
+unchanged. Peak RSS is 4–8 KiB lower in this component. It remains opt-in after
+491,388 comparisons, 5,800 Rack checks, GC/sanitizer probes and the Rails baseline.
+This completes the first of three experiments in the current optimization round.
+Next measure captured-binding liveness and isolate container host allocation
+costs, then move to general instance-object dispatch and native Rack network I/O.
+Classes/modules,
 nonlocal block control flow, exception objects, native gems, and dynamic source execution remain required before considering
 a compatible replacement runtime. Preserve the production Rails measurements
 throughout this research branch.

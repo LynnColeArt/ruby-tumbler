@@ -1,4 +1,5 @@
 # frozen_string_literal: true
+require_relative 'owned_checkpoints'
 
 module Tumbler
   # Ruby-aware placement, before LLVM's SSA construction. Only bindings whose
@@ -13,7 +14,7 @@ module Tumbler
     COLLECTING = %w[RT_LITERAL RT_CLOSURE_NEW RT_YIELD RT_EACH RT_OPERATOR
                     RT_ARRAY_NEW RT_HASH_NEW RT_BUILTIN RT_CALL_BORROW
                     RT_CALL RT_CALL_BLOCK RT_CALLBACK_CALL].freeze
-    def initialize(bytecode, borrow_sites)
+    def initialize(bytecode, borrow_sites, compact: false)
       @bytecode, @code, @sites = bytecode, bytecode.code, borrow_sites
       unknown = @code.map { |i| i[:op] }.uniq - PURE - COLLECTING
       raise Unsupported, "unclassified root effects: #{unknown.join(',')}" unless unknown.empty?
@@ -84,6 +85,8 @@ module Tumbler
       end
       initial = bytecode.cell_mask.zero? ? [] : [@live[0]]
       @root_capacity = (initial + @checkpoints.map { |pc| @live[pc] }).map { |live| (live - @bindings).length + 1 }.max || 1
+      @compact = OwnedCheckpoints.new(bytecode, @bindings, @normal, @exceptions, @live, @checkpoints, @locations) if compact
+      @root_capacity = @compact.capacity if @compact
     end
 
     def roots(live)
@@ -91,6 +94,7 @@ module Tumbler
       values.each_with_index.map { |value, i| "roots[#{i}]=#{value};" }.join + "frame.count=#{values.length};"
     end
     def checkpoint(pc)
+      return @compact.checkpoint(pc) if @compact
       @checkpoints.include?(pc) ? roots(@live[pc]) : ''
     end
     def prologue
@@ -111,7 +115,7 @@ module Tumbler
           #{b.captures.values.each_with_index.map { |c, i| "#{@locations.fetch(c[:slot])}=closure->as.cells.items[#{i+2}];" }.join}
           (void)closure;
         }
-        #{b.cell_mask.zero? ? '' : roots(@live[0])}
+        #{@compact ? @compact.initial : (b.cell_mask.zero? ? '' : roots(@live[0]))}
         #{b.slots.times.filter_map { |i| "if(!state->error)#{@locations.fetch(i)}=rt_environment(state,RT_CELL,1,&#{@locations.fetch(i)});" if b.cell_mask[i] == 1 }.join}
         state->depth++;state->generic_calls++;
         struct {int pc,pending_depth,local_depth;} handlers[#{b.handler_capacity}];
@@ -137,9 +141,11 @@ module Tumbler
       text
     end
     def report
-      {layout: 'registers', addressable_bindings: @bindings.length, temporary_values: @bytecode.slots-@bindings.length,
+      result = {layout: 'registers', addressable_bindings: @bindings.length, temporary_values: @bytecode.slots-@bindings.length,
        checkpoint_capacity: @root_capacity, checkpoints: @checkpoints.length, exceptional_edges: @exceptions.sum(&:length),
        checkpoint_value_copies: @checkpoints.sum { |pc| (@live[pc] - @bindings).length + 1 }}
+      result.merge!(@compact.report.merge(unoptimized_checkpoint_value_copies: result[:checkpoint_value_copies])) if @compact
+      result
     end
   end
 end

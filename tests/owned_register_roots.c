@@ -19,7 +19,10 @@ static RTValue observe_checkpoint(RTState *s,void *context,int argc,const RTValu
     if(o->cancel)rt_cancelled=1;
     return RT_NIL;
 }
-int main(void){
+#ifndef TUMBLER_REGISTER_ROOTS_ENTRY
+#define TUMBLER_REGISTER_ROOTS_ENTRY main
+#endif
+int TUMBLER_REGISTER_ROOTS_ENTRY(void){
     activation_roots_main();
     size_t peaks[2];
     for(int mode=0;mode<2;++mode){
@@ -59,4 +62,5 @@ int main(void){
         rt_destroy(s);
     }
     assert(REGISTER_LAYOUT?(peaks[0]>=peaks[1] && peaks[0]-peaks[1]>=65536):peaks[0]==peaks[1]);
+    return 0;
 }

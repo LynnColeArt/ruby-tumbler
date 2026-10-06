@@ -510,7 +510,8 @@ module Tumbler
   require_relative 'owned_activations'
 
   class OwnedBuild
-    def self.run(source, output, sanitize: false, profile: false, registers: false)
+    def self.run(source, output, sanitize: false, profile: false, registers: false, compact: false)
+      registers ||= compact
       parsed = Prism.parse_file(source)
       raise Unsupported, 'owned runtime: invalid Ruby syntax' unless parsed.success?
       top = parsed.value.statements.body
@@ -615,7 +616,7 @@ module Tumbler
       end
       FileUtils.mkdir_p(output)
       literals = frontend.literals.each_with_index.map { |literal, index| "static const unsigned char literal_#{index}[] = {#{(literal[:bytes] + [0]).join(',')}};" }
-      activation = OwnedActivation.new(registers: registers, borrow_sites: borrow_sites)
+      activation = OwnedActivation.new(registers: registers, borrow_sites: borrow_sites, compact: compact)
       activation_sources = []
       activation_symbols = {}
       escape_bytecodes.each_with_index do |code, index|
@@ -690,7 +691,7 @@ module Tumbler
       sanitizer_link = sanitize ? ['-fno-sanitize-link-runtime', '-lasan', '-lubsan'] : ['-static']
       invoke.call('clang', '-O3', *flags, "#{output}/optimized.ll", *sanitizer_link, '-o', "#{output}/tumbler_owned")
       manifest = {schema_version: 1, owner: frontend.owner, source_sha256: Digest::SHA256.file(source).hexdigest,
-                  sanitized: sanitize, profiled: profile, register_activations: registers, native_activations: activation.report, closure_bodies: closures.length, methods: summaries, bytecode: methods.zip(bytecodes).map { |m, b| {name: m[:name], code: b.code} },
+                  sanitized: sanitize, profiled: profile, register_activations: registers, compact_checkpoints: compact, native_activations: activation.report, closure_bodies: closures.length, methods: summaries, bytecode: methods.zip(bytecodes).map { |m, b| {name: m[:name], code: b.code} },
                   abi: 'Tumbler tagged values; shared nonmoving heap; no CRuby linkage', build: 'LLVM default<O3> over runtime, bytecode tables and scalar/string candidates'}
       File.write("#{output}/manifest.json", JSON.pretty_generate(manifest) + "\n")
       puts JSON.generate(manifest.reject { |key, _| key == :bytecode })
@@ -700,7 +701,7 @@ end
 
 if $PROGRAM_NAME == __FILE__
   begin
-    Tumbler::OwnedBuild.run(ARGV.fetch(0), ARGV.fetch(1), sanitize: ARGV.include?('--sanitize'), profile: ARGV.include?('--profile'), registers: ARGV.include?('--register-activations'))
+    Tumbler::OwnedBuild.run(ARGV.fetch(0), ARGV.fetch(1), sanitize: ARGV.include?('--sanitize'), profile: ARGV.include?('--profile'), registers: ARGV.include?('--register-activations'), compact: ARGV.include?('--compact-checkpoints'))
   rescue Tumbler::Unsupported => error
     warn error.message
     exit 1
