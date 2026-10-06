@@ -18,16 +18,17 @@ static inline int64_t rt_unbox(RTValue value) { return (int64_t)value >> 1; }
 static inline RTValue rt_box(int64_t value) { return ((uint64_t)value << 1) | 1; }
 static inline int rt_truth(RTValue value) { return value != RT_NIL && value != RT_FALSE; }
 
-enum { RT_STRING=1, RT_BIGINT, RT_CALLBACK, RT_ARRAY, RT_HASH, RT_CELL, RT_CLOSURE };
+enum { RT_STRING=1, RT_BIGINT, RT_CALLBACK, RT_ARRAY, RT_HASH, RT_CELL, RT_CLOSURE, RT_HOST_CALLBACK };
 enum { RT_INT, RT_LITERAL, RT_MOVE, RT_BOOL, RT_LOAD_NIL, RT_LOAD_SELF,
        RT_OPERATOR, RT_BYTESIZE, RT_CALL, RT_CALLBACK_CALL, RT_JUMP, RT_BRANCH, RT_RETURN,
        RT_ARRAY_NEW, RT_HASH_NEW, RT_BUILTIN, RT_CELL_GET, RT_CELL_SET, RT_CLOSURE_NEW,
-       RT_PROTECT, RT_UNPROTECT, RT_RESCUE, RT_PROPAGATE, RT_ENSURE_ENTER, RT_ENSURE_EXIT, RT_RAISE, RT_LOCAL_ENTER, RT_LOCAL_EXIT };
+       RT_PROTECT, RT_UNPROTECT, RT_RESCUE, RT_PROPAGATE, RT_ENSURE_ENTER, RT_ENSURE_EXIT, RT_RAISE, RT_LOCAL_ENTER, RT_LOCAL_EXIT,
+       RT_CALL_BLOCK, RT_LOAD_BLOCK, RT_BLOCK_GIVEN, RT_YIELD, RT_EACH, RT_EACH_START, RT_EACH_NEXT };
 enum { RT_ADD, RT_SUB, RT_MUL, RT_LT, RT_LE, RT_GT, RT_GE, RT_EQ, RT_STRING_ADD, RT_STRING_SIZE,
        RT_ARRAY_PUSH, RT_ARRAY_GET, RT_ARRAY_SET, RT_ARRAY_SIZE, RT_HASH_GET, RT_HASH_SET, RT_HASH_SIZE,
        RT_HASH_KEYS, RT_ARRAY_CLEAR, RT_HASH_CLEAR, RT_IDENTITY, RT_FREEZE, RT_FROZEN,
        RT_INT_TO_S, RT_STRING_TO_S, RT_ARRAY_EQ, RT_HASH_EQ, RT_ARRAY_LENGTH, RT_HASH_LENGTH,
-       RT_STRING_PUSH, RT_STRING_CLEAR, RT_CORE_COUNT };
+       RT_STRING_PUSH, RT_STRING_CLEAR, RT_ARRAY_EACH, RT_CORE_COUNT };
 enum { RT_B_GET, RT_B_SET, RT_B_PUSH, RT_B_SIZE, RT_B_LENGTH, RT_B_KEYS, RT_B_CLEAR, RT_B_IDENTITY, RT_B_FREEZE, RT_B_FROZEN, RT_B_TO_S };
 typedef struct {
     int op, dst, a, b, id, argc, arguments[16];
@@ -41,6 +42,7 @@ typedef struct {
     uint64_t cell_mask;
     int capture_count, capture_slots[16];
     int handler_capacity, pending_capacity;
+    int strict_arity;
 } RTDefinition;
 typedef struct { const unsigned char *bytes; size_t length; } RTLiteral;
 typedef struct RTState RTState;
@@ -68,6 +70,7 @@ typedef struct {
     const RTDefinition *escape_definitions;
 } RTProgram;
 
+typedef struct { RTValue (*function)(RTState *, void *, int, const RTValue *); void *context; RTValue retained; } RTHostCallback;
 typedef struct RTObject {
     struct RTObject *next;
     struct RTObject *mark_next;
@@ -78,6 +81,7 @@ typedef struct RTObject {
         struct { int sign; uint32_t *limbs; } bigint;
         int callback;
         struct { RTValue *items; size_t capacity; } cells;
+        RTHostCallback *host;
     } as;
 } RTObject;
 static inline int rt_value_kind(RTValue value, unsigned kind) {
@@ -117,6 +121,8 @@ RTState *rt_create(const RTProgram *program, int native_enabled, int cache_enabl
 void rt_destroy(RTState *state);
 void rt_collect(RTState *state);
 RTValue rt_invoke(RTState *state, int method, int argc, const RTValue *arguments, int public_call);
+RTValue rt_invoke_block(RTState *, int, int, const RTValue *, int, RTValue);
+RTValue rt_host_callback_new(RTState *, RTValue (*)(RTState *, void *, int, const RTValue *), void *, RTValue);
 RTValue rt_string_join(RTState *state, int count, const RTValue *parts, int length_only);
 RTValue rt_string_new(RTState *state, const unsigned char *bytes, size_t length, int frozen);
 RTValue rt_string_append_parts(RTState *state, RTValue destination, int count, const RTValue *parts);

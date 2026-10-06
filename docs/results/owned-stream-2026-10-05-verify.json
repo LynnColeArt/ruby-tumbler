@@ -1,0 +1,272 @@
+{
+  "schema_version": 1,
+  "date": "2026-10-05",
+  "image": "sha256:aeeb70b16a379d119ac15c63aa097e41b3b2c63f1fe27d4235f5470ae53d569e",
+  "cpu": 4,
+  "source_hashes": {
+    "compiler/owned_runtime.rb": "fde4532582167c8edd37533b4eb31cd6d26ebb343c57e3ef2717c8af229a5bbd",
+    "compiler/owned_escape.rb": "361978a376350e32faa00d9f112a7f783bd8755c9aeb572ac530ff610b9dd24b",
+    "compiler/owned_consumers.rb": "7877ccac81e7585d8543feabd85b1806e16877341819ff218ccaf3949a1405cb",
+    "compiler/owned_writers.rb": "08e7b86d8d1f65bd0b8d058f44d535540aaa6a334b4bbd7033a54a7eee633b29",
+    "runtime/owned_runtime.c": "5d756fcc21b69781721b10c892e365d9cae50705e622c8959ce05f826fdfb600",
+    "runtime/owned_runtime.h": "855cee0d97e6507aac08a8a113ab95f0d8d7b1d4ee1d11e5cbfc08c5695b7cd5",
+    "runtime/owned_strings.inc": "56dd916fd9b88d998590dc4f29d7b211fc440e54cc7a8bdff050f8e585a51c74",
+    "runtime/owned_graphs.inc": "9857cc9a51e9d180a2466ddb57e55244b2322d7c173085a3c14ce7474467a54b",
+    "runtime/owned_graph_print.inc": "94954df5430877941ca98ac2a577b5f96c2c582b9f2f2633c5036376151ac5a2",
+    "tests/owned_runtime_fixture.rb": "658b88a5a66763ac53fbfd74b19cf6a48f409248d39bf7abc857c4a59ed2c032",
+    "tests/owned_runtime_reference.rb": "7c78524818e7c9f18bc7e772010c05257b2df5c05f22048b4cbca6710704574a",
+    "tools/owned_runtime.py": "f667cfa3a7963470395eed051e376f224811d08af3893aea4d9ab9dd6dfda692",
+    "compiler/class_methods.rb": "330cc9bc47c562cee1ae3eddcb09fcd81b7564a4eef862ba1b4f7b34ce90fc4b",
+    "compiler/tumbler.rb": "392394949b0056381bcac74a9f3a2d4193215fd2d1e39b0b9dfce1c2918a7560",
+    "compiler/semantic_pipeline.rb": "0d553cf97909e9f92529bce532d9d6ba23cd230c31da73d9e8623d07bce9af94",
+    "compiler/integer_fast_path.rb": "932ba6440f50e9fe26a88712da20d2a1d56ff9d23e48340891b905212bf14157",
+    "compiler/typed_calls.rb": "60074689ac2b3b475dc09217c70454eadcf1de181d283402bb17fc4d5ec2969c",
+    "tests/owned_stream_fixture.rb": "705c3053be7a17bfd80c395678964bd3ee3c850bc934d113f9a9f4479df67cdf",
+    "tests/owned_stream_driver.c": "2fa69dfa150ffc9f344b5564bfde94901945117e72f0d476c0a524a2092433b4",
+    "tests/owned_stream_roots.c": "0efd02b530e890451aa83f4335a06de0da4c4700a47f8e221a4714beaabe467f",
+    "tests/owned_stream_rack.rb": "b7108388ea3e324f492a407694d57a7fccda3f8e55a701684ef6595722a3ef82",
+    "tools/owned_stream.py": "e68a53ed359c76cb2a850535a53c8c1a7f0284617272ad418ad018467493876a"
+  },
+  "runtime_versions": "ruby 4.0.7 (2026-09-15 revision 229531a6cf) +PRISM [x86_64-linux-musl]\nAlpine clang version 22.1.3\nTarget: x86_64-alpine-linux-musl\nThread model: posix\nInstalledDir: /usr/lib/llvm22/bin\nConfiguration file: /etc/clang22/x86_64-alpine-linux-musl.cfg\n3.2.4\n",
+  "results": {
+    "differential_comparisons": 66832,
+    "differential_per_mode": {
+      "/generic": 4177,
+      "/leaf": 4177,
+      "/uncached": 4177,
+      "/native": 4177,
+      "/inline": 4177,
+      "/consume-vm": 4177,
+      "/materialized": 4177,
+      "/heap-closures": 4177,
+      "-sanitized/generic": 4177,
+      "-sanitized/leaf": 4177,
+      "-sanitized/uncached": 4177,
+      "-sanitized/native": 4177,
+      "-sanitized/inline": 4177,
+      "-sanitized/consume-vm": 4177,
+      "-sanitized/materialized": 4177,
+      "-sanitized/heap-closures": 4177
+    },
+    "corpus_sha256": "7fbbf4f6b5651284ad739dc160b4b997f91b8e738731b10f11564355f211253f",
+    "reference_jits": [
+      "off",
+      "yjit"
+    ],
+    "proofs": {
+      "identity": {
+        "elided": [],
+        "rejected": []
+      },
+      "resource": {
+        "elided": [],
+        "rejected": []
+      },
+      "each": {
+        "elided": [
+          {
+            "name": "Array#each@15",
+            "calls": 1,
+            "line": 15,
+            "kind": "array_each_block"
+          }
+        ],
+        "rejected": []
+      },
+      "close": {
+        "elided": [],
+        "rejected": []
+      },
+      "keep": {
+        "elided": [],
+        "rejected": []
+      },
+      "alternate_each": {
+        "elided": [],
+        "rejected": []
+      },
+      "serve": {
+        "elided": [],
+        "rejected": []
+      },
+      "delivered": {
+        "elided": [],
+        "rejected": []
+      },
+      "observe": {
+        "elided": [],
+        "rejected": []
+      },
+      "retained": {
+        "elided": [],
+        "rejected": []
+      },
+      "zero": {
+        "elided": [],
+        "rejected": []
+      },
+      "many": {
+        "elided": [],
+        "rejected": []
+      },
+      "lenient": {
+        "elided": [],
+        "rejected": []
+      },
+      "capture": {
+        "elided": [],
+        "rejected": []
+      },
+      "forward": {
+        "elided": [],
+        "rejected": []
+      },
+      "forwarded": {
+        "elided": [],
+        "rejected": []
+      },
+      "bad_forward": {
+        "elided": [],
+        "rejected": []
+      },
+      "stored": {
+        "elided": [],
+        "rejected": []
+      },
+      "invoke": {
+        "elided": [],
+        "rejected": []
+      },
+      "lexical": {
+        "elided": [],
+        "rejected": []
+      },
+      "lexical_use": {
+        "elided": [],
+        "rejected": []
+      },
+      "given": {
+        "elided": [],
+        "rejected": []
+      },
+      "given_use": {
+        "elided": [],
+        "rejected": []
+      },
+      "mutations": {
+        "elided": [
+          {
+            "name": "Array#each@132",
+            "calls": 1,
+            "line": 132,
+            "kind": "array_each_block"
+          }
+        ],
+        "rejected": []
+      },
+      "local_reset": {
+        "elided": [
+          {
+            "name": "Array#each@144",
+            "calls": 1,
+            "line": 144,
+            "kind": "array_each_block"
+          }
+        ],
+        "rejected": []
+      },
+      "nested": {
+        "elided": [],
+        "rejected": []
+      },
+      "strict": {
+        "elided": [],
+        "rejected": [
+          {
+            "name": "callback",
+            "reason": "binding escapes, is reassigned, or lacks dominance"
+          }
+        ]
+      },
+      "close_twice": {
+        "elided": [],
+        "rejected": []
+      },
+      "reuse": {
+        "elided": [],
+        "rejected": []
+      },
+      "at": {
+        "elided": [],
+        "rejected": []
+      },
+      "count": {
+        "elided": [],
+        "rejected": []
+      }
+    },
+    "allocation_contracts": {
+      "heap-closures": {
+        "allocations": 11,
+        "instructions": 246,
+        "collections": 0
+      },
+      "native": {
+        "allocations": 6,
+        "instructions": 259,
+        "collections": 0
+      }
+    },
+    "rack": [
+      {
+        "rack_lint": "passed",
+        "rack_version": "3.2.4",
+        "cases": 290,
+        "mode": "heap-closures",
+        "transport": "synchronous native chunk delivery; Ruby Rack host"
+      },
+      {
+        "rack_lint": "passed",
+        "rack_version": "3.2.4",
+        "cases": 290,
+        "mode": "native",
+        "transport": "synchronous native chunk delivery; Ruby Rack host"
+      },
+      {
+        "rack_lint": "passed",
+        "rack_version": "3.2.4",
+        "cases": 290,
+        "mode": "heap-closures",
+        "transport": "synchronous native chunk delivery; Ruby Rack host"
+      },
+      {
+        "rack_lint": "passed",
+        "rack_version": "3.2.4",
+        "cases": 290,
+        "mode": "native",
+        "transport": "synchronous native chunk delivery; Ruby Rack host"
+      }
+    ],
+    "roots": [
+      {
+        "cancel_close_and_retained_chunk": "passed",
+        "controls": [
+          "heap",
+          "stack"
+        ]
+      }
+    ],
+    "unsupported_syntax_rejections": [
+      "[1].each { break }",
+      "[1].each { next }",
+      "[1].each { return 1 }",
+      "[1].each { |a,b| a }",
+      "[1].each { |a,| a }"
+    ],
+    "sanitizers": [
+      "address",
+      "undefined",
+      "leak"
+    ]
+  }
+}

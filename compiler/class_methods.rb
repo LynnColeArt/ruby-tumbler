@@ -33,6 +33,8 @@ module Tumbler
         (node.is_a?(Prism::ConstantPathNode) && (node.parent.nil? || lexical_constant?(node.parent)))
     end
 
+    def block_parameter_supported?(_parameter) = false
+
     def expression(node)
       return super unless node
       case node
@@ -132,7 +134,7 @@ module Tumbler
         begin
           reject(node, 'singleton method remains in CRuby') if node.receiver
           parameters = node.parameters
-          if parameters && (parameters.rest || !parameters.posts.empty? || !parameters.keywords.empty? || parameters.keyword_rest || parameters.block)
+          if parameters && (parameters.rest || !parameters.posts.empty? || !parameters.keywords.empty? || parameters.keyword_rest || (parameters.block && !block_parameter_supported?(parameters.block)))
             reject(node, 'only required/optional positional parameters supported')
           end
           required = parameters&.requireds || []
@@ -144,7 +146,7 @@ module Tumbler
             value
           end
           methods << {name: node.name.to_s, parameters: (required + optional).map { |p| p.name.to_s },
-                      required: required.length, defaults: defaults, locals: node.locals.map(&:to_s),
+                      required: required.length, defaults: defaults, locals: node.locals.map(&:to_s), block_parameter: parameters&.block&.name&.to_s,
                       body: expression(node.body), line: node.location.start_line}
         rescue Unsupported => e
           @rejected << {name: node.name.to_s, reason: e.message}

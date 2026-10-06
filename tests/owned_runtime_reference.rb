@@ -17,7 +17,7 @@ class OwnedReference
      'array-clear'=>[Array,:clear], 'hash-clear'=>[Hash,:clear], 'equal?'=>[Object,:equal?], 'freeze'=>[Object,:freeze],
      'frozen?'=>[Object,:frozen?], 'integer-to_s'=>[Integer,:to_s], 'string-to_s'=>[String,:to_s],
      'array-length'=>[Array,:length], 'hash-length'=>[Hash,:length], 'array=='=>[Array,:==], 'hash=='=>[Hash,:==],
-     'string<<'=>[String,:<<], 'string-clear'=>[String,:clear]}.each { |k,v| @cores[k]=v }
+     'string<<'=>[String,:<<], 'string-clear'=>[String,:clear], 'array-each'=>[Array,:each]}.each { |k,v| @cores[k]=v }
     @builtins = @cores.to_h { |key, (owner, name)| [key, owner.instance_method(name)] }
     @core_state, @retained, @callbacks = {}, Array.new(32), 0
   end
@@ -37,7 +37,7 @@ class OwnedReference
       else raise ArgumentError
       end
     else
-      proc { |*args| original.bind_call(self, *args) }
+      proc { |*args, &block| original.bind_call(self, *args, &block) }
     end
     owner.define_method(name, replacement)
     owner.send(visibility || :public, name)
@@ -45,7 +45,7 @@ class OwnedReference
   def restore
     @cores.each do |key, (owner, name)|
       original = @builtins.fetch(key)
-      owner.define_method(name) { |*args| original.bind_call(self, *args) }
+      owner.define_method(name) { |*args, &block| original.bind_call(self, *args, &block) }
       owner.send(:public, name)
     end
   end
@@ -137,9 +137,10 @@ class OwnedReference
       retained = words[0] != 'call'
       offset = retained ? 3 : 2
       inputs = words.drop(offset).map { |text| token(text) }
+      target = words[offset-1]
       begin
         @core_state.each { |key, (mode, visibility)| install(key, mode, visibility) }
-        value = @object.public_send(words[offset-1], *inputs)
+        value = @object.public_send(target, *inputs)
       rescue Exception => error
         failure = {error: error.class.name, name: error.is_a?(NoMethodError) ? error.name.to_s : nil, callbacks: @callbacks}
       ensure

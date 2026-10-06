@@ -142,7 +142,8 @@ still apply; unsupported runtime operands retain their explicit diagnostic.
 The subsequent [escape-analysis milestone](owned-escape.md) now expands proven
 local lambdas into caller bytecode and removes these remaining three allocations.
 Escaping/observed closures retain real heap bindings, and logical exception/call
-boundaries remain intact. A representative Rack body protocol follows; fuller
+boundaries remain intact. The subsequent [streaming body milestone](owned-stream.md)
+adds bounded positional blocks, lexical yield, and a Rack host adapter; fuller
 lookup, encodings, native gems, and I/O are still prerequisites for a replacement
 Ruby/Rails runtime.
 

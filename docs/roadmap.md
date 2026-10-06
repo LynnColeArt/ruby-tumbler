@@ -57,9 +57,19 @@ closures, ordinary writer cases use 1.47–3.26x less CPU; captured-limit rebind
 improves 4.00x. Peak accounted heap falls 52–96%, with identical retained output
 storage and only 10–40 KiB lower process RSS in these component fixtures.
 The extended branch passes 252,028 differential comparisons, including
-strengthened escape/closure regressions. Next introduce a representative Rack
-body protocol with block delivery, close, and streaming failures before network
-I/O. Classes/modules, ordinary blocks/nonlocal control flow, exception objects,
+strengthened escape/closure regressions. The [streaming body milestone](owned-stream.md)
+now compiles positional block delivery, lexical yield and forwarding, Array
+iteration, and close/ensure. Frame expansion removes five iterator objects per
+request in its retained writer fixture, while escaping/application-method blocks
+keep heap environments. Allocations fall from 11 to 6 per call; the large-body
+case uses 1.44x less CPU, while small CPU is flat and the failed case uses 3.2%
+more. Peak heap/RSS do not materially improve, and Ruby/YJIT remains much faster
+on the small and failed fixtures. It passes 318,860 differential comparisons, 1,160 Rack
+lint cases through a synchronous Ruby host adapter, native cancellation/root
+probes, 437 shared frontend checks, and the Rails regression suite. Next prove
+interprocedural block escape through the known body method, then introduce
+general instance-object dispatch and network I/O. Classes/modules, nonlocal block
+control flow, exception objects,
 native gems, and dynamic source execution remain required before considering
 a compatible replacement runtime. Preserve the production Rails measurements
 throughout this research branch.

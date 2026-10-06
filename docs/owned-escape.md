@@ -143,8 +143,9 @@ python3 tools/owned_escape.py verify --cpu 4
 python3 tools/owned_escape.py benchmark --cpu 4 --repeat 4
 ```
 
-Next exercise this runtime seam with a representative Rack body protocol:
-`each`/block delivery, close/cleanup, streaming failure, and retained resources.
-Keep exact output, exception ordering, and GC roots as acceptance gates before
-adding network I/O. Interprocedural callable escape proofs and per-instruction
-slot liveness can then target costs revealed by that broader workload.
+The subsequent [streaming body milestone](owned-stream.md) now exercises
+`each`/block delivery, close/cleanup, streaming failure, and retained resources
+through a Rack host adapter. Interprocedural block escape proofs and
+per-instruction slot liveness can next target costs revealed by that broader
+workload. Exact output, exception ordering, and GC roots remain acceptance gates
+before adding network I/O.

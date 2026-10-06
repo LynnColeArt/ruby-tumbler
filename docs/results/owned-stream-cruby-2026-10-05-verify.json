@@ -1,0 +1,231 @@
+{
+  "date": "2026-10-05",
+  "image": "sha256:aeeb70b16a379d119ac15c63aa097e41b3b2c63f1fe27d4235f5470ae53d569e",
+  "source_hashes": {
+    "compiler/semantic_pipeline.rb": "0d553cf97909e9f92529bce532d9d6ba23cd230c31da73d9e8623d07bce9af94",
+    "compiler/continuation.rb": "fec1efac076f9c5991e1d2d8f6c01d6bc176b74176aabc88a43394ddfc2758d1",
+    "compiler/tumbler.rb": "392394949b0056381bcac74a9f3a2d4193215fd2d1e39b0b9dfce1c2918a7560",
+    "compiler/class_methods.rb": "330cc9bc47c562cee1ae3eddcb09fcd81b7564a4eef862ba1b4f7b34ce90fc4b",
+    "compiler/string_append.rb": "a03e85d8e365e0648367a044f178c7bdb5b2943aa21c16f727758d7392321eb4",
+    "compiler/tag_sink.rb": "f48a09f405a5f041578e56561275bc8d859d9682b06ea515be81e3f0f2b91f30",
+    "compiler/typed_calls.rb": "60074689ac2b3b475dc09217c70454eadcf1de181d283402bb17fc4d5ec2969c",
+    "compiler/integer_fast_path.rb": "932ba6440f50e9fe26a88712da20d2a1d56ff9d23e48340891b905212bf14157",
+    "compiler/class_loader.rb": "c21fea29e28c77303cfebf9b9449dc3dc3ed2d8f90f8afe6d670e5c2147507dc",
+    "runtime/native.c": "e41f6fc12cc0fae345ab2da2af2324cc7e49f0cb2e95fd3fdef2da688b352ef2",
+    "runtime/method_lookup.c": "76b6df1127a456dbfc3d16731cc76376f6e975609b3f305f86efc3c342c3ba87",
+    "runtime/class_methods.c": "f1088c95ee7de33b0829352c22adde3ae954dfd30af4106f913acfbe2fee63ef",
+    "tests/semantic_fixture.rb": "976de5bbb383392d3711fac18f230aee98c9c03a8c760460dc44e68c049d22f7",
+    "tests/semantic_verify.rb": "84ca611edafe9d78d5e3fa89f6a257c86a4522c2b04ed7c57089ac85427fe61e",
+    "tests/rails_tag_verify.rb": "144903916bb8e77bfd701beb6f4203362fdba89145a98958e38a839c8eefe1a4",
+    "benchmarks/semantic.rb": "a674d14c659e55910744658b9353bd82ce58baae9eb2c789ebff43f9fb05ac37",
+    "tools/semantic.py": "8b230816044bdeb07789127a0c241a7ef793bca4c7c1608c740ac209a6de4a2b",
+    "experiments/rails/production.rb": "9d8b05d1f026470455a7af24306b508ba2237e6fa7c45fcd2902f1b28769d833",
+    "experiments/rails/compiled_test_boot.rb": "fbae248596ccba882e138459ff479e9aa2edac696e768937337b6d62169eb074",
+    "tests/class_fixture.rb": "4ec6f523efcc3eee9b43df25730d1ad9009b53b1d9fd33ef602793938d791a8a",
+    "tests/class_verify.rb": "1edd4a63c717c00be305bb3a17a9cd467f94cf3471fae5088d2ac483bbf2fb2a",
+    "tests/class_dispatch_fixture.rb": "5c1a9aef56c8a4215bc6dd109e8b45dc3a14066509d9373817dd4c461e4a22d4",
+    "tests/class_dispatch_verify.rb": "15ba1063dbe2efa8fb679cb64cf65a8a7e3c31bce271c6c205e49677c8f0e9c1",
+    "tests/class_constants_fixture.rb": "8dc03529091fc0a9ee7f62e333dc46d2182cb194d9c00d0602693acb26b08866",
+    "tests/class_constants_verify.rb": "bcab39439796ec11855963808ea3a853e9ec4a68d0946367d9f06c83bffc4e2a",
+    "tests/class_roots_fixture.rb": "569fde9d38c871f0c40e941fee33dae6d003fe0f4d25725bb2a4f5e7931eceef",
+    "tests/class_roots_verify.rb": "c161b0f2338e8f8bb17ef3217e2712b16ffbaaa13a76f062f4c94f42cb69f682"
+  },
+  "results": {
+    "class": {
+      "checks": 191,
+      "compiled": [
+        "initialize",
+        "set_read",
+        "constant_value",
+        "forward",
+        "positional_hash",
+        "ordered",
+        "and_value",
+        "or_value",
+        "self_private",
+        "implicit_private",
+        "external_private",
+        "external_protected",
+        "literal",
+        "loop_until",
+        "protected_value",
+        "secret"
+      ],
+      "rejected": [
+        {
+          "name": "fallback",
+          "reason": "tests/class_fixture.rb:52: blocks and safe navigation remain in CRuby (call_node)"
+        },
+        {
+          "name": "frame_fallback",
+          "reason": "tests/class_fixture.rb:55: frame-dependent/dynamic call remains in CRuby (call_node)"
+        },
+        {
+          "name": "assignment_fallback",
+          "reason": "tests/class_fixture.rb:58: assignment sends remain in CRuby (call_node)"
+        },
+        {
+          "name": "symbol_fallback",
+          "reason": "tests/class_fixture.rb:61: only ASCII symbols without NUL supported (symbol_node)"
+        },
+        {
+          "name": "indirect_frame_fallback",
+          "reason": "tests/class_fixture.rb:64: frame-dependent/dynamic call remains in CRuby (call_node)"
+        },
+        {
+          "name": "regexp_fallback",
+          "reason": "tests/class_fixture.rb:68: frame-dependent/dynamic call remains in CRuby (call_node)"
+        },
+        {
+          "name": "destructured_fallback",
+          "reason": "tests/class_fixture.rb:70: destructured parameters remain in CRuby (multi_target_node)"
+        }
+      ]
+    },
+    "dispatch": {
+      "checks": 70,
+      "direct": true,
+      "stats": {
+        "fused": 0,
+        "fallback": 0,
+        "direct_calls": 52,
+        "context_calls": 19,
+        "lexical_calls": 1,
+        "root_entries": 82,
+        "active_frames": 0,
+        "peak_frames": 2,
+        "ordinary_calls": 21,
+        "keyword_api_calls": 31,
+        "ancestor_arrays": 0,
+        "shadow_checks": 0,
+        "typed_regions": 0,
+        "integer_regions": 0,
+        "continuation_attempts": 0,
+        "continuation_typed": 0,
+        "continuation_integer": 0,
+        "continuation_strings": 0,
+        "continuation_materialized": 0,
+        "continuation_appended": 0,
+        "tag_sink_attempts": 0,
+        "tag_sink_commits": 0,
+        "tag_sink_fallbacks": 0,
+        "tag_entry_fallbacks": 0,
+        "template_producers": 0,
+        "template_links": 0,
+        "template_link_fallbacks": 0,
+        "template_contents": 0,
+        "template_content_fallbacks": 0,
+        "continuation_fallbacks": 0,
+        "string_appends": 0,
+        "string_append_fallbacks": 0,
+        "original_append_bodies": 0
+      }
+    },
+    "constants": {
+      "checks": 57,
+      "lexical": true,
+      "stats": {
+        "fused": 0,
+        "fallback": 0,
+        "direct_calls": 0,
+        "context_calls": 0,
+        "lexical_calls": 34,
+        "root_entries": 32,
+        "active_frames": 0,
+        "peak_frames": 1,
+        "ordinary_calls": 0,
+        "keyword_api_calls": 0,
+        "ancestor_arrays": 0,
+        "shadow_checks": 0,
+        "typed_regions": 0,
+        "integer_regions": 0,
+        "continuation_attempts": 0,
+        "continuation_typed": 0,
+        "continuation_integer": 0,
+        "continuation_strings": 0,
+        "continuation_materialized": 0,
+        "continuation_appended": 0,
+        "tag_sink_attempts": 0,
+        "tag_sink_commits": 0,
+        "tag_sink_fallbacks": 0,
+        "tag_entry_fallbacks": 0,
+        "template_producers": 0,
+        "template_links": 0,
+        "template_link_fallbacks": 0,
+        "template_contents": 0,
+        "template_content_fallbacks": 0,
+        "continuation_fallbacks": 0,
+        "string_appends": 0,
+        "string_append_fallbacks": 0,
+        "original_append_bodies": 0
+      },
+      "compiled": [
+        "literal",
+        "own",
+        "inherited",
+        "outer",
+        "qualified",
+        "rooted",
+        "private_local",
+        "private_path",
+        "unknown",
+        "repeated"
+      ],
+      "rejected": [
+        {
+          "name": "dynamic",
+          "reason": "tests/class_constants_fixture.rb:47: dynamic constant paths remain in CRuby (constant_path_node)"
+        },
+        {
+          "name": "literal_self",
+          "reason": "tests/class_constants_fixture.rb:50: dynamic constant paths remain in CRuby (constant_path_node)"
+        },
+        {
+          "name": "namespace_call",
+          "reason": "tests/class_constants_fixture.rb:53: dynamic constant paths remain in CRuby (constant_path_node)"
+        }
+      ]
+    },
+    "roots": {
+      "checks": 119,
+      "rooted": true,
+      "stats": {
+        "fused": 0,
+        "fallback": 0,
+        "direct_calls": 347,
+        "context_calls": 0,
+        "lexical_calls": 0,
+        "root_entries": 109,
+        "active_frames": 0,
+        "peak_frames": 21,
+        "ordinary_calls": 347,
+        "keyword_api_calls": 0,
+        "ancestor_arrays": 0,
+        "shadow_checks": 0,
+        "typed_regions": 0,
+        "integer_regions": 0,
+        "continuation_attempts": 0,
+        "continuation_typed": 0,
+        "continuation_integer": 0,
+        "continuation_strings": 0,
+        "continuation_materialized": 0,
+        "continuation_appended": 0,
+        "tag_sink_attempts": 0,
+        "tag_sink_commits": 0,
+        "tag_sink_fallbacks": 0,
+        "tag_entry_fallbacks": 0,
+        "template_producers": 0,
+        "template_links": 0,
+        "template_link_fallbacks": 0,
+        "template_contents": 0,
+        "template_content_fallbacks": 0,
+        "continuation_fallbacks": 0,
+        "string_appends": 0,
+        "string_append_fallbacks": 0,
+        "original_append_bodies": 0
+      },
+      "minor_collections": 31
+    }
+  },
+  "focused_checks": 437
+}

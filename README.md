@@ -32,6 +32,7 @@ The [shared semantic pipeline](docs/semantic-pipeline.md) now preserves Ruby cal
 
 ## Start here
 
+- [Block delivery and Rack body lifetime](docs/owned-stream.md): compile yield/forwarding and Array iteration, preserve streaming failures and close, and compare frame expansion with heap blocks through a Rack host adapter.
 - [Local lambda escape analysis](docs/owned-escape.md): prove direct-only lambdas cannot escape, preserve shared bindings and unwinding, and compare zero-allocation expansion with heap closures.
 - [Closures and exception unwinding](docs/owned-closures.md): retain shared lexical bindings, collect escaping/cyclic closures, and preserve partial writes through rescue/ensure; 180,236 differential comparisons including earlier regressions.
 - [Actual output bytes and retained buffers](docs/owned-writer.md): preserve destination identity, snapshots and partial writes; compare bytecode, native materialization, and direct fragment writes across fresh, reused, and growing outputs.

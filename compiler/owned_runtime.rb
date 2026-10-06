@@ -22,8 +22,17 @@ module Tumbler
   class OwnedFrontend < ClassFrontend
     EXCEPTIONS = {'TypeError'=>1, 'ArgumentError'=>2, 'NoMethodError'=>3, 'RuntimeError'=>4,
                   'FrozenError'=>5, 'NoMemoryError'=>6, 'SystemStackError'=>7, 'Interrupt'=>8,
-                  'RangeError'=>10, 'IndexError'=>11}.freeze
-    STANDARD = [1,2,3,4,5,10,11].freeze
+                  'RangeError'=>10, 'IndexError'=>11, 'LocalJumpError'=>12}.freeze
+    STANDARD = [1,2,3,4,5,10,11,12].freeze
+    def block_parameter_supported?(parameter) = !parameter.name.nil?
+    def positional_block(node)
+      reject(node, 'blocks require zero or one plain positional parameter') if node.parameters && !node.parameters.is_a?(Prism::BlockParametersNode)
+      params = node.parameters&.parameters
+      if params && (!params.optionals.empty? || params.rest || !params.posts.empty? || !params.keywords.empty? || params.keyword_rest || params.block || params.requireds.length > 1 || params.requireds.any? { |p| !p.is_a?(Prism::RequiredParameterNode) })
+        reject(node, 'blocks require zero or one plain positional parameter')
+      end
+      {op: 'closure', lambda: false, parameters: (params&.requireds || []).map { |p| p.name.to_s }, locals: node.locals.map(&:to_s), body: expression(node.body), line: node.location.start_line}
+    end
     def exception_mask(node)
       reject(node, 'rescue requires a reviewed built-in exception constant') unless node.is_a?(Prism::ConstantReadNode)
       ids = case node.name.to_s
@@ -37,6 +46,10 @@ module Tumbler
     end
     def expression(node)
       case node
+      when Prism::YieldNode
+        args = node.arguments&.arguments || []
+        reject(node, 'yield requires plain positional values') if args.any? { |a| a.is_a?(Prism::SplatNode) || a.is_a?(Prism::KeywordHashNode) }
+        return {op: 'yield', arguments: args.map { |a| expression(a) }, line: node.location.start_line}
       when Prism::LambdaNode
         reject(node, 'numbered/implicit lambda parameters are unsupported') if node.parameters && !node.parameters.is_a?(Prism::BlockParametersNode)
         params = node.parameters&.parameters
@@ -60,6 +73,21 @@ module Tumbler
                 otherwise: node.else_clause && expression(node.else_clause.statements),
                 cleanup: node.ensure_clause && expression(node.ensure_clause.statements), line: node.location.start_line}
       when Prism::CallNode
+        if node.name == :block_given? && !node.receiver && !node.arguments && !node.block
+          return {op: 'block_given', line: node.location.start_line}
+        end
+        if node.block
+          reject(node, 'block sends require ordinary positional calls') if node.safe_navigation? || node.attribute_write? || (node.arguments&.arguments || []).any? { |a| a.is_a?(Prism::SplatNode) || a.is_a?(Prism::KeywordHashNode) }
+          block = case node.block
+                  when Prism::BlockNode then positional_block(node.block)
+                  when Prism::BlockArgumentNode then expression(node.block.expression)
+                  else reject(node, 'unsupported block forwarding')
+                  end
+          explicit = node.receiver && !node.receiver.is_a?(Prism::SelfNode)
+          return {op: 'ruby_send', name: node.name.to_s, receiver: explicit ? expression(node.receiver) : {op: 'self'},
+                  dispatch: explicit ? 'explicit' : node.receiver ? 'self' : 'implicit', arguments: (node.arguments&.arguments || []).map { |a| expression(a) },
+                  block: block, keywords: [], context: false, line: node.location.start_line}
+        end
         if !node.receiver && node.name == :raise
           args = node.arguments&.arguments || []
           reject(node, 'raise requires a reviewed exception constant or literal String; no blocks') unless !node.block && args.length == 1
@@ -87,6 +115,12 @@ module Tumbler
       @locals = locals.each_with_index.to_h
       @slots = locals.length
       @boxed, @binding_accesses = [], []
+      if method[:block_parameter]
+        block = slot
+        emit('RT_LOAD_BLOCK', dst: block)
+        binding = @locals.fetch(method[:block_parameter])
+        @binding_accesses << [emit('RT_MOVE', dst: binding, a: block), binding, 0, true]
+      end
       result = expression(method[:body])
       emit('RT_RETURN', a: result)
       raise Unsupported, 'captured locals must be among the first 64 local slots' if @boxed.any? { |i| i >= 64 }
@@ -136,6 +170,11 @@ module Tumbler
       when 'boolean' then emit('RT_BOOL', dst: dst, immediate: node[:value] ? 1 : 0)
       when 'nil' then emit('RT_LOAD_NIL', dst: dst)
       when 'self' then emit('RT_LOAD_SELF', dst: dst)
+      when 'block_given' then emit('RT_BLOCK_GIVEN', dst: dst)
+      when 'yield'
+        args = node[:arguments].map { |v| expression(v) }
+        raise Unsupported, 'yield is limited to 16 values' if args.length > 16
+        emit('RT_YIELD', dst: dst, argc: args.length, arguments: args)
       when 'string' then emit('RT_LITERAL', dst: dst, id: node[:literal], immediate: node[:mutable] ? 1 : 0)
       when 'array'
         values = node[:values].map { |v| expression(v) }
@@ -190,6 +229,20 @@ module Tumbler
         emit('RT_JUMP', id: check)
         @code[branch][:id] = @code.length
         emit('RT_LOAD_NIL', dst: dst)
+      when 'local_each'
+        receiver = expression(node[:receiver])
+        cursor = slot; item = slot
+        emit('RT_EACH_START', a: receiver, dst: cursor)
+        check = @code.length
+        step = emit('RT_EACH_NEXT', a: receiver, b: cursor, dst: item)
+        emit('RT_LOCAL_ENTER')
+        (node[:locals] - node[:parameters]).each { |name| emit('RT_LOAD_NIL', dst: @locals.fetch(name)) }
+        node[:parameters].each { |name| emit('RT_MOVE', dst: @locals.fetch(name), a: item) }
+        expression(node[:body])
+        emit('RT_LOCAL_EXIT')
+        emit('RT_JUMP', id: check)
+        @code[step][:id] = @code.length
+        emit('RT_MOVE', dst: dst, a: receiver)
       when 'local_closure_call'
         arguments = node[:arguments].map { |child| expression(child) }
         if arguments.length != node[:parameters].length
@@ -205,7 +258,7 @@ module Tumbler
       when 'closure'
         id = @closures.length
         @closures << nil
-        child_method = {parameters: node[:parameters], locals: node[:locals], body: node[:body]}
+        child_method = {parameters: node[:parameters], locals: node[:locals], body: node[:body], lambda: node.fetch(:lambda, true)}
         raise Unsupported, 'lambdas are limited to 16 parameters' if node[:parameters].length > 16
         child = OwnedBytecode.new(child_method, @names, @closures, self)
         raise Unsupported, 'lambdas are limited to 16 captured cells' if child.captures.length > 16
@@ -245,9 +298,14 @@ module Tumbler
         raise Unsupported, 'owned runtime: keyword/context send' unless node[:keywords].empty? && !node[:context]
         receiver = expression(node[:receiver])
         arguments = node[:arguments].map { |child| expression(child) }
+        passed_block = node[:block] && expression(node[:block])
         raise Unsupported, 'owned runtime: at most 16 arguments' if arguments.length > 16
         if %w[implicit self].include?(node[:dispatch]) && @names.include?(node[:name])
-          emit('RT_CALL', dst: dst, id: @names.index(node[:name]), argc: arguments.length, arguments: arguments)
+          emit(passed_block ? 'RT_CALL_BLOCK' : 'RT_CALL', dst: dst, a: passed_block || 0, id: @names.index(node[:name]), argc: arguments.length, arguments: arguments)
+        elsif node[:dispatch] == 'explicit' && node[:name] == 'each' && arguments.empty?
+          emit('RT_EACH', dst: dst, a: receiver, b: passed_block || 0, immediate: passed_block ? 1 : 0)
+        elsif passed_block
+          raise Unsupported, 'blocks are supported on compiled methods and Array#each only'
         elsif node[:dispatch] == 'explicit' && Frontend::OPERATORS.include?(node[:name].to_sym) && arguments.length == 1
           emit('RT_OPERATOR', dst: dst, a: receiver, b: arguments[0], id: Frontend::OPERATORS.index(node[:name].to_sym))
         elsif node[:dispatch] == 'explicit' && node[:name] == 'bytesize' && arguments.empty?
@@ -545,13 +603,13 @@ module Tumbler
             when 'integer' then "UINT64_C(#{((node[:value] << 1) | 1) & ((1 << 64) - 1)})"
             end
           end
-          "{#{method[:name].to_json}, #{method[:required]}, #{method[:parameters].length}, #{codes[index].slots}, #{codes[index].code.length}, {#{defaults.join(',')}}, #{prefix}_#{index}, UINT64_C(#{codes[index].cell_mask}), 0, {0}, #{codes[index].handler_capacity}, #{codes[index].pending_capacity}}"
+          "{#{method[:name].to_json}, #{method[:required]}, #{method[:parameters].length}, #{codes[index].slots}, #{codes[index].code.length}, {#{defaults.join(',')}}, #{prefix}_#{index}, UINT64_C(#{codes[index].cell_mask}), 0, {0}, #{codes[index].handler_capacity}, #{codes[index].pending_capacity}, 1}"
         end
       end
       definitions = make_definitions.call(bytecodes, 'code')
       escape_definitions = make_definitions.call(escape_bytecodes, 'escape_code')
       closure_definitions = closures.each_with_index.map do |(method, bytecode), i|
-        "{\"lambda\", #{method[:parameters].length}, #{method[:parameters].length}, #{bytecode.slots}, #{bytecode.code.length}, {0}, closure_code_#{i}, UINT64_C(#{bytecode.cell_mask}), #{bytecode.captures.length}, {#{bytecode.captures.empty? ? '0' : bytecode.captures.values.map { |c| c[:slot] }.join(',')}}, #{bytecode.handler_capacity}, #{bytecode.pending_capacity}}"
+        "{\"lambda\", #{method[:parameters].length}, #{method[:parameters].length}, #{bytecode.slots}, #{bytecode.code.length}, {0}, closure_code_#{i}, UINT64_C(#{bytecode.cell_mask}), #{bytecode.captures.length}, {#{bytecode.captures.empty? ? '0' : bytecode.captures.values.map { |c| c[:slot] }.join(',')}}, #{bytecode.handler_capacity}, #{bytecode.pending_capacity}, #{method.fetch(:lambda, true) ? 1 : 0}}"
       end
       program = <<~C
         #include "owned_runtime.h"

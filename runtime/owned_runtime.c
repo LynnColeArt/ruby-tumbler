@@ -48,6 +48,7 @@ void rt_collect(RTState *state) {
         state->mark_work = object->mark_next;
         object->mark_next = NULL;
         size_t count = (object->kind == RT_ARRAY || object->kind == RT_CELL || object->kind == RT_CLOSURE) ? object->length : object->kind == RT_HASH ? object->length * 2 : 0;
+        if (object->kind == RT_HOST_CALLBACK) { rt_mark(state, object->as.host->retained); state->traced_edges++; }
         for (size_t i = 0; i < count; ++i) { rt_mark(state, object->as.cells.items[i]); state->traced_edges++; }
     }
     RTObject **cursor = &state->objects;
@@ -71,7 +72,7 @@ static RTObject *rt_allocate(RTState *state, unsigned kind, size_t payload) {
     size_t size = sizeof(RTObject) + payload;
     if (state->gc_stress || size > state->threshold || state->heap_bytes > state->threshold - size)
         rt_collect(state);
-    RTObject *object = calloc(1, ((state->inline_cells && (kind == RT_ARRAY || kind == RT_HASH)) || kind == RT_CELL || kind == RT_CLOSURE) ? size : sizeof(*object));
+    RTObject *object = calloc(1, ((state->inline_cells && (kind == RT_ARRAY || kind == RT_HASH)) || kind == RT_CELL || kind == RT_CLOSURE || kind == RT_HOST_CALLBACK) ? size : sizeof(*object));
     if (!object) { rt_fail(state, 6, NULL); return NULL; }
     object->kind = kind; object->size = size;
     if (kind == RT_ARRAY || kind == RT_HASH) state->container_allocations++;
@@ -364,15 +365,35 @@ static RTValue rt_environment(RTState *state, unsigned kind, int count, const RT
     memcpy(object->as.cells.items, values, (size_t)count * sizeof(RTValue));
     return (RTValue)object;
 }
-static RTValue rt_execute_environment(RTState *, const RTDefinition *, RTValue *, RTValue);
+static RTValue rt_execute_environment(RTState *, const RTDefinition *, RTValue *, RTValue, RTValue);
+
+RTValue rt_host_callback_new(RTState *s, RTValue (*function)(RTState *, void *, int, const RTValue *), void *context, RTValue retained) {
+    RTRoot root={s->roots,&retained,1}; s->roots=&root;
+    RTObject *o=rt_allocate(s,RT_HOST_CALLBACK,sizeof(RTHostCallback)); s->roots=root.previous;
+    if(!o)return RT_NIL;
+    o->as.host=(RTHostCallback *)(o+1);
+    o->as.host->function=function; o->as.host->context=context; o->as.host->retained=retained;
+    return (RTValue)o;
+}
 
 static RTValue rt_callback(RTState *state, RTValue receiver, int argc, const RTValue *arguments) {
     if (rt_kind(receiver, RT_CLOSURE)) {
         RTObject *closure = rt_object_value(receiver);
         int id = (int)rt_unbox(closure->as.cells.items[0]);
         const RTDefinition *definition = &state->program->closures[id];
-        if (argc != definition->parameters) { rt_fail(state, 2, NULL); return RT_NIL; }
-        return rt_execute_environment(state, definition, (RTValue *)arguments, receiver);
+        if (definition->strict_arity && argc != definition->parameters) { rt_fail(state, 2, NULL); return RT_NIL; }
+        RTValue values[16];
+        for(int i=0;i<definition->parameters;++i)values[i]=i<argc?arguments[i]:RT_NIL;
+        return rt_execute_environment(state, definition, values, receiver, closure->as.cells.items[1]);
+    }
+    if (rt_kind(receiver, RT_HOST_CALLBACK)) {
+        RTValue roots[17]; roots[0]=receiver;
+        for(int i=0;i<argc;++i)roots[i+1]=arguments[i];
+        RTRoot root={state->roots,roots,(size_t)argc+1};state->roots=&root;
+        state->callbacks++;
+        RTObject *o=rt_object_value(receiver);
+        RTValue result=o->as.host->function(state,o->as.host->context,argc,arguments);
+        state->roots=root.previous; return result;
     }
     if (!rt_kind(receiver, RT_CALLBACK)) { rt_fail(state, 3, "call"); return RT_NIL; }
     state->callbacks++;
@@ -390,16 +411,17 @@ static RTValue rt_callback(RTState *state, RTValue receiver, int argc, const RTV
     return RT_NIL;
 }
 
-static RTValue rt_execute_environment(RTState *state, const RTDefinition *definition, RTValue *parameters, RTValue environment) {
+static RTValue rt_execute_environment(RTState *state, const RTDefinition *definition, RTValue *parameters, RTValue environment, RTValue block) {
     if (state->depth >= 128) { rt_fail(state, 7, NULL); return RT_NIL; }
-    RTValue slots[definition->slots];
+    RTValue slots[definition->slots+1];
     for (int i = 0; i < definition->slots; ++i) slots[i] = RT_NIL;
     for (int i = 0; i < definition->parameters; ++i) slots[i] = parameters[i];
-    RTRoot frame = {state->roots, slots, (size_t)definition->slots}; state->roots = &frame;
+    slots[definition->slots]=block;
+    RTRoot frame = {state->roots, slots, (size_t)definition->slots+1}; state->roots = &frame;
     if (rt_kind(environment, RT_CLOSURE)) {
         RTObject *closure = rt_object_value(environment);
         for (int i = 0; i < definition->capture_count; ++i)
-            slots[definition->capture_slots[i]] = closure->as.cells.items[i + 1];
+            slots[definition->capture_slots[i]] = closure->as.cells.items[i + 2];
     }
     for (uint64_t cells = definition->cell_mask; cells && !state->error; cells &= cells - 1) {
         int i = __builtin_ctzll(cells);
@@ -434,9 +456,9 @@ static RTValue rt_execute_environment(RTState *state, const RTDefinition *defini
         case RT_CELL_GET: slots[code->dst] = rt_object_value(slots[code->a])->as.cells.items[0]; break;
         case RT_CELL_SET: rt_object_value(slots[code->a])->as.cells.items[0] = slots[code->b]; break;
         case RT_CLOSURE_NEW: {
-            RTValue captures[17]; captures[0] = rt_box(code->id);
-            for (int i = 0; i < code->argc; ++i) captures[i + 1] = slots[code->arguments[i]];
-            slots[code->dst] = rt_environment(state, RT_CLOSURE, code->argc + 1, captures); break;
+            RTValue captures[18]; captures[0] = rt_box(code->id); captures[1]=block;
+            for (int i = 0; i < code->argc; ++i) captures[i + 2] = slots[code->arguments[i]];
+            slots[code->dst] = rt_environment(state, RT_CLOSURE, code->argc + 2, captures); break;
         }
         case RT_LOCAL_ENTER:
             if (state->depth >= 128) { rt_fail(state, 7, NULL); break; }
@@ -463,6 +485,37 @@ static RTValue rt_execute_environment(RTState *state, const RTDefinition *defini
         case RT_BOOL: slots[code->dst] = code->immediate ? RT_TRUE : RT_FALSE; break;
         case RT_LOAD_NIL: slots[code->dst] = RT_NIL; break;
         case RT_LOAD_SELF: slots[code->dst] = RT_SELF; break;
+        case RT_LOAD_BLOCK: slots[code->dst] = block; break;
+        case RT_BLOCK_GIVEN: slots[code->dst] = block==RT_NIL?RT_FALSE:RT_TRUE; break;
+        case RT_YIELD:
+            for(int i=0;i<code->argc;++i)args[i]=slots[code->arguments[i]];
+            if(block==RT_NIL)rt_fail(state,12,NULL);
+            else slots[code->dst]=rt_callback(state,block,code->argc,args);
+            break;
+        case RT_EACH: {
+            RTValue array=slots[code->a], callback=code->immediate?slots[code->b]:RT_NIL;
+            if(!rt_kind(array,RT_ARRAY) || state->core_private[RT_ARRAY_EACH]) {rt_fail(state,3,"each");break;}
+            if(state->core_modes[RT_ARRAY_EACH]){rt_fail(state,9,NULL);break;}
+            if(callback==RT_NIL){rt_fail(state,9,NULL);break;}
+            RTObject *o=rt_object_value(array);
+            for(size_t i=0;i<o->length && !state->error;++i){
+                if(rt_cancelled && !state->cleanup_depth){rt_fail(state,8,NULL);break;}
+                if(++state->operation_steps>UINT64_C(100000000)){rt_fail(state,4,NULL);break;}
+                RTValue item=o->as.cells.items[i]; rt_callback(state,callback,1,&item);
+            }
+            slots[code->dst]=array;break;
+        }
+        case RT_EACH_START:
+            if(!rt_kind(slots[code->a],RT_ARRAY) || state->core_private[RT_ARRAY_EACH])rt_fail(state,3,"each");
+            else if(state->core_modes[RT_ARRAY_EACH])rt_fail(state,9,NULL);
+            else slots[code->dst]=rt_box(0);
+            break;
+        case RT_EACH_NEXT: {
+            RTObject *o=rt_object_value(slots[code->a]);
+            size_t index=(size_t)rt_unbox(slots[code->b]);
+            if(index>=o->length){pc=code->id;break;}
+            slots[code->dst]=o->as.cells.items[index]; slots[code->b]=rt_box((int64_t)index+1);break;
+        }
         case RT_OPERATOR: slots[code->dst] = rt_operator(state, code->id, slots[code->a], slots[code->b]); break;
         case RT_BYTESIZE:
             if (state->core_private[RT_STRING_SIZE]) rt_fail(state, 3, "bytesize");
@@ -477,8 +530,9 @@ static RTValue rt_execute_environment(RTState *state, const RTDefinition *defini
             for (int i=0;i<code->argc;++i) args[i]=slots[code->arguments[i]];
             slots[code->dst]=code->immediate ? rt_hash_set(state,slots[code->a],args[0],args[1]) : rt_builtin(state,code->id,slots[code->a],code->argc,args); break;
         case RT_CALL:
+        case RT_CALL_BLOCK:
             for (int i = 0; i < code->argc; ++i) args[i] = slots[code->arguments[i]];
-            slots[code->dst] = rt_invoke(state, code->id, code->argc, args, 0); break;
+            slots[code->dst] = rt_invoke_block(state, code->id, code->argc, args, 0, code->op==RT_CALL_BLOCK?slots[code->a]:RT_NIL); break;
         case RT_CALLBACK_CALL:
             for (int i = 0; i < code->argc; ++i) args[i] = slots[code->arguments[i]];
             slots[code->dst] = rt_callback(state, slots[code->a], code->argc, args); break;
@@ -502,12 +556,16 @@ static RTValue rt_execute_environment(RTState *state, const RTDefinition *defini
     state->depth -= local_depth + 1; state->roots = frame.previous;
     return result;
 }
-static RTValue rt_execute(RTState *state, const RTDefinition *definition, RTValue *parameters) {
-    return rt_execute_environment(state, definition, parameters, RT_NIL);
+static RTValue rt_execute(RTState *state, const RTDefinition *definition, RTValue *parameters, RTValue block) {
+    return rt_execute_environment(state, definition, parameters, RT_NIL, block);
 }
 
 RTValue rt_invoke(RTState *state, int method, int argc, const RTValue *arguments, int public_call) {
+    return rt_invoke_block(state,method,argc,arguments,public_call,RT_NIL);
+}
+RTValue rt_invoke_block(RTState *state, int method, int argc, const RTValue *arguments, int public_call, RTValue block) {
     if (state->error) return RT_NIL;
+    if(block!=RT_NIL && !rt_kind(block,RT_CLOSURE) && !rt_kind(block,RT_CALLBACK) && !rt_kind(block,RT_HOST_CALLBACK)){rt_fail(state,1,NULL);return RT_NIL;}
     if (rt_cancelled && !state->cleanup_depth) { rt_fail(state, 8, NULL); return RT_NIL; }
     if (method < 0 || method >= state->program->method_count || state->bodies[method] < 0 || (public_call && state->visibility[method])) {
         rt_fail(state, 3, method >= 0 && method < state->program->method_count ? state->program->definitions[method].name : "unknown");
@@ -530,7 +588,7 @@ RTValue rt_invoke(RTState *state, int method, int argc, const RTValue *arguments
             if (state->error || status < 0) return RT_NIL;
             if (status) { state->native_calls++; return result; }
             state->bailouts++;
-            return rt_execute(state, definition, values);
+            return rt_execute(state, definition, values, block);
         }
         int valid = 1;
         for (int i = 0; i < definition->parameters; ++i)
@@ -555,7 +613,7 @@ RTValue rt_invoke(RTState *state, int method, int argc, const RTValue *arguments
     /* Generic and native execution use the same heap and value ABI. The generic
      * frame is also the continuation after callbacks; completed effects are
      * never replayed when a later native callee loses its dependency proof. */
-    return rt_execute(state, definition, values);
+    return rt_execute(state, definition, values, block);
 }
 
 RTState *rt_create(const RTProgram *program, int native_enabled, int cache_enabled) {
@@ -609,7 +667,7 @@ static void rt_print_integer(RTValue value) {
 #include "owned_graph_print.inc"
 
 void rt_print_result(RTState *state, RTValue value) {
-    static const char *errors[] = {NULL, "TypeError", "ArgumentError", "NoMethodError", "RuntimeError", "FrozenError", "NoMemoryError", "SystemStackError", "Interrupt", "TumblerUnsupportedOperand", "RangeError", "IndexError"};
+    static const char *errors[] = {NULL, "TypeError", "ArgumentError", "NoMethodError", "RuntimeError", "FrozenError", "NoMemoryError", "SystemStackError", "Interrupt", "TumblerUnsupportedOperand", "RangeError", "IndexError", "LocalJumpError"};
     if (state->error) {
         printf("{\"error\":\"%s\",\"name\":", errors[state->error]);
         if (state->error_name) printf("\"%s\"", state->error_name); else printf("null");
@@ -677,7 +735,7 @@ static RTValue rt_token(RTState *state, const char *text) {
 }
 
 static int rt_core_name(const char *text) {
-    const char *names[] = {"+", "-", "*", "<", "<=", ">", ">=", "==", "string+", "bytesize", "array<<", "array[]", "array[]=", "array-size", "hash[]", "hash[]=", "hash-size", "hash-keys", "array-clear", "hash-clear", "equal?", "freeze", "frozen?", "integer-to_s", "string-to_s", "array==", "hash==", "array-length", "hash-length", "string<<", "string-clear"};
+    const char *names[] = {"+", "-", "*", "<", "<=", ">", ">=", "==", "string+", "bytesize", "array<<", "array[]", "array[]=", "array-size", "hash[]", "hash[]=", "hash-size", "hash-keys", "array-clear", "hash-clear", "equal?", "freeze", "frozen?", "integer-to_s", "string-to_s", "array==", "hash==", "array-length", "hash-length", "string<<", "string-clear", "array-each"};
     for (int i = 0; i < RT_CORE_COUNT; ++i) if (!strcmp(text, names[i])) return i;
     return -1;
 }
@@ -791,11 +849,13 @@ int rt_cli(const RTProgram *program, int argc, char **argv) {
             for (char *token = strtok_r(line, " \t\r\n", &save); token && count < 21; token = strtok_r(NULL, " \t\r\n", &save)) tokens[count++] = token;
             if (!count) continue;
             state->error = 0; state->error_name = NULL; state->operation_steps = 0;
-            if ((!strcmp(tokens[0], "call") && count >= 2) || ((!strcmp(tokens[0], "save") || !strcmp(tokens[0], "hold")) && count >= 3)) {
-                int retained = strcmp(tokens[0], "call") != 0, offset = retained ? 3 : 2;
+            int signal_call = !strcmp(tokens[0], "signal-call");
+            if (((!strcmp(tokens[0], "call") || signal_call) && count >= 2) || ((!strcmp(tokens[0], "save") || !strcmp(tokens[0], "hold")) && count >= 3)) {
+                int retained = !strcmp(tokens[0], "save") || !strcmp(tokens[0], "hold"), offset = retained ? 3 : 2;
                 for (int i = 0; i < 16; ++i) state->external[i] = RT_NIL;
                 if (count-offset > 16) rt_fail(state, 2, NULL);
                 for (int i = offset; i < count && !state->error; ++i) state->external[i-offset] = rt_token(state, tokens[i]);
+                if(signal_call){puts("{\"signal_ready\":true}");fflush(stdout);}
                 state->last = rt_invoke(state, rt_find_method(state, tokens[offset-1]), count-offset, state->external, 1);
                 if (retained && !state->error) {
                     int index = atoi(tokens[1]);

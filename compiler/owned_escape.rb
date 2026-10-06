@@ -17,6 +17,7 @@ module Tumbler
         definition = body[:body][position]
         name, closure = definition[:name], definition[:value]
         reason = nil; calls = 0
+        reason = 'ordinary block requires its lenient calling convention' if closure[:lambda] == false
         reason = 'definition result can escape' if position == body[:body].length - 1
         visit(closure[:body]) { |n, _, _| reason ||= 'nested closure' if n[:op] == 'closure' }
         body[:body].each_with_index do |statement, index|
@@ -50,6 +51,7 @@ module Tumbler
         body[:body] = body[:body].map { |statement| expand(statement, name, closure) }
         @report[:elided] << {name: name, calls: calls, line: definition[:line]}
       end
+      @method[:body] = expand_each(@method[:body])
     end
 
     def visit(value, parent = nil, key = nil, &block)
@@ -94,6 +96,35 @@ module Tumbler
           value.to_h { |k, child| [k, expand(child, name, closure)] }
         end
       when Array then value.map { |child| expand(child, name, closure) }
+      else value
+      end
+    end
+
+    # The reviewed builtin Array#each cannot expose its syntactic block. Guard
+    # the receiver and method at entry; do not dispatch []/length internally.
+    # Nested closures keep their heap environments until a deeper proof exists.
+    def expand_each(value)
+      case value
+      when Hash
+        return value if value[:op] == 'closure'
+        block = value[:block]
+        if value[:op] == 'ruby_send' && value[:dispatch] == 'explicit' && value[:name] == 'each' && value[:arguments].empty? && block && block[:op] == 'closure' && block[:lambda] == false
+          nested = false
+          visit(block[:body]) { |n, _, _| nested = true if n[:op] == 'closure' }
+          unless nested
+            @serial += 1
+            locals = (block[:parameters] + block[:locals]).uniq.to_h do |local|
+              fresh = "__tumbler_each_#{@serial}_#{local}"
+              fresh += '_' while (@method[:parameters] + @method[:locals]).include?(fresh)
+              @method[:locals] << fresh
+              [local, fresh]
+            end
+            @report[:elided] << {name: "Array#each@#{value[:line]}", calls: 1, line: value[:line], kind: 'array_each_block'}
+            return {op: 'local_each', receiver: expand_each(value[:receiver]), parameters: block[:parameters].map { |p| locals.fetch(p) }, locals: locals.values, body: rename(block[:body], locals), line: value[:line]}
+          end
+        end
+        value.to_h { |key, child| [key, expand_each(child)] }
+      when Array then value.map { |child| expand_each(child) }
       else value
       end
     end

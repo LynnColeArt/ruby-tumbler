@@ -133,8 +133,8 @@ def safety_probes(image, cpu):
     for mode in ('generic','native'):
         process = subprocess.Popen([str(ROOT/BASE/'tumbler_owned'),mode],stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.PIPE,text=True,
                                    preexec_fn=lambda: os.sched_setaffinity(0,{cpu}))
-        # Confirm CLI initialization (including signal-handler installation)
-        # before sending a timed interrupt on a contended pinned CPU.
+        # Confirm initialization and dispatch separately: a wall-clock delay
+        # does not prove a contended worker has begun the request.
         process.stdin.write('stats\n')
         process.stdin.flush()
         if not select.select([process.stdout], [], [], 5)[0]:
@@ -142,13 +142,20 @@ def safety_probes(image, cpu):
             raise RuntimeError(f'{mode}: interrupt probe did not initialize')
         ready = json.loads(process.stdout.readline())
         assert ready['root_frames'] == ready['frame_depth'] == 0
-        process.stdin.write('call fold n:7 n:1000000000000\n')
+        process.stdin.write('signal-call fold n:7 n:1000000000000\n')
         process.stdin.flush()
-        time.sleep(0.05)
+        if not select.select([process.stdout], [], [], 5)[0]:
+            process.kill(); process.communicate()
+            raise RuntimeError(f'{mode}: interrupt request did not enter')
+        assert json.loads(process.stdout.readline()) == {'signal_ready': True}
         process.send_signal(signal.SIGINT)
         process.stdin.close()
         process.stdin = None
-        stdout,stderr = process.communicate(timeout=5)
+        try:
+            stdout,stderr = process.communicate(timeout=5)
+        except subprocess.TimeoutExpired:
+            process.kill(); process.communicate()
+            raise
         assert process.returncode == 0 and not stderr and json.loads(stdout)['error']=='Interrupt', (mode,stdout,stderr)
         interrupts[mode] = json.loads(stdout)
     return {'intentional_fault_detection':capabilities,'whole_unit_rejections':failures,'interrupts':interrupts}

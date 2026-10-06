@@ -101,7 +101,7 @@ def verify(image,cpu):
     roots=execute(image,[probe],cpu=cpu,env=SAN_ENV)
     assert roots[0]['unwind_and_cancellation']=='passed'
     negatives={
-        'proc':'proc { 1 }','block':'[1].each { |x| x }','return':'-> { return 1 }',
+        'proc':'proc { 1 }','nonlocal-block':'[1].each { break }','return':'-> { return 1 }',
         'binding':'-> { binding }','rescue-binding':'begin; raise RuntimeError; rescue => e; e; end',
         'optional':'->(x=1) { x }','implicit':'-> { it }','reraise':'begin; raise RuntimeError; rescue; raise; end',
         'dynamic-raise':'raise value','custom-rescue':'begin; value; rescue UnknownError; value; end'}
