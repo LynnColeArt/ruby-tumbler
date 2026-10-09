@@ -1,0 +1,142 @@
+{
+  "schema_version": 1,
+  "date": "2026-10-09",
+  "image": "sha256:aeeb70b16a379d119ac15c63aa097e41b3b2c63f1fe27d4235f5470ae53d569e",
+  "cpu": 4,
+  "binary_sha256": "20103c622f3fe66b65d2b1196e422d14a66493c0413b63c7f1fcbfb50cd498ac",
+  "runtime_versions": "ruby 4.0.7 (2026-09-15 revision 229531a6cf) +PRISM [x86_64-linux-musl]\nAlpine clang version 22.1.3\nTarget: x86_64-alpine-linux-musl\nThread model: posix\nInstalledDir: /usr/lib/llvm22/bin\nConfiguration file: /etc/clang22/x86_64-alpine-linux-musl.cfg\n3.2.4\n",
+  "source_hashes": {
+    "compiler/owned_objects.rb": "e771fdd7e017d50e538d48315d99783690224f4c8d987c736a870579346e95ac",
+    "runtime/owned_objects.inc": "4a65da88ef69309904f835391ba4a1f4c1798914b8f0b19f70ca8331da5bb9d5",
+    "compiler/owned_activations.rb": "a3756b2a690f9a5bc455521e78911ce1375c8524c87d284538f5ac2a3053d167",
+    "compiler/owned_registers.rb": "069fff1fdccb8d059b4abde8673e7c19c15701e0b6120f037fb678b6d63c058f",
+    "runtime/owned_activation.h": "575e3d664cfdf42896f257346d22b61c24b11ea54f4627786356ba3bd4a2ddf1",
+    "compiler/owned_runtime.rb": "14e3b7265e93bd575e7abefe9b43277e3944eb9543c391518df3aaccb2cf6907",
+    "compiler/owned_escape.rb": "7adc98a68bcbb44fb7c454a785030e1295a81b6f91613d8a698ed273a573f279",
+    "compiler/owned_consumers.rb": "7877ccac81e7585d8543feabd85b1806e16877341819ff218ccaf3949a1405cb",
+    "compiler/owned_writers.rb": "08e7b86d8d1f65bd0b8d058f44d535540aaa6a334b4bbd7033a54a7eee633b29",
+    "runtime/owned_runtime.c": "88aa0ca8c314f6cee3415397c276d060c1cdc09269a6209e89f213c651d1a3c7",
+    "runtime/owned_runtime.h": "9aa0a00ca70b0f1db6e5fb46ffaf3aee6c716e7e9d9dfdf230a9160bdc0aeea2",
+    "runtime/owned_strings.inc": "56dd916fd9b88d998590dc4f29d7b211fc440e54cc7a8bdff050f8e585a51c74",
+    "runtime/owned_graphs.inc": "cece3668830bc9edb0e273969458cdd36ad7bfe6f29853394e965a462d74e14c",
+    "runtime/owned_graph_print.inc": "8a0a54f31ff67df9c26a49dba1e3192ffe0c0e4b66dba7c6b6be349a1b9a9da4",
+    "tests/owned_runtime_fixture.rb": "658b88a5a66763ac53fbfd74b19cf6a48f409248d39bf7abc857c4a59ed2c032",
+    "tests/owned_runtime_reference.rb": "7fb8d75ed04ed6d3fbb993b329f117f06932ea4461e41a16a0316fef1b5fe8a2",
+    "tools/owned_runtime.py": "71115731be93da3249fe288d1f7553e66cf9921fab141156d87895f983de49e9",
+    "compiler/class_methods.rb": "330cc9bc47c562cee1ae3eddcb09fcd81b7564a4eef862ba1b4f7b34ce90fc4b",
+    "compiler/tumbler.rb": "392394949b0056381bcac74a9f3a2d4193215fd2d1e39b0b9dfce1c2918a7560",
+    "compiler/semantic_pipeline.rb": "0d553cf97909e9f92529bce532d9d6ba23cd230c31da73d9e8623d07bce9af94",
+    "compiler/integer_fast_path.rb": "932ba6440f50e9fe26a88712da20d2a1d56ff9d23e48340891b905212bf14157",
+    "compiler/typed_calls.rb": "60074689ac2b3b475dc09217c70454eadcf1de181d283402bb17fc4d5ec2969c",
+    "compiler/owned_checkpoints.rb": "0120eff57dde9d523fbb7ae1d015888f52195795ef97d11c28f2414f1671afd3",
+    "tests/owned_objects_fixture.rb": "aa63eae84b0a91adf61030508dde4f9a61e98360bcccb5a077b8c5b33a3579c0",
+    "tests/owned_objects_reference.rb": "21b6e190f2745bbe5593705a9888eb6bc23c326d401e779822d4d998adb2ac2c",
+    "tests/owned_objects_roots.c": "a3a4b5aa6d0374c7dd7db91d7e722a1dea651da3607ac1edc387cd4c455b2869",
+    "tests/owned_objects_rejections.rb": "8131c44fd3ec5e9a534caefc5bd65b70325723971269adf43d0191bee93c2a6f",
+    "tools/owned_objects.py": "b1c6519ffca1fd1ea6de8addd8c2e0f3fd22a17de730e341096ff04484f2e76d"
+  },
+  "result": {
+    "operations": 3902,
+    "modes": [
+      "generic-uncached",
+      "generic",
+      "uncached",
+      "native"
+    ],
+    "comparisons": 31216,
+    "root_probes": {
+      "optimized": [
+        {
+          "native": 0,
+          "cache": 0,
+          "lookup_scans": 89,
+          "lookup_hits": 0,
+          "baseline_bytes": 88,
+          "released_cycles": true
+        },
+        {
+          "native": 0,
+          "cache": 1,
+          "lookup_scans": 21,
+          "lookup_hits": 68,
+          "baseline_bytes": 88,
+          "released_cycles": true
+        },
+        {
+          "native": 1,
+          "cache": 0,
+          "lookup_scans": 89,
+          "lookup_hits": 0,
+          "baseline_bytes": 88,
+          "released_cycles": true
+        },
+        {
+          "native": 1,
+          "cache": 1,
+          "lookup_scans": 21,
+          "lookup_hits": 68,
+          "baseline_bytes": 88,
+          "released_cycles": true
+        }
+      ],
+      "-sanitized": [
+        {
+          "native": 0,
+          "cache": 0,
+          "lookup_scans": 89,
+          "lookup_hits": 0,
+          "baseline_bytes": 88,
+          "released_cycles": true
+        },
+        {
+          "native": 0,
+          "cache": 1,
+          "lookup_scans": 21,
+          "lookup_hits": 68,
+          "baseline_bytes": 88,
+          "released_cycles": true
+        },
+        {
+          "native": 1,
+          "cache": 0,
+          "lookup_scans": 89,
+          "lookup_hits": 0,
+          "baseline_bytes": 88,
+          "released_cycles": true
+        },
+        {
+          "native": 1,
+          "cache": 1,
+          "lookup_scans": 21,
+          "lookup_hits": 68,
+          "baseline_bytes": 88,
+          "released_cycles": true
+        }
+      ]
+    },
+    "rejections": [
+      {
+        "empty": "owned objects: only top-level named class definitions",
+        "builtin_class": "owned objects: reopening an existing runtime constant is unsupported",
+        "module": "owned objects: only top-level named class definitions",
+        "nested": "owned objects: class bodies support instance definitions and public/private markers only",
+        "class_effect": "owned objects: class bodies support instance definitions and public/private markers only",
+        "reopen": "owned objects: duplicate classes",
+        "forward_parent": "owned objects: superclass must be a previously defined compiled class",
+        "singleton": "no supported method bodies",
+        "super": "no supported method bodies",
+        "reflection": "owned objects: uncompiled/unreviewed send class",
+        "core_send": "owned objects: uncompiled/unreviewed send upcase",
+        "constant": "owned objects: unknown/qualified constant Missing",
+        "constant_write": "owned objects: unknown/qualified constant Object",
+        "keywords": "no supported method bodies",
+        "setter": "no supported method bodies",
+        "protected": "owned objects: class bodies support instance definitions and public/private markers only",
+        "attribute": "owned objects: class bodies support instance definitions and public/private markers only",
+        "binding": "no supported method bodies",
+        "eval": "no supported method bodies",
+        "legacy_ivar": "owned runtime: instance variables require --objects"
+      }
+    ]
+  }
+}

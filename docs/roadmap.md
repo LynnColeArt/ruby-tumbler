@@ -110,9 +110,17 @@ It avoids large Array spill waste, but growing Hashes use 5% more CPU and retain
 64 extra bytes. All policies remain available; separate storage stays default.
 It passes 198,580 comparisons, 4,060 Rack checks, GC/sanitizer probes and the
 Rails baseline. This completes all three experiments in the current optimization
-round. Next move to general instance-object dispatch and native Rack network I/O;
-further checkpoint/allocator parameter tuning is outside this round.
-Classes/modules,
+round; further checkpoint/allocator parameter tuning is outside it.
+The [object milestone](owned-objects.md) now implements opt-in closed classes,
+inherited receiver lookup, constructors, ivars, private methods, and lexical-self
+closures. Four execution/lookup controls pass 31,216 new object comparisons and
+368,814 earlier comparisons, plus 5,800 Rack checks and the Rails baseline.
+Native activations reduce VM execution cost, but the initial object loops still
+trail YJIT substantially; the dense lookup cache has not established a CPU win.
+Keep native Rack network I/O as the next application milestone. Subsequent CPU
+work should target guarded receiver/primitive specialization across calls,
+rather than another round of checkpoint/allocator parameter tuning.
+General class/module metaprogramming,
 nonlocal block control flow, exception objects, native gems, and dynamic source execution remain required before considering
 a compatible replacement runtime. Preserve the production Rails measurements
 throughout this research branch.

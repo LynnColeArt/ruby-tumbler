@@ -55,16 +55,20 @@ after effects. [Local escape analysis](owned-escape.md) now expands proven
 direct-only lambda calls into rooted caller bytecode, removes their closure/cell
 allocations, and preserves logical call depth and handler boundaries. Original
 heap bytecode remains an independent control and the path for unproven cases.
-The fixture produces a static executable without CRuby. General
-objects, classes/modules, nonlocal block control flow, exception objects,
-dynamic source, and Rails execution remain outside this bounded prototype.
+The fixture produces a static executable without CRuby. General modules, nonlocal block control flow, exception objects, dynamic source,
+and Rails execution remain outside this bounded prototype. The subsequent
+[object milestone](owned-objects.md) adds bounded classes and instances.
 
 The [streaming body extension](owned-stream.md) adds positional blocks, lexical
 yield, named block forwarding, and guarded Array#each block expansion. A native
 callback retains managed values and acknowledges each delivered chunk before
 enumeration advances. Compiled close/ensure releases source storage on normal
 completion and failure; a Ruby body adapter checks this seam through Rack lint.
-General instance objects and a native Rack application are still future work.
+The [object milestone](owned-objects.md) now adds real instances, inherited
+receiver lookup, constructors, private methods, ivars, and lexical receiver
+capture using the same collector. Mutation revisions guard an optional
+class/selector lookup cache; VM and native activations remain independent
+controls. Native Rack networking is the next application boundary.
 
 The [producer-boundary measurements](template-prefix-costs.md) make a runtime
 boundary experiment a reasonable next candidate alongside larger rendering

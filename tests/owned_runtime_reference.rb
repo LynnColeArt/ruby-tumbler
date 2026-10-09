@@ -83,6 +83,9 @@ class OwnedReference
     else raise ArgumentError
     end
   end
+  def heap_value(value)
+    value.is_a?(Array) || value.is_a?(Hash) || value.is_a?(String) || value.is_a?(Proc) || (value.is_a?(Integer) && !(-2**62...2**62).cover?(value))
+  end
   def result(value, inputs)
     kind = case value
     when Integer then 'integer'
@@ -93,7 +96,7 @@ class OwnedReference
     when Hash then 'hash'
     else 'object'
     end
-    heap_value = value.is_a?(Array) || value.is_a?(Hash) || value.is_a?(String) || value.is_a?(Proc) || (value.is_a?(Integer) && !(-2**62...2**62).cover?(value))
+    heap_value = heap_value(value)
     {kind: kind, value: %w[array hash].include?(kind) ? graph(value) : kind == 'integer' ? value.to_s : kind == 'string' ? value.unpack1('H*') : kind == 'object' ? value.class.name : value,
      same_input: !!(heap_value && inputs.any? { |input| value.equal?(input) }), frozen: [String, Array, Hash, Proc].any? { |type| value.is_a?(type) } && value.frozen?, callbacks: @callbacks}
   end
@@ -110,7 +113,7 @@ class OwnedReference
       {kind: kind, value: kind == 'integer' ? item.to_s : kind == 'string' ? item.unpack1('H*') : kind == 'object' ? item.class.name : item}
     end
     reference = lambda do |item|
-      heap = item.is_a?(Array) || item.is_a?(Hash) || item.is_a?(String) || item.is_a?(Proc) || (item.is_a?(Integer) && !(-2**62...2**62).cover?(item))
+      heap = heap_value(item)
       if heap
         unless ids.key?(item)
           ids[item] = queue.length
@@ -165,6 +168,7 @@ class OwnedReference
   end
 end
 
+if $PROGRAM_NAME == __FILE__
 if %w[benchmark output-benchmark].include?(ARGV[0])
   object = OwnedRuntimeFixture.new
   method = object.public_method(ARGV.fetch(1))
@@ -213,4 +217,5 @@ if %w[benchmark output-benchmark].include?(ARGV[0])
 else
   reference = OwnedReference.new
   STDIN.each_line { |line| puts JSON.generate(reference.command(line)) }
+end
 end

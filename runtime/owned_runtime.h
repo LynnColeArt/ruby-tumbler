@@ -18,12 +18,12 @@ static inline int64_t rt_unbox(RTValue value) { return (int64_t)value >> 1; }
 static inline RTValue rt_box(int64_t value) { return ((uint64_t)value << 1) | 1; }
 static inline int rt_truth(RTValue value) { return value != RT_NIL && value != RT_FALSE; }
 
-enum { RT_STRING=1, RT_BIGINT, RT_CALLBACK, RT_ARRAY, RT_HASH, RT_CELL, RT_CLOSURE, RT_HOST_CALLBACK, RT_BORROWED_CELL, RT_BORROWED_CLOSURE };
+enum { RT_STRING=1, RT_BIGINT, RT_CALLBACK, RT_ARRAY, RT_HASH, RT_CELL, RT_CLOSURE, RT_HOST_CALLBACK, RT_BORROWED_CELL, RT_BORROWED_CLOSURE, RT_INSTANCE };
 enum { RT_INT, RT_LITERAL, RT_MOVE, RT_BOOL, RT_LOAD_NIL, RT_LOAD_SELF,
        RT_OPERATOR, RT_BYTESIZE, RT_CALL, RT_CALLBACK_CALL, RT_JUMP, RT_BRANCH, RT_RETURN,
        RT_ARRAY_NEW, RT_HASH_NEW, RT_BUILTIN, RT_CELL_GET, RT_CELL_SET, RT_CLOSURE_NEW,
        RT_PROTECT, RT_UNPROTECT, RT_RESCUE, RT_PROPAGATE, RT_ENSURE_ENTER, RT_ENSURE_EXIT, RT_RAISE, RT_LOCAL_ENTER, RT_LOCAL_EXIT,
-       RT_CALL_BLOCK, RT_LOAD_BLOCK, RT_BLOCK_GIVEN, RT_YIELD, RT_EACH, RT_EACH_START, RT_EACH_NEXT, RT_BIND_GET, RT_BIND_SET, RT_CALL_BORROW, RT_OP_COUNT };
+       RT_CALL_BLOCK, RT_LOAD_BLOCK, RT_BLOCK_GIVEN, RT_YIELD, RT_EACH, RT_EACH_START, RT_EACH_NEXT, RT_BIND_GET, RT_BIND_SET, RT_CALL_BORROW, RT_RECEIVER, RT_CLASS_VALUE, RT_IVAR_GET, RT_IVAR_SET, RT_SEND, RT_OP_COUNT };
 enum { RT_ADD, RT_SUB, RT_MUL, RT_LT, RT_LE, RT_GT, RT_GE, RT_EQ, RT_STRING_ADD, RT_STRING_SIZE,
        RT_ARRAY_PUSH, RT_ARRAY_GET, RT_ARRAY_SET, RT_ARRAY_SIZE, RT_HASH_GET, RT_HASH_SET, RT_HASH_SIZE,
        RT_HASH_KEYS, RT_ARRAY_CLEAR, RT_HASH_CLEAR, RT_IDENTITY, RT_FREEZE, RT_FROZEN,
@@ -63,6 +63,19 @@ typedef struct {
     RTTryValueFunction try_value;
 } RTNative;
 typedef struct { int closure, capture_count, captures[16]; } RTBorrowSite;
+/* Classes/constants are closed at build time; method bodies and visibility
+ * remain live. Class values use a distinct nonpointer immediate tag. */
+#define RT_CLASS_TAG ((RTValue)14)
+static inline RTValue rt_class_value(int id) { return ((RTValue)id << 4) | RT_CLASS_TAG; }
+static inline int rt_is_class(RTValue value) { return (value & 15) == RT_CLASS_TAG; }
+typedef struct {
+    int count, selector_count, ivar_count, entry;
+    const char *const *names, *const *selectors;
+    const int *parents, *bindings;
+    int private_count;
+    const int *private_methods;
+} RTClasses;
+typedef struct { uint64_t revision; int method; } RTLookup;
 typedef struct {
     int method_count, literal_count;
     const RTDefinition *definitions;
@@ -73,6 +86,7 @@ typedef struct {
     const RTDefinition *closures;
     const RTDefinition *escape_definitions;
     const RTBorrowSite *borrow_sites;
+    const RTClasses *classes;
 } RTProgram;
 
 typedef struct { RTValue (*function)(RTState *, void *, int, const RTValue *); void *context; RTValue retained; } RTHostCallback;
@@ -109,6 +123,9 @@ struct RTState {
     RTProof *proofs;
     RTValue *literals;
     RTValue external[16], retained[32], last;
+    RTValue receiver, entry_receiver;
+    RTLookup *lookups;
+    uint64_t lookup_scans, lookup_hits;
     RTRoot *roots;
     RTObject *objects;
     RTObject *mark_work;
@@ -147,6 +164,10 @@ RTValue rt_hash_set(RTState *state, RTValue hash, RTValue key, RTValue value);
 RTValue rt_builtin(RTState *state, int op, RTValue receiver, int argc, const RTValue *arguments);
 RTValue rt_integer_to_s(RTState *state, RTValue value);
 int rt_find_method(RTState *state, const char *name);
+RTValue rt_send(RTState *, RTValue, int, int, const RTValue *, int, RTValue);
+RTValue rt_instance_new(RTState *, int);
+RTValue rt_ivar_get(RTState *, int);
+RTValue rt_ivar_set(RTState *, int, RTValue);
 void rt_define(RTState *state, int target, int body);
 void rt_visibility(RTState *state, int target, int private_method);
 void rt_core_change(RTState *state, int core, int mode, int private_method);

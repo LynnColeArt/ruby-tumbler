@@ -4,7 +4,7 @@ module Tumbler
   # Must facts, never profile guesses: omit nonheap values and reuse snapshots
   # only while the corresponding unaddressable native variable is unchanged.
   class OwnedCheckpoints
-    IMMEDIATE = %w[RT_INT RT_BOOL RT_LOAD_NIL RT_LOAD_SELF RT_BLOCK_GIVEN RT_BYTESIZE RT_EACH_START].freeze
+    IMMEDIATE = %w[RT_INT RT_BOOL RT_LOAD_NIL RT_LOAD_SELF RT_CLASS_VALUE RT_BLOCK_GIVEN RT_BYTESIZE RT_EACH_START].freeze
     EMPTY = -1
 
     def initialize(bytecode, bindings, normal, exceptions, live, checkpoints, locations)

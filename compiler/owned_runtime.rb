@@ -4,6 +4,7 @@
 gem 'prism', '1.8.1'
 require_relative 'class_methods'
 require_relative 'owned_escape'
+require_relative 'owned_objects'
 
 module Tumbler
   class OwnedInteger < IntegerFastPath
@@ -173,7 +174,15 @@ module Tumbler
       when 'integer' then emit('RT_INT', dst: dst, immediate: node[:value])
       when 'boolean' then emit('RT_BOOL', dst: dst, immediate: node[:value] ? 1 : 0)
       when 'nil' then emit('RT_LOAD_NIL', dst: dst)
-      when 'self' then emit('RT_LOAD_SELF', dst: dst)
+      when 'self' then emit(@names.is_a?(OwnedObjectNames) ? 'RT_RECEIVER' : 'RT_LOAD_SELF', dst: dst)
+      when 'class_value' then emit('RT_CLASS_VALUE', dst: dst, id: node[:id])
+      when 'ivar_read'
+        raise Unsupported, 'owned runtime: instance variables require --objects' unless @names.is_a?(OwnedObjectNames)
+        emit('RT_IVAR_GET', dst: dst, id: node[:id])
+      when 'ivar_write'
+        raise Unsupported, 'owned runtime: instance variables require --objects' unless @names.is_a?(OwnedObjectNames)
+        value = expression(node[:value])
+        emit('RT_IVAR_SET', dst: dst, a: value, id: node[:id])
       when 'block_given' then emit('RT_BLOCK_GIVEN', dst: dst)
       when 'yield'
         args = node[:arguments].map { |v| expression(v) }
@@ -304,7 +313,10 @@ module Tumbler
         arguments = node[:arguments].map { |child| expression(child) }
         passed_block = node[:block] && !node[:borrow_block] && expression(node[:block])
         raise Unsupported, 'owned runtime: at most 16 arguments' if arguments.length > 16
-        if %w[implicit self].include?(node[:dispatch]) && @names.include?(node[:name])
+        if @names.is_a?(OwnedObjectNames)
+          raise Unsupported, 'owned objects: borrowed block lowering is unsupported' if node[:borrow_block]
+          emit('RT_SEND', dst: dst, a: receiver, b: passed_block || 0, id: @names.selector(node[:name]), argc: arguments.length, arguments: arguments, immediate: (node[:dispatch] == 'explicit' ? 1 : 0) | (passed_block ? 2 : 0))
+        elsif %w[implicit self].include?(node[:dispatch]) && @names.include?(node[:name])
           if node[:borrow_block]
             block = node[:block]
             id = @closures.length
@@ -510,28 +522,28 @@ module Tumbler
   require_relative 'owned_activations'
 
   class OwnedBuild
-    def self.run(source, output, sanitize: false, profile: false, registers: false, compact: false, live_bindings: false)
+    def self.run(source, output, sanitize: false, profile: false, registers: false, compact: false, live_bindings: false, objects: false)
       compact ||= live_bindings
       registers ||= compact
       parsed = Prism.parse_file(source)
       raise Unsupported, 'owned runtime: invalid Ruby syntax' unless parsed.success?
       top = parsed.value.statements.body
-      unless top.length == 1 && top[0].is_a?(Prism::ClassNode) && !top[0].superclass &&
-             (top[0].body&.body || []).all? { |node| node.is_a?(Prism::DefNode) }
+      unless objects || (top.length == 1 && top[0].is_a?(Prism::ClassNode) && !top[0].superclass &&
+             (top[0].body&.body || []).all? { |node| node.is_a?(Prism::DefNode) })
         raise Unsupported, 'owned runtime: one class without inheritance; only instance definitions in its body'
       end
-      raise Unsupported, 'owned runtime: overriding Kernel#raise is not supported' if (top[0].body&.body || []).any? { |node| node.name == :raise }
-      frontend = OwnedFrontend.new(source)
-      methods = frontend.compile
-      raise Unsupported, frontend.rejected.inspect unless frontend.rejected.empty?
+      raise Unsupported, 'owned runtime: overriding Kernel#raise is not supported' if !objects && (top[0].body&.body || []).any? { |node| node.name == :raise }
+      frontend = objects ? OwnedObjects.new(source, top) : OwnedFrontend.new(source)
+      methods = objects ? frontend.methods : frontend.compile
+      raise Unsupported, frontend.rejected.inspect if !objects && !frontend.rejected.empty?
       raise Unsupported, 'owned runtime: at most 64 methods and 16 parameters' if methods.length > 64 || methods.any? { |m| m[:parameters].length > 16 }
       raise Unsupported, 'owned runtime: UTF-8 literals only' unless frontend.literals.all? { |literal| literal[:encoding] == 'UTF-8' }
-      names = methods.map { |method| method[:name] }
+      names = objects ? frontend.names : methods.map { |method| method[:name] }
       closures = []
       bytecodes = methods.map { |method| OwnedBytecode.new(method, names, closures) }
       raise Unsupported, 'at most 256 lambda bodies' if closures.length > 256
       borrow_sites = []
-      escape_plans = methods.map { |m| OwnedEscape.new(m, methods) }
+      escape_plans = methods.map { |m| objects ? Struct.new(:method, :report).new(m, {elided: [], reason: 'receiver-aware dispatch; no borrowed callee proof yet'}) : OwnedEscape.new(m, methods) }
       escape_bytecodes = escape_plans.each_with_index.map do |plan, i|
         next bytecodes[i] if plan.report[:elided].empty?
         saved = closures.length
@@ -669,7 +681,8 @@ module Tumbler
         static const RTNative native[] = {#{entries.join(",\n")}};
         static const RTDefinition closures[] = {#{closure_definitions.empty? ? '{0}' : closure_definitions.join(",\n")}};
         static const RTBorrowSite borrow_sites[] = {#{borrow_sites.empty? ? '{0}' : borrow_sites.map { |site| "{#{site[:closure]}, #{site[:captures].length}, {#{site[:captures].empty? ? '0' : site[:captures].join(',')}}}" }.join(',')}};
-        static const RTProgram program = {#{methods.length}, #{frontend.literals.length}, definitions, literals, native, #{frontend.owner.to_json}, #{closures.length}, closures, escape_definitions, borrow_sites};
+        #{objects ? frontend.c : ''}
+        static const RTProgram program = {#{methods.length}, #{frontend.literals.length}, definitions, literals, native, #{frontend.owner.to_json}, #{closures.length}, closures, escape_definitions, borrow_sites, #{objects ? '&object_classes' : 'NULL'}};
         int main(int argc, char **argv) { return rt_cli(&program, argc, argv); }
       C
       File.write("#{output}/program.c", program)
@@ -692,7 +705,7 @@ module Tumbler
       sanitizer_link = sanitize ? ['-fno-sanitize-link-runtime', '-lasan', '-lubsan'] : ['-static']
       invoke.call('clang', '-O3', *flags, "#{output}/optimized.ll", *sanitizer_link, '-o', "#{output}/tumbler_owned")
       manifest = {schema_version: 1, owner: frontend.owner, source_sha256: Digest::SHA256.file(source).hexdigest,
-                  sanitized: sanitize, profiled: profile, register_activations: registers, compact_checkpoints: compact, live_bindings: live_bindings, native_activations: activation.report, closure_bodies: closures.length, methods: summaries, bytecode: methods.zip(bytecodes).map { |m, b| {name: m[:name], code: b.code} },
+                  sanitized: sanitize, profiled: profile, objects: objects, classes: objects ? frontend.classes : nil, ivars: objects ? frontend.ivars : nil, register_activations: registers, compact_checkpoints: compact, live_bindings: live_bindings, native_activations: activation.report, closure_bodies: closures.length, methods: summaries, bytecode: methods.zip(bytecodes).map { |m, b| {name: m[:name], code: b.code} },
                   abi: 'Tumbler tagged values; shared nonmoving heap; no CRuby linkage', build: 'LLVM default<O3> over runtime, bytecode tables and scalar/string candidates'}
       File.write("#{output}/manifest.json", JSON.pretty_generate(manifest) + "\n")
       puts JSON.generate(manifest.reject { |key, _| key == :bytecode })
@@ -702,7 +715,7 @@ end
 
 if $PROGRAM_NAME == __FILE__
   begin
-    Tumbler::OwnedBuild.run(ARGV.fetch(0), ARGV.fetch(1), sanitize: ARGV.include?('--sanitize'), profile: ARGV.include?('--profile'), registers: ARGV.include?('--register-activations'), compact: ARGV.include?('--compact-checkpoints'), live_bindings: ARGV.include?('--live-bindings'))
+    Tumbler::OwnedBuild.run(ARGV.fetch(0), ARGV.fetch(1), sanitize: ARGV.include?('--sanitize'), profile: ARGV.include?('--profile'), registers: ARGV.include?('--register-activations'), compact: ARGV.include?('--compact-checkpoints'), live_bindings: ARGV.include?('--live-bindings'), objects: ARGV.include?('--objects'))
   rescue Tumbler::Unsupported => error
     warn error.message
     exit 1

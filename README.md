@@ -32,6 +32,7 @@ The [shared semantic pipeline](docs/semantic-pipeline.md) now preserves Ruby cal
 
 ## Start here
 
+- [Instances and live receiver dispatch](docs/owned-objects.md): compile multiple classes, inheritance, constructors, instance variables, private calls, and lexical-self closures into the owned heap. Four execution/lookup controls pass 400,030 comparisons across object and earlier suites, plus 5,800 Rack checks and the Rails baseline. Bounded and opt-in; this executable cannot run Rails.
 - [Container allocator costs](docs/owned-allocations.md): compare separate, unrestricted inline, and bounded inline buffers in one executable; bounded inline uses 14–16% less CPU on small/failing streaming paths, but growing Hashes cost 5% more CPU and retain extra storage. Opt-in; 198,580 comparisons and 4,060 Rack checks pass. The three-experiment optimization round is complete.
 - [Captured-binding lifetimes](docs/owned-bindings.md): select live addressable bindings without snapshotting callback writes; a controlled overlap probe saves 39.5% owned heap, while streaming CPU/RSS do not improve consistently. Opt-in; 502,828 comparisons and 5,800 Rack checks pass.
 - [Cheaper native root checkpoints](docs/owned-checkpoints.md): prove immediate values, reuse unchanged copies, and color root storage; executable text shrinks 1.24%, while CPU changes remain within overlapping ranges and managed heap usage is unchanged. Opt-in; 491,388 comparisons and 5,800 Rack checks pass.
