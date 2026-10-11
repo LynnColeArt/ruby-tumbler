@@ -162,21 +162,118 @@ ten configurations, nine independent Rack::Lint cases, optimized/sanitized IO
 and exhausted-budget probes, and four cancellation processes. Expected failing
 responses are checked as failures, not counted as successful throughput.
 
+## Request construction and scatter/gather controls
+
+The next experiment implements two independent controls in the same executable:
+
+- `borrow-keys` caches thirteen immutable CGI/Rack key Strings per server. A
+  temporary ordinary Hash establishes canonical String identity, then a server
+  root frame keeps those keys alive. Each request still gets a fresh mutable
+  environment, fresh mutable value Strings, and separate input/error state.
+  Unknown `HTTP_*` names take the ordinary insertion path; attacker-selected
+  names cannot grow the cache. No mutable environment or value is pooled.
+- `borrow-vectors` sends a nonempty chunk's size, payload, and trailing CRLF with
+  `sendmsg` and three vectors. The payload is not copied. Positive partial writes
+  advance the vectors; interrupted writes retry unless cancelled. Errors expose
+  a prefix and follow the existing cleanup path. All bytes for one yield are
+  consumed before the producer resumes; nothing is buffered across yields.
+- `borrow-keys-vectors` combines them. `borrow` remains the paired baseline;
+  primitive specialization is disabled in all four controls. Existing `heap`
+  and `borrow-fast` modes remain available for regression checks.
+
+Headers still commit before body enumeration, and the terminal zero chunk still
+follows successful close. Content-Length bodies use the unchanged byte-send path.
+Socket-attempt, accepted-byte, and positive-partial-write counters are reset with
+warmup and recorded for every native batch. The client independently checks the
+accepted-byte total against actual received wire bytes. Counter overhead applies
+to all native controls. These are application socket calls, not TCP packet counts.
+
+The C probes retain and mutate one request across another request and forced GC,
+check canonical key identity and fresh value/stream identity, and exercise cleanup
+with an exhausted work budget through the combined path. A bounded syscall shim
+sends real socket bytes while limiting each positive result; all offsets through
+chunk framing and binary payload are checked, including EINTR and injected failure.
+A real nonblocking socket also verifies a positive partial write followed by
+EAGAIN produces exactly a prefix. Network reset, timeout, cancellation, malformed
+requests and retained consumers run through optimized and sanitizer configurations.
+
+## Follow-up measurements, 2026-10-11
+
+Six balanced rotations compare the four native controls above and both Ruby
+controls, covering **864,000 timed requests plus 72,000 warmup requests**. These
+are fresh measurements of the same unchanged application fixture; comparisons
+below use the new native borrowing baseline, rather than subtracting historical
+runs. The image, CPU 4, concurrency one, connection-close policy and 1 ms p99
+budget remain the same.
+
+| Control | Small CPU, µs/request | Small RSS, KiB | 8 KiB CPU, µs/request | 8 KiB RSS, KiB |
+| --- | ---: | ---: | ---: | ---: |
+| Native borrowing baseline | 54.40 | 548 | 93.58 | 518 |
+| + cached keys | 45.90 | 582 | 83.12 | 586 |
+| + scatter/gather | 53.54 | 550 | 73.19 | 518 |
+| + both | 45.98 | 580 | 62.52 | 586 |
+| Ruby, JIT off | 86.80 | 15,974 | 129.99 | 16,466 |
+| Ruby, YJIT | 77.21 | 16,544 | 120.89 | 17,000 |
+
+Key caching independently saves **15.6% / 11.2% server CPU** on small/streamed
+responses. Scatter/gather independently saves **21.8% streamed CPU**, reducing
+socket-send attempts from **eight to four per response** with identical 8322 wire
+bytes. Small fixed-length responses still use two sends and do not execute the
+vector path; their apparent 1.6% CPU difference has overlapping ranges and is not
+an established gain. Combining both saves **15.5% / 33.2% CPU**. The ranges for
+these active optimizations do not overlap with their paired baseline. On the
+streamed workload, all four native CPU ranges are separated: 93.08–96.56,
+82.99–83.54, 72.10–74.09, and 61.55–63.70 µs/request, respectively.
+
+Managed allocations fall from **30.0006 / 30.14 to exactly 19 per request** with
+cached keys, about **37% fewer**. Eleven transient key Strings disappear on each
+ordinary request; the fractional remainder comes from weak canonical-key
+reconstruction under the original GC cadence. Collections per 12,000 requests
+fall from **571 / 558 to 374**. Scatter/gather changes neither managed allocation
+counts nor collections. All native batches perform one guarded borrowed call per
+request, with zero promotions and zero positive partial writes in the timed
+loopback workloads; the separate failure probes exercise partial writes.
+
+**This round does not reduce resident memory.** Combining the controls increases
+median peak RSS by **32 / 68 KiB**. Key caching alone increases it by **34 / 68 KiB**;
+scatter/gather leaves the streamed median unchanged. Accounted managed-heap peaks
+stay around 65.5 KiB in all four native controls. The cache adds bounded strong
+roots and changes allocation/collection patterns; these measurements do not
+identify the allocator-level cause of the larger resident peak. Object counts
+must not be presented as process-RAM savings. The controls remain independently
+selectable: vector writes provide a streamed CPU gain without the cache's measured
+RSS cost.
+
+Combined median p99 latency is **0.333 / 0.358 ms**, versus **0.379 / 0.397 ms** for
+the native baseline. Every batch passes the common 1 ms budget; the maximum
+observed p99 is **0.605 ms**. Combined median throughput is **3902 / 3457 requests/s**,
+versus **3746 / 3148**. The same shared-CPU, closed-loop client limitation applies;
+these are not fixed-arrival-rate capacity results. Whole-server CPU is **40.5% /
+48.3% below YJIT** in this fixture, but those comparisons include all runtime and
+adapter differences and do not establish Rails performance.
+
+Selected [verification](results/owned-http-optimizations-2026-10-11-verify.json)
+and [performance samples](results/owned-http-optimizations-2026-10-11-benchmark.json)
+record source hashes and hashes of all four optimized/sanitized server/probe
+binaries. Verification covers **1316 application/protocol requests across twenty
+configurations**, nine Rack::Lint cases, eight cancellation processes, and both
+IO/key/partial-write/budget probe builds. ASan leak detection and UBSan report no
+failures. The [fresh independent Rails baseline](results/owned-http-optimizations-2026-10-11-rails.json)
+passes twelve tests and 48 assertions; it still runs through CRuby. Compiler and
+shared-runtime sources are unchanged in this transport follow-up.
+
 ## Next experiments
 
-The transport milestone is complete within the stated scope. The current request
-path still allocates about 30 managed objects and uses linear Hash lookup and
-heap scans for canonical String keys. Measure request-environment construction
-independently; cache immutable CGI key objects with correct rooting and identity,
-and preserve mutable/retained environment values. Do not assume a whole environment
-cannot escape merely because a profile sees no retention.
+The two controls are independently measured and remain opt-in. Investigate runtime
+allocation layout, especially the separate String headers and byte buffers, before
+treating fewer managed objects as a RAM improvement. The remaining
+request environment still creates mutable value Strings, containers and IO state;
+removing those requires an escape/observation proof and materialization on the
+proper boundary, rather than sharing mutable values across requests.
 
-Separately test scatter/gather writes and keep-alive against identical native
-transport controls. The current chunk writer uses separate sends for the length,
-bytes, and CRLF; batch those without copying payloads, replaying partial sends,
-or changing callback/close/error order. A load generator on another CPU and
+Keep-alive is a separate future control. A load generator on another CPU and
 matched arrival-rate/latency constraints are required before making concurrency
-or server-capacity claims. These are proposed experiments, not implemented gains.
+or server-capacity claims. Broader Ruby/Rails runtime compatibility remains ahead.
 
 The [shared-runtime regression record](results/owned-http-2026-10-11-regressions.json)
 contains 38,512 fresh forwarding comparisons and sixteen native root configurations,

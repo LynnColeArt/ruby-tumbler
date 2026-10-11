@@ -189,9 +189,9 @@ def malformed
   ]
 end
 
-def cancellation(sanitized)
+def cancellation(sanitized, mode)
   [false,true].map do |active|
-    proc,port = launch('borrow-fast',1,sanitized: sanitized)
+    proc,port = launch(mode,1,sanitized: sanitized)
     begin
       if active
         socket = TCPSocket.new('127.0.0.1',port);socket.write(request('GET','/backpressure'));socket.readpartial(200)
@@ -199,7 +199,7 @@ def cancellation(sanitized)
       Process.kill(active ? 'INT' : 'TERM', proc[:pid])
       stats = finish(proc,expected: active ? 0 : 1)
       raise stats.inspect if active && stats['errors'] != 1
-      {active_response: active,sanitized: sanitized,stats: stats}
+      {mode: mode,active_response: active,sanitized: sanitized,stats: stats}
     ensure
       socket&.close;cleanup(proc)
     end
@@ -210,7 +210,9 @@ def verify
   probes = ['','-sanitized'].map do |suffix|
     out = IO.popen({'ASAN_OPTIONS'=>'detect_leaks=1:abort_on_error=1','UBSAN_OPTIONS'=>'halt_on_error=1'},[BASE+suffix+'/io-probe'], &:read)
     raise out unless $?.success?
-    JSON.parse(out)
+    row=JSON.parse(out)
+    raise ['stale IO probe',row].inspect unless %w[io_and_budget_probe key_cache_probe vector_boundary_probe optimized_budget_probe stress].all? { |key| row[key] }
+    row
   end
   lint = IO.popen(['ruby','tests/owned_http_lint.rb'], &:read);raise lint unless $?.success?
   controls=[];reference=nil
@@ -220,7 +222,7 @@ def verify
     reference ||= rows;controls << {mode: mode,stats: stats}
   end
   [false,true].each do |sanitized|
-    [['heap',0],['borrow',0],['borrow-fast',0],['borrow-fast',1]].each do |mode,stress|
+    [['heap',0],['borrow',0],['borrow-fast',0],['borrow-fast',1],['borrow-keys',0],['borrow-keys',1],['borrow-vectors',0],['borrow-keys-vectors',0],['borrow-keys-vectors',1]].each do |mode,stress|
       rows,stats = app_cases(mode,stress: stress,sanitized: sanitized,sockets: true)
       raise [mode,stress,sanitized].inspect unless rows == reference
       proc,port = launch(mode,malformed.length,stress: stress,sanitized: sanitized)
@@ -233,7 +235,7 @@ def verify
       controls << {mode: mode,stress: stress,sanitized: sanitized,stats: stats,malformed_cases: malformed.length}
     end
   end
-  {app_cases: scenarios.length,controls: controls,io_probes: probes,rack_lint: JSON.parse(lint),cancellation: [false,true].flat_map { |s| cancellation(s) },raw_wire_sha256: Digest::SHA256.hexdigest(JSON.generate(reference))}
+  {app_cases: scenarios.length,controls: controls,io_probes: probes,rack_lint: JSON.parse(lint),cancellation: [false,true].flat_map { |s| ['borrow-fast','borrow-keys-vectors'].flat_map { |m| cancellation(s,m) } },raw_wire_sha256: Digest::SHA256.hexdigest(JSON.generate(reference))}
 end
 
 def clock
@@ -245,19 +247,25 @@ def median(values)
 end
 
 def benchmark(repeat,requests)
-  modes=['heap','borrow','borrow-fast','ruby-off','ruby-yjit'];samples=[];warm=1000
+  modes=['borrow','borrow-keys','borrow-vectors','borrow-keys-vectors','ruby-off','ruby-yjit'];samples=[];warm=1000
   [['small','hello'],['large','0123456789abcdef'*512]].each do |workload,body|
     repeat.times do |repetition|
       modes.rotate(repetition).each do |mode|
-        proc,port=launch(mode,requests,warm: warm);raw=request('GET','/'+workload);latencies=[];start=nil
+        proc,port=launch(mode,requests,warm: warm);raw=request('GET','/'+workload);latencies=[];start=nil;wire_octets=0
         begin
           (warm+requests).times do |i|
             start=clock if i==warm
             t=clock;got=wire(port,raw);elapsed=clock-t
-            raise mode unless decode(got)[2]==body
-            latencies << elapsed*1000 if i>=warm
+            decoded=decode(got);raise mode unless decoded[0]==200 && decoded[2]==body && decoded[3]
+            if i>=warm
+              latencies << elapsed*1000;wire_octets+=got.bytesize
+            end
           end
           wall=clock-start;stats=finish(proc);raise stats.inspect unless stats['errors']==0
+          unless mode.start_with?('ruby-')
+            minimum=workload=='small' ? 2 : mode.include?('vectors') ? 4 : 8
+            raise ['wire counters',stats,wire_octets].inspect unless stats['send_octets']==wire_octets && stats['send_calls']>=minimum*requests
+          end
           latencies.sort!
           stats.merge!('mode'=>mode,'workload'=>workload,'repetition'=>repetition,'wall_seconds'=>wall,'requests_per_second'=>requests/wall,
                        'latency_ms'=>{'p50'=>latencies[((latencies.length-1)*0.5).to_i], 'p95'=>latencies[((latencies.length-1)*0.95).to_i], 'p99'=>latencies[((latencies.length-1)*0.99).to_i]})

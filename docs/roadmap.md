@@ -146,10 +146,18 @@ native control uses 22–31% less server CPU than a matched Ruby/YJIT socket ada
 with roughly 0.5 MiB versus 16 MiB peak RSS. Borrowing alone saves 5.0% small-path
 CPU and one closure/request; the larger path's ranges overlap. This is one blocking
 localhost worker with connection-close, not a Rails server or a Puma comparison.
-Next isolate request-environment allocations/canonical-key lookup, scatter/gather
-writes, and keep-alive with separate native controls. Then establish capacity at
-matched arrival rates and latency limits using an independent client CPU, before
-expanding concurrent scheduling or claiming framework-level savings.
+A [controlled transport follow-up](owned-http.md#follow-up-measurements-2026-10-11)
+now caches immutable environment keys and batches each chunk with scatter/gather.
+Across 864,000 additional timed requests, together they save 15.5% small-response
+CPU and 33.2% streamed CPU versus the native borrowing baseline, with managed
+allocations reduced from about 30 to 19/request. Cache-enabled peak RSS rises
+32–68 KiB; vector writes alone save 21.8% streamed CPU with unchanged median RSS.
+Both remain independently selectable. Next examine allocator/layout costs,
+particularly separate String headers and buffers, while preserving mutable
+request identity and retained streams. Keep-alive remains a separate experiment.
+Then establish capacity at matched arrival rates and latency limits using an
+independent client CPU, before expanding concurrent scheduling or claiming
+framework-level savings.
 General class/module metaprogramming,
 nonlocal block control flow, exception objects, native gems, and dynamic source execution remain required before considering
 a compatible replacement runtime. Preserve the production Rails measurements

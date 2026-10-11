@@ -4,6 +4,7 @@
 #include <arpa/inet.h>
 #include <netinet/tcp.h>
 #include <sys/socket.h>
+#include <sys/uio.h>
 #include <sys/time.h>
 #include <unistd.h>
 #include <errno.h>
@@ -18,9 +19,17 @@
 #define FIELD_MAX 64
 /* The callback's context is inline in its managed object, not in this stack.
  * Closing invalidates its fd before another client can reuse that descriptor. */
-typedef struct { int fd,active,chunked,has_date; size_t sent,limit; int limited; } Writer;
+typedef struct { int fd,active,chunked,has_date; size_t sent,limit; int limited,vectors; } Writer;
 typedef struct { char *name,*value; } Field;
 typedef struct { char *method,*path,*query; Field fields[FIELD_MAX]; int count; size_t length; unsigned char *body; } Request;
+enum { K_METHOD,K_SCRIPT,K_PATH,K_QUERY,K_NAME,K_PROTOCOL,K_PORT,K_SCHEME,K_INPUT,K_ERRORS,K_HOST,K_LENGTH,K_TYPE,K_COUNT };
+static const char *const key_names[K_COUNT]={"REQUEST_METHOD","SCRIPT_NAME","PATH_INFO","QUERY_STRING","SERVER_NAME","SERVER_PROTOCOL","SERVER_PORT","rack.url_scheme","rack.input","rack.errors","HTTP_HOST","CONTENT_LENGTH","CONTENT_TYPE"};
+typedef struct { int cached_keys,vectors; RTValue keys[K_COUNT]; } HTTPOptions;
+/* One blocking worker. Counters include attempts, partial writes and framing. */
+static uint64_t send_calls,send_octets,partial_sends;
+#ifndef HTTP_SENDMSG
+#define HTTP_SENDMSG sendmsg
+#endif
 static int token(unsigned char c){return c && c<128 && (isalnum(c) || strchr("!#$%&'*+-.^_`|~",c)!=NULL);}
 static const char *date_line(void){
     static time_t previous;static char line[64];time_t now=time(NULL);
@@ -32,7 +41,22 @@ static const char *date_line(void){
 }
 static int send_bytes(int fd,const void *data,size_t length){
     const unsigned char *p=data;
-    while(length){ssize_t n=send(fd,p,length,MSG_NOSIGNAL);if(n<0 && errno==EINTR && !rt_cancelled)continue;if(n<=0)return 0;p+=n;length-=(size_t)n;}
+    while(length){send_calls++;ssize_t n=send(fd,p,length,MSG_NOSIGNAL);if(n<0 && errno==EINTR && !rt_cancelled)continue;if(n<=0)return 0;send_octets+=(size_t)n;if((size_t)n<length)partial_sends++;p+=n;length-=(size_t)n;}
+    return 1;
+}
+/* Vectors are consumed synchronously within a single yield. No Ruby buffer is
+ * retained or copied, and no producer runs before the entire chunk is sent. */
+static int send_vectors(int fd,struct iovec *parts,size_t count){
+    while(count){
+        struct msghdr message={.msg_iov=parts,.msg_iovlen=count};
+        size_t remaining=0;for(size_t i=0;i<count;++i)remaining+=parts[i].iov_len;
+        send_calls++;ssize_t n=HTTP_SENDMSG(fd,&message,MSG_NOSIGNAL);
+        if(n<0 && errno==EINTR && !rt_cancelled)continue;
+        if(n<=0)return 0;
+        size_t sent=(size_t)n;send_octets+=sent;if(sent<remaining)partial_sends++;
+        while(count && sent>=parts[0].iov_len){sent-=parts[0].iov_len;parts++;count--;}
+        if(count && sent){parts[0].iov_base=(unsigned char *)parts[0].iov_base+sent;parts[0].iov_len-=sent;}
+    }
     return 1;
 }
 static int decimal(const char *p,size_t *out){
@@ -110,25 +134,44 @@ static void env_put(RTState *s,RTValue env,const char *key,RTValue value){
     if(!s->error)rt_hash_set(s,env,k,value);s->roots=root.previous;
 }
 static void env_text(RTState *s,RTValue env,const char *key,const char *value){env_put(s,env,key,string(s,value));}
-static RTValue environment(RTState *s,Request *r,int port){
+/* Bootstrap through ordinary Hash insertion to reuse its canonical String
+ * identity. The caller roots the bounded cache for the server lifetime. */
+static void cache_keys(RTState *s,HTTPOptions *options){
+    RTValue temporary=rt_hash_new(s,K_COUNT);RTRoot root={s->roots,&temporary,1};s->roots=&root;
+    for(int i=0;i<K_COUNT && !s->error;++i){
+        env_put(s,temporary,key_names[i],RT_NIL);
+        if(!s->error)options->keys[i]=((RTObject *)temporary)->as.cells.items[2*i];
+    }
+    s->roots=root.previous;
+}
+static void env_fixed(RTState *s,RTValue env,HTTPOptions *options,int index,RTValue value){
+    if(options && options->cached_keys)rt_hash_set(s,env,options->keys[index],value);
+    else env_put(s,env,key_names[index],value);
+}
+static void env_fixed_text(RTState *s,RTValue env,HTTPOptions *options,int index,const char *value){
+    env_fixed(s,env,options,index,string(s,value));
+}
+static RTValue environment(RTState *s,Request *r,int port,HTTPOptions *options){
     RTValue roots[4]={RT_NIL,RT_NIL,RT_NIL,RT_NIL};RTRoot frame={s->roots,roots,4};s->roots=&frame;
     roots[0]=rt_hash_new(s,16+(size_t)r->count);
-    env_text(s,roots[0],"REQUEST_METHOD",r->method);env_text(s,roots[0],"SCRIPT_NAME","");
-    env_text(s,roots[0],"PATH_INFO",r->path);env_text(s,roots[0],"QUERY_STRING",r->query);
-    env_text(s,roots[0],"SERVER_NAME","127.0.0.1");env_text(s,roots[0],"SERVER_PROTOCOL","HTTP/1.1");
-    char p[16];snprintf(p,sizeof(p),"%d",port);env_text(s,roots[0],"SERVER_PORT",p);
-    env_text(s,roots[0],"rack.url_scheme","http");
+    env_fixed_text(s,roots[0],options,K_METHOD,r->method);env_fixed_text(s,roots[0],options,K_SCRIPT,"");
+    env_fixed_text(s,roots[0],options,K_PATH,r->path);env_fixed_text(s,roots[0],options,K_QUERY,r->query);
+    env_fixed_text(s,roots[0],options,K_NAME,"127.0.0.1");env_fixed_text(s,roots[0],options,K_PROTOCOL,"HTTP/1.1");
+    char p[16];snprintf(p,sizeof(p),"%d",port);env_fixed_text(s,roots[0],options,K_PORT,p);
+    env_fixed_text(s,roots[0],options,K_SCHEME,"http");
     for(int i=0;i<r->count && !s->error;++i){
         char key[HEADER_MAX+6];const char *name=r->fields[i].name;
         if(!strcmp(name,"content-length"))strcpy(key,"CONTENT_LENGTH");
         else if(!strcmp(name,"content-type"))strcpy(key,"CONTENT_TYPE");
         else {strcpy(key,"HTTP_");size_t j=5;for(;*name;++name)key[j++]=*name=='-'?'_':(char)toupper((unsigned char)*name);key[j]=0;}
-        env_text(s,roots[0],key,r->fields[i].value);
+        int fixed=!strcmp(key,"HTTP_HOST")?K_HOST:!strcmp(key,"CONTENT_LENGTH")?K_LENGTH:!strcmp(key,"CONTENT_TYPE")?K_TYPE:-1;
+        if(fixed>=0)env_fixed_text(s,roots[0],options,fixed,r->fields[i].value);
+        else env_text(s,roots[0],key,r->fields[i].value);
     }
     roots[1]=rt_string_new(s,r->body,r->length,0);if(!s->error)roots[2]=rt_io_new(s,0,roots[1]);
-    if(!s->error)env_put(s,roots[0],"rack.input",roots[2]);
+    if(!s->error)env_fixed(s,roots[0],options,K_INPUT,roots[2]);
     roots[1]=string(s,"");if(!s->error)roots[3]=rt_io_new(s,1,roots[1]);
-    if(!s->error)env_put(s,roots[0],"rack.errors",roots[3]);
+    if(!s->error)env_fixed(s,roots[0],options,K_ERRORS,roots[3]);
     RTValue result=roots[0];s->roots=frame.previous;return result;
 }
 static RTValue deliver(RTState *s,void *context,int argc,const RTValue *args){
@@ -139,7 +182,12 @@ static RTValue deliver(RTState *s,void *context,int argc,const RTValue *args){
     if(w->limited && n>w->limit-w->sent){rt_fail(s,4,NULL);return RT_NIL;}
     if(!n)return RT_NIL;
     char size[32];int len=snprintf(size,sizeof(size),"%zx\r\n",n);
-    if((w->chunked && !send_bytes(w->fd,size,(size_t)len)) || !send_bytes(w->fd,o->as.string.bytes,n) || (w->chunked && !send_bytes(w->fd,"\r\n",2)))rt_fail(s,13,NULL);
+    int sent;
+    if(w->chunked && w->vectors){
+        struct iovec parts[3]={{size,(size_t)len},{o->as.string.bytes,n},{(void *)"\r\n",2}};
+        sent=send_vectors(w->fd,parts,3);
+    }else sent=(!w->chunked || send_bytes(w->fd,size,(size_t)len)) && send_bytes(w->fd,o->as.string.bytes,n) && (!w->chunked || send_bytes(w->fd,"\r\n",2));
+    if(!sent)rt_fail(s,13,NULL);
     else w->sent+=n;
     return RT_NIL;
 }
@@ -177,9 +225,9 @@ static int headers(RTValue value,int status,char *out,size_t *used,Writer *w){
 static void simple(int fd,int status){
     char response[160];int n=snprintf(response,sizeof(response),"HTTP/1.1 %d Error\r\n%scontent-length: 0\r\nconnection: close\r\n\r\n",status,date_line());send_bytes(fd,response,(size_t)n);
 }
-static int respond(RTState *s,int fd,Request *r,int port){
+static int respond(RTState *s,int fd,Request *r,int port,HTTPOptions *options){
     RTValue roots[4]={RT_NIL,RT_NIL,RT_NIL,RT_NIL};RTRoot frame={s->roots,roots,4};s->roots=&frame;
-    int committed=0;Writer *w=NULL;roots[0]=environment(s,r,port);
+    int committed=0;Writer *w=NULL;roots[0]=environment(s,r,port,options);
     if(!s->error)roots[1]=rt_send(s,s->entry_receiver,rt_selector(s,"call"),1,roots,1,RT_NIL);
     if(!s->error && rt_value_kind(roots[1],RT_ARRAY) && ((RTObject *)roots[1])->length==3){
         RTObject *response=(RTObject *)roots[1];RTValue code=response->as.cells.items[0];roots[2]=response->as.cells.items[2];
@@ -188,7 +236,7 @@ static int respond(RTState *s,int fd,Request *r,int port){
             int status=(int)rt_unbox(code),no_body=!strcmp(r->method,"HEAD") || status==204 || status==205 || status==304;
             roots[3]=rt_host_callback_storage(s,deliver,sizeof(Writer),RT_NIL);
             if(!s->error){
-                w=((RTObject *)roots[3])->as.host->context;*w=(Writer){.fd=fd,.active=1};
+                w=((RTObject *)roots[3])->as.host->context;*w=(Writer){.fd=fd,.active=1,.vectors=options && options->vectors};
                 char out[HEADER_MAX];size_t used=(size_t)snprintf(out,sizeof(out),"HTTP/1.1 %d Response\r\n",status);
                 if(!headers(response->as.cells.items[1],status,out,&used,w) || !rt_host_responds(s,roots[2],rt_selector(s,"each")))rt_fail(s,4,NULL);
                 if(!s->error){
@@ -231,14 +279,14 @@ static long peak_rss(void){
 }
 static void cancelled(int sig){(void)sig;rt_cancelled=1;}
 int rt_http_main(const RTProgram *program,int argc,char **argv){
-    if(argc!=5){fprintf(stderr,"usage: server heap|borrow|borrow-fast warmup requests stress\n");return 2;}
+    if(argc!=5){fprintf(stderr,"usage: server heap|borrow|borrow-fast|borrow-keys|borrow-vectors|borrow-keys-vectors warmup requests stress\n");return 2;}
     size_t wcount,rcount;
-    if((strcmp(argv[1],"heap") && strcmp(argv[1],"borrow") && strcmp(argv[1],"borrow-fast")) ||
+    if((strcmp(argv[1],"heap") && strcmp(argv[1],"borrow") && strcmp(argv[1],"borrow-fast") && strcmp(argv[1],"borrow-keys") && strcmp(argv[1],"borrow-vectors") && strcmp(argv[1],"borrow-keys-vectors")) ||
        !decimal(argv[2],&wcount) || !decimal(argv[3],&rcount) || wcount>100000000 || !rcount || rcount>100000000 ||
        (strcmp(argv[4],"0") && strcmp(argv[4],"1")))return 2;
     int warm=(int)wcount,requests=(int)rcount;
     RTState *s=rt_create(program,1,1);if(!s || s->error){rt_destroy(s);return 2;}
-    s->object_borrow_enabled=!strcmp(argv[1],"borrow") || !strcmp(argv[1],"borrow-fast");
+    s->object_borrow_enabled=strcmp(argv[1],"heap")!=0;
     s->object_leaves_enabled=s->object_primitives_enabled=!strcmp(argv[1],"borrow-fast");s->gc_stress=atoi(argv[4]);
     struct sigaction action={0};action.sa_handler=cancelled;sigemptyset(&action.sa_mask);
     sigaction(SIGINT,&action,NULL);sigaction(SIGTERM,&action,NULL);signal(SIGPIPE,SIG_IGN);
@@ -247,6 +295,12 @@ int rt_http_main(const RTProgram *program,int argc,char **argv){
     if(bind(listener,(struct sockaddr *)&addr,sizeof(addr)) || listen(listener,16)){close(listener);rt_destroy(s);return 2;}
     socklen_t size=sizeof(addr);getsockname(listener,(struct sockaddr *)&addr,&size);int port=ntohs(addr.sin_port);
     unsigned char *buffer=calloc(1,HEADER_MAX+BODY_MAX+1);if(!buffer){close(listener);rt_destroy(s);return 2;}
+    HTTPOptions options={.cached_keys=strstr(argv[1],"keys")!=NULL,.vectors=strstr(argv[1],"vectors")!=NULL};
+    for(int i=0;i<K_COUNT;++i)options.keys[i]=RT_NIL;
+    RTRoot cache_root={s->roots,options.keys,K_COUNT};s->roots=&cache_root;
+    if(options.cached_keys)cache_keys(s,&options);
+    if(s->error){s->roots=cache_root.previous;free(buffer);close(listener);rt_destroy(s);return 2;}
+    send_calls=send_octets=partial_sends=0;
     printf("{\"port\":%d}\n",port);fflush(stdout);
     uint64_t allocations=s->allocations,collections=s->collections,borrows=s->object_borrow_calls,promotions=s->object_borrow_promotions;double start=cpu_time();int done=0,errors=0;
     while(done<warm+requests && !rt_cancelled){
@@ -254,11 +308,13 @@ int rt_http_main(const RTProgram *program,int argc,char **argv){
         struct timeval timeout={.tv_sec=2};setsockopt(fd,SOL_SOCKET,SO_RCVTIMEO,&timeout,sizeof(timeout));setsockopt(fd,SOL_SOCKET,SO_SNDTIMEO,&timeout,sizeof(timeout));
         int one=1;setsockopt(fd,IPPROTO_TCP,TCP_NODELAY,&one,sizeof(one));
         memset(buffer,0,HEADER_MAX+1);Request r={0};int status=request_read(fd,buffer,&r);s->operation_steps=0;
-        if(status){simple(fd,status);errors++;}else if(respond(s,fd,&r,port))errors++;
+        if(status){simple(fd,status);errors++;}else if(respond(s,fd,&r,port,&options))errors++;
         close(fd);done++;
-        if(done==warm){rt_collect(s);allocations=s->allocations;collections=s->collections;borrows=s->object_borrow_calls;promotions=s->object_borrow_promotions;start=cpu_time();errors=0;}
+        if(done==warm){send_calls=send_octets=partial_sends=0;rt_collect(s);allocations=s->allocations;collections=s->collections;borrows=s->object_borrow_calls;promotions=s->object_borrow_promotions;start=cpu_time();errors=0;}
     }
     double cpu=cpu_time()-start;
-    printf("{\"requests\":%d,\"errors\":%d,\"cpu_seconds\":%.9f,\"allocations\":%" PRIu64 ",\"collections\":%" PRIu64 ",\"borrow_calls\":%" PRIu64 ",\"promotions\":%" PRIu64 ",\"peak_heap\":%zu,\"max_rss_kib\":%ld,\"depth\":%d,\"roots_restored\":%s}\n",done-warm,errors,cpu,s->allocations-allocations,s->collections-collections,s->object_borrow_calls-borrows,s->object_borrow_promotions-promotions,s->peak_heap_bytes,peak_rss(),s->depth,s->roots?"false":"true");
+    int roots_restored=s->roots==&cache_root && cache_root.previous==NULL;
+    s->roots=cache_root.previous;
+    printf("{\"requests\":%d,\"errors\":%d,\"cpu_seconds\":%.9f,\"allocations\":%" PRIu64 ",\"collections\":%" PRIu64 ",\"borrow_calls\":%" PRIu64 ",\"promotions\":%" PRIu64 ",\"send_calls\":%" PRIu64 ",\"send_octets\":%" PRIu64 ",\"partial_sends\":%" PRIu64 ",\"peak_heap\":%zu,\"max_rss_kib\":%ld,\"depth\":%d,\"roots_restored\":%s}\n",done-warm,errors,cpu,s->allocations-allocations,s->collections-collections,s->object_borrow_calls-borrows,s->object_borrow_promotions-promotions,send_calls,send_octets,partial_sends,s->peak_heap_bytes,peak_rss(),s->depth,roots_restored?"true":"false");
     free(buffer);close(listener);rt_destroy(s);return done==warm+requests?0:1;
 }
