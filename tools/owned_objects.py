@@ -9,7 +9,7 @@ from semantic import command,digest
 BASE='build/owned-objects'
 SOURCE='tests/owned_objects_fixture.rb'
 PATHS=SOURCES+['compiler/owned_objects.rb','compiler/owned_checkpoints.rb','runtime/owned_objects.inc',SOURCE,'tests/owned_objects_reference.rb','tests/owned_objects_roots.c','tests/owned_objects_specialization.c','tests/owned_objects_rejections.rb','tools/owned_objects.py']
-MODES=('generic-uncached','generic','uncached','native','object-leaves','object-primitives','object-fast')
+MODES=('generic-uncached','generic','uncached','native','object-leaves','object-primitives','object-fast','object-borrow-vm','object-borrow','object-borrow-fast')
 BENCHMARK_MODES=('native','object-leaves','object-primitives','object-fast')
 
 def build(image,cpu):

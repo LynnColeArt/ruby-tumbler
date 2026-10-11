@@ -114,6 +114,11 @@ records the unchanged application tests.
 
 ## Next experiment
 
+The later [receiver-aware borrowing experiment](owned-object-borrow.md) now
+extends automatic block-environment borrowing to real object dispatch. It adds
+current-body masks, lexical-self capture, and a stricter treatment of overridable
+iterators, with independent heap/borrow and primitive-specialization controls.
+
 The subsequent [native activation experiment](owned-activations.md) implements
 the instruction-dispatch experiment below and measures block versus method
 lowering separately. It gains CPU while increasing executable size and RSS.

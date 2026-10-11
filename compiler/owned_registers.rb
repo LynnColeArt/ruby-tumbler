@@ -13,7 +13,7 @@ module Tumbler
               RT_EACH_START RT_EACH_NEXT RT_BYTESIZE RT_JUMP RT_BRANCH RT_RETURN].freeze
     COLLECTING = %w[RT_LITERAL RT_CLOSURE_NEW RT_YIELD RT_EACH RT_OPERATOR
                     RT_ARRAY_NEW RT_HASH_NEW RT_BUILTIN RT_CALL_BORROW
-                    RT_CALL RT_CALL_BLOCK RT_CALLBACK_CALL RT_SEND RT_OBJECT_OPERATOR].freeze
+                    RT_CALL RT_CALL_BLOCK RT_CALLBACK_CALL RT_SEND RT_OBJECT_OPERATOR RT_SEND_BORROW].freeze
     def initialize(bytecode, borrow_sites, compact: false, live_bindings: false)
       @bytecode, @code, @sites = bytecode, bytecode.code, borrow_sites
       unknown = @code.map { |i| i[:op] }.uniq - PURE - COLLECTING
@@ -23,7 +23,7 @@ module Tumbler
       @code.each do |i|
         @bindings << i[:a] if %w[RT_CELL_GET RT_BIND_GET RT_CELL_SET RT_BIND_SET].include?(i[:op])
         @bindings.concat(i[:arguments]) if i[:op] == 'RT_CLOSURE_NEW'
-        @bindings.concat(@sites.fetch(i[:a])[:captures]) if i[:op] == 'RT_CALL_BORROW'
+        @bindings.concat(@sites.fetch(i[:a])[:captures]) if %w[RT_CALL_BORROW RT_SEND_BORROW].include?(i[:op])
       end
       @bindings = @bindings.uniq.sort
       @live_bindings = live_bindings && @bindings.length <= 64
@@ -71,6 +71,7 @@ module Tumbler
                   when 'RT_SEND' then [ins[:a]] + ((ins[:immediate] & 2) == 2 ? [ins[:b]] : [])
                   when 'RT_EACH' then [ins[:a]] + (ins[:immediate] == 1 ? [ins[:b]] : [])
                   when 'RT_CALL_BORROW' then @sites.fetch(ins[:a])[:captures]
+                  when 'RT_SEND_BORROW' then @sites.fetch(ins[:a])[:captures] + [ins[:b]]
                   else []
                   end
           # EACH_NEXT does not write dst/cursor on its exhausted branch.
@@ -138,11 +139,12 @@ module Tumbler
                        args.each_with_index.map { |slot, i| "args[#{i}]=#{@locations.fetch(slot)};" }.join)
       text = text.gsub('for (int i = 0; i < code->argc; ++i) captures[i + 2] = slots[code->arguments[i]];',
                        args.each_with_index.map { |slot, i| "captures[#{i+2}]=#{@locations.fetch(slot)};" }.join)
-      if ins[:op] == 'RT_CALL_BORROW'
+      if %w[RT_CALL_BORROW RT_SEND_BORROW].include?(ins[:op])
         addresses = @sites.fetch(ins[:a])[:captures].map { |slot| "&#{@locations.fetch(slot)}" }
+        call = ins[:op] == 'RT_SEND_BORROW' ? "rt_borrowed_send(state,code,#{@locations.fetch(ins[:b])},addresses,args,block)" : 'rt_borrowed_call(state,code,addresses,args,block)'
         text = "{RTValue *addresses[]={#{addresses.empty? ? 'NULL' : addresses.join(',')}};" +
                args.each_with_index.map { |slot, i| "args[#{i}]=#{@locations.fetch(slot)};" }.join +
-               "#{@locations.fetch(ins[:dst])}=rt_borrowed_call(state,code,addresses,args,block);break;}"
+               "#{@locations.fetch(ins[:dst])}=#{call};break;}"
       end
       text.gsub!(/slots\[code->(dst|a|b)\]/) { @locations.fetch(ins.fetch(Regexp.last_match[1].to_sym, 0)) }
       raise Unsupported, "unplaced native slot in #{ins[:op]}" if text.include?('slots[')

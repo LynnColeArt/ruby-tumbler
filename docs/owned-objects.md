@@ -47,8 +47,11 @@ This is a coarse initial design, not a final per-call-site inline cache.
 Native activations compile each instruction body into native control flow. The
 older same-placeholder-receiver scalar/String/graph native regions are disabled
 for real receivers until their proof system includes receiver/class assumptions.
-Object mode also uses heap blocks rather than the earlier borrowed-callee proof.
-It does not silently reuse either assumption across polymorphic calls.
+The initial object milestone also used heap blocks rather than the earlier
+borrowed-callee proof. [Receiver-aware borrowing](owned-object-borrow.md) now
+provides a separate opt-in proof for current nonretaining bodies and lexical
+self; the default remains heap blocks. Neither optimization silently reuses the
+old receiver assumption across polymorphic calls.
 
 ## Memory and receiver lifetime
 

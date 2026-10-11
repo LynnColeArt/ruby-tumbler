@@ -6,6 +6,7 @@ require_relative 'class_methods'
 require_relative 'owned_escape'
 require_relative 'owned_objects'
 require_relative 'owned_object_leaves'
+require_relative 'owned_object_borrow'
 
 module Tumbler
   class OwnedInteger < IntegerFastPath
@@ -315,9 +316,19 @@ module Tumbler
         passed_block = node[:block] && !node[:borrow_block] && expression(node[:block])
         raise Unsupported, 'owned runtime: at most 16 arguments' if arguments.length > 16
         if @names.is_a?(OwnedObjectNames)
-          raise Unsupported, 'owned objects: borrowed block lowering is unsupported' if node[:borrow_block]
           operator = Frontend::OPERATORS.index(node[:name].to_sym)
-          if operator && node[:dispatch] == 'explicit' && arguments.length == 1 && !passed_block
+          if node[:borrow_block]
+            block = node[:block]
+            id = @closures.length
+            @closures << nil
+            child_method = {parameters: block[:parameters], locals: block[:locals], body: block[:body], lambda: false}
+            child = OwnedBytecode.new(child_method, @names, @closures, self, @borrow_sites, true)
+            raise Unsupported, 'borrowed blocks are limited to 16 captures' if child.captures.length > 16
+            @closures[id] = [child_method, child]
+            site = @borrow_sites.length
+            @borrow_sites << {closure: id, captures: child.captures.values.map { |c| c[:source] }, bodies: node[:borrow_bodies]}
+            emit('RT_SEND_BORROW', dst: dst, a: site, b: receiver, id: @names.selector(node[:name]), argc: arguments.length, arguments: arguments, immediate: node[:dispatch] == 'explicit' ? 1 : 0)
+          elsif operator && node[:dispatch] == 'explicit' && arguments.length == 1 && !passed_block
             emit('RT_OBJECT_OPERATOR', dst: dst, a: receiver, b: arguments.first, id: operator, immediate: @names.selector(node[:name]))
           else
             emit('RT_SEND', dst: dst, a: receiver, b: passed_block || 0, id: @names.selector(node[:name]), argc: arguments.length, arguments: arguments, immediate: (node[:dispatch] == 'explicit' ? 1 : 0) | (passed_block ? 2 : 0))
@@ -549,7 +560,7 @@ module Tumbler
       bytecodes = methods.map { |method| OwnedBytecode.new(method, names, closures) }
       raise Unsupported, 'at most 256 lambda bodies' if closures.length > 256
       borrow_sites = []
-      escape_plans = methods.map { |m| objects ? Struct.new(:method, :report).new(m, {elided: [], reason: 'receiver-aware dispatch; no borrowed callee proof yet'}) : OwnedEscape.new(m, methods) }
+      escape_plans = methods.map { |m| objects ? OwnedObjectBorrow.new(m, methods) : OwnedEscape.new(m, methods) }
       escape_bytecodes = escape_plans.each_with_index.map do |plan, i|
         next bytecodes[i] if plan.report[:elided].empty?
         saved = closures.length
@@ -688,7 +699,7 @@ module Tumbler
         static const RTDefinition escape_definitions[] = {#{escape_definitions.join(",\n")}};
         static const RTNative native[] = {#{entries.join(",\n")}};
         static const RTDefinition closures[] = {#{closure_definitions.empty? ? '{0}' : closure_definitions.join(",\n")}};
-        static const RTBorrowSite borrow_sites[] = {#{borrow_sites.empty? ? '{0}' : borrow_sites.map { |site| "{#{site[:closure]}, #{site[:captures].length}, {#{site[:captures].empty? ? '0' : site[:captures].join(',')}}}" }.join(',')}};
+        static const RTBorrowSite borrow_sites[] = {#{borrow_sites.empty? ? '{0}' : borrow_sites.map { |site| "{#{site[:closure]}, #{site[:captures].length}, {#{site[:captures].empty? ? '0' : site[:captures].join(',')}}, UINT64_C(#{site.fetch(:bodies, 0)})}" }.join(',')}};
         #{objects ? frontend.c : ''}
         static const RTProgram program = {#{methods.length}, #{frontend.literals.length}, definitions, literals, native, #{frontend.owner.to_json}, #{closures.length}, closures, escape_definitions, borrow_sites, #{objects ? '&object_classes' : 'NULL'}};
         int main(int argc, char **argv) { return rt_cli(&program, argc, argv); }

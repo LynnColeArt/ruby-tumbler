@@ -35,6 +35,22 @@ static int rt_object_lookup(RTState *s,int klass,int selector){
     if(s->cache_enabled){cache->method=method;cache->revision=s->revision;}
     return method;
 }
+/* Resolve once after argument evaluation. GC cannot replace methods; the chosen
+ * body remains fixed through promotion and entry. Public/arity checks remain
+ * ordinary invocation checks. Unknown/core receivers get a heap closure. */
+RTValue rt_borrowed_send(RTState *s,const RTInstruction *code,RTValue receiver,RTValue **bindings,const RTValue *args,RTValue block){
+    if(s->error)return RT_NIL;
+    RTValue roots[19]={s->receiver,receiver,block};
+    for(int i=0;i<code->argc;++i)roots[i+3]=args[i];
+    RTRoot frame={s->roots,roots,(size_t)code->argc+3};s->roots=&frame;
+    int method=-1;
+    if(rt_kind(receiver,RT_INSTANCE))method=rt_object_lookup(s,(int)rt_object_value(receiver)->interned,code->id);
+    const RTBorrowSite *site=&s->program->borrow_sites[code->a];
+    int borrowed=s->object_borrow_enabled && method>=0 && (site->bodies & (UINT64_C(1)<<s->bodies[method]));
+    if(borrowed)s->object_borrow_calls++;else s->object_borrow_fallbacks++;
+    RTValue result=rt_borrowed_dispatch(s,code,bindings,args,block,borrowed,receiver,method,1);
+    s->receiver=roots[0];s->roots=frame.previous;return result;
+}
 RTValue rt_send(RTState *s,RTValue receiver,int selector,int argc,const RTValue *args,int public_call,RTValue block){
     const RTClasses *c=s->program->classes;
     if(s->error)return RT_NIL;

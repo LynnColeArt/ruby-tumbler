@@ -113,20 +113,14 @@ switches and three counters. The instance representation remains unchanged.
 
 ## Follow-on: automatic borrowing
 
-The user proposes automatic borrowing without source annotations. This is a
-natural extension of Tumbler's existing [borrowed application blocks](owned-blocks.md)
-and [derived byte views](derived-byte-views.md), not a new implemented guarantee.
-The earlier block pass already removes heap environments when a reviewed current
-callee cannot retain the block, and promotes bindings before entering an unknown
-replacement. Real-object mode deliberately still uses heap blocks because that
-older proof did not include receiver/class and lexical-self assumptions.
-
-The next bounded borrowing experiment should make those proofs receiver-aware:
-borrow a block environment from its rooted caller only after current method
-lookup confirms the reviewed nonretaining body. Keep the lexical receiver alive;
-use shared heap cells and a heap closure before dispatch when the proof fails.
-Test retention through replacement methods, aliases, collection, exceptions, and
-callbacks before measuring allocation and CPU differences.
+The subsequent [receiver-aware borrowing experiment](owned-object-borrow.md)
+implements the proposed extension of [borrowed application blocks](owned-blocks.md)
+to real objects. Current method bodies and lexical receiver lifetime now govern
+borrowing; unknown retaining bodies get shared cells and heap closures before
+entry. Replacement, aliases, collection, exceptions, callbacks, and an overriding
+retaining iterator are verified. It removes block-environment allocations and
+measures CPU/RSS gains in separate components, without changing the timing
+results recorded above. Broader object/buffer borrowing is still proposed.
 
 General automatic lifetime analysis could later select stack storage, borrowed
 buffers, or short-lived regions for proven nonescaping values. Unknown calls and

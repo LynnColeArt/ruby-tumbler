@@ -122,12 +122,16 @@ now checks pure current-body leaves and small-integer sends independently. Both
 options together reduce native-control CPU 42% / 48% / 15% across three bounded
 workloads, while allocation and managed-heap costs remain unchanged. It passes
 173,664 differential comparisons in this round and retains a substantial YJIT gap.
-The next memory experiment should extend automatic borrowed-block proofs to real
-receivers: verify current nonretaining callees and lexical-self lifetime, with
-heap cells/closures before unknown calls. Broader object/buffer lifetime inference
-follows only with alias, mutation, publication, and callback proofs; Ruby source
-needs no ownership annotations. Keep native Rack network I/O as the next
-application milestone, and preserve separate controls for these experiments.
+The [receiver-aware borrowing experiment](owned-object-borrow.md) now verifies
+current nonretaining callees and lexical-self lifetime, with shared heap cells and
+closures before unknown calls. It removes two allocations per call and reduces
+paired heap-control CPU 41–76%, with 20–60 KiB lower peak RSS in three bounded
+components. It passes 313,552 differential comparisons, 1,743 Rack cases and the
+Rails baseline. Broader object/buffer lifetime inference follows only with alias,
+mutation, publication, and callback proofs; Ruby source needs no ownership
+annotations. Whole-loop/call specialization remains a separate CPU direction.
+Keep native Rack network I/O as the next application milestone, and preserve
+separate controls when bringing these object/closure lifetimes to transport I/O.
 General class/module metaprogramming,
 nonlocal block control flow, exception objects, native gems, and dynamic source execution remain required before considering
 a compatible replacement runtime. Preserve the production Rails measurements

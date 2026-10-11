@@ -1,13 +1,13 @@
 # frozen_string_literal: true
 require 'json'
-require_relative 'owned_objects_fixture'
+require_relative ENV.fetch('TUMBLER_OBJECT_FIXTURE', 'owned_objects_fixture')
 
-ENV['TUMBLER_OWNED_FIXTURE'] = 'owned_objects_fixture'
+ENV['TUMBLER_OWNED_FIXTURE'] = ENV.fetch('TUMBLER_OBJECT_FIXTURE', 'owned_objects_fixture')
 require_relative 'owned_runtime_reference'
 class ObjectReference < OwnedReference
-  CLASSES = [Counter, DoubleCounter, YieldCounter, EmptyCounter, ObjectHarness].freeze
+  CLASSES = ENV.fetch('TUMBLER_OBJECT_CLASSES', 'Counter,DoubleCounter,YieldCounter,EmptyCounter,ObjectHarness').split(',').map { |name| Object.const_get(name) }.freeze
   def initialize
-    @object = ObjectHarness.new
+    @object = CLASSES.last.new
     @retained, @callbacks = Array.new(32), 0
     @cores = %w[+ - * < <= > >= ==].to_h { |name| [name, [Integer, name.to_sym]] }
     @builtins = @cores.to_h { |key, (owner, name)| [key, owner.instance_method(name)] }
@@ -34,7 +34,7 @@ class ObjectReference < OwnedReference
   def callback(mode)
     raise ArgumentError unless [0,4,6].include?(mode)
     proc do |*|
-      @callbacks += 1
+      @callbacks = @builtins.fetch('+').bind_call(@callbacks, 1)
       GC.start if mode == 4
       GC.compact if mode == 4
       raise 'callback failed' if mode == 6
