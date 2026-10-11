@@ -152,9 +152,15 @@ Across 864,000 additional timed requests, together they save 15.5% small-respons
 CPU and 33.2% streamed CPU versus the native borrowing baseline, with managed
 allocations reduced from about 30 to 19/request. Cache-enabled peak RSS rises
 32–68 KiB; vector writes alone save 21.8% streamed CPU with unchanged median RSS.
-Both remain independently selectable. Next examine allocator/layout costs,
-particularly separate String headers and buffers, while preserving mutable
-request identity and retained streams. Keep-alive remains a separate experiment.
+Both remain independently selectable. A [bounded packed-String follow-up](owned-string-layout.md)
+now removes eleven separate byte-buffer allocator calls per cache-enabled HTTP
+request, lowers peak RSS by 10–14 KiB, and leaves request CPU ranges overlapping.
+A 32,768-String retained graph uses 14.1% less RSS with unchanged managed bytes;
+a growing graph strands two embedded bytes per String and has unchanged median
+RSS. The round passes 215,484 differential comparisons and 1,860 protocol checks.
+Packing remains opt-in. Next inspect object-header metadata density, regenerating
+all native fragments if their ABI changes, and preserve aliases, mutation and
+retained stream lifetimes. Keep-alive remains a separate experiment.
 Then establish capacity at matched arrival rates and latency limits using an
 independent client CPU, before expanding concurrent scheduling or claiming
 framework-level savings.

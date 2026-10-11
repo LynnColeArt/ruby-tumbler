@@ -264,8 +264,12 @@ shared-runtime sources are unchanged in this transport follow-up.
 
 ## Next experiments
 
-The two controls are independently measured and remain opt-in. Investigate runtime
-allocation layout, especially the separate String headers and byte buffers, before
+The two controls are independently measured and remain opt-in. The subsequent
+[packed String experiment](owned-string-layout.md) removes eleven separate buffer
+allocator calls per cache-enabled request and lowers paired peak RSS by 10–14 KiB,
+with unchanged managed objects and no established HTTP CPU gain. It also shows a
+14.1% resident saving on a retained fixed-String graph and no median resident
+saving for a growing graph. Next inspect object-header metadata density before
 treating fewer managed objects as a RAM improvement. The remaining
 request environment still creates mutable value Strings, containers and IO state;
 removing those requires an escape/observation proof and materialization on the

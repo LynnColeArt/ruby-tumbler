@@ -302,6 +302,7 @@ int rt_http_main(const RTProgram *program,int argc,char **argv){
     if(s->error){s->roots=cache_root.previous;free(buffer);close(listener);rt_destroy(s);return 2;}
     send_calls=send_octets=partial_sends=0;
     printf("{\"port\":%d}\n",port);fflush(stdout);
+    uint64_t string_buffers=s->string_buffer_allocations,string_inline=s->string_inline_allocations,string_spills=s->string_spills;
     uint64_t allocations=s->allocations,collections=s->collections,borrows=s->object_borrow_calls,promotions=s->object_borrow_promotions;double start=cpu_time();int done=0,errors=0;
     while(done<warm+requests && !rt_cancelled){
         int fd=accept4(listener,NULL,NULL,SOCK_CLOEXEC);if(fd<0){if(errno==EINTR)continue;break;}
@@ -310,11 +311,11 @@ int rt_http_main(const RTProgram *program,int argc,char **argv){
         memset(buffer,0,HEADER_MAX+1);Request r={0};int status=request_read(fd,buffer,&r);s->operation_steps=0;
         if(status){simple(fd,status);errors++;}else if(respond(s,fd,&r,port,&options))errors++;
         close(fd);done++;
-        if(done==warm){send_calls=send_octets=partial_sends=0;rt_collect(s);allocations=s->allocations;collections=s->collections;borrows=s->object_borrow_calls;promotions=s->object_borrow_promotions;start=cpu_time();errors=0;}
+        if(done==warm){string_buffers=s->string_buffer_allocations;string_inline=s->string_inline_allocations;string_spills=s->string_spills;send_calls=send_octets=partial_sends=0;rt_collect(s);allocations=s->allocations;collections=s->collections;borrows=s->object_borrow_calls;promotions=s->object_borrow_promotions;start=cpu_time();errors=0;}
     }
     double cpu=cpu_time()-start;
     int roots_restored=s->roots==&cache_root && cache_root.previous==NULL;
     s->roots=cache_root.previous;
-    printf("{\"requests\":%d,\"errors\":%d,\"cpu_seconds\":%.9f,\"allocations\":%" PRIu64 ",\"collections\":%" PRIu64 ",\"borrow_calls\":%" PRIu64 ",\"promotions\":%" PRIu64 ",\"send_calls\":%" PRIu64 ",\"send_octets\":%" PRIu64 ",\"partial_sends\":%" PRIu64 ",\"peak_heap\":%zu,\"max_rss_kib\":%ld,\"depth\":%d,\"roots_restored\":%s}\n",done-warm,errors,cpu,s->allocations-allocations,s->collections-collections,s->object_borrow_calls-borrows,s->object_borrow_promotions-promotions,send_calls,send_octets,partial_sends,s->peak_heap_bytes,peak_rss(),s->depth,roots_restored?"true":"false");
+    printf("{\"requests\":%d,\"errors\":%d,\"cpu_seconds\":%.9f,\"allocations\":%" PRIu64 ",\"collections\":%" PRIu64 ",\"borrow_calls\":%" PRIu64 ",\"promotions\":%" PRIu64 ",\"inline_strings\":%d,\"string_buffer_allocations\":%" PRIu64 ",\"string_inline_allocations\":%" PRIu64 ",\"string_spills\":%" PRIu64 ",\"send_calls\":%" PRIu64 ",\"send_octets\":%" PRIu64 ",\"partial_sends\":%" PRIu64 ",\"peak_heap\":%zu,\"max_rss_kib\":%ld,\"depth\":%d,\"roots_restored\":%s}\n",done-warm,errors,cpu,s->allocations-allocations,s->collections-collections,s->object_borrow_calls-borrows,s->object_borrow_promotions-promotions,s->inline_strings,s->string_buffer_allocations-string_buffers,s->string_inline_allocations-string_inline,s->string_spills-string_spills,send_calls,send_octets,partial_sends,s->peak_heap_bytes,peak_rss(),s->depth,roots_restored?"true":"false");
     free(buffer);close(listener);rt_destroy(s);return done==warm+requests?0:1;
 }

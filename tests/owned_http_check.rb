@@ -12,11 +12,11 @@ def launch(mode, count, warm: 0, stress: 0, sanitized: false)
   args = if mode.start_with?('ruby-')
     ['ruby', *(mode == 'ruby-yjit' ? ['--yjit'] : []), 'tests/owned_http_reference.rb', mode, warm.to_s, count.to_s, stress.to_s]
   else
-    [BASE + (sanitized ? '-sanitized' : '') + '/server', mode, warm.to_s, count.to_s, stress.to_s]
+    [BASE + (sanitized ? '-sanitized' : '') + '/server', mode.delete_suffix('-packed'), warm.to_s, count.to_s, stress.to_s]
   end
   output, writer = IO.pipe
   error = Tempfile.new('http-errors')
-  pid = Process.spawn({'ASAN_OPTIONS'=>'detect_leaks=1:abort_on_error=1', 'UBSAN_OPTIONS'=>'halt_on_error=1:print_stacktrace=1'}, *args, out: writer, err: error)
+  pid = Process.spawn({'TUMBLER_INLINE_STRINGS'=>(mode.end_with?('-packed') ? '1' : '0'), 'ASAN_OPTIONS'=>'detect_leaks=1:abort_on_error=1', 'UBSAN_OPTIONS'=>'halt_on_error=1:print_stacktrace=1'}, *args, out: writer, err: error)
   writer.close
   line = Timeout.timeout(10) { output.gets }
   raise "server startup: #{error.read}" unless line
@@ -207,12 +207,12 @@ def cancellation(sanitized, mode)
 end
 
 def verify
-  probes = ['','-sanitized'].map do |suffix|
-    out = IO.popen({'ASAN_OPTIONS'=>'detect_leaks=1:abort_on_error=1','UBSAN_OPTIONS'=>'halt_on_error=1'},[BASE+suffix+'/io-probe'], &:read)
+  probes = ['','-sanitized'].product(['0','1']).map do |suffix,packed|
+    out = IO.popen({'TUMBLER_INLINE_STRINGS'=>packed,'ASAN_OPTIONS'=>'detect_leaks=1:abort_on_error=1','UBSAN_OPTIONS'=>'halt_on_error=1'},[BASE+suffix+'/io-probe'], &:read)
     raise out unless $?.success?
     row=JSON.parse(out)
     raise ['stale IO probe',row].inspect unless %w[io_and_budget_probe key_cache_probe vector_boundary_probe optimized_budget_probe stress].all? { |key| row[key] }
-    row
+    row.merge('inline_strings'=>Integer(packed),'sanitized'=>!suffix.empty?)
   end
   lint = IO.popen(['ruby','tests/owned_http_lint.rb'], &:read);raise lint unless $?.success?
   controls=[];reference=nil
@@ -222,7 +222,7 @@ def verify
     reference ||= rows;controls << {mode: mode,stats: stats}
   end
   [false,true].each do |sanitized|
-    [['heap',0],['borrow',0],['borrow-fast',0],['borrow-fast',1],['borrow-keys',0],['borrow-keys',1],['borrow-vectors',0],['borrow-keys-vectors',0],['borrow-keys-vectors',1]].each do |mode,stress|
+    [['heap',0],['borrow',0],['borrow-fast',0],['borrow-fast',1],['borrow-keys',0],['borrow-keys',1],['borrow-vectors',0],['borrow-keys-vectors',0],['borrow-keys-vectors',1],['borrow-vectors-packed',0],['borrow-vectors-packed',1],['borrow-keys-vectors-packed',0],['borrow-keys-vectors-packed',1]].each do |mode,stress|
       rows,stats = app_cases(mode,stress: stress,sanitized: sanitized,sockets: true)
       raise [mode,stress,sanitized].inspect unless rows == reference
       proc,port = launch(mode,malformed.length,stress: stress,sanitized: sanitized)
@@ -235,7 +235,7 @@ def verify
       controls << {mode: mode,stress: stress,sanitized: sanitized,stats: stats,malformed_cases: malformed.length}
     end
   end
-  {app_cases: scenarios.length,controls: controls,io_probes: probes,rack_lint: JSON.parse(lint),cancellation: [false,true].flat_map { |s| ['borrow-fast','borrow-keys-vectors'].flat_map { |m| cancellation(s,m) } },raw_wire_sha256: Digest::SHA256.hexdigest(JSON.generate(reference))}
+  {app_cases: scenarios.length,controls: controls,io_probes: probes,rack_lint: JSON.parse(lint),cancellation: [false,true].flat_map { |s| ['borrow-fast','borrow-keys-vectors','borrow-keys-vectors-packed'].flat_map { |m| cancellation(s,m) } },raw_wire_sha256: Digest::SHA256.hexdigest(JSON.generate(reference))}
 end
 
 def clock
@@ -247,7 +247,7 @@ def median(values)
 end
 
 def benchmark(repeat,requests)
-  modes=['borrow','borrow-keys','borrow-vectors','borrow-keys-vectors','ruby-off','ruby-yjit'];samples=[];warm=1000
+  modes=['borrow-vectors','borrow-vectors-packed','borrow-keys-vectors','borrow-keys-vectors-packed','ruby-off','ruby-yjit'];samples=[];warm=1000
   [['small','hello'],['large','0123456789abcdef'*512]].each do |workload,body|
     repeat.times do |repetition|
       modes.rotate(repetition).each do |mode|
@@ -264,6 +264,7 @@ def benchmark(repeat,requests)
           wall=clock-start;stats=finish(proc);raise stats.inspect unless stats['errors']==0
           unless mode.start_with?('ruby-')
             minimum=workload=='small' ? 2 : mode.include?('vectors') ? 4 : 8
+            raise ['layout control',mode,stats].inspect unless stats['inline_strings']==(mode.end_with?('-packed') ? 1 : 0)
             raise ['wire counters',stats,wire_octets].inspect unless stats['send_octets']==wire_octets && stats['send_calls']>=minimum*requests
           end
           latencies.sort!

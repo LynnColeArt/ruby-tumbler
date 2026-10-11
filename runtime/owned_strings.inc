@@ -6,11 +6,15 @@ static int rt_string_reserve(RTState *s, RTObject *o, size_t need) {
     cap=cap > SIZE_MAX/2 ? need : cap*2;
     if(cap<32)cap=32;
     if(cap<need)cap=need;
-    size_t extra=cap-o->as.string.capacity;
+    int packed=o->as.string.bytes==(unsigned char *)(o+1);
+    size_t extra=packed?cap:cap-o->as.string.capacity;
+    if(extra>SIZE_MAX-o->size){rt_fail(s,6,NULL);return 0;}
     /* Append callers publish owners and fragments before this safepoint. */
     if(s->gc_stress || extra>s->threshold || s->heap_bytes>s->threshold-extra)rt_collect(s);
-    unsigned char *next=realloc(o->as.string.bytes,cap);
+    unsigned char *next=packed?malloc(cap):realloc(o->as.string.bytes,cap);
     if(!next){rt_fail(s,6,NULL);return 0;}
+    if(packed){memcpy(next,o->as.string.bytes,o->length+1);s->string_spills++;}
+    s->string_buffer_allocations++;
     o->as.string.bytes=next;o->as.string.capacity=cap;o->size+=extra;
     s->heap_bytes+=extra;s->string_growths++;
     if(s->heap_bytes>s->peak_heap_bytes)s->peak_heap_bytes=s->heap_bytes;

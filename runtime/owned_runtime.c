@@ -36,7 +36,7 @@ static void rt_mark(RTState *state, RTValue value) {
 }
 
 static void rt_free_object(RTObject *object) {
-    if (object->kind == RT_STRING) free(object->as.string.bytes);
+    if (object->kind == RT_STRING && object->as.string.bytes != (unsigned char *)(object+1)) free(object->as.string.bytes);
     if (object->kind == RT_BIGINT) free(object->as.bigint.limbs);
     if ((object->kind == RT_ARRAY || object->kind == RT_HASH || object->kind == RT_CELL || object->kind == RT_CLOSURE) && object->as.cells.items != (RTValue *)(object + 1)) free(object->as.cells.items);
     free(object);
@@ -96,7 +96,7 @@ static RTObject *rt_allocate(RTState *state, unsigned kind, size_t payload) {
     size_t size = sizeof(RTObject) + payload;
     if (state->gc_stress || size > state->threshold || state->heap_bytes > state->threshold - size)
         rt_collect(state);
-    RTObject *object = calloc(1, (((kind == RT_ARRAY || kind == RT_HASH) && rt_inline_container(state,kind,payload)) || kind == RT_CELL || kind == RT_CLOSURE || kind == RT_HOST_CALLBACK || kind == RT_INSTANCE || kind == RT_IO) ? size : sizeof(*object));
+    RTObject *object = calloc(1, (((kind == RT_ARRAY || kind == RT_HASH) && rt_inline_container(state,kind,payload)) || (kind == RT_STRING && state->inline_strings && payload<=32) || kind == RT_CELL || kind == RT_CLOSURE || kind == RT_HOST_CALLBACK || kind == RT_INSTANCE || kind == RT_IO) ? size : sizeof(*object));
     if (!object) { rt_fail(state, 6, NULL); return NULL; }
     object->kind = kind; object->size = size;
     if (kind == RT_ARRAY || kind == RT_HASH) state->container_allocations++;
@@ -107,34 +107,54 @@ static RTObject *rt_allocate(RTState *state, unsigned kind, size_t payload) {
     return object;
 }
 
-RTValue rt_string_new(RTState *state, const unsigned char *bytes, size_t length, int frozen) {
-    if (length == SIZE_MAX) { rt_fail(state, 2, NULL); return RT_NIL; }
-    RTObject *object = rt_allocate(state, RT_STRING, length + 1);
-    if (!object) return RT_NIL;
-    object->as.string.bytes = malloc(length + 1);
-    if (!object->as.string.bytes) { rt_fail(state, 6, NULL); return RT_NIL; }
-    memcpy(object->as.string.bytes, bytes, length); object->as.string.bytes[length] = 0;
-    object->length = length; object->as.string.capacity = length + 1; object->frozen = frozen;
-    return (RTValue)object;
+/* Packed extent remains in the allocation after spilling. Derive it from
+ * exact storage accounting, keeping the public object header at 64 bytes. */
+static size_t rt_string_inline_capacity(const RTObject *o){
+    return o->as.string.bytes==(const unsigned char *)(o+1) ? o->as.string.capacity : o->size-sizeof(*o)-o->as.string.capacity;
 }
-
+static RTObject *rt_string_allocate(RTState *s,size_t length){
+    if(length==SIZE_MAX){rt_fail(s,2,NULL);return NULL;}
+    RTObject *o=rt_allocate(s,RT_STRING,length+1);if(!o)return NULL;
+    if(s->inline_strings && length+1<=32){o->as.string.bytes=(unsigned char *)(o+1);s->string_inline_allocations++;}
+    else{
+        o->as.string.bytes=malloc(length+1);
+        if(!o->as.string.bytes){rt_fail(s,6,NULL);return NULL;}
+        s->string_buffer_allocations++;
+    }
+    o->as.string.capacity=length+1;return o;
+}
+RTValue rt_string_new(RTState *state, const unsigned char *bytes, size_t length, int frozen) {
+    RTObject *object=rt_string_allocate(state,length);if(!object)return RT_NIL;
+    memcpy(object->as.string.bytes,bytes,length);object->as.string.bytes[length]=0;
+    object->length=length;object->frozen=frozen;return (RTValue)object;
+}
 static void rt_replace(RTState *state, RTValue value, const unsigned char *bytes, size_t length) {
     if (!rt_kind(value, RT_STRING)) {
         if (rt_kind(value, RT_ARRAY) || rt_kind(value, RT_HASH)) rt_fail(state, rt_object_value(value)->frozen ? 5 : 1, NULL);
         else rt_fail(state, 3, "replace");
         return;
     }
-    RTObject *object = rt_object_value(value);
-    if (object->frozen) { rt_fail(state, 5, NULL); return; }
-    unsigned char *replacement = malloc(length + 1);
-    if (!replacement) { rt_fail(state, 6, NULL); return; }
-    memcpy(replacement, bytes, length); replacement[length] = 0;
-    free(object->as.string.bytes);
-    state->heap_bytes -= object->as.string.capacity;
-    state->heap_bytes += length + 1;
-    object->size = sizeof(*object) + length + 1;
-    object->length = length; object->as.string.bytes = replacement; object->as.string.capacity = length + 1;
-    if (state->heap_bytes > state->peak_heap_bytes) state->peak_heap_bytes = state->heap_bytes;
+    RTObject *object=rt_object_value(value);
+    if(object->frozen){rt_fail(state,5,NULL);return;}
+    size_t packed=rt_string_inline_capacity(object);
+    if(length==SIZE_MAX || length+1>SIZE_MAX-sizeof(*object)-packed){rt_fail(state,2,NULL);return;}
+    size_t capacity=length+1;unsigned char *old=object->as.string.bytes,*replacement;
+    int was_inline=old==(unsigned char *)(object+1),to_inline=packed && capacity<=packed;
+    if(to_inline){replacement=(unsigned char *)(object+1);capacity=packed;}
+    else{
+        replacement=malloc(capacity);if(!replacement){rt_fail(state,6,NULL);return;}
+        state->string_buffer_allocations++;
+    }
+    /* The source may overlap this String, including a slice of an old external
+     * buffer that is about to return to its original packed storage. */
+    memmove(replacement,bytes,length);replacement[length]=0;
+    if(!was_inline)free(old);
+    if(was_inline && !to_inline)state->string_spills++;
+    if(!was_inline && to_inline)state->string_reembeds++;
+    size_t size=sizeof(*object)+packed+(to_inline?0:capacity);
+    state->heap_bytes-=object->size;state->heap_bytes+=size;object->size=size;
+    object->length=length;object->as.string.bytes=replacement;object->as.string.capacity=capacity;
+    if(state->heap_bytes>state->peak_heap_bytes)state->peak_heap_bytes=state->heap_bytes;
 }
 
 /* Sign/magnitude limb arithmetic supplies the generic overflow path. Native
@@ -279,11 +299,9 @@ RTValue rt_string_join(RTState *state, int count, const RTValue *parts, int leng
     /* Native fragments may be stack-held values; publish exact roots before GC.
      * This collector does not move objects, and no byte pointer crosses GC. */
     RTRoot root = {state->roots, (RTValue *)parts, (size_t)count}; state->roots = &root;
-    RTObject *object = rt_allocate(state, RT_STRING, length + 1);
+    RTObject *object = rt_string_allocate(state,length);
     state->roots = root.previous;
     if (!object) return RT_NIL;
-    object->as.string.bytes = malloc(length + 1);
-    if (!object->as.string.bytes) { rt_fail(state, 6, NULL); return RT_NIL; }
     size_t offset = 0;
     for (int i = 0; i < count; ++i) {
         RTObject *part = rt_object_value(parts[i]);
@@ -823,6 +841,7 @@ RTState *rt_create(const RTProgram *program, int native_enabled, int cache_enabl
     if (!state) return NULL;
     state->program = program; state->receiver=state->entry_receiver=RT_SELF; state->native_enabled = native_enabled; state->cache_enabled = cache_enabled;
     state->consumer_enabled = state->fusion_enabled = 1; state->escape_enabled = state->borrow_enabled = native_enabled; state->activation_enabled=native_enabled?2:0;
+    const char *string_layout=getenv("TUMBLER_INLINE_STRINGS");state->inline_strings=string_layout && !strcmp(string_layout,"1");
     state->inline_cells = 0; state->graph_enabled = 1; state->revision = 1; state->threshold = 65536; state->last = RT_NIL;
     for (int i = 0; i < 16; ++i) state->external[i] = RT_NIL;
     for (int i = 0; i < 32; ++i) state->retained[i] = RT_NIL;
@@ -915,6 +934,7 @@ void rt_print_stats(RTState *state) {
            (unsigned long long)state->cache_hits, (unsigned long long)state->bailouts, (unsigned long long)state->allocations,
            (unsigned long long)state->collections, state->heap_bytes, state->peak_heap_bytes, state->live_objects, state->peak_objects,
            (unsigned long long)state->revision, (unsigned long long)state->instructions, (unsigned long long)state->native_activations, (unsigned long long)state->callbacks, root_frames, state->depth, (unsigned long long)state->graph_calls, (unsigned long long)state->marked_objects, (unsigned long long)state->traced_edges, (unsigned long long)state->buffer_growths, (unsigned long long)state->container_allocations, (unsigned long long)state->cell_allocations, (unsigned long long)state->consumer_calls, (unsigned long long)state->fusion_calls, (unsigned long long)state->writer_calls, (unsigned long long)state->writer_fusion_calls, (unsigned long long)state->string_growths, (unsigned long long)state->bytes_written);
+    printf(",\"inline_strings\":%d,\"string_buffer_allocations\":%llu,\"string_inline_allocations\":%llu,\"string_spills\":%llu,\"string_reembeds\":%llu",state->inline_strings,(unsigned long long)state->string_buffer_allocations,(unsigned long long)state->string_inline_allocations,(unsigned long long)state->string_spills,(unsigned long long)state->string_reembeds);
     printf(",\"lookup_scans\":%llu,\"lookup_hits\":%llu",(unsigned long long)state->lookup_scans,(unsigned long long)state->lookup_hits);
     printf(",\"object_leaf_calls\":%llu,\"object_leaf_fallbacks\":%llu,\"object_primitive_calls\":%llu",(unsigned long long)state->object_leaf_calls,(unsigned long long)state->object_leaf_fallbacks,(unsigned long long)state->object_primitive_calls);
     printf(",\"object_borrow_calls\":%llu,\"object_borrow_fallbacks\":%llu,\"object_borrow_promotions\":%llu",(unsigned long long)state->object_borrow_calls,(unsigned long long)state->object_borrow_fallbacks,(unsigned long long)state->object_borrow_promotions);

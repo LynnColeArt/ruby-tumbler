@@ -152,6 +152,10 @@ struct RTState {
     uint64_t graph_calls, marked_objects, traced_edges, buffer_growths, container_allocations, cell_allocations;
     uint64_t consumer_calls, fusion_calls;
     uint64_t writer_calls, writer_fusion_calls, string_growths, bytes_written;
+    /* Appended to preserve the prefix used by existing generated activations.
+     * Initial String payloads <=32 bytes (including NUL) can share their header. */
+    int inline_strings;
+    uint64_t string_buffer_allocations, string_inline_allocations, string_spills, string_reembeds;
 };
 extern volatile sig_atomic_t rt_cancelled;
 RTState *rt_create(const RTProgram *program, int native_enabled, int cache_enabled);
