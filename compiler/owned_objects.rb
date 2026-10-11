@@ -9,7 +9,7 @@ module Tumbler
       super(names)
       @selectors = selectors
     end
-    CORE = %w[new + - * < <= > >= == bytesize [] []= << size length keys clear equal? freeze frozen? to_s call each].freeze
+    CORE = %w[new + - * < <= > >= == bytesize [] []= << size length keys clear equal? freeze frozen? to_s call each read gets rewind close write puts flush].freeze
     def selector(name)
       unless @selectors.include?(name) || CORE.include?(name)
         raise Unsupported, "owned objects: uncompiled/unreviewed send #{name}"

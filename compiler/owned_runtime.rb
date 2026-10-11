@@ -25,8 +25,8 @@ module Tumbler
   class OwnedFrontend < ClassFrontend
     EXCEPTIONS = {'TypeError'=>1, 'ArgumentError'=>2, 'NoMethodError'=>3, 'RuntimeError'=>4,
                   'FrozenError'=>5, 'NoMemoryError'=>6, 'SystemStackError'=>7, 'Interrupt'=>8,
-                  'RangeError'=>10, 'IndexError'=>11, 'LocalJumpError'=>12}.freeze
-    STANDARD = [1,2,3,4,5,10,11,12].freeze
+                  'RangeError'=>10, 'IndexError'=>11, 'LocalJumpError'=>12, 'IOError'=>13}.freeze
+    STANDARD = [1,2,3,4,5,10,11,12,13].freeze
     def block_parameter_supported?(parameter) = !parameter.name.nil?
     def positional_block(node)
       reject(node, 'blocks require zero or one plain positional parameter') if node.parameters && !node.parameters.is_a?(Prism::BlockParametersNode)

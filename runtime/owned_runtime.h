@@ -18,7 +18,7 @@ static inline int64_t rt_unbox(RTValue value) { return (int64_t)value >> 1; }
 static inline RTValue rt_box(int64_t value) { return ((uint64_t)value << 1) | 1; }
 static inline int rt_truth(RTValue value) { return value != RT_NIL && value != RT_FALSE; }
 
-enum { RT_STRING=1, RT_BIGINT, RT_CALLBACK, RT_ARRAY, RT_HASH, RT_CELL, RT_CLOSURE, RT_HOST_CALLBACK, RT_BORROWED_CELL, RT_BORROWED_CLOSURE, RT_INSTANCE };
+enum { RT_STRING=1, RT_BIGINT, RT_CALLBACK, RT_ARRAY, RT_HASH, RT_CELL, RT_CLOSURE, RT_HOST_CALLBACK, RT_BORROWED_CELL, RT_BORROWED_CLOSURE, RT_INSTANCE, RT_IO };
 enum { RT_INT, RT_LITERAL, RT_MOVE, RT_BOOL, RT_LOAD_NIL, RT_LOAD_SELF,
        RT_OPERATOR, RT_BYTESIZE, RT_CALL, RT_CALLBACK_CALL, RT_JUMP, RT_BRANCH, RT_RETURN,
        RT_ARRAY_NEW, RT_HASH_NEW, RT_BUILTIN, RT_CELL_GET, RT_CELL_SET, RT_CLOSURE_NEW,
@@ -160,6 +160,11 @@ void rt_collect(RTState *state);
 RTValue rt_invoke(RTState *state, int method, int argc, const RTValue *arguments, int public_call);
 RTValue rt_invoke_block(RTState *, int, int, const RTValue *, int, RTValue);
 RTValue rt_host_callback_new(RTState *, RTValue (*)(RTState *, void *, int, const RTValue *), void *, RTValue);
+/* Host-owned callback storage lives with the GC object; retained is traced. */
+RTValue rt_host_callback_storage(RTState *, RTValue (*)(RTState *, void *, int, const RTValue *), size_t, RTValue);
+RTValue rt_io_new(RTState *, int errors, RTValue bytes);
+int rt_selector(RTState *, const char *);
+int rt_host_responds(RTState *, RTValue, int);
 RTValue rt_string_join(RTState *state, int count, const RTValue *parts, int length_only);
 RTValue rt_string_new(RTState *state, const unsigned char *bytes, size_t length, int frozen);
 RTValue rt_string_append_parts(RTState *state, RTValue destination, int count, const RTValue *parts);

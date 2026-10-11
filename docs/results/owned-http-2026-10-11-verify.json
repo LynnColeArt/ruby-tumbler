@@ -1,0 +1,351 @@
+{
+  "schema_version": 1,
+  "date": "2026-10-11",
+  "image": "sha256:aeeb70b16a379d119ac15c63aa097e41b3b2c63f1fe27d4235f5470ae53d569e",
+  "cpu": 4,
+  "binary_sha256": "991b9c71c259e2bc0a3645bcbf803ad9c8d84eb2ecd60b13ca70e11392d7d095",
+  "runtime_versions": "ruby 4.0.7 (2026-09-15 revision 229531a6cf) +PRISM [x86_64-linux-musl]\nAlpine clang version 22.1.3\nTarget: x86_64-alpine-linux-musl\nThread model: posix\nInstalledDir: /usr/lib/llvm22/bin\nConfiguration file: /etc/clang22/x86_64-alpine-linux-musl.cfg\n3.2.4\n",
+  "source_hashes": {
+    "runtime/owned_io.inc": "5ceff2493d0b86a76a817bd563e30780d9bd42eadb3a092ce9e8a1e15be8b952",
+    "compiler/owned_object_borrow.rb": "d71c1f66c342a258cc67fe8456051a0423dc9003c1564475f32ebff6e3854ea5",
+    "compiler/owned_object_leaves.rb": "043f51973bb59cb0a62ad4ff0b4204d13c8169ab6a9342ac56a59f7840caba44",
+    "compiler/owned_objects.rb": "1f856fd6ded3598d26d7a7770554372ac234b5e083da2c013a71010f2bed2d36",
+    "runtime/owned_objects.inc": "17a4eea416b184edc1bfea3c723f39bc9ed6d0cf7ec29c7566e017ef9f63ceb4",
+    "compiler/owned_activations.rb": "a3756b2a690f9a5bc455521e78911ce1375c8524c87d284538f5ac2a3053d167",
+    "compiler/owned_registers.rb": "f0dba889d4bc530bcd70f8019ada639d5e43ff1b53fca6b93d8ba6812bb43aed",
+    "runtime/owned_activation.h": "15830c7971c4219950fecd57b41a473b5397f3a41de9c44290991bd50fb2f5a0",
+    "compiler/owned_runtime.rb": "ebcfb2223776691ff86888d02376377d1157ab690de683cbe44c52f06a03415f",
+    "compiler/owned_escape.rb": "7adc98a68bcbb44fb7c454a785030e1295a81b6f91613d8a698ed273a573f279",
+    "compiler/owned_consumers.rb": "7877ccac81e7585d8543feabd85b1806e16877341819ff218ccaf3949a1405cb",
+    "compiler/owned_writers.rb": "08e7b86d8d1f65bd0b8d058f44d535540aaa6a334b4bbd7033a54a7eee633b29",
+    "runtime/owned_runtime.c": "5c29a8bec4bb614f32bd6fb94b9f5419cd423e344b286febf97260a5ae547d20",
+    "runtime/owned_runtime.h": "f4ea8b4e3b9592f894575967e0e233fd3188905f6fc4b0e77201deeaa704ff1f",
+    "runtime/owned_strings.inc": "56dd916fd9b88d998590dc4f29d7b211fc440e54cc7a8bdff050f8e585a51c74",
+    "runtime/owned_graphs.inc": "cece3668830bc9edb0e273969458cdd36ad7bfe6f29853394e965a462d74e14c",
+    "runtime/owned_graph_print.inc": "8a0a54f31ff67df9c26a49dba1e3192ffe0c0e4b66dba7c6b6be349a1b9a9da4",
+    "tests/owned_runtime_fixture.rb": "658b88a5a66763ac53fbfd74b19cf6a48f409248d39bf7abc857c4a59ed2c032",
+    "tests/owned_runtime_reference.rb": "7fb8d75ed04ed6d3fbb993b329f117f06932ea4461e41a16a0316fef1b5fe8a2",
+    "tools/owned_runtime.py": "e5791157963cfe02b76614574f0f9a0767224a3795d7a4acfe30dca2beb49b3b",
+    "compiler/class_methods.rb": "330cc9bc47c562cee1ae3eddcb09fcd81b7564a4eef862ba1b4f7b34ce90fc4b",
+    "compiler/tumbler.rb": "392394949b0056381bcac74a9f3a2d4193215fd2d1e39b0b9dfce1c2918a7560",
+    "compiler/semantic_pipeline.rb": "0d553cf97909e9f92529bce532d9d6ba23cd230c31da73d9e8623d07bce9af94",
+    "compiler/integer_fast_path.rb": "932ba6440f50e9fe26a88712da20d2a1d56ff9d23e48340891b905212bf14157",
+    "compiler/typed_calls.rb": "60074689ac2b3b475dc09217c70454eadcf1de181d283402bb17fc4d5ec2969c",
+    "runtime/owned_http.c": "1398a83c8945494faa9af60ad0d1f75cda8652b834f23767fd3992d380c52f61",
+    "runtime/owned_http.h": "581f2ba1f0d250339b7ce44c695e99b08b80c0c56d9b25e889c56112233f2029",
+    "tests/owned_http_driver.c": "695cc58eadae53962f3d7888180928a3aff23129a0895861f3b25393c49ec762",
+    "tests/owned_http_io.c": "f2275dfdf34366e52202c9fe3d148cae9f358d480f2a7c2f9a40496d3ae0e659",
+    "tests/owned_http_fixture.rb": "e9e26a7a58eb84ef15626e7c5d6bd9c5d711c686f8b686c462a51103df406dba",
+    "tests/owned_http_reference.rb": "2424641b06d2d179be7d88abe286112809f4fca9d9e934b629a24a0ea46163bb",
+    "tests/owned_http_lint.rb": "a8d5e0c71beb952dc528d31769468e14322a49dc7882528d1db9498eb491245b",
+    "tests/owned_http_check.rb": "8996a64be80d7bfd6cbd10625c896969b6caa768c76cc02eaf7389ad5b6af5e1",
+    "tools/owned_http.py": "f953df89e2df3d37565f0b78327ed8a9fde3e6617f1c350822522b7a526bcdfa"
+  },
+  "result": {
+    "app_cases": 23,
+    "controls": [
+      {
+        "mode": "ruby-off",
+        "stats": {
+          "requests": 46,
+          "errors": 8,
+          "cpu_seconds": 0.006652793000000004,
+          "allocations": 3648,
+          "collections": 0,
+          "max_rss_kib": 16944
+        }
+      },
+      {
+        "mode": "ruby-yjit",
+        "stats": {
+          "requests": 46,
+          "errors": 8,
+          "cpu_seconds": 0.10912071,
+          "allocations": 3644,
+          "collections": 0,
+          "max_rss_kib": 17680
+        }
+      },
+      {
+        "mode": "heap",
+        "stress": 0,
+        "sanitized": false,
+        "stats": {
+          "requests": 50,
+          "errors": 10,
+          "cpu_seconds": 0.007620276,
+          "allocations": 1630,
+          "collections": 4,
+          "borrow_calls": 0,
+          "promotions": 0,
+          "peak_heap": 2122418,
+          "max_rss_kib": 3392,
+          "depth": 0,
+          "roots_restored": true
+        },
+        "malformed_cases": 18
+      },
+      {
+        "mode": "borrow",
+        "stress": 0,
+        "sanitized": false,
+        "stats": {
+          "requests": 50,
+          "errors": 10,
+          "cpu_seconds": 0.009616535,
+          "allocations": 1625,
+          "collections": 4,
+          "borrow_calls": 11,
+          "promotions": 0,
+          "peak_heap": 2122418,
+          "max_rss_kib": 3488,
+          "depth": 0,
+          "roots_restored": true
+        },
+        "malformed_cases": 18
+      },
+      {
+        "mode": "borrow-fast",
+        "stress": 0,
+        "sanitized": false,
+        "stats": {
+          "requests": 50,
+          "errors": 10,
+          "cpu_seconds": 0.007592193,
+          "allocations": 1625,
+          "collections": 4,
+          "borrow_calls": 11,
+          "promotions": 0,
+          "peak_heap": 2122418,
+          "max_rss_kib": 3488,
+          "depth": 0,
+          "roots_restored": true
+        },
+        "malformed_cases": 18
+      },
+      {
+        "mode": "borrow-fast",
+        "stress": 1,
+        "sanitized": false,
+        "stats": {
+          "requests": 50,
+          "errors": 10,
+          "cpu_seconds": 0.011681496,
+          "allocations": 1907,
+          "collections": 1909,
+          "borrow_calls": 11,
+          "promotions": 0,
+          "peak_heap": 2108432,
+          "max_rss_kib": 3488,
+          "depth": 0,
+          "roots_restored": true
+        },
+        "malformed_cases": 18
+      },
+      {
+        "mode": "heap",
+        "stress": 0,
+        "sanitized": true,
+        "stats": {
+          "requests": 50,
+          "errors": 10,
+          "cpu_seconds": 0.01641387,
+          "allocations": 1630,
+          "collections": 4,
+          "borrow_calls": 0,
+          "promotions": 0,
+          "peak_heap": 2122418,
+          "max_rss_kib": 18972,
+          "depth": 0,
+          "roots_restored": true
+        },
+        "malformed_cases": 18
+      },
+      {
+        "mode": "borrow",
+        "stress": 0,
+        "sanitized": true,
+        "stats": {
+          "requests": 50,
+          "errors": 10,
+          "cpu_seconds": 0.016217857,
+          "allocations": 1625,
+          "collections": 4,
+          "borrow_calls": 11,
+          "promotions": 0,
+          "peak_heap": 2122418,
+          "max_rss_kib": 19068,
+          "depth": 0,
+          "roots_restored": true
+        },
+        "malformed_cases": 18
+      },
+      {
+        "mode": "borrow-fast",
+        "stress": 0,
+        "sanitized": true,
+        "stats": {
+          "requests": 50,
+          "errors": 10,
+          "cpu_seconds": 0.013617247,
+          "allocations": 1625,
+          "collections": 4,
+          "borrow_calls": 11,
+          "promotions": 0,
+          "peak_heap": 2122418,
+          "max_rss_kib": 18724,
+          "depth": 0,
+          "roots_restored": true
+        },
+        "malformed_cases": 18
+      },
+      {
+        "mode": "borrow-fast",
+        "stress": 1,
+        "sanitized": true,
+        "stats": {
+          "requests": 50,
+          "errors": 10,
+          "cpu_seconds": 0.016549187,
+          "allocations": 1907,
+          "collections": 1909,
+          "borrow_calls": 11,
+          "promotions": 0,
+          "peak_heap": 2108432,
+          "max_rss_kib": 19072,
+          "depth": 0,
+          "roots_restored": true
+        },
+        "malformed_cases": 18
+      }
+    ],
+    "io_probes": [
+      {
+        "io_and_budget_probe": true,
+        "stress": true
+      },
+      {
+        "io_and_budget_probe": true,
+        "stress": true
+      }
+    ],
+    "rack_lint": [
+      {
+        "path": "/small",
+        "status": 200,
+        "bytes": 5
+      },
+      {
+        "path": "/stream",
+        "status": 200,
+        "bytes": 8
+      },
+      {
+        "path": "/echo",
+        "status": 200,
+        "bytes": 6
+      },
+      {
+        "path": "/empty",
+        "status": 204,
+        "bytes": 0
+      },
+      {
+        "path": "/reset",
+        "status": 205,
+        "bytes": 0
+      },
+      {
+        "path": "/cached",
+        "status": 304,
+        "bytes": 0
+      },
+      {
+        "path": "/cookies",
+        "status": 200,
+        "bytes": 2
+      },
+      {
+        "path": "/large",
+        "status": 200,
+        "bytes": 8192
+      },
+      {
+        "path": "/missing",
+        "status": 404,
+        "bytes": 7
+      }
+    ],
+    "cancellation": [
+      {
+        "active_response": false,
+        "sanitized": false,
+        "stats": {
+          "requests": 0,
+          "errors": 0,
+          "cpu_seconds": 8.9e-07,
+          "allocations": 0,
+          "collections": 0,
+          "borrow_calls": 0,
+          "promotions": 0,
+          "peak_heap": 9026,
+          "max_rss_kib": 484,
+          "depth": 0,
+          "roots_restored": true
+        }
+      },
+      {
+        "active_response": true,
+        "sanitized": false,
+        "stats": {
+          "requests": 1,
+          "errors": 1,
+          "cpu_seconds": 7.0771e-05,
+          "allocations": 36,
+          "collections": 0,
+          "borrow_calls": 0,
+          "promotions": 0,
+          "peak_heap": 12057,
+          "max_rss_kib": 504,
+          "depth": 0,
+          "roots_restored": true
+        }
+      },
+      {
+        "active_response": false,
+        "sanitized": true,
+        "stats": {
+          "requests": 0,
+          "errors": 0,
+          "cpu_seconds": 1e-06,
+          "allocations": 0,
+          "collections": 0,
+          "borrow_calls": 0,
+          "promotions": 0,
+          "peak_heap": 9026,
+          "max_rss_kib": 8700,
+          "depth": 0,
+          "roots_restored": true
+        }
+      },
+      {
+        "active_response": true,
+        "sanitized": true,
+        "stats": {
+          "requests": 1,
+          "errors": 1,
+          "cpu_seconds": 0.00039332,
+          "allocations": 36,
+          "collections": 0,
+          "borrow_calls": 0,
+          "promotions": 0,
+          "peak_heap": 12057,
+          "max_rss_kib": 9748,
+          "depth": 0,
+          "roots_restored": true
+        }
+      }
+    ],
+    "raw_wire_sha256": "4517d1b9db6d3e7c9bdccb8e107837ab57a0520ec42419b778c07497e219a98f"
+  }
+}

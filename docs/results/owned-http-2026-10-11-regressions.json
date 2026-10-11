@@ -1,0 +1,359 @@
+{
+  "schema_version": 1,
+  "date": "2026-10-11",
+  "image": "sha256:aeeb70b16a379d119ac15c63aa097e41b3b2c63f1fe27d4235f5470ae53d569e",
+  "cpu": 4,
+  "note": "Freshly linked the unchanged generated forwarding fixture against the final owned runtime, then reran all differential and root probes. This checks semantics, not previous component performance. Rails is the separate CRuby-backed baseline.",
+  "link_commands": [
+    [
+      "clang",
+      "-O3",
+      "-g",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-Wno-override-module",
+      "-Iruntime",
+      "build/owned-object-forward/program.c",
+      "runtime/owned_runtime.c",
+      "build/owned-object-forward/methods.ll",
+      "-o",
+      "build/owned-object-forward/tumbler_owned",
+      "-static"
+    ],
+    [
+      "clang",
+      "-O1",
+      "-g",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-Wno-override-module",
+      "-Iruntime",
+      "-DOBJECT_PROGRAM=\"../build/owned-object-forward/program.c\"",
+      "tests/owned_object_forward_roots.c",
+      "runtime/owned_runtime.c",
+      "build/owned-object-forward/methods.ll",
+      "-o",
+      "build/owned-object-forward/roots",
+      "-static"
+    ],
+    [
+      "clang",
+      "-O1",
+      "-g",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-Wno-override-module",
+      "-Iruntime",
+      "build/owned-object-forward-sanitized/program.c",
+      "runtime/owned_runtime.c",
+      "build/owned-object-forward-sanitized/methods.ll",
+      "-o",
+      "build/owned-object-forward-sanitized/tumbler_owned",
+      "-fsanitize=address,undefined",
+      "-fno-omit-frame-pointer",
+      "-fno-sanitize-link-runtime",
+      "-lasan",
+      "-lubsan"
+    ],
+    [
+      "clang",
+      "-O1",
+      "-g",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-Wno-override-module",
+      "-Iruntime",
+      "-DOBJECT_PROGRAM=\"../build/owned-object-forward-sanitized/program.c\"",
+      "tests/owned_object_forward_roots.c",
+      "runtime/owned_runtime.c",
+      "build/owned-object-forward-sanitized/methods.ll",
+      "-o",
+      "build/owned-object-forward-sanitized/roots",
+      "-fsanitize=address,undefined",
+      "-fno-omit-frame-pointer",
+      "-fno-sanitize-link-runtime",
+      "-lasan",
+      "-lubsan"
+    ]
+  ],
+  "generated_inputs": {
+    "optimized": {
+      "program.c": "40c3f7149b8a382e515e8e5ebb52024978cf9fe060b4aeb05ee49f29a4403317",
+      "methods.ll": "23e8608ea118d2408455d5d7847816b52a0937da292d4978f6a9c40524ad7850",
+      "manifest.json": "cfb371aff53b0d61d0292744fe32818be0f84b42b7b5a782b11db06f56860657"
+    },
+    "-sanitized": {
+      "program.c": "40c3f7149b8a382e515e8e5ebb52024978cf9fe060b4aeb05ee49f29a4403317",
+      "methods.ll": "23e8608ea118d2408455d5d7847816b52a0937da292d4978f6a9c40524ad7850",
+      "manifest.json": "59ad95fe17394a92c8e14a75a6cc39d7c513ce8ae6c09c26bd0c8f8d5fe5c8aa"
+    }
+  },
+  "forward": {
+    "schema_version": 1,
+    "date": "2026-10-11",
+    "image": "sha256:aeeb70b16a379d119ac15c63aa097e41b3b2c63f1fe27d4235f5470ae53d569e",
+    "cpu": 4,
+    "binary_sha256": "fa7d47b4ad9649aeacf29fcbcf403f2028dbe5e6d22e53b085c22fa91341ae7b",
+    "runtime_versions": "ruby 4.0.7 (2026-09-15 revision 229531a6cf) +PRISM [x86_64-linux-musl]\nAlpine clang version 22.1.3\nTarget: x86_64-alpine-linux-musl\nThread model: posix\nInstalledDir: /usr/lib/llvm22/bin\nConfiguration file: /etc/clang22/x86_64-alpine-linux-musl.cfg\n3.2.4\n",
+    "source_hashes": {
+      "runtime/owned_io.inc": "5ceff2493d0b86a76a817bd563e30780d9bd42eadb3a092ce9e8a1e15be8b952",
+      "compiler/owned_object_borrow.rb": "d71c1f66c342a258cc67fe8456051a0423dc9003c1564475f32ebff6e3854ea5",
+      "compiler/owned_object_leaves.rb": "043f51973bb59cb0a62ad4ff0b4204d13c8169ab6a9342ac56a59f7840caba44",
+      "compiler/owned_objects.rb": "1f856fd6ded3598d26d7a7770554372ac234b5e083da2c013a71010f2bed2d36",
+      "runtime/owned_objects.inc": "17a4eea416b184edc1bfea3c723f39bc9ed6d0cf7ec29c7566e017ef9f63ceb4",
+      "compiler/owned_activations.rb": "a3756b2a690f9a5bc455521e78911ce1375c8524c87d284538f5ac2a3053d167",
+      "compiler/owned_registers.rb": "f0dba889d4bc530bcd70f8019ada639d5e43ff1b53fca6b93d8ba6812bb43aed",
+      "runtime/owned_activation.h": "15830c7971c4219950fecd57b41a473b5397f3a41de9c44290991bd50fb2f5a0",
+      "compiler/owned_runtime.rb": "ebcfb2223776691ff86888d02376377d1157ab690de683cbe44c52f06a03415f",
+      "compiler/owned_escape.rb": "7adc98a68bcbb44fb7c454a785030e1295a81b6f91613d8a698ed273a573f279",
+      "compiler/owned_consumers.rb": "7877ccac81e7585d8543feabd85b1806e16877341819ff218ccaf3949a1405cb",
+      "compiler/owned_writers.rb": "08e7b86d8d1f65bd0b8d058f44d535540aaa6a334b4bbd7033a54a7eee633b29",
+      "runtime/owned_runtime.c": "5c29a8bec4bb614f32bd6fb94b9f5419cd423e344b286febf97260a5ae547d20",
+      "runtime/owned_runtime.h": "f4ea8b4e3b9592f894575967e0e233fd3188905f6fc4b0e77201deeaa704ff1f",
+      "runtime/owned_strings.inc": "56dd916fd9b88d998590dc4f29d7b211fc440e54cc7a8bdff050f8e585a51c74",
+      "runtime/owned_graphs.inc": "cece3668830bc9edb0e273969458cdd36ad7bfe6f29853394e965a462d74e14c",
+      "runtime/owned_graph_print.inc": "8a0a54f31ff67df9c26a49dba1e3192ffe0c0e4b66dba7c6b6be349a1b9a9da4",
+      "tests/owned_runtime_fixture.rb": "658b88a5a66763ac53fbfd74b19cf6a48f409248d39bf7abc857c4a59ed2c032",
+      "tests/owned_runtime_reference.rb": "7fb8d75ed04ed6d3fbb993b329f117f06932ea4461e41a16a0316fef1b5fe8a2",
+      "tools/owned_runtime.py": "e5791157963cfe02b76614574f0f9a0767224a3795d7a4acfe30dca2beb49b3b",
+      "compiler/class_methods.rb": "330cc9bc47c562cee1ae3eddcb09fcd81b7564a4eef862ba1b4f7b34ce90fc4b",
+      "compiler/tumbler.rb": "392394949b0056381bcac74a9f3a2d4193215fd2d1e39b0b9dfce1c2918a7560",
+      "compiler/semantic_pipeline.rb": "0d553cf97909e9f92529bce532d9d6ba23cd230c31da73d9e8623d07bce9af94",
+      "compiler/integer_fast_path.rb": "932ba6440f50e9fe26a88712da20d2a1d56ff9d23e48340891b905212bf14157",
+      "compiler/typed_calls.rb": "60074689ac2b3b475dc09217c70454eadcf1de181d283402bb17fc4d5ec2969c",
+      "tests/owned_object_forward_fixture.rb": "0b187c94f09976b9ab82758b7e9db17089f8261f5ab47233c754db03657b1e36",
+      "tests/owned_object_forward_roots.c": "1b431d70f92d7106ef274cf1f422ce14ff1e5c0b098baa5315c492cca63d64e5",
+      "tests/owned_objects_reference.rb": "7f583970453c23e80eed2396ed13e1516222c6aa3efe600e8ef57b8dd0002268",
+      "tools/owned_object_forward.py": "6fb98c53e842921ea4dc766d6034217e06a3992cd8b82daa2d0044b79968e4fc",
+      "tools/owned_object_borrow.py": "8e56a6197dec615008236b7c5702dcb0b66f08c78aa65b7f7652444be6dc9ffb",
+      "compiler/owned_checkpoints.rb": "0120eff57dde9d523fbb7ae1d015888f52195795ef97d11c28f2414f1671afd3"
+    },
+    "result": {
+      "operations": 2407,
+      "modes": [
+        "generic-uncached",
+        "generic",
+        "uncached",
+        "native",
+        "object-fast",
+        "object-borrow-vm",
+        "object-borrow",
+        "object-borrow-fast"
+      ],
+      "comparisons": 38512,
+      "root_probes": {
+        "optimized": [
+          {
+            "native": 0,
+            "borrow": 0,
+            "cache": 0,
+            "promotions": 0,
+            "baseline_bytes": 192,
+            "shared_cells_and_identity": true,
+            "callback_mutation": true,
+            "restored_roots": true
+          },
+          {
+            "native": 0,
+            "borrow": 0,
+            "cache": 1,
+            "promotions": 0,
+            "baseline_bytes": 192,
+            "shared_cells_and_identity": true,
+            "callback_mutation": true,
+            "restored_roots": true
+          },
+          {
+            "native": 0,
+            "borrow": 1,
+            "cache": 0,
+            "promotions": 85,
+            "baseline_bytes": 192,
+            "shared_cells_and_identity": true,
+            "callback_mutation": true,
+            "restored_roots": true
+          },
+          {
+            "native": 0,
+            "borrow": 1,
+            "cache": 1,
+            "promotions": 85,
+            "baseline_bytes": 192,
+            "shared_cells_and_identity": true,
+            "callback_mutation": true,
+            "restored_roots": true
+          },
+          {
+            "native": 1,
+            "borrow": 0,
+            "cache": 0,
+            "promotions": 0,
+            "baseline_bytes": 192,
+            "shared_cells_and_identity": true,
+            "callback_mutation": true,
+            "restored_roots": true
+          },
+          {
+            "native": 1,
+            "borrow": 0,
+            "cache": 1,
+            "promotions": 0,
+            "baseline_bytes": 192,
+            "shared_cells_and_identity": true,
+            "callback_mutation": true,
+            "restored_roots": true
+          },
+          {
+            "native": 1,
+            "borrow": 1,
+            "cache": 0,
+            "promotions": 85,
+            "baseline_bytes": 192,
+            "shared_cells_and_identity": true,
+            "callback_mutation": true,
+            "restored_roots": true
+          },
+          {
+            "native": 1,
+            "borrow": 1,
+            "cache": 1,
+            "promotions": 85,
+            "baseline_bytes": 192,
+            "shared_cells_and_identity": true,
+            "callback_mutation": true,
+            "restored_roots": true
+          }
+        ],
+        "-sanitized": [
+          {
+            "native": 0,
+            "borrow": 0,
+            "cache": 0,
+            "promotions": 0,
+            "baseline_bytes": 192,
+            "shared_cells_and_identity": true,
+            "callback_mutation": true,
+            "restored_roots": true
+          },
+          {
+            "native": 0,
+            "borrow": 0,
+            "cache": 1,
+            "promotions": 0,
+            "baseline_bytes": 192,
+            "shared_cells_and_identity": true,
+            "callback_mutation": true,
+            "restored_roots": true
+          },
+          {
+            "native": 0,
+            "borrow": 1,
+            "cache": 0,
+            "promotions": 85,
+            "baseline_bytes": 192,
+            "shared_cells_and_identity": true,
+            "callback_mutation": true,
+            "restored_roots": true
+          },
+          {
+            "native": 0,
+            "borrow": 1,
+            "cache": 1,
+            "promotions": 85,
+            "baseline_bytes": 192,
+            "shared_cells_and_identity": true,
+            "callback_mutation": true,
+            "restored_roots": true
+          },
+          {
+            "native": 1,
+            "borrow": 0,
+            "cache": 0,
+            "promotions": 0,
+            "baseline_bytes": 192,
+            "shared_cells_and_identity": true,
+            "callback_mutation": true,
+            "restored_roots": true
+          },
+          {
+            "native": 1,
+            "borrow": 0,
+            "cache": 1,
+            "promotions": 0,
+            "baseline_bytes": 192,
+            "shared_cells_and_identity": true,
+            "callback_mutation": true,
+            "restored_roots": true
+          },
+          {
+            "native": 1,
+            "borrow": 1,
+            "cache": 0,
+            "promotions": 85,
+            "baseline_bytes": 192,
+            "shared_cells_and_identity": true,
+            "callback_mutation": true,
+            "restored_roots": true
+          },
+          {
+            "native": 1,
+            "borrow": 1,
+            "cache": 1,
+            "promotions": 85,
+            "baseline_bytes": 192,
+            "shared_cells_and_identity": true,
+            "callback_mutation": true,
+            "restored_roots": true
+          }
+        ]
+      }
+    }
+  },
+  "rails": {
+    "app": {
+      "repository": "https://github.com/mfmfuyu/store",
+      "commit": "32aa59370d4dd010ee2a5e21beea12adfc2bc9c4",
+      "license": "MIT",
+      "declared_ruby": "3.4.7",
+      "rails": "8.1.2"
+    },
+    "image": "sha256:aeeb70b16a379d119ac15c63aa097e41b3b2c63f1fe27d4235f5470ae53d569e",
+    "exit_code": 0,
+    "summary": "12 runs, 48 assertions, 0 failures, 0 errors, 0 skips",
+    "stdout": "\nRun options: --seed 35653\n\n# Running:\n\n............\n\nFinished in 0.740141s, 16.2131 runs/s, 64.8525 assertions/s.\n12 runs, 48 assertions, 0 failures, 0 errors, 0 skips\n",
+    "stderr": "/usr/local/bundle/gems/bundler-2.6.9/lib/bundler/rubygems_ext.rb:64: warning: already initialized constant Gem::Platform::JAVA\n/usr/local/lib/ruby/4.0.0/rubygems/platform.rb:279: warning: previous definition of JAVA was here\n/usr/local/bundle/gems/bundler-2.6.9/lib/bundler/rubygems_ext.rb:65: warning: already initialized constant Gem::Platform::MSWIN\n/usr/local/lib/ruby/4.0.0/rubygems/platform.rb:280: warning: previous definition of MSWIN was here\n/usr/local/bundle/gems/bundler-2.6.9/lib/bundler/rubygems_ext.rb:66: warning: already initialized constant Gem::Platform::MSWIN64\n/usr/local/lib/ruby/4.0.0/rubygems/platform.rb:281: warning: previous definition of MSWIN64 was here\n/usr/local/bundle/gems/bundler-2.6.9/lib/bundler/rubygems_ext.rb:67: warning: already initialized constant Gem::Platform::MINGW\n/usr/local/lib/ruby/4.0.0/rubygems/platform.rb:282: warning: previous definition of MINGW was here\n/usr/local/bundle/gems/bundler-2.6.9/lib/bundler/rubygems_ext.rb:68: warning: already initialized constant Gem::Platform::X64_MINGW\n/usr/local/lib/ruby/4.0.0/rubygems/platform.rb:284: warning: previous definition of X64_MINGW was here\n/usr/local/bundle/gems/bundler-2.6.9/lib/bundler/rubygems_ext.rb:70: warning: already initialized constant Gem::Platform::UNIVERSAL_MINGW\n/usr/local/lib/ruby/4.0.0/rubygems/platform.rb:285: warning: previous definition of UNIVERSAL_MINGW was here\n/usr/local/bundle/gems/bundler-2.6.9/lib/bundler/rubygems_ext.rb:71: warning: already initialized constant Gem::Platform::WINDOWS\n/usr/local/lib/ruby/4.0.0/rubygems/platform.rb:286: warning: previous definition of WINDOWS was here\n/usr/local/bundle/gems/bundler-2.6.9/lib/bundler/rubygems_ext.rb:72: warning: already initialized constant Gem::Platform::X64_LINUX\n/usr/local/lib/ruby/4.0.0/rubygems/platform.rb:287: warning: previous definition of X64_LINUX was here\n/usr/local/bundle/gems/bundler-2.6.9/lib/bundler/rubygems_ext.rb:73: warning: already initialized constant Gem::Platform::X64_LINUX_MUSL\n/usr/local/lib/ruby/4.0.0/rubygems/platform.rb:288: warning: previous definition of X64_LINUX_MUSL was here\n`/` is not writable.\nBundler will use `/tmp/bundler20261011-8-ekjy5o8' as your home directory temporarily.\n/usr/local/bundle/gems/bundler-2.6.9/lib/bundler/rubygems_ext.rb:64: warning: already initialized constant Gem::Platform::JAVA\n/usr/local/lib/ruby/4.0.0/rubygems/platform.rb:279: warning: previous definition of JAVA was here\n/usr/local/bundle/gems/bundler-2.6.9/lib/bundler/rubygems_ext.rb:65: warning: already initialized constant Gem::Platform::MSWIN\n/usr/local/lib/ruby/4.0.0/rubygems/platform.rb:280: warning: previous definition of MSWIN was here\n/usr/local/bundle/gems/bundler-2.6.9/lib/bundler/rubygems_ext.rb:66: warning: already initialized constant Gem::Platform::MSWIN64\n/usr/local/lib/ruby/4.0.0/rubygems/platform.rb:281: warning: previous definition of MSWIN64 was here\n/usr/local/bundle/gems/bundler-2.6.9/lib/bundler/rubygems_ext.rb:67: warning: already initialized constant Gem::Platform::MINGW\n/usr/local/lib/ruby/4.0.0/rubygems/platform.rb:282: warning: previous definition of MINGW was here\n/usr/local/bundle/gems/bundler-2.6.9/lib/bundler/rubygems_ext.rb:68: warning: already initialized constant Gem::Platform::X64_MINGW\n/usr/local/lib/ruby/4.0.0/rubygems/platform.rb:284: warning: previous definition of X64_MINGW was here\n/usr/local/bundle/gems/bundler-2.6.9/lib/bundler/rubygems_ext.rb:70: warning: already initialized constant Gem::Platform::UNIVERSAL_MINGW\n/usr/local/lib/ruby/4.0.0/rubygems/platform.rb:285: warning: previous definition of UNIVERSAL_MINGW was here\n/usr/local/bundle/gems/bundler-2.6.9/lib/bundler/rubygems_ext.rb:71: warning: already initialized constant Gem::Platform::WINDOWS\n/usr/local/lib/ruby/4.0.0/rubygems/platform.rb:286: warning: previous definition of WINDOWS was here\n/usr/local/bundle/gems/bundler-2.6.9/lib/bundler/rubygems_ext.rb:72: warning: already initialized constant Gem::Platform::X64_LINUX\n/usr/local/lib/ruby/4.0.0/rubygems/platform.rb:287: warning: previous definition of X64_LINUX was here\n/usr/local/bundle/gems/bundler-2.6.9/lib/bundler/rubygems_ext.rb:73: warning: already initialized constant Gem::Platform::X64_LINUX_MUSL\n/usr/local/lib/ruby/4.0.0/rubygems/platform.rb:288: warning: previous definition of X64_LINUX_MUSL was here\n`/` is not writable.\nBundler will use `/tmp/bundler20261011-1-ako34y1' as your home directory temporarily.\n"
+  },
+  "source_hashes": {
+    "runtime/owned_io.inc": "5ceff2493d0b86a76a817bd563e30780d9bd42eadb3a092ce9e8a1e15be8b952",
+    "compiler/owned_object_borrow.rb": "d71c1f66c342a258cc67fe8456051a0423dc9003c1564475f32ebff6e3854ea5",
+    "compiler/owned_object_leaves.rb": "043f51973bb59cb0a62ad4ff0b4204d13c8169ab6a9342ac56a59f7840caba44",
+    "compiler/owned_objects.rb": "1f856fd6ded3598d26d7a7770554372ac234b5e083da2c013a71010f2bed2d36",
+    "runtime/owned_objects.inc": "17a4eea416b184edc1bfea3c723f39bc9ed6d0cf7ec29c7566e017ef9f63ceb4",
+    "compiler/owned_activations.rb": "a3756b2a690f9a5bc455521e78911ce1375c8524c87d284538f5ac2a3053d167",
+    "compiler/owned_registers.rb": "f0dba889d4bc530bcd70f8019ada639d5e43ff1b53fca6b93d8ba6812bb43aed",
+    "runtime/owned_activation.h": "15830c7971c4219950fecd57b41a473b5397f3a41de9c44290991bd50fb2f5a0",
+    "compiler/owned_runtime.rb": "ebcfb2223776691ff86888d02376377d1157ab690de683cbe44c52f06a03415f",
+    "compiler/owned_escape.rb": "7adc98a68bcbb44fb7c454a785030e1295a81b6f91613d8a698ed273a573f279",
+    "compiler/owned_consumers.rb": "7877ccac81e7585d8543feabd85b1806e16877341819ff218ccaf3949a1405cb",
+    "compiler/owned_writers.rb": "08e7b86d8d1f65bd0b8d058f44d535540aaa6a334b4bbd7033a54a7eee633b29",
+    "runtime/owned_runtime.c": "5c29a8bec4bb614f32bd6fb94b9f5419cd423e344b286febf97260a5ae547d20",
+    "runtime/owned_runtime.h": "f4ea8b4e3b9592f894575967e0e233fd3188905f6fc4b0e77201deeaa704ff1f",
+    "runtime/owned_strings.inc": "56dd916fd9b88d998590dc4f29d7b211fc440e54cc7a8bdff050f8e585a51c74",
+    "runtime/owned_graphs.inc": "cece3668830bc9edb0e273969458cdd36ad7bfe6f29853394e965a462d74e14c",
+    "runtime/owned_graph_print.inc": "8a0a54f31ff67df9c26a49dba1e3192ffe0c0e4b66dba7c6b6be349a1b9a9da4",
+    "tests/owned_runtime_fixture.rb": "658b88a5a66763ac53fbfd74b19cf6a48f409248d39bf7abc857c4a59ed2c032",
+    "tests/owned_runtime_reference.rb": "7fb8d75ed04ed6d3fbb993b329f117f06932ea4461e41a16a0316fef1b5fe8a2",
+    "tools/owned_runtime.py": "e5791157963cfe02b76614574f0f9a0767224a3795d7a4acfe30dca2beb49b3b",
+    "compiler/class_methods.rb": "330cc9bc47c562cee1ae3eddcb09fcd81b7564a4eef862ba1b4f7b34ce90fc4b",
+    "compiler/tumbler.rb": "392394949b0056381bcac74a9f3a2d4193215fd2d1e39b0b9dfce1c2918a7560",
+    "compiler/semantic_pipeline.rb": "0d553cf97909e9f92529bce532d9d6ba23cd230c31da73d9e8623d07bce9af94",
+    "compiler/integer_fast_path.rb": "932ba6440f50e9fe26a88712da20d2a1d56ff9d23e48340891b905212bf14157",
+    "compiler/typed_calls.rb": "60074689ac2b3b475dc09217c70454eadcf1de181d283402bb17fc4d5ec2969c",
+    "compiler/owned_checkpoints.rb": "0120eff57dde9d523fbb7ae1d015888f52195795ef97d11c28f2414f1671afd3",
+    "tests/owned_object_forward_roots.c": "1b431d70f92d7106ef274cf1f422ce14ff1e5c0b098baa5315c492cca63d64e5"
+  }
+}

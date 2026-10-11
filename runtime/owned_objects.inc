@@ -35,6 +35,21 @@ static int rt_object_lookup(RTState *s,int klass,int selector){
     if(s->cache_enabled){cache->method=method;cache->revision=s->revision;}
     return method;
 }
+/* Adapter query, not a partial implementation of Ruby respond_to?. */
+int rt_selector(RTState *s,const char *name){
+    const RTClasses *c=s->program->classes;
+    if(c)for(int i=0;i<c->selector_count;++i)if(!strcmp(c->selectors[i],name))return i;
+    return -1;
+}
+int rt_host_responds(RTState *s,RTValue value,int selector){
+    const RTClasses *c=s->program->classes;
+    if(!c || selector<0 || selector>=c->selector_count)return 0;
+    if(rt_kind(value,RT_INSTANCE)){
+        int m=rt_object_lookup(s,(int)rt_object_value(value)->interned,selector);
+        return m>=0 && !s->visibility[m];
+    }
+    return rt_kind(value,RT_ARRAY) && !strcmp(s->program->classes->selectors[selector],"each");
+}
 /* Resolve once after argument evaluation. GC cannot replace methods; the chosen
  * body remains fixed through promotion and entry. Public/arity checks remain
  * ordinary invocation checks. Unknown/core receivers get a heap closure. */
@@ -95,6 +110,11 @@ RTValue rt_send(RTState *s,RTValue receiver,int selector,int argc,const RTValue 
             if(public_call && s->visibility[method]){rt_fail(s,3,name);goto done;}
             result=rt_invoke_block(s,method,argc,args,0,block);goto done;
         }
+    }
+    if(rt_kind(receiver,RT_IO)){
+        roots[2]=rt_promote_block(s,block);
+        if(!s->error)result=rt_io_send(s,receiver,name,argc,args,roots[2]);
+        goto done;
     }
     /* Core operations are reached only after instance lookup. This preserves
      * compiled overrides, including equal?/freeze and arithmetic operators. */

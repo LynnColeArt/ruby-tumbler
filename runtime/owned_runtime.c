@@ -66,7 +66,7 @@ void rt_collect(RTState *state) {
         RTObject *object = state->mark_work;
         state->mark_work = object->mark_next;
         object->mark_next = NULL;
-        size_t count = (object->kind == RT_ARRAY || object->kind == RT_CELL || object->kind == RT_CLOSURE || object->kind == RT_INSTANCE) ? object->length : object->kind == RT_HASH ? object->length * 2 : 0;
+        size_t count = (object->kind == RT_ARRAY || object->kind == RT_CELL || object->kind == RT_CLOSURE || object->kind == RT_INSTANCE || object->kind == RT_IO) ? object->length : object->kind == RT_HASH ? object->length * 2 : 0;
         if (object->kind == RT_HOST_CALLBACK) { rt_mark(state, object->as.host->retained); state->traced_edges++; }
         for (size_t i = 0; i < count; ++i) { rt_mark(state, object->as.cells.items[i]); state->traced_edges++; }
     }
@@ -96,7 +96,7 @@ static RTObject *rt_allocate(RTState *state, unsigned kind, size_t payload) {
     size_t size = sizeof(RTObject) + payload;
     if (state->gc_stress || size > state->threshold || state->heap_bytes > state->threshold - size)
         rt_collect(state);
-    RTObject *object = calloc(1, (((kind == RT_ARRAY || kind == RT_HASH) && rt_inline_container(state,kind,payload)) || kind == RT_CELL || kind == RT_CLOSURE || kind == RT_HOST_CALLBACK || kind == RT_INSTANCE) ? size : sizeof(*object));
+    RTObject *object = calloc(1, (((kind == RT_ARRAY || kind == RT_HASH) && rt_inline_container(state,kind,payload)) || kind == RT_CELL || kind == RT_CLOSURE || kind == RT_HOST_CALLBACK || kind == RT_INSTANCE || kind == RT_IO) ? size : sizeof(*object));
     if (!object) { rt_fail(state, 6, NULL); return NULL; }
     object->kind = kind; object->size = size;
     if (kind == RT_ARRAY || kind == RT_HASH) state->container_allocations++;
@@ -409,6 +409,16 @@ RTValue rt_host_callback_new(RTState *s, RTValue (*function)(RTState *, void *, 
     if(!o)return RT_NIL;
     o->as.host=(RTHostCallback *)(o+1);
     o->as.host->function=function; o->as.host->context=context; o->as.host->retained=retained;
+    return (RTValue)o;
+}
+
+RTValue rt_host_callback_storage(RTState *s, RTValue (*fn)(RTState *, void *, int, const RTValue *), size_t size, RTValue retained) {
+    if(size>SIZE_MAX-sizeof(RTHostCallback)){rt_fail(s,6,NULL);return RT_NIL;}
+    RTRoot root={s->roots,&retained,1};s->roots=&root;
+    RTObject *o=rt_allocate(s,RT_HOST_CALLBACK,sizeof(RTHostCallback)+size);s->roots=root.previous;
+    if(!o)return RT_NIL;
+    o->as.host=(RTHostCallback *)(o+1);
+    *o->as.host=(RTHostCallback){fn,o->as.host+1,retained};
     return (RTValue)o;
 }
 
@@ -735,6 +745,7 @@ static RTValue rt_execute(RTState *state, const RTDefinition *definition, RTValu
     return rt_execute_environment(state, definition, parameters, RT_NIL, block);
 }
 
+#include "owned_io.inc"
 #include "owned_objects.inc"
 
 RTValue rt_invoke(RTState *state, int method, int argc, const RTValue *arguments, int public_call) {
@@ -869,7 +880,7 @@ static void rt_print_integer(RTValue value) {
 #include "owned_graph_print.inc"
 
 void rt_print_result(RTState *state, RTValue value) {
-    static const char *errors[] = {NULL, "TypeError", "ArgumentError", "NoMethodError", "RuntimeError", "FrozenError", "NoMemoryError", "SystemStackError", "Interrupt", "TumblerUnsupportedOperand", "RangeError", "IndexError", "LocalJumpError"};
+    static const char *errors[] = {NULL, "TypeError", "ArgumentError", "NoMethodError", "RuntimeError", "FrozenError", "NoMemoryError", "SystemStackError", "Interrupt", "TumblerUnsupportedOperand", "RangeError", "IndexError", "LocalJumpError", "IOError"};
     if (state->error) {
         printf("{\"error\":\"%s\",\"name\":", errors[state->error]);
         if (state->error_name) printf("\"%s\"", state->error_name); else printf("null");

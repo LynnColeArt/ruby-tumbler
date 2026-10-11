@@ -138,8 +138,18 @@ components it removes two allocations per call, uses 39–72% less CPU than pair
 heap controls, and lowers peak RSS 16–30 KiB. This round passes 352,064 comparisons,
 1,743 Rack cases, and the Rails baseline. General interprocedural alias/retention
 summaries remain future work; this is a conditional forwarding contract.
-Keep native Rack network I/O as the next application milestone, and preserve
-separate controls when bringing these object/closure lifetimes to transport I/O.
+The [native Rack transport milestone](owned-http.md) now serves a compiled Ruby
+application directly from a static executable, with bounded buffered input,
+streaming bytes, inactive retained consumers, and close after failure/cancellation
+or work-budget exhaustion. Across 720,000 timed fixture requests, the combined
+native control uses 22–31% less server CPU than a matched Ruby/YJIT socket adapter,
+with roughly 0.5 MiB versus 16 MiB peak RSS. Borrowing alone saves 5.0% small-path
+CPU and one closure/request; the larger path's ranges overlap. This is one blocking
+localhost worker with connection-close, not a Rails server or a Puma comparison.
+Next isolate request-environment allocations/canonical-key lookup, scatter/gather
+writes, and keep-alive with separate native controls. Then establish capacity at
+matched arrival rates and latency limits using an independent client CPU, before
+expanding concurrent scheduling or claiming framework-level savings.
 General class/module metaprogramming,
 nonlocal block control flow, exception objects, native gems, and dynamic source execution remain required before considering
 a compatible replacement runtime. Preserve the production Rails measurements
