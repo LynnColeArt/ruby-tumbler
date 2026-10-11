@@ -585,6 +585,15 @@ static RTValue rt_execute_environment(RTState *state, const RTDefinition *defini
         case RT_CLASS_VALUE: slots[code->dst] = rt_class_value(code->id); break;
         case RT_IVAR_GET: slots[code->dst] = rt_ivar_get(state,code->id); break;
         case RT_IVAR_SET: slots[code->dst] = rt_ivar_set(state,code->id,slots[code->a]); break;
+        case RT_OBJECT_OPERATOR:
+            if(state->object_primitives_enabled && rt_small(slots[code->a]) && rt_small(slots[code->b])){
+                state->object_primitive_calls++;
+                slots[code->dst]=rt_operator(state,code->id,slots[code->a],slots[code->b]);
+            }else{
+                args[0]=slots[code->b];
+                slots[code->dst]=rt_send(state,slots[code->a],(int)code->immediate,1,args,1,RT_NIL);
+            }
+            break;
         case RT_SEND:
             for (int i = 0; i < code->argc; ++i) args[i] = slots[code->arguments[i]];
             slots[code->dst]=rt_send(state,slots[code->a],code->id,code->argc,args,code->immediate&1,(code->immediate&2)?slots[code->b]:RT_NIL);break;
@@ -686,6 +695,13 @@ RTValue rt_invoke_block(RTState *state, int method, int argc, const RTValue *arg
     RTValue values[16];
     for (int i = 0; i < definition->parameters; ++i) values[i] = i < argc ? arguments[i] : definition->defaults[i];
     const RTNative *native = &state->program->native[method];
+    RTTryValueFunction object_value=state->program->native[state->bodies[method]].object_value;
+    if(state->program->classes && state->object_leaves_enabled && state->activation_enabled>1 && object_value){
+        RTValue result=RT_NIL;
+        int status=object_value(state,values,&result);
+        if(status){if(status>0)state->object_leaf_calls++;return status>0?result:RT_NIL;}
+        state->object_leaf_fallbacks++;
+    }
     int enabled = (native->result_kind != 4 || state->graph_enabled) &&
                   ((native->result_kind != 5 && native->result_kind != 7) || state->consumer_enabled) &&
                   ((native->result_kind != 6 && native->result_kind != 8) || state->fusion_enabled);
@@ -823,6 +839,7 @@ void rt_print_stats(RTState *state) {
            (unsigned long long)state->collections, state->heap_bytes, state->peak_heap_bytes, state->live_objects, state->peak_objects,
            (unsigned long long)state->revision, (unsigned long long)state->instructions, (unsigned long long)state->native_activations, (unsigned long long)state->callbacks, root_frames, state->depth, (unsigned long long)state->graph_calls, (unsigned long long)state->marked_objects, (unsigned long long)state->traced_edges, (unsigned long long)state->buffer_growths, (unsigned long long)state->container_allocations, (unsigned long long)state->cell_allocations, (unsigned long long)state->consumer_calls, (unsigned long long)state->fusion_calls, (unsigned long long)state->writer_calls, (unsigned long long)state->writer_fusion_calls, (unsigned long long)state->string_growths, (unsigned long long)state->bytes_written);
     printf(",\"lookup_scans\":%llu,\"lookup_hits\":%llu",(unsigned long long)state->lookup_scans,(unsigned long long)state->lookup_hits);
+    printf(",\"object_leaf_calls\":%llu,\"object_leaf_fallbacks\":%llu,\"object_primitive_calls\":%llu",(unsigned long long)state->object_leaf_calls,(unsigned long long)state->object_leaf_fallbacks,(unsigned long long)state->object_primitive_calls);
 #ifdef TUMBLER_PROFILE
     printf(",\"opcode_counts\":[");
     for(int i=0;i<RT_OP_COUNT;++i)printf("%s%llu",i?",":"",(unsigned long long)state->opcode_counts[i]);
@@ -921,6 +938,8 @@ int rt_cli(const RTProgram *program, int argc, char **argv) {
     state->escape_enabled = native && (argc < 2 || strcmp(argv[1], "heap-closures"));
     state->borrow_enabled = state->escape_enabled && (argc < 2 || strcmp(argv[1], "heap-calls"));
     state->activation_enabled = !native ? 0 : argc>1 && !strcmp(argv[1],"native-blocks") ? 1 : argc>1 && (!strcmp(argv[1],"block-vm") || !strcmp(argv[1],"heap-calls") || !strcmp(argv[1],"heap-closures")) ? 0 : 2;
+    state->object_leaves_enabled=argc>1 && (!strcmp(argv[1],"object-leaves") || !strcmp(argv[1],"object-fast"));
+    state->object_primitives_enabled=argc>1 && (!strcmp(argv[1],"object-primitives") || !strcmp(argv[1],"object-fast"));
     state->inline_cells = argc>1 && !strcmp(argv[1],"inline") ? 1 : argc>1 && !strcmp(argv[1],"inline-small") ? 2 : 0;
     state->graph_enabled = argc < 2 || strcmp(argv[1], "leaf");
     state->consumer_enabled = argc < 2 || strcmp(argv[1], "consume-vm");
@@ -944,6 +963,7 @@ int rt_cli(const RTProgram *program, int argc, char **argv) {
         rt_collect(state);
         uint64_t allocations = state->allocations, collections = state->collections, scans = state->guard_scans, hits = state->cache_hits;
         uint64_t native_before = state->native_calls, generic_before = state->generic_calls;
+        uint64_t object_leaf_before=state->object_leaf_calls,object_fallback_before=state->object_leaf_fallbacks,object_primitive_before=state->object_primitive_calls;
         uint64_t lookup_scans_before=state->lookup_scans,lookup_hits_before=state->lookup_hits;
         uint64_t consumer_before=state->consumer_calls, fusion_before=state->fusion_calls;
         uint64_t writer_before=state->writer_calls,writer_fusion_before=state->writer_fusion_calls;
@@ -974,6 +994,7 @@ int rt_cli(const RTProgram *program, int argc, char **argv) {
             (unsigned long long)rt_output_hash(state->last),rt_kind(state->last,RT_STRING)?rt_object_value(state->last)->length:0,
             rt_kind(state->last,RT_STRING)?rt_object_value(state->last)->as.string.capacity:0);
         printf("\"lookup_scans\":%llu,\"lookup_hits\":%llu,\"lookup_cache_bytes\":%zu,",(unsigned long long)(state->lookup_scans-lookup_scans_before),(unsigned long long)(state->lookup_hits-lookup_hits_before),state->lookups?(size_t)state->program->classes->count*state->program->classes->selector_count*sizeof(RTLookup):0);
+        printf("\"object_leaf_calls\":%llu,\"object_leaf_fallbacks\":%llu,\"object_primitive_calls\":%llu,",(unsigned long long)(state->object_leaf_calls-object_leaf_before),(unsigned long long)(state->object_leaf_fallbacks-object_fallback_before),(unsigned long long)(state->object_primitive_calls-object_primitive_before));
         rt_collect(state); printf("\"retained_heap_bytes\":%zu}\n", state->heap_bytes);
     } else {
         char *line = NULL; size_t capacity = 0;

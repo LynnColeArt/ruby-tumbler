@@ -115,3 +115,22 @@ RTValue rt_send(RTState *s,RTValue receiver,int selector,int argc,const RTValue 
 done:
     s->receiver=roots[0];s->roots=frame.previous;return result;
 }
+
+/* Accept pure candidates only after guards; failures have not advanced the
+ * logical activation. Preserve each original instruction's poll/work charge.
+ * There are no calls, allocations, handlers, or writes inside these bodies. */
+int rt_object_leaf_steps(RTState *s,int count,const int *opcodes){
+    (void)opcodes;
+    if(s->depth>=128){rt_fail(s,7,NULL);return 0;}
+    s->generic_calls++;s->native_activations++;
+    for(int i=0;i<count;++i){
+        if(!s->cleanup_depth && rt_cancelled && !s->error)rt_fail(s,8,NULL);
+        if(++s->operation_steps>UINT64_C(100000000) && !s->error)rt_fail(s,4,NULL);
+        if(s->error)return 0;
+        s->instructions++;
+#ifdef TUMBLER_PROFILE
+        s->opcode_counts[opcodes[i]]++;
+#endif
+    }
+    return 1;
+}

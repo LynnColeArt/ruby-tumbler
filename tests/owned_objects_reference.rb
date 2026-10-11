@@ -9,6 +9,9 @@ class ObjectReference < OwnedReference
   def initialize
     @object = ObjectHarness.new
     @retained, @callbacks = Array.new(32), 0
+    @cores = %w[+ - * < <= > >= ==].to_h { |name| [name, [Integer, name.to_sym]] }
+    @builtins = @cores.to_h { |key, (owner, name)| [key, owner.instance_method(name)] }
+    @core_state = {}
     @originals = CLASSES.flat_map do |klass|
       (klass.instance_methods(false) + klass.private_instance_methods(false)).map { |name| ["#{klass.name}##{name}", klass.instance_method(name)] }
     end.to_h
@@ -41,6 +44,10 @@ class ObjectReference < OwnedReference
   def line(text)
     op, *args = text.split
     return {} if %w[stress collect].include?(op) && (GC.start || true)
+    if op == 'core'
+      @core_state[args[0]] = [args[1], args[2]&.to_sym]
+      return {}
+    end
     if %w[define remove visibility].include?(op)
       klass, name = target(args[0])
       case op
@@ -60,7 +67,12 @@ class ObjectReference < OwnedReference
     slot = Integer(args.shift) if retained
     _, name = target(args.shift)
     inputs = args.map { |v| token(v) }
-    value = @object.public_send(name, *inputs)
+    begin
+      @core_state.each { |key, (mode, visibility)| install(key, mode, visibility) }
+      value = @object.public_send(name, *inputs)
+    ensure
+      restore unless @core_state.empty?
+    end
     @retained[slot] = value if retained
     op == 'hold' ? {held: slot} : result(value, inputs)
   rescue Exception => e

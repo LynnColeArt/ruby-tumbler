@@ -9,6 +9,15 @@ class Counter
   def alternate
     @value + 100
   end
+  def +(amount)
+    @value + amount
+  end
+  def nested_math(amount)
+    (@value + amount) * (amount - 2)
+  end
+  def roundtrip(amount)
+    (@value + amount) - amount
+  end
   def add(amount)
     @value = @value + amount
   end
@@ -65,6 +74,12 @@ class ObjectHarness
   end
   def identity(value)
     value
+  end
+  def formula(a, b, c)
+    (a + b) * (b - c)
+  end
+  def compare(a, b)
+    (a + 1) <= (b * 2)
   end
   def create(value)
     Counter.new(value)

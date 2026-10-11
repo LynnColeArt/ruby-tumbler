@@ -5,6 +5,7 @@ gem 'prism', '1.8.1'
 require_relative 'class_methods'
 require_relative 'owned_escape'
 require_relative 'owned_objects'
+require_relative 'owned_object_leaves'
 
 module Tumbler
   class OwnedInteger < IntegerFastPath
@@ -315,7 +316,12 @@ module Tumbler
         raise Unsupported, 'owned runtime: at most 16 arguments' if arguments.length > 16
         if @names.is_a?(OwnedObjectNames)
           raise Unsupported, 'owned objects: borrowed block lowering is unsupported' if node[:borrow_block]
-          emit('RT_SEND', dst: dst, a: receiver, b: passed_block || 0, id: @names.selector(node[:name]), argc: arguments.length, arguments: arguments, immediate: (node[:dispatch] == 'explicit' ? 1 : 0) | (passed_block ? 2 : 0))
+          operator = Frontend::OPERATORS.index(node[:name].to_sym)
+          if operator && node[:dispatch] == 'explicit' && arguments.length == 1 && !passed_block
+            emit('RT_OBJECT_OPERATOR', dst: dst, a: receiver, b: arguments.first, id: operator, immediate: @names.selector(node[:name]))
+          else
+            emit('RT_SEND', dst: dst, a: receiver, b: passed_block || 0, id: @names.selector(node[:name]), argc: arguments.length, arguments: arguments, immediate: (node[:dispatch] == 'explicit' ? 1 : 0) | (passed_block ? 2 : 0))
+          end
         elsif %w[implicit self].include?(node[:dispatch]) && @names.include?(node[:name])
           if node[:borrow_block]
             block = node[:block]
@@ -562,6 +568,7 @@ module Tumbler
           bytecodes[i]
         end
       end
+      object_leaves = methods.zip(bytecodes).map { |m, b| objects ? OwnedObjectLeaf.new(m, b) : nil }
       consumers = methods.map { |method| OwnedConsumer.new(method) }
       fusions = methods.map { |method| OwnedResponseFusion.new(method, methods, bytecodes, consumers) }
       writers = methods.map { |method| OwnedWriter.new(method) }
@@ -623,9 +630,9 @@ module Tumbler
         declarations << "extern int #{symbol}(int64_t *, int64_t *, int64_t *);" if symbol
         dependency_mask = dependency_names.sum { |name| 1 << names.index(name) }
         string_symbol = !symbol && strings.eligible? ? "owned_string_#{index}" : graph_symbol
-        entries << "{#{symbol || 'NULL'}, #{string_symbol}, UINT64_C(#{dependency_mask}), #{mask}, #{kind}, #{try_symbol}}"
+        entries << "{#{symbol || 'NULL'}, #{string_symbol}, UINT64_C(#{dependency_mask}), #{mask}, #{kind}, #{try_symbol}, #{object_leaves[index]&.report&.fetch(:eligible) ? "owned_object_leaf_#{index}" : 'NULL'}}"
         summaries << {name: method[:name], scalar: symbol, string: string_symbol, dependencies: dependency_names,
-                      escape: escape_plans[index].report, core_mask: mask, slots: bytecodes[index].slots, instructions: bytecodes[index].code.length, graph: graph_symbol != 'NULL', consumer: kind == 5, fusion: kind == 6, writer: kind == 7, writer_fusion: kind == 8, try_value: try_symbol}
+                      escape: escape_plans[index].report, object_leaf: object_leaves[index]&.report, core_mask: mask, slots: bytecodes[index].slots, instructions: bytecodes[index].code.length, graph: graph_symbol != 'NULL', consumer: kind == 5, fusion: kind == 6, writer: kind == 7, writer_fusion: kind == 8, try_value: try_symbol}
       end
       FileUtils.mkdir_p(output)
       literals = frontend.literals.each_with_index.map { |literal, index| "static const unsigned char literal_#{index}[] = {#{(literal[:bytes] + [0]).join(',')}};" }
@@ -674,6 +681,7 @@ module Tumbler
         #{bytecodes.each_with_index.map { |bytecode, i| "static const RTInstruction code_#{i}[] = {\n#{bytecode.c}\n};" }.join("\n")}
         #{escape_bytecodes.each_with_index.map { |b, i| "static const RTInstruction escape_code_#{i}[] = {\n#{b.c}\n};" }.join("\n")}
         #{closures.each_with_index.map { |(_, b), i| "static const RTInstruction closure_code_#{i}[] = {\n#{b.c}\n};" }.join("\n")}
+        #{object_leaves.each_with_index.filter_map { |leaf, i| "static const int object_leaf_code_#{i}[]={#{bytecodes[i].code.map { |ins| ins[:op] }.join(',')}};\n#{leaf.c(i)}" if leaf&.report&.fetch(:eligible) }.join("\n")}
         #{string_functions.join("\n")}
         static const RTLiteral literals[] = {#{frontend.literals.each_with_index.map { |literal, i| "{literal_#{i}, #{literal[:bytes].length}}" }.join(',')}};
         static const RTDefinition definitions[] = {#{definitions.join(",\n")}};

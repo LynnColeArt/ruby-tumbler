@@ -13,7 +13,7 @@ module Tumbler
               RT_EACH_START RT_EACH_NEXT RT_BYTESIZE RT_JUMP RT_BRANCH RT_RETURN].freeze
     COLLECTING = %w[RT_LITERAL RT_CLOSURE_NEW RT_YIELD RT_EACH RT_OPERATOR
                     RT_ARRAY_NEW RT_HASH_NEW RT_BUILTIN RT_CALL_BORROW
-                    RT_CALL RT_CALL_BLOCK RT_CALLBACK_CALL RT_SEND].freeze
+                    RT_CALL RT_CALL_BLOCK RT_CALLBACK_CALL RT_SEND RT_OBJECT_OPERATOR].freeze
     def initialize(bytecode, borrow_sites, compact: false, live_bindings: false)
       @bytecode, @code, @sites = bytecode, bytecode.code, borrow_sites
       unknown = @code.map { |i| i[:op] }.uniq - PURE - COLLECTING
@@ -67,7 +67,7 @@ module Tumbler
           uses = Array(ins[:arguments])
           uses += case ins[:op]
                   when 'RT_IVAR_SET', 'RT_MOVE', 'RT_CELL_GET', 'RT_BIND_GET', 'RT_EACH_START', 'RT_BYTESIZE', 'RT_BUILTIN', 'RT_CALLBACK_CALL', 'RT_CALL_BLOCK', 'RT_BRANCH', 'RT_RETURN' then [ins[:a]]
-                  when 'RT_CELL_SET', 'RT_BIND_SET', 'RT_EACH_NEXT', 'RT_OPERATOR' then [ins[:a], ins[:b]]
+                  when 'RT_CELL_SET', 'RT_BIND_SET', 'RT_EACH_NEXT', 'RT_OPERATOR', 'RT_OBJECT_OPERATOR' then [ins[:a], ins[:b]]
                   when 'RT_SEND' then [ins[:a]] + ((ins[:immediate] & 2) == 2 ? [ins[:b]] : [])
                   when 'RT_EACH' then [ins[:a]] + (ins[:immediate] == 1 ? [ins[:b]] : [])
                   when 'RT_CALL_BORROW' then @sites.fetch(ins[:a])[:captures]

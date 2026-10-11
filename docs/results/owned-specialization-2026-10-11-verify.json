@@ -1,0 +1,275 @@
+{
+  "schema_version": 1,
+  "date": "2026-10-11",
+  "image": "sha256:aeeb70b16a379d119ac15c63aa097e41b3b2c63f1fe27d4235f5470ae53d569e",
+  "cpu": 4,
+  "binary_sha256": "3434c209129a0317a953d7676b06435c9335bb564005fd887215c496cd8e20c4",
+  "runtime_versions": "ruby 4.0.7 (2026-09-15 revision 229531a6cf) +PRISM [x86_64-linux-musl]\nAlpine clang version 22.1.3\nTarget: x86_64-alpine-linux-musl\nThread model: posix\nInstalledDir: /usr/lib/llvm22/bin\nConfiguration file: /etc/clang22/x86_64-alpine-linux-musl.cfg\n3.2.4\n",
+  "source_hashes": {
+    "compiler/owned_object_leaves.rb": "043f51973bb59cb0a62ad4ff0b4204d13c8169ab6a9342ac56a59f7840caba44",
+    "compiler/owned_objects.rb": "e771fdd7e017d50e538d48315d99783690224f4c8d987c736a870579346e95ac",
+    "runtime/owned_objects.inc": "0fa45eb442c0627fcd9630451d5b2f4efa14108e6f23a324f27556f678826b0b",
+    "compiler/owned_activations.rb": "a3756b2a690f9a5bc455521e78911ce1375c8524c87d284538f5ac2a3053d167",
+    "compiler/owned_registers.rb": "5ffabb0d85cf1eca107b490e997f760756e7ddad9fe251065a6e5a0c296dca50",
+    "runtime/owned_activation.h": "e4d21555365fbec7d5361700a436f68c590b7bd6cc9d1f7403cc836d045e5286",
+    "compiler/owned_runtime.rb": "87763ef3ef12cdd17d6500da19a83e1e527be7465d47dbce15445aaa4468f21a",
+    "compiler/owned_escape.rb": "7adc98a68bcbb44fb7c454a785030e1295a81b6f91613d8a698ed273a573f279",
+    "compiler/owned_consumers.rb": "7877ccac81e7585d8543feabd85b1806e16877341819ff218ccaf3949a1405cb",
+    "compiler/owned_writers.rb": "08e7b86d8d1f65bd0b8d058f44d535540aaa6a334b4bbd7033a54a7eee633b29",
+    "runtime/owned_runtime.c": "e8bd8dd57f99edb8492d1bf1f73dbf27ae942dbbee493a83268a341894707887",
+    "runtime/owned_runtime.h": "e25f3a061646bb89c2352a942899ce04b96868637d83a90c890104559f9afba3",
+    "runtime/owned_strings.inc": "56dd916fd9b88d998590dc4f29d7b211fc440e54cc7a8bdff050f8e585a51c74",
+    "runtime/owned_graphs.inc": "cece3668830bc9edb0e273969458cdd36ad7bfe6f29853394e965a462d74e14c",
+    "runtime/owned_graph_print.inc": "8a0a54f31ff67df9c26a49dba1e3192ffe0c0e4b66dba7c6b6be349a1b9a9da4",
+    "tests/owned_runtime_fixture.rb": "658b88a5a66763ac53fbfd74b19cf6a48f409248d39bf7abc857c4a59ed2c032",
+    "tests/owned_runtime_reference.rb": "7fb8d75ed04ed6d3fbb993b329f117f06932ea4461e41a16a0316fef1b5fe8a2",
+    "tools/owned_runtime.py": "ee3d05010703f6f8cd59009db7312c65cc0f6aadf48da4940403953fb176a7c0",
+    "compiler/class_methods.rb": "330cc9bc47c562cee1ae3eddcb09fcd81b7564a4eef862ba1b4f7b34ce90fc4b",
+    "compiler/tumbler.rb": "392394949b0056381bcac74a9f3a2d4193215fd2d1e39b0b9dfce1c2918a7560",
+    "compiler/semantic_pipeline.rb": "0d553cf97909e9f92529bce532d9d6ba23cd230c31da73d9e8623d07bce9af94",
+    "compiler/integer_fast_path.rb": "932ba6440f50e9fe26a88712da20d2a1d56ff9d23e48340891b905212bf14157",
+    "compiler/typed_calls.rb": "60074689ac2b3b475dc09217c70454eadcf1de181d283402bb17fc4d5ec2969c",
+    "compiler/owned_checkpoints.rb": "0120eff57dde9d523fbb7ae1d015888f52195795ef97d11c28f2414f1671afd3",
+    "tests/owned_objects_fixture.rb": "53c809b3b3bd4ea7c17d3be383adc1e4bbfbc062c90b2febcfaacc45124a0306",
+    "tests/owned_objects_reference.rb": "e5d8dbab3ac3e98674fe7ad3cb0b1e488291585bd0e0dbc1267300231c2e0675",
+    "tests/owned_objects_roots.c": "75e6cf04bec419249e9817c9a5a6a8bbcf4764cd45cc7091485439de130507d5",
+    "tests/owned_objects_specialization.c": "f409702271e4ddb7e4165343bd735367ccf13717ade5db09f1e1eca64c797fdf",
+    "tests/owned_objects_rejections.rb": "8131c44fd3ec5e9a534caefc5bd65b70325723971269adf43d0191bee93c2a6f",
+    "tools/owned_objects.py": "b713872930a919640c95880eb22cc70b4a1476580a47c75a6e46ab749524227a"
+  },
+  "result": {
+    "operations": 3975,
+    "modes": [
+      "generic-uncached",
+      "generic",
+      "uncached",
+      "native",
+      "object-leaves",
+      "object-primitives",
+      "object-fast"
+    ],
+    "comparisons": 55650,
+    "root_probes": {
+      "optimized": [
+        {
+          "specialization_contracts": 96,
+          "logical_work_matches": true,
+          "guard_fallback_matches": true,
+          "opcode_profile_matches": true
+        },
+        {
+          "native": 0,
+          "cache": 0,
+          "specialization": 0,
+          "lookup_scans": 89,
+          "lookup_hits": 0,
+          "baseline_bytes": 88,
+          "released_cycles": true
+        },
+        {
+          "native": 0,
+          "cache": 1,
+          "specialization": 0,
+          "lookup_scans": 21,
+          "lookup_hits": 68,
+          "baseline_bytes": 88,
+          "released_cycles": true
+        },
+        {
+          "native": 1,
+          "cache": 0,
+          "specialization": 0,
+          "lookup_scans": 89,
+          "lookup_hits": 0,
+          "baseline_bytes": 88,
+          "released_cycles": true
+        },
+        {
+          "native": 1,
+          "cache": 1,
+          "specialization": 0,
+          "lookup_scans": 21,
+          "lookup_hits": 68,
+          "baseline_bytes": 88,
+          "released_cycles": true
+        },
+        {
+          "native": 1,
+          "cache": 0,
+          "specialization": 1,
+          "lookup_scans": 89,
+          "lookup_hits": 0,
+          "baseline_bytes": 88,
+          "released_cycles": true
+        },
+        {
+          "native": 1,
+          "cache": 1,
+          "specialization": 1,
+          "lookup_scans": 21,
+          "lookup_hits": 68,
+          "baseline_bytes": 88,
+          "released_cycles": true
+        },
+        {
+          "native": 1,
+          "cache": 0,
+          "specialization": 2,
+          "lookup_scans": 89,
+          "lookup_hits": 0,
+          "baseline_bytes": 88,
+          "released_cycles": true
+        },
+        {
+          "native": 1,
+          "cache": 1,
+          "specialization": 2,
+          "lookup_scans": 21,
+          "lookup_hits": 68,
+          "baseline_bytes": 88,
+          "released_cycles": true
+        },
+        {
+          "native": 1,
+          "cache": 0,
+          "specialization": 3,
+          "lookup_scans": 89,
+          "lookup_hits": 0,
+          "baseline_bytes": 88,
+          "released_cycles": true
+        },
+        {
+          "native": 1,
+          "cache": 1,
+          "specialization": 3,
+          "lookup_scans": 21,
+          "lookup_hits": 68,
+          "baseline_bytes": 88,
+          "released_cycles": true
+        }
+      ],
+      "-sanitized": [
+        {
+          "specialization_contracts": 96,
+          "logical_work_matches": true,
+          "guard_fallback_matches": true,
+          "opcode_profile_matches": true
+        },
+        {
+          "native": 0,
+          "cache": 0,
+          "specialization": 0,
+          "lookup_scans": 89,
+          "lookup_hits": 0,
+          "baseline_bytes": 88,
+          "released_cycles": true
+        },
+        {
+          "native": 0,
+          "cache": 1,
+          "specialization": 0,
+          "lookup_scans": 21,
+          "lookup_hits": 68,
+          "baseline_bytes": 88,
+          "released_cycles": true
+        },
+        {
+          "native": 1,
+          "cache": 0,
+          "specialization": 0,
+          "lookup_scans": 89,
+          "lookup_hits": 0,
+          "baseline_bytes": 88,
+          "released_cycles": true
+        },
+        {
+          "native": 1,
+          "cache": 1,
+          "specialization": 0,
+          "lookup_scans": 21,
+          "lookup_hits": 68,
+          "baseline_bytes": 88,
+          "released_cycles": true
+        },
+        {
+          "native": 1,
+          "cache": 0,
+          "specialization": 1,
+          "lookup_scans": 89,
+          "lookup_hits": 0,
+          "baseline_bytes": 88,
+          "released_cycles": true
+        },
+        {
+          "native": 1,
+          "cache": 1,
+          "specialization": 1,
+          "lookup_scans": 21,
+          "lookup_hits": 68,
+          "baseline_bytes": 88,
+          "released_cycles": true
+        },
+        {
+          "native": 1,
+          "cache": 0,
+          "specialization": 2,
+          "lookup_scans": 89,
+          "lookup_hits": 0,
+          "baseline_bytes": 88,
+          "released_cycles": true
+        },
+        {
+          "native": 1,
+          "cache": 1,
+          "specialization": 2,
+          "lookup_scans": 21,
+          "lookup_hits": 68,
+          "baseline_bytes": 88,
+          "released_cycles": true
+        },
+        {
+          "native": 1,
+          "cache": 0,
+          "specialization": 3,
+          "lookup_scans": 89,
+          "lookup_hits": 0,
+          "baseline_bytes": 88,
+          "released_cycles": true
+        },
+        {
+          "native": 1,
+          "cache": 1,
+          "specialization": 3,
+          "lookup_scans": 21,
+          "lookup_hits": 68,
+          "baseline_bytes": 88,
+          "released_cycles": true
+        }
+      ]
+    },
+    "rejections": [
+      {
+        "empty": "owned objects: only top-level named class definitions",
+        "builtin_class": "owned objects: reopening an existing runtime constant is unsupported",
+        "module": "owned objects: only top-level named class definitions",
+        "nested": "owned objects: class bodies support instance definitions and public/private markers only",
+        "class_effect": "owned objects: class bodies support instance definitions and public/private markers only",
+        "reopen": "owned objects: duplicate classes",
+        "forward_parent": "owned objects: superclass must be a previously defined compiled class",
+        "singleton": "no supported method bodies",
+        "super": "no supported method bodies",
+        "reflection": "owned objects: uncompiled/unreviewed send class",
+        "core_send": "owned objects: uncompiled/unreviewed send upcase",
+        "constant": "owned objects: unknown/qualified constant Missing",
+        "constant_write": "owned objects: unknown/qualified constant Object",
+        "keywords": "no supported method bodies",
+        "setter": "no supported method bodies",
+        "protected": "owned objects: class bodies support instance definitions and public/private markers only",
+        "attribute": "owned objects: class bodies support instance definitions and public/private markers only",
+        "binding": "no supported method bodies",
+        "eval": "no supported method bodies",
+        "legacy_ivar": "owned runtime: instance variables require --objects"
+      }
+    ]
+  }
+}

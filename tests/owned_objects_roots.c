@@ -20,9 +20,13 @@ static RTValue mutate(RTState *s,void *context,int argc,const RTValue *args){
 }
 static RTValue send0(RTState *s,RTValue receiver,const char *name){return rt_send(s,receiver,selector(name),0,NULL,1,RT_NIL);}
 static void reset_error(RTState *s){s->error=0;s->error_name=NULL;}
+#include "owned_objects_specialization.c"
 int main(void){
-    for(int native=0;native<=1;++native)for(int cache=0;cache<=1;++cache){
+    specialization_contracts();
+    for(int variant=0;variant<5;++variant)for(int cache=0;cache<=1;++cache){
+        int native=variant>0,options=variant?variant-1:0;
         RTState *s=rt_create(&program,native,cache);assert(s&&!s->error);
+        s->object_leaves_enabled=options&1;s->object_primitives_enabled=options>>1;
         s->gc_stress=1;
         size_t baseline=s->heap_bytes,baseline_objects=s->live_objects;
         RTValue roots[8];for(int i=0;i<8;++i)roots[i]=RT_NIL;
@@ -85,7 +89,7 @@ int main(void){
         for(int i=0;i<8;++i)roots[i]=RT_NIL;
         rt_collect(s);assert(s->heap_bytes==baseline && s->live_objects==baseline_objects);
         s->roots=frame.previous;assert(!s->roots && !s->depth && s->receiver==s->entry_receiver);
-        printf("{\"native\":%d,\"cache\":%d,\"lookup_scans\":%llu,\"lookup_hits\":%llu,\"baseline_bytes\":%zu,\"released_cycles\":true}\n",native,cache,(unsigned long long)s->lookup_scans,(unsigned long long)s->lookup_hits,baseline);
+        printf("{\"native\":%d,\"cache\":%d,\"specialization\":%d,\"lookup_scans\":%llu,\"lookup_hits\":%llu,\"baseline_bytes\":%zu,\"released_cycles\":true}\n",native,cache,options,(unsigned long long)s->lookup_scans,(unsigned long long)s->lookup_hits,baseline);
         rt_destroy(s);
     }
     return 0;

@@ -117,9 +117,17 @@ closures. Four execution/lookup controls pass 31,216 new object comparisons and
 368,814 earlier comparisons, plus 5,800 Rack checks and the Rails baseline.
 Native activations reduce VM execution cost, but the initial object loops still
 trail YJIT substantially; the dense lookup cache has not established a CPU win.
-Keep native Rack network I/O as the next application milestone. Subsequent CPU
-work should target guarded receiver/primitive specialization across calls,
-rather than another round of checkpoint/allocator parameter tuning.
+The subsequent [guarded specialization experiment](owned-specialization.md)
+now checks pure current-body leaves and small-integer sends independently. Both
+options together reduce native-control CPU 42% / 48% / 15% across three bounded
+workloads, while allocation and managed-heap costs remain unchanged. It passes
+173,664 differential comparisons in this round and retains a substantial YJIT gap.
+The next memory experiment should extend automatic borrowed-block proofs to real
+receivers: verify current nonretaining callees and lexical-self lifetime, with
+heap cells/closures before unknown calls. Broader object/buffer lifetime inference
+follows only with alias, mutation, publication, and callback proofs; Ruby source
+needs no ownership annotations. Keep native Rack network I/O as the next
+application milestone, and preserve separate controls for these experiments.
 General class/module metaprogramming,
 nonlocal block control flow, exception objects, native gems, and dynamic source execution remain required before considering
 a compatible replacement runtime. Preserve the production Rails measurements

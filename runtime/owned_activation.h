@@ -11,4 +11,5 @@ RTValue rt_callback(RTState *, RTValue, int, const RTValue *);
 RTValue *rt_binding(RTValue *);
 RTValue rt_borrowed_invoke(RTState *, const RTInstruction *, RTValue *, RTValue);
 RTValue rt_borrowed_call(RTState *, const RTInstruction *, RTValue **, const RTValue *, RTValue);
+int rt_object_leaf_steps(RTState *, int, const int *);
 #endif

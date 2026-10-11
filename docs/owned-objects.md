@@ -150,6 +150,11 @@ Rack networking as the next application milestone.
 
 ## Compatibility boundary
 
+The [October 11 specialization experiment](owned-specialization.md) now tests
+guarded pure method bodies and primitive sends in the real-object backend. It
+reduces CPU against its own native control without changing allocation/heap
+costs. The October 9 results above remain the historical lookup comparison.
+
 This is a bounded object milestone. Parsing remains Ruby-compatible; the backend
 rejects unsupported source constructs rather than claiming all parsed Ruby is
 executable. Dynamic class/constant creation or reassignment, reopening classes,
