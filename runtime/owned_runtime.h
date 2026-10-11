@@ -23,7 +23,7 @@ enum { RT_INT, RT_LITERAL, RT_MOVE, RT_BOOL, RT_LOAD_NIL, RT_LOAD_SELF,
        RT_OPERATOR, RT_BYTESIZE, RT_CALL, RT_CALLBACK_CALL, RT_JUMP, RT_BRANCH, RT_RETURN,
        RT_ARRAY_NEW, RT_HASH_NEW, RT_BUILTIN, RT_CELL_GET, RT_CELL_SET, RT_CLOSURE_NEW,
        RT_PROTECT, RT_UNPROTECT, RT_RESCUE, RT_PROPAGATE, RT_ENSURE_ENTER, RT_ENSURE_EXIT, RT_RAISE, RT_LOCAL_ENTER, RT_LOCAL_EXIT,
-       RT_CALL_BLOCK, RT_LOAD_BLOCK, RT_BLOCK_GIVEN, RT_YIELD, RT_EACH, RT_EACH_START, RT_EACH_NEXT, RT_BIND_GET, RT_BIND_SET, RT_CALL_BORROW, RT_RECEIVER, RT_CLASS_VALUE, RT_IVAR_GET, RT_IVAR_SET, RT_SEND, RT_OBJECT_OPERATOR, RT_SEND_BORROW, RT_OP_COUNT };
+       RT_CALL_BLOCK, RT_LOAD_BLOCK, RT_BLOCK_GIVEN, RT_YIELD, RT_EACH, RT_EACH_START, RT_EACH_NEXT, RT_BIND_GET, RT_BIND_SET, RT_CALL_BORROW, RT_RECEIVER, RT_CLASS_VALUE, RT_IVAR_GET, RT_IVAR_SET, RT_SEND, RT_OBJECT_OPERATOR, RT_SEND_BORROW, RT_BLOCK_PROC, RT_OP_COUNT };
 enum { RT_ADD, RT_SUB, RT_MUL, RT_LT, RT_LE, RT_GT, RT_GE, RT_EQ, RT_STRING_ADD, RT_STRING_SIZE,
        RT_ARRAY_PUSH, RT_ARRAY_GET, RT_ARRAY_SET, RT_ARRAY_SIZE, RT_HASH_GET, RT_HASH_SET, RT_HASH_SIZE,
        RT_HASH_KEYS, RT_ARRAY_CLEAR, RT_HASH_CLEAR, RT_IDENTITY, RT_FREEZE, RT_FROZEN,
@@ -88,6 +88,7 @@ typedef struct {
     const RTDefinition *escape_definitions;
     const RTBorrowSite *borrow_sites;
     const RTClasses *classes;
+    uint64_t borrow_bodies;
 } RTProgram;
 
 typedef struct { RTValue (*function)(RTState *, void *, int, const RTValue *); void *context; RTValue retained; } RTHostCallback;
@@ -131,6 +132,7 @@ struct RTState {
     uint64_t object_leaf_calls, object_leaf_fallbacks, object_primitive_calls;
     int object_borrow_enabled;
     uint64_t object_borrow_calls, object_borrow_fallbacks;
+    uint64_t object_borrow_promotions;
     RTRoot *roots;
     RTObject *objects;
     RTObject *mark_work;

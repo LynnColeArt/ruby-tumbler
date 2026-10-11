@@ -120,6 +120,7 @@ module Tumbler
       @parameter_count = method[:parameters].length
       @boxed, @binding_accesses, @dynamic = [], [], []
       @borrow_sites, @borrowed = borrow_sites, borrowed
+      @block_parameter = method[:block_parameter]
       if method[:block_parameter]
         block = slot
         emit('RT_LOAD_BLOCK', dst: block)
@@ -170,7 +171,10 @@ module Tumbler
       @code << {op: op, **fields}
       @code.length - 1
     end
-    def expression(node)
+    def block_binding?(name, depth)
+      depth.zero? ? @block_parameter == name : @parent && @parent.block_binding?(name, depth - 1)
+    end
+    def expression(node, forwarding: false, discarded: false)
       dst = slot
       case node[:op]
       when 'integer' then emit('RT_INT', dst: dst, immediate: node[:value])
@@ -205,9 +209,14 @@ module Tumbler
           emit('RT_BUILTIN', dst: slot, a: dst, id: 'RT_B_SET', argc: 2, arguments: [k, v], immediate: 1)
         end
       when 'read'
-        binding = binding_slot(node[:name], node.fetch(:depth, 0))
-        index = emit('RT_MOVE', dst: dst, a: binding)
-        @binding_accesses << [index, binding, node.fetch(:depth, 0), false]
+        depth = node.fetch(:depth, 0)
+        binding = binding_slot(node[:name], depth)
+        if @names.is_a?(OwnedObjectNames) && block_binding?(node[:name], depth) && !forwarding && !discarded
+          emit('RT_BLOCK_PROC', dst: dst, a: binding)
+        else
+          index = emit('RT_MOVE', dst: dst, a: binding)
+          @binding_accesses << [index, binding, depth, false]
+        end
       when 'write'
         value = expression(node[:value])
         binding = binding_slot(node[:name], node.fetch(:depth, 0))
@@ -215,16 +224,16 @@ module Tumbler
         @binding_accesses << [index, binding, node.fetch(:depth, 0), true]
         emit('RT_MOVE', dst: dst, a: value)
       when 'sequence'
-        value = node[:body].map { |child| expression(child) }.last
+        value = node[:body].each_with_index.map { |child, i| expression(child, discarded: discarded || i < node[:body].length-1) }.last
         value ? emit('RT_MOVE', dst: dst, a: value) : emit('RT_LOAD_NIL', dst: dst)
       when 'if'
         condition = expression(node[:condition])
         branch = emit('RT_BRANCH', a: condition)
-        yes = expression(node[:then])
+        yes = expression(node[:then], discarded: discarded)
         emit('RT_MOVE', dst: dst, a: yes)
         jump = emit('RT_JUMP')
         @code[branch][:id] = @code.length
-        no = expression(node[:else])
+        no = expression(node[:else], discarded: discarded)
         emit('RT_MOVE', dst: dst, a: no)
         @code[jump][:id] = @code.length
       when 'logical'
@@ -240,7 +249,7 @@ module Tumbler
         check = @code.length
         condition = expression(node[:condition])
         branch = emit('RT_BRANCH', a: condition)
-        expression(node[:body])
+        expression(node[:body], discarded: true)
         emit('RT_JUMP', id: check)
         @code[branch][:id] = @code.length
         emit('RT_LOAD_NIL', dst: dst)
@@ -278,16 +287,16 @@ module Tumbler
         child = OwnedBytecode.new(child_method, @names, @closures, self, @borrow_sites)
         raise Unsupported, 'lambdas are limited to 16 captured cells' if child.captures.length > 16
         @closures[id] = [child_method, child]
-        emit('RT_CLOSURE_NEW', dst: dst, id: id, argc: child.captures.length, arguments: child.captures.values.map { |c| c[:source] })
+        emit('RT_CLOSURE_NEW', dst: dst, id: id, argc: child.captures.length, arguments: child.captures.values.map { |c| c[:source] }, immediate: @names.is_a?(OwnedObjectNames) && node[:lambda] == false ? 1 : 0)
       when 'raise' then emit('RT_RAISE', id: node[:error])
       when 'protected'
         outer = emit('RT_PROTECT') if node[:cleanup]
         inner = emit('RT_PROTECT') unless node[:rescues].empty?
-        body = expression(node[:body])
+        body = expression(node[:body], discarded: discarded || !!node[:otherwise])
         emit('RT_MOVE', dst: dst, a: body)
         emit('RT_UNPROTECT') if inner
         if node[:otherwise]
-          other = expression(node[:otherwise]); emit('RT_MOVE', dst: dst, a: other)
+          other = expression(node[:otherwise], discarded: discarded); emit('RT_MOVE', dst: dst, a: other)
         end
         skip = emit('RT_JUMP') if inner
         if inner
@@ -295,7 +304,7 @@ module Tumbler
           exits = []
           node[:rescues].each do |clause|
             match = emit('RT_RESCUE', immediate: clause[:mask])
-            value = expression(clause[:body]); emit('RT_MOVE', dst: dst, a: value)
+            value = expression(clause[:body], discarded: discarded); emit('RT_MOVE', dst: dst, a: value)
             exits << emit('RT_JUMP')
             @code[match][:id] = @code.length
           end
@@ -306,14 +315,14 @@ module Tumbler
           emit('RT_UNPROTECT')
           @code[outer][:id] = @code.length
           emit('RT_ENSURE_ENTER')
-          expression(node[:cleanup])
+          expression(node[:cleanup], discarded: true)
           emit('RT_ENSURE_EXIT')
         end
       when 'ruby_send'
         raise Unsupported, 'owned runtime: keyword/context send' unless node[:keywords].empty? && !node[:context]
         receiver = expression(node[:receiver])
         arguments = node[:arguments].map { |child| expression(child) }
-        passed_block = node[:block] && !node[:borrow_block] && expression(node[:block])
+        passed_block = node[:block] && !node[:borrow_block] && expression(node[:block], forwarding: true)
         raise Unsupported, 'owned runtime: at most 16 arguments' if arguments.length > 16
         if @names.is_a?(OwnedObjectNames)
           operator = Frontend::OPERATORS.index(node[:name].to_sym)
@@ -701,7 +710,7 @@ module Tumbler
         static const RTDefinition closures[] = {#{closure_definitions.empty? ? '{0}' : closure_definitions.join(",\n")}};
         static const RTBorrowSite borrow_sites[] = {#{borrow_sites.empty? ? '{0}' : borrow_sites.map { |site| "{#{site[:closure]}, #{site[:captures].length}, {#{site[:captures].empty? ? '0' : site[:captures].join(',')}}, UINT64_C(#{site.fetch(:bodies, 0)})}" }.join(',')}};
         #{objects ? frontend.c : ''}
-        static const RTProgram program = {#{methods.length}, #{frontend.literals.length}, definitions, literals, native, #{frontend.owner.to_json}, #{closures.length}, closures, escape_definitions, borrow_sites, #{objects ? '&object_classes' : 'NULL'}};
+        static const RTProgram program = {#{methods.length}, #{frontend.literals.length}, definitions, literals, native, #{frontend.owner.to_json}, #{closures.length}, closures, escape_definitions, borrow_sites, #{objects ? '&object_classes' : 'NULL'}, UINT64_C(#{objects ? escape_plans.first.mask : 0})};
         int main(int argc, char **argv) { return rt_cli(&program, argc, argv); }
       C
       File.write("#{output}/program.c", program)

@@ -8,6 +8,7 @@ void rt_fail(RTState *, int, const char *);
 RTValue rt_operator(RTState *, int, RTValue, RTValue);
 RTValue rt_environment(RTState *, unsigned, int, const RTValue *);
 RTValue rt_callback(RTState *, RTValue, int, const RTValue *);
+RTValue rt_block_proc(RTState *, RTValue);
 RTValue *rt_binding(RTValue *);
 RTValue rt_borrowed_invoke(RTState *, const RTInstruction *, RTValue *, RTValue);
 RTValue rt_borrowed_call(RTState *, const RTInstruction *, RTValue **, const RTValue *, RTValue);

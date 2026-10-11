@@ -1,21 +1,41 @@
 # frozen_string_literal: true
 
 module Tumbler
-  # Incoming blocks cannot be named or captured by these reviewed bodies.
-  # Object-mode each can be overridden, so even iterator closures are excluded.
+  # Incoming handles may only be read directly in forwarding position. Every
+  # method entry checks the selected body before exposing a borrowed handle.
+  # Object-mode each can be overridden, so iterator closures are excluded.
   # Guards select from current body IDs, never a profiled receiver class.
   class OwnedObjectBorrow
-    attr_reader :method, :report
+    attr_reader :method, :report, :mask
     def initialize(method, methods)
       @method = Marshal.load(Marshal.dump(method))
       @report = {elided: [], rejected: []}
       @safe = methods.each_index.select do |i|
         body = methods[i]
-        !body[:block_parameter] && !contains_closure?(body[:body])
+        !contains_closure?(body[:body]) && self.class.forwarding_only?(body[:body], body[:block_parameter])
       end
       @mask = @safe.sum { |i| 1 << i }
       @selectors = @safe.map { |i| methods[i][:name].split('#', 2).last }.uniq
       @method[:body] = transform(@method[:body])
+    end
+    # No aliases, writes, identity inspection, argument passing, or publication
+    # of the incoming handle. A forwarded callee may still retain: that is a
+    # runtime dependency, checked at its actual entry after argument effects.
+    def self.forwarding_only?(value, parameter)
+      return true unless parameter
+      case value
+      when Hash
+        return false if %w[read write].include?(value[:op]) && value[:name] == parameter
+        value.all? do |key, child|
+          if value[:op] == 'ruby_send' && key == :block && child && child[:op] == 'read' && child[:name] == parameter && child.fetch(:depth, 0).zero?
+            true
+          else
+            forwarding_only?(child, parameter)
+          end
+        end
+      when Array then value.all? { |child| forwarding_only?(child, parameter) }
+      else true
+      end
     end
     def contains_closure?(value)
       case value
@@ -35,7 +55,7 @@ module Tumbler
             result[:borrow_block] = true
             result[:borrow_bodies] = @mask
             @report[:elided] << {name: "#{value[:name]}@#{value[:line]}", kind: 'receiver_block',
-                                line: value[:line], guard: 'current selected body is reviewed nonretaining',
+                                line: value[:line], guard: 'current body only yields or forwards; inner entries revalidate',
                                 fallback: 'shared heap cells and lexical-self closure'}
           else
             @report[:rejected] << {name: "#{value[:name]}@#{value[:line]}",

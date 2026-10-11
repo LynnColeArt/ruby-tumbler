@@ -130,6 +130,14 @@ components. It passes 313,552 differential comparisons, 1,743 Rack cases and the
 Rails baseline. Broader object/buffer lifetime inference follows only with alias,
 mutation, publication, and callback proofs; Ruby source needs no ownership
 annotations. Whole-loop/call specialization remains a separate CPU direction.
+The [forwarding experiment](owned-object-forward.md) now carries borrowed
+environments across reviewed method chains and recursion, with heap promotion at
+actual retaining entries after live lookup. It separates internal handlers from
+materialized Procs to preserve Ruby's lazy identity behavior. Across three bounded
+components it removes two allocations per call, uses 39–72% less CPU than paired
+heap controls, and lowers peak RSS 16–30 KiB. This round passes 352,064 comparisons,
+1,743 Rack cases, and the Rails baseline. General interprocedural alias/retention
+summaries remain future work; this is a conditional forwarding contract.
 Keep native Rack network I/O as the next application milestone, and preserve
 separate controls when bringing these object/closure lifetimes to transport I/O.
 General class/module metaprogramming,

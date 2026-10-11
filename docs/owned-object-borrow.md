@@ -1,5 +1,10 @@
 # Automatic borrowing through object receivers
 
+This report records the first receiver-aware borrowing round. The subsequent
+[forwarding experiment](owned-object-forward.md) extends its proof to named
+forwarding-only block parameters and distinguishes internal handlers from visible
+Proc identities. Its separate results cover the expanded behavior.
+
 Tumbler now recognizes bounded nonescaping application blocks in the real-object
 backend. Ruby source needs no ownership or lifetime annotations. The compiler
 prepares a borrowed representation; live method lookup decides whether it is

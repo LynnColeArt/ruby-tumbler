@@ -8,6 +8,7 @@ from semantic import command,digest
 
 BASE='build/owned-object-borrow'
 SOURCE='tests/owned_object_borrow_fixture.rb'
+OWNER='BorrowHarness'
 REFERENCE={'TUMBLER_OBJECT_FIXTURE':'owned_object_borrow_fixture','TUMBLER_OBJECT_CLASSES':'BorrowWorker,BorrowDerived,BorrowKeeper,BorrowHarness'}
 MODES=('generic-uncached','generic','uncached','native','object-fast','object-borrow-vm','object-borrow','object-borrow-fast')
 BENCHMARK_MODES=('native','object-borrow','object-fast','object-borrow-fast','ruby-off','ruby-yjit')
@@ -103,7 +104,7 @@ def benchmark(image,cpu,repeat,scale):
             shift=repetition%len(BENCHMARK_MODES)
             for mode in BENCHMARK_MODES[shift:]+BENCHMARK_MODES[:shift]:
                 argv=([BASE+'/tumbler_owned',mode] if not mode.startswith('ruby') else ['ruby',*(['--yjit'] if mode=='ruby-yjit' else []),'tests/owned_objects_reference.rb'])
-                row=execute(image,argv+['benchmark','BorrowHarness#'+method,str(count),*args],cpu=cpu,env=REFERENCE if mode.startswith('ruby') else None)[-1]
+                row=execute(image,argv+['benchmark',OWNER+'#'+method,str(count),*args],cpu=cpu,env=REFERENCE if mode.startswith('ruby') else None)[-1]
                 if not mode.startswith('ruby'):
                     borrow='borrow' in mode
                     assert row['object_borrow_calls']==(count if borrow else 0)
@@ -117,7 +118,7 @@ def benchmark(image,cpu,repeat,scale):
         summaries[scenario]={}
         for mode in BENCHMARK_MODES:
             group=[s for s in selected if s['variant']==mode]
-            keys=('cpu_seconds','allocated_objects','collections','rss_kib','peak_rss_kib','peak_heap_bytes','retained_heap_bytes','object_borrow_calls','object_borrow_fallbacks')
+            keys=('cpu_seconds','allocated_objects','collections','rss_kib','peak_rss_kib','peak_heap_bytes','retained_heap_bytes','object_borrow_calls','object_borrow_fallbacks','object_borrow_promotions')
             row={k:statistics.median(s[k] for s in group) for k in keys if k in group[0]}
             row['cpu_range']=[min(s['cpu_seconds'] for s in group),max(s['cpu_seconds'] for s in group)]
             row['peak_rss_range']=[min(s['peak_rss_kib'] for s in group),max(s['peak_rss_kib'] for s in group)]

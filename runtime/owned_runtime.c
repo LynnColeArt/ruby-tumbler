@@ -21,6 +21,9 @@ static void rt_mark(RTState *state, RTValue value) {
         /* Frame descriptors are traced but never linked into the managed heap.
          * Proofs prohibit publication; their lifetime spans this synchronous call. */
         if (object->kind == RT_BORROWED_CELL || object->kind == RT_BORROWED_CLOSURE) {
+            /* Borrowed descriptors use next as their one-time promotion link;
+             * they never participate in the collector's managed-object list. */
+            if(object->kind == RT_BORROWED_CLOSURE && object->next)rt_mark(state,(RTValue)object->next);
             for (size_t i=0;i<object->length;++i) { rt_mark(state,object->as.cells.items[i]); state->traced_edges++; }
             return;
         }
@@ -460,6 +463,43 @@ RTValue *rt_binding(RTValue *slot) {
     return slot;
 }
 
+/* Cache one heap environment, not a Ruby Proc identity. Ruby forwarding-only
+ * block parameters pass an internal handler; each downstream materialization
+ * may create its own Proc while sharing the same captured bindings. */
+static RTValue rt_promote_block(RTState *state, RTValue block) {
+    if(!rt_kind(block,RT_BORROWED_CLOSURE))return block;
+    RTObject *descriptor=rt_object_value(block);
+    if(descriptor->next)return (RTValue)descriptor->next;
+    RTValue captures[19];
+    if(descriptor->length>19){rt_fail(state,9,NULL);return RT_NIL;}
+    for(size_t i=0;i<descriptor->length;++i)captures[i]=descriptor->as.cells.items[i];
+    RTRoot root={state->roots,captures,descriptor->length};state->roots=&root;
+    captures[1]=rt_promote_block(state,captures[1]);
+    size_t end=descriptor->length-(state->program->classes?1:0);
+    for(size_t i=2;i<end && !state->error;++i){
+        if(rt_kind(captures[i],RT_BORROWED_CELL)){
+            RTValue *binding=rt_object_value(captures[i])->as.cells.items;
+            while(rt_kind(*binding,RT_BORROWED_CELL))binding=rt_object_value(*binding)->as.cells.items;
+            if(!rt_kind(*binding,RT_CELL))*binding=rt_environment(state,RT_CELL,1,binding);
+            captures[i]=*binding;
+        }
+    }
+    RTValue result=state->error?RT_NIL:rt_environment(state,RT_CLOSURE,(int)descriptor->length,captures);
+    if(!state->error){descriptor->next=rt_object_value(result);descriptor->next->interned=1;state->object_borrow_promotions++;}
+    state->roots=root.previous;
+    return result;
+}
+
+RTValue rt_block_proc(RTState *state, RTValue block) {
+    block=rt_promote_block(state,block);
+    if(state->error || !rt_kind(block,RT_CLOSURE) || !rt_object_value(block)->interned)return block;
+    RTRoot root={state->roots,&block,1};state->roots=&root;
+    RTObject *handler=rt_object_value(block);
+    RTValue result=rt_environment(state,RT_CLOSURE,(int)handler->length,handler->as.cells.items);
+    state->roots=root.previous;
+    return result;
+}
+
 /* Isolate variable frame storage from ordinary VM activations. Call arguments
  * have already been evaluated; lookup is checked before executing any callee. */
 static RTValue rt_borrowed_dispatch(RTState *state, const RTInstruction *code, RTValue **bindings, const RTValue *args, RTValue block, int borrowed, RTValue receiver, int method, int object_call) {
@@ -484,7 +524,7 @@ static RTValue rt_borrowed_dispatch(RTState *state, const RTInstruction *code, R
     RTValue callback=RT_NIL;
     if(!state->error) {
         if(borrowed) { closure.kind=RT_BORROWED_CLOSURE; closure.length=(size_t)count; closure.as.cells.items=captures; callback=(RTValue)&closure; }
-        else callback=rt_environment(state,RT_CLOSURE,count,captures);
+        else {callback=rt_environment(state,RT_CLOSURE,count,captures);if(object_call && !state->error)rt_object_value(callback)->interned=1;}
         RTRoot root={state->roots,&callback,1}; state->roots=&root;
         if(object_call && method<0)result=rt_send(state,receiver,code->id,code->argc,args,(int)code->immediate,callback);
         else {
@@ -567,7 +607,9 @@ static RTValue rt_execute_environment(RTState *state, const RTDefinition *defini
             RTValue captures[19]; captures[0] = rt_box(code->id); captures[1]=block;
             for (int i = 0; i < code->argc; ++i) captures[i + 2] = slots[code->arguments[i]];
             if(state->program->classes)captures[code->argc+2]=state->receiver;
-            slots[code->dst] = rt_environment(state, RT_CLOSURE, code->argc + 2 + (state->program->classes!=NULL), captures); break;
+            slots[code->dst] = rt_environment(state, RT_CLOSURE, code->argc + 2 + (state->program->classes!=NULL), captures);
+            if(!state->error)rt_object_value(slots[code->dst])->interned=(unsigned)code->immediate;
+            break;
         }
         case RT_LOCAL_ENTER:
             if (state->depth >= 128) { rt_fail(state, 7, NULL); break; }
@@ -611,6 +653,11 @@ static RTValue rt_execute_environment(RTState *state, const RTDefinition *defini
             for (int i = 0; i < code->argc; ++i) args[i] = slots[code->arguments[i]];
             slots[code->dst]=rt_send(state,slots[code->a],code->id,code->argc,args,code->immediate&1,(code->immediate&2)?slots[code->b]:RT_NIL);break;
         case RT_LOAD_BLOCK: slots[code->dst] = block; break;
+        case RT_BLOCK_PROC: {
+            RTValue value=rt_block_proc(state,*rt_binding(&slots[code->a]));
+            if(!state->error)*rt_binding(&slots[code->a])=value;
+            slots[code->dst]=value;break;
+        }
         case RT_BLOCK_GIVEN: slots[code->dst] = block==RT_NIL?RT_FALSE:RT_TRUE; break;
         case RT_YIELD:
             for(int i=0;i<code->argc;++i)args[i]=slots[code->arguments[i]];
@@ -706,6 +753,11 @@ RTValue rt_invoke_block(RTState *state, int method, int argc, const RTValue *arg
     const RTDefinition *definitions = state->escape_enabled && state->program->escape_definitions ? state->program->escape_definitions : state->program->definitions;
     const RTDefinition *definition = &definitions[state->bodies[method]];
     if (argc < definition->required || argc > definition->parameters) { rt_fail(state, 2, NULL); return RT_NIL; }
+    if(state->program->classes && rt_kind(block,RT_BORROWED_CLOSURE) &&
+       !(state->program->borrow_bodies & (UINT64_C(1)<<state->bodies[method]))){
+        block=rt_promote_block(state,block);
+        if(state->error)return RT_NIL;
+    }
     RTValue values[16];
     for (int i = 0; i < definition->parameters; ++i) values[i] = i < argc ? arguments[i] : definition->defaults[i];
     const RTNative *native = &state->program->native[method];
@@ -854,7 +906,7 @@ void rt_print_stats(RTState *state) {
            (unsigned long long)state->revision, (unsigned long long)state->instructions, (unsigned long long)state->native_activations, (unsigned long long)state->callbacks, root_frames, state->depth, (unsigned long long)state->graph_calls, (unsigned long long)state->marked_objects, (unsigned long long)state->traced_edges, (unsigned long long)state->buffer_growths, (unsigned long long)state->container_allocations, (unsigned long long)state->cell_allocations, (unsigned long long)state->consumer_calls, (unsigned long long)state->fusion_calls, (unsigned long long)state->writer_calls, (unsigned long long)state->writer_fusion_calls, (unsigned long long)state->string_growths, (unsigned long long)state->bytes_written);
     printf(",\"lookup_scans\":%llu,\"lookup_hits\":%llu",(unsigned long long)state->lookup_scans,(unsigned long long)state->lookup_hits);
     printf(",\"object_leaf_calls\":%llu,\"object_leaf_fallbacks\":%llu,\"object_primitive_calls\":%llu",(unsigned long long)state->object_leaf_calls,(unsigned long long)state->object_leaf_fallbacks,(unsigned long long)state->object_primitive_calls);
-    printf(",\"object_borrow_calls\":%llu,\"object_borrow_fallbacks\":%llu",(unsigned long long)state->object_borrow_calls,(unsigned long long)state->object_borrow_fallbacks);
+    printf(",\"object_borrow_calls\":%llu,\"object_borrow_fallbacks\":%llu,\"object_borrow_promotions\":%llu",(unsigned long long)state->object_borrow_calls,(unsigned long long)state->object_borrow_fallbacks,(unsigned long long)state->object_borrow_promotions);
 #ifdef TUMBLER_PROFILE
     printf(",\"opcode_counts\":[");
     for(int i=0;i<RT_OP_COUNT;++i)printf("%s%llu",i?",":"",(unsigned long long)state->opcode_counts[i]);
@@ -981,6 +1033,7 @@ int rt_cli(const RTProgram *program, int argc, char **argv) {
         uint64_t native_before = state->native_calls, generic_before = state->generic_calls;
         uint64_t object_leaf_before=state->object_leaf_calls,object_fallback_before=state->object_leaf_fallbacks,object_primitive_before=state->object_primitive_calls;
         uint64_t object_borrow_before=state->object_borrow_calls,object_heap_before=state->object_borrow_fallbacks;
+        uint64_t object_promotions_before=state->object_borrow_promotions;
         uint64_t lookup_scans_before=state->lookup_scans,lookup_hits_before=state->lookup_hits;
         uint64_t consumer_before=state->consumer_calls, fusion_before=state->fusion_calls;
         uint64_t writer_before=state->writer_calls,writer_fusion_before=state->writer_fusion_calls;
@@ -1013,6 +1066,7 @@ int rt_cli(const RTProgram *program, int argc, char **argv) {
         printf("\"lookup_scans\":%llu,\"lookup_hits\":%llu,\"lookup_cache_bytes\":%zu,",(unsigned long long)(state->lookup_scans-lookup_scans_before),(unsigned long long)(state->lookup_hits-lookup_hits_before),state->lookups?(size_t)state->program->classes->count*state->program->classes->selector_count*sizeof(RTLookup):0);
         printf("\"object_leaf_calls\":%llu,\"object_leaf_fallbacks\":%llu,\"object_primitive_calls\":%llu,",(unsigned long long)(state->object_leaf_calls-object_leaf_before),(unsigned long long)(state->object_leaf_fallbacks-object_fallback_before),(unsigned long long)(state->object_primitive_calls-object_primitive_before));
         printf("\"object_borrow_calls\":%llu,\"object_borrow_fallbacks\":%llu,",(unsigned long long)(state->object_borrow_calls-object_borrow_before),(unsigned long long)(state->object_borrow_fallbacks-object_heap_before));
+        printf("\"object_borrow_promotions\":%llu,",(unsigned long long)(state->object_borrow_promotions-object_promotions_before));
         rt_collect(state); printf("\"retained_heap_bytes\":%zu}\n", state->heap_bytes);
     } else {
         char *line = NULL; size_t capacity = 0;

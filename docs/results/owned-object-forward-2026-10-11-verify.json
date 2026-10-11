@@ -1,0 +1,220 @@
+{
+  "schema_version": 1,
+  "date": "2026-10-11",
+  "image": "sha256:aeeb70b16a379d119ac15c63aa097e41b3b2c63f1fe27d4235f5470ae53d569e",
+  "cpu": 4,
+  "binary_sha256": "f19424c16c032cd61cec6bc1c44f5f1459e9c471986effc8813591570368fb66",
+  "runtime_versions": "ruby 4.0.7 (2026-09-15 revision 229531a6cf) +PRISM [x86_64-linux-musl]\nAlpine clang version 22.1.3\nTarget: x86_64-alpine-linux-musl\nThread model: posix\nInstalledDir: /usr/lib/llvm22/bin\nConfiguration file: /etc/clang22/x86_64-alpine-linux-musl.cfg\n3.2.4\n",
+  "source_hashes": {
+    "compiler/owned_object_borrow.rb": "d71c1f66c342a258cc67fe8456051a0423dc9003c1564475f32ebff6e3854ea5",
+    "compiler/owned_object_leaves.rb": "043f51973bb59cb0a62ad4ff0b4204d13c8169ab6a9342ac56a59f7840caba44",
+    "compiler/owned_objects.rb": "e771fdd7e017d50e538d48315d99783690224f4c8d987c736a870579346e95ac",
+    "runtime/owned_objects.inc": "65d777fa9a695a4b4468f9e9ed2e4dc7d87a7356f3b304933b5e3698f340e42d",
+    "compiler/owned_activations.rb": "a3756b2a690f9a5bc455521e78911ce1375c8524c87d284538f5ac2a3053d167",
+    "compiler/owned_registers.rb": "f0dba889d4bc530bcd70f8019ada639d5e43ff1b53fca6b93d8ba6812bb43aed",
+    "runtime/owned_activation.h": "15830c7971c4219950fecd57b41a473b5397f3a41de9c44290991bd50fb2f5a0",
+    "compiler/owned_runtime.rb": "6d5ef9092a2d8aed1c1f813c73f8490d67afb9c57c2d8e13869614e3016bff90",
+    "compiler/owned_escape.rb": "7adc98a68bcbb44fb7c454a785030e1295a81b6f91613d8a698ed273a573f279",
+    "compiler/owned_consumers.rb": "7877ccac81e7585d8543feabd85b1806e16877341819ff218ccaf3949a1405cb",
+    "compiler/owned_writers.rb": "08e7b86d8d1f65bd0b8d058f44d535540aaa6a334b4bbd7033a54a7eee633b29",
+    "runtime/owned_runtime.c": "ad08b7a340f1513458f7c96f00b2d7c648c436bb0aaf3bd35e11091f1f3fcca6",
+    "runtime/owned_runtime.h": "38c890cf867293e99a8e52dcda73425f3dd133491d8f7612fb05d255455a0b42",
+    "runtime/owned_strings.inc": "56dd916fd9b88d998590dc4f29d7b211fc440e54cc7a8bdff050f8e585a51c74",
+    "runtime/owned_graphs.inc": "cece3668830bc9edb0e273969458cdd36ad7bfe6f29853394e965a462d74e14c",
+    "runtime/owned_graph_print.inc": "8a0a54f31ff67df9c26a49dba1e3192ffe0c0e4b66dba7c6b6be349a1b9a9da4",
+    "tests/owned_runtime_fixture.rb": "658b88a5a66763ac53fbfd74b19cf6a48f409248d39bf7abc857c4a59ed2c032",
+    "tests/owned_runtime_reference.rb": "7fb8d75ed04ed6d3fbb993b329f117f06932ea4461e41a16a0316fef1b5fe8a2",
+    "tools/owned_runtime.py": "a3cf398ddf1ab8be679cac142655cbffee272e73a6c06826b149f54765983acc",
+    "compiler/class_methods.rb": "330cc9bc47c562cee1ae3eddcb09fcd81b7564a4eef862ba1b4f7b34ce90fc4b",
+    "compiler/tumbler.rb": "392394949b0056381bcac74a9f3a2d4193215fd2d1e39b0b9dfce1c2918a7560",
+    "compiler/semantic_pipeline.rb": "0d553cf97909e9f92529bce532d9d6ba23cd230c31da73d9e8623d07bce9af94",
+    "compiler/integer_fast_path.rb": "932ba6440f50e9fe26a88712da20d2a1d56ff9d23e48340891b905212bf14157",
+    "compiler/typed_calls.rb": "60074689ac2b3b475dc09217c70454eadcf1de181d283402bb17fc4d5ec2969c",
+    "tests/owned_object_forward_fixture.rb": "0b187c94f09976b9ab82758b7e9db17089f8261f5ab47233c754db03657b1e36",
+    "tests/owned_object_forward_roots.c": "1b431d70f92d7106ef274cf1f422ce14ff1e5c0b098baa5315c492cca63d64e5",
+    "tests/owned_objects_reference.rb": "7f583970453c23e80eed2396ed13e1516222c6aa3efe600e8ef57b8dd0002268",
+    "tools/owned_object_forward.py": "6fb98c53e842921ea4dc766d6034217e06a3992cd8b82daa2d0044b79968e4fc",
+    "tools/owned_object_borrow.py": "8e56a6197dec615008236b7c5702dcb0b66f08c78aa65b7f7652444be6dc9ffb",
+    "compiler/owned_checkpoints.rb": "0120eff57dde9d523fbb7ae1d015888f52195795ef97d11c28f2414f1671afd3"
+  },
+  "result": {
+    "operations": 2407,
+    "modes": [
+      "generic-uncached",
+      "generic",
+      "uncached",
+      "native",
+      "object-fast",
+      "object-borrow-vm",
+      "object-borrow",
+      "object-borrow-fast"
+    ],
+    "comparisons": 38512,
+    "root_probes": {
+      "optimized": [
+        {
+          "native": 0,
+          "borrow": 0,
+          "cache": 0,
+          "promotions": 0,
+          "baseline_bytes": 192,
+          "shared_cells_and_identity": true,
+          "callback_mutation": true,
+          "restored_roots": true
+        },
+        {
+          "native": 0,
+          "borrow": 0,
+          "cache": 1,
+          "promotions": 0,
+          "baseline_bytes": 192,
+          "shared_cells_and_identity": true,
+          "callback_mutation": true,
+          "restored_roots": true
+        },
+        {
+          "native": 0,
+          "borrow": 1,
+          "cache": 0,
+          "promotions": 85,
+          "baseline_bytes": 192,
+          "shared_cells_and_identity": true,
+          "callback_mutation": true,
+          "restored_roots": true
+        },
+        {
+          "native": 0,
+          "borrow": 1,
+          "cache": 1,
+          "promotions": 85,
+          "baseline_bytes": 192,
+          "shared_cells_and_identity": true,
+          "callback_mutation": true,
+          "restored_roots": true
+        },
+        {
+          "native": 1,
+          "borrow": 0,
+          "cache": 0,
+          "promotions": 0,
+          "baseline_bytes": 192,
+          "shared_cells_and_identity": true,
+          "callback_mutation": true,
+          "restored_roots": true
+        },
+        {
+          "native": 1,
+          "borrow": 0,
+          "cache": 1,
+          "promotions": 0,
+          "baseline_bytes": 192,
+          "shared_cells_and_identity": true,
+          "callback_mutation": true,
+          "restored_roots": true
+        },
+        {
+          "native": 1,
+          "borrow": 1,
+          "cache": 0,
+          "promotions": 85,
+          "baseline_bytes": 192,
+          "shared_cells_and_identity": true,
+          "callback_mutation": true,
+          "restored_roots": true
+        },
+        {
+          "native": 1,
+          "borrow": 1,
+          "cache": 1,
+          "promotions": 85,
+          "baseline_bytes": 192,
+          "shared_cells_and_identity": true,
+          "callback_mutation": true,
+          "restored_roots": true
+        }
+      ],
+      "-sanitized": [
+        {
+          "native": 0,
+          "borrow": 0,
+          "cache": 0,
+          "promotions": 0,
+          "baseline_bytes": 192,
+          "shared_cells_and_identity": true,
+          "callback_mutation": true,
+          "restored_roots": true
+        },
+        {
+          "native": 0,
+          "borrow": 0,
+          "cache": 1,
+          "promotions": 0,
+          "baseline_bytes": 192,
+          "shared_cells_and_identity": true,
+          "callback_mutation": true,
+          "restored_roots": true
+        },
+        {
+          "native": 0,
+          "borrow": 1,
+          "cache": 0,
+          "promotions": 85,
+          "baseline_bytes": 192,
+          "shared_cells_and_identity": true,
+          "callback_mutation": true,
+          "restored_roots": true
+        },
+        {
+          "native": 0,
+          "borrow": 1,
+          "cache": 1,
+          "promotions": 85,
+          "baseline_bytes": 192,
+          "shared_cells_and_identity": true,
+          "callback_mutation": true,
+          "restored_roots": true
+        },
+        {
+          "native": 1,
+          "borrow": 0,
+          "cache": 0,
+          "promotions": 0,
+          "baseline_bytes": 192,
+          "shared_cells_and_identity": true,
+          "callback_mutation": true,
+          "restored_roots": true
+        },
+        {
+          "native": 1,
+          "borrow": 0,
+          "cache": 1,
+          "promotions": 0,
+          "baseline_bytes": 192,
+          "shared_cells_and_identity": true,
+          "callback_mutation": true,
+          "restored_roots": true
+        },
+        {
+          "native": 1,
+          "borrow": 1,
+          "cache": 0,
+          "promotions": 85,
+          "baseline_bytes": 192,
+          "shared_cells_and_identity": true,
+          "callback_mutation": true,
+          "restored_roots": true
+        },
+        {
+          "native": 1,
+          "borrow": 1,
+          "cache": 1,
+          "promotions": 85,
+          "baseline_bytes": 192,
+          "shared_cells_and_identity": true,
+          "callback_mutation": true,
+          "restored_roots": true
+        }
+      ]
+    }
+  }
+}
