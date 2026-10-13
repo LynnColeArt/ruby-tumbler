@@ -1,0 +1,19 @@
+--- a/Gemfile
++++ b/Gemfile
+@@ -5,3 +5,5 @@
+ # Specify your gem's dependencies in action_cable_client.gemspec
+ # gem 'ncursesw', github: 'sup-heliotrope/ncursesw-ruby'
+ gemspec
++
++gem "ostruct", "= 0.6.3"
+--- a/action_cable_client.gemspec
++++ b/action_cable_client.gemspec
+@@ -26,7 +26,7 @@
+ 
+   s.add_runtime_dependency 'websocket-eventmachine-client', '>= 1.2.0'
+ 
+-  s.add_development_dependency 'codeclimate-test-reporter'
++  s.add_development_dependency 'simplecov', '~> 0.22.0'
+   s.add_development_dependency 'pry-byebug'
+   s.add_development_dependency 'rspec'
+   s.add_development_dependency 'rubocop'

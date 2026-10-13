@@ -1,0 +1,39 @@
+--- a/Gemfile
++++ b/Gemfile
+@@ -7,3 +7,12 @@
+ group :mongo do
+   gem "mongo"
+ end
++
++gem "ostruct", "= 0.6.3"
++# Keep the S3 resource API used by the original tests, with a Ruby 3+ core.
++gem "aws-sdk-s3", "= 1.2.0"
++gem "aws-sdk-core", "= 3.191.0"
++gem "base64", "= 0.3.0"
++gem "logger", "= 1.7.0"
++gem "rexml", "= 3.4.4"
++gem "webrick", "= 1.9.1"
+--- a/tus-server.gemspec
++++ b/tus-server.gemspec
+@@ -17,7 +17,7 @@
+   gem.add_dependency "roda", ">= 2.27", "< 4"
+   gem.add_dependency "content_disposition", "~> 1.0"
+ 
+-  gem.add_development_dependency "rake", "~> 11.1"
++  gem.add_development_dependency "rake", "~> 13.3"
+   gem.add_development_dependency "minitest", "~> 5.8"
+   gem.add_development_dependency "rack-test_app"
+   gem.add_development_dependency "cucumber", "~> 3.1"
+--- a/lib/tus/storage/s3.rb
++++ b/lib/tus/storage/s3.rb
+@@ -175,7 +175,9 @@
+       # range parameter for selecting a subset of bytes to retrieve.
+       def get_file(uid, info = {}, range: nil)
+         range  = "bytes=#{range.begin}-#{range.end}" if range
+-        chunks = object(uid).enum_for(:get, range: range)
++        chunks = Enumerator.new do |yielder|
++          object(uid).get(range: range) { |chunk, _headers| yielder << chunk }
++        end
+ 
+         Tus::Response.new(chunks: chunks)
+       end

@@ -122,6 +122,11 @@ module Tumbler
       when Prism::IfNode
         { op: "if", condition: expression(node.predicate),
           then: expression(node.statements), else: expression(node.subsequent) }
+      when Prism::UnlessNode
+        # Ruby tests truthiness directly: sending ! would invoke an overridable
+        # method. Reuse the existing branch IR, evaluating the predicate once.
+        { op: "if", condition: expression(node.predicate),
+          then: expression(node.else_clause), else: expression(node.statements) }
       when Prism::ElseNode
         expression(node.statements)
       when Prism::WhileNode

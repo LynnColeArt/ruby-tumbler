@@ -1,0 +1,137 @@
+PATH
+  remote: .
+  specs:
+    tus-server (2.3.0)
+      content_disposition (~> 1.0)
+      roda (>= 2.27, < 4)
+
+GEM
+  remote: https://rubygems.org/
+  specs:
+    aws-eventstream (1.4.0)
+    aws-partitions (1.1294.0)
+    aws-sdk-core (3.191.0)
+      aws-eventstream (~> 1, >= 1.3.0)
+      aws-partitions (~> 1, >= 1.651.0)
+      aws-sigv4 (~> 1.8)
+      jmespath (~> 1, >= 1.6.1)
+    aws-sdk-kms (1.79.0)
+      aws-sdk-core (~> 3, >= 3.191.0)
+      aws-sigv4 (~> 1.1)
+    aws-sdk-s3 (1.2.0)
+      aws-sdk-core (~> 3)
+      aws-sdk-kms (~> 1)
+      aws-sigv4 (~> 1.0)
+    aws-sigv4 (1.12.1)
+      aws-eventstream (~> 1, >= 1.0.2)
+    backports (3.25.3)
+    base64 (0.3.0)
+    bson (5.2.0)
+    builder (3.3.0)
+    coderay (1.1.3)
+    content_disposition (1.0.0)
+    cucumber (3.2.0)
+      builder (>= 2.1.2)
+      cucumber-core (~> 3.2.0)
+      cucumber-expressions (~> 6.0.1)
+      cucumber-wire (~> 0.0.1)
+      diff-lcs (~> 1.3)
+      gherkin (~> 5.1.0)
+      multi_json (>= 1.7.5, < 2.0)
+      multi_test (>= 0.1.2)
+    cucumber-core (3.2.1)
+      backports (>= 3.8.0)
+      cucumber-tag_expressions (~> 1.1.0)
+      gherkin (~> 5.0)
+    cucumber-expressions (6.0.1)
+    cucumber-tag_expressions (1.1.1)
+    cucumber-wire (0.0.1)
+    diff-lcs (1.6.2)
+    gherkin (5.1.0)
+    io-console (0.9.4)
+    jmespath (1.6.2)
+    logger (1.7.0)
+    method_source (1.1.0)
+    minitest (5.27.0)
+    mongo (2.26.0)
+      base64
+      bson (>= 4.14.1, < 6.0.0)
+    multi_json (1.21.2)
+    multi_test (2.0.0)
+    ostruct (0.6.3)
+    pry (0.16.0)
+      coderay (~> 1.1)
+      method_source (~> 1.0)
+      reline (>= 0.6.0)
+    rack (3.2.7)
+    rack-test_app (1.1.0)
+      rack
+    rake (13.4.2)
+    reline (0.7.0)
+      io-console (~> 0.5)
+    rexml (3.4.4)
+    roda (3.109.0)
+      rack
+    webrick (1.9.1)
+
+PLATFORMS
+  ruby
+  x86_64-linux-musl
+
+DEPENDENCIES
+  aws-sdk-core (~> 3.23, = 3.191.0)
+  aws-sdk-s3 (~> 1.2, = 1.2.0)
+  base64 (= 0.3.0)
+  cucumber (~> 3.1)
+  logger (= 1.7.0)
+  minitest (~> 5.8)
+  mongo
+  ostruct (= 0.6.3)
+  pry
+  rack-test_app
+  rake (~> 13.3)
+  rexml (= 3.4.4)
+  tus-server!
+  webrick (= 1.9.1)
+
+CHECKSUMS
+  aws-eventstream (1.4.0) sha256=116bf85c436200d1060811e6f5d2d40c88f65448f2125bc77ffce5121e6e183b
+  aws-partitions (1.1294.0) sha256=e6045b27a414fd3ea5cbbf8b051f69b56b7d474fcade52d3f4969c3b45782ce6
+  aws-sdk-core (3.191.0) sha256=de1dfbd22c0e16602f52b14cf0beadcebb329f345e1f01cf2dc3fcc089fa7bab
+  aws-sdk-kms (1.79.0) sha256=5c21460bc50fbde3a9c745b29f47370801f1bb697bf2965bc13a16d70d0060b1
+  aws-sdk-s3 (1.2.0) sha256=9ed35096ad340e861f2c2facf281cb3357b1752233d2d0cdd3c497bed60721cc
+  aws-sigv4 (1.12.1) sha256=6973ff95cb0fd0dc58ba26e90e9510a2219525d07620c8babeb70ef831826c00
+  backports (3.25.3) sha256=94298d32dc3c40ca15633b54e282780b49e2db0c045f602ea1907e4f63a17235
+  base64 (0.3.0) sha256=27337aeabad6ffae05c265c450490628ef3ebd4b67be58257393227588f5a97b
+  bson (5.2.0) sha256=c468c1e8a3cfa1e80531cc519a890f85586986721d8e305f83465cc36bb82608
+  builder (3.3.0) sha256=497918d2f9dca528fdca4b88d84e4ef4387256d984b8154e9d5d3fe5a9c8835f
+  coderay (1.1.3) sha256=dc530018a4684512f8f38143cd2a096c9f02a1fc2459edcfe534787a7fc77d4b
+  content_disposition (1.0.0) sha256=aa153da9c1543a45413a3f5f281d8dd50384bb0fba864fe1bd42ba80d88da516
+  cucumber (3.2.0) sha256=ca9be7853f1a56c559c2ec1b2b0f55a215396653bacb30b56876b9b1b71e6663
+  cucumber-core (3.2.1) sha256=6c4c94dfd7c80eef8b5cd7acb6425e2cb6978a3080cfbb24e534490c11a45bc5
+  cucumber-expressions (6.0.1) sha256=bcdde980879bd2edd557dea3b9ea16bd439932e3b01517d0dce97bfba1d9957f
+  cucumber-tag_expressions (1.1.1) sha256=6c0f88abbb4947cd5e89364c89680120e397f276c7d0a0e5c740f3e5255d7533
+  cucumber-wire (0.0.1) sha256=4ea8ca3f772d80876eb50533ab10521b383d866419bd6e838b822f0d16ded527
+  diff-lcs (1.6.2) sha256=9ae0d2cba7d4df3075fe8cd8602a8604993efc0dfa934cff568969efb1909962
+  gherkin (5.1.0) sha256=ba4887550e5878ccb44de9d4253bcc1746d23097d911327506a136ce216becb1
+  io-console (0.9.4) sha256=a403304f32928ee85e56d457b4612ca43f2703b561a3258844992bd24085fbb1
+  jmespath (1.6.2) sha256=238d774a58723d6c090494c8879b5e9918c19485f7e840f2c1c7532cf84ebcb1
+  logger (1.7.0) sha256=196edec7cc44b66cfb40f9755ce11b392f21f7967696af15d274dde7edff0203
+  method_source (1.1.0) sha256=181301c9c45b731b4769bc81e8860e72f9161ad7d66dd99103c9ab84f560f5c5
+  minitest (5.27.0) sha256=2d3b17f8a36fe7801c1adcffdbc38233b938eb0b4966e97a6739055a45fa77d5
+  mongo (2.26.0) sha256=e93190d0c184b5c14858e4239a61fe255b2eae86e04bf9590afb962b85a5fa5d
+  multi_json (1.21.2) sha256=245531eaf54bdba57aba515ff08b4503505c5e09911daa89c5a561e2f85bea8e
+  multi_test (2.0.0) sha256=5fe1bf72a3b6f65ebeb0ee5c62c6fbd4cf4e180f06e7213f02ac60847ca094e7
+  ostruct (0.6.3) sha256=95a2ed4a4bd1d190784e666b47b2d3f078e4a9efda2fccf18f84ddc6538ed912
+  pry (0.16.0) sha256=d76c69065698ed1f85e717bd33d7942c38a50868f6b0673c636192b3d1b6054e
+  rack (3.2.7) sha256=93e13e1c24f93556671d85d2d79fa228c3485815c50d7e2f265b5330c6528fb7
+  rack-test_app (1.1.0) sha256=af16b3bd41ef9f7c8b0e5e35a762f0681abdd1a16c6e4c77dbb55d02c51c0df7
+  rake (13.4.2) sha256=cb825b2bd5f1f8e91ca37bddb4b9aaf345551b4731da62949be002fa89283701
+  reline (0.7.0) sha256=5b012d8e55dbf9d450f12bde2cf7d15ff546ae80b3f8f3b30e570d431815583d
+  rexml (3.4.4) sha256=19e0a2c3425dfbf2d4fc1189747bdb2f849b6c5e74180401b15734bc97b5d142
+  roda (3.109.0) sha256=470f60355043a7732edb08ece2d12eb2e6912866ac87106c92ded5f6f8a5a8dc
+  tus-server (2.3.0)
+  webrick (1.9.1) sha256=b42d3c94f166f3fb73d87e9b359def9b5836c426fc8beacf38f2184a21b2a989
+
+BUNDLED WITH
+  4.0.20

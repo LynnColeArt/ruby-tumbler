@@ -1,0 +1,11 @@
+--- a/humanizer.gemspec
++++ b/humanizer.gemspec
+@@ -18,7 +18,7 @@
+ 
+   s.add_development_dependency "bundler"
+   s.add_development_dependency "rake"
+-  s.add_development_dependency "rspec", "~> 3.6.0"
++  s.add_development_dependency "rspec", "~> 3.13.0"
+   s.add_development_dependency "activemodel", ">= 3.0.0"
+ 
+   s.files        = Dir["{lib}/**/*.rb", "bin/*", "LICENSE", "*.md", "lib/generators/**/*.*"]

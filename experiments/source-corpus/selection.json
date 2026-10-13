@@ -1,0 +1,1843 @@
+{
+  "schema_version": 1,
+  "date": "2026-10-12",
+  "seed": "tumbler-corpus-2026-10-12",
+  "algorithm": "ascending SHA256(seed + colon + case-sensitive full_name), over frozen API page",
+  "pools": [
+    {
+      "kind": "ruby",
+      "query": "language:Ruby license:mit stars:10..300 size:10..500 archived:false fork:false topic:ruby",
+      "api_sort": "stars descending",
+      "page": 1,
+      "per_page": 50,
+      "total_count": 1731,
+      "incomplete_results": false,
+      "ranked": [
+        {
+          "full_name": "peek/peek-rblineprof",
+          "html_url": "https://github.com/peek/peek-rblineprof",
+          "default_branch": "master",
+          "size": 25,
+          "stargazers_count": 235,
+          "license": {
+            "key": "mit",
+            "name": "MIT License",
+            "spdx_id": "MIT",
+            "url": "https://api.github.com/licenses/mit",
+            "node_id": "MDc6TGljZW5zZTEz"
+          }
+        },
+        {
+          "full_name": "NullVoxPopuli/action_cable_client",
+          "html_url": "https://github.com/NullVoxPopuli/action_cable_client",
+          "default_branch": "master",
+          "size": 102,
+          "stargazers_count": 252,
+          "license": {
+            "key": "mit",
+            "name": "MIT License",
+            "spdx_id": "MIT",
+            "url": "https://api.github.com/licenses/mit",
+            "node_id": "MDc6TGljZW5zZTEz"
+          }
+        },
+        {
+          "full_name": "janko/tus-ruby-server",
+          "html_url": "https://github.com/janko/tus-ruby-server",
+          "default_branch": "master",
+          "size": 402,
+          "stargazers_count": 239,
+          "license": {
+            "key": "mit",
+            "name": "MIT License",
+            "spdx_id": "MIT",
+            "url": "https://api.github.com/licenses/mit",
+            "node_id": "MDc6TGljZW5zZTEz"
+          }
+        },
+        {
+          "full_name": "kiskolabs/humanizer",
+          "html_url": "https://github.com/kiskolabs/humanizer",
+          "default_branch": "master",
+          "size": 124,
+          "stargazers_count": 269,
+          "license": {
+            "key": "mit",
+            "name": "MIT License",
+            "spdx_id": "MIT",
+            "url": "https://api.github.com/licenses/mit",
+            "node_id": "MDc6TGljZW5zZTEz"
+          }
+        },
+        {
+          "full_name": "tenderlove/hana",
+          "html_url": "https://github.com/tenderlove/hana",
+          "default_branch": "master",
+          "size": 63,
+          "stargazers_count": 231,
+          "license": {
+            "key": "mit",
+            "name": "MIT License",
+            "spdx_id": "MIT",
+            "url": "https://api.github.com/licenses/mit",
+            "node_id": "MDc6TGljZW5zZTEz"
+          }
+        },
+        {
+          "full_name": "piotrmurach/tty-logger",
+          "html_url": "https://github.com/piotrmurach/tty-logger",
+          "default_branch": "master",
+          "size": 282,
+          "stargazers_count": 293,
+          "license": {
+            "key": "mit",
+            "name": "MIT License",
+            "spdx_id": "MIT",
+            "url": "https://api.github.com/licenses/mit",
+            "node_id": "MDc6TGljZW5zZTEz"
+          }
+        },
+        {
+          "full_name": "ashkan18/graphlient",
+          "html_url": "https://github.com/ashkan18/graphlient",
+          "default_branch": "master",
+          "size": 406,
+          "stargazers_count": 252,
+          "license": {
+            "key": "mit",
+            "name": "MIT License",
+            "spdx_id": "MIT",
+            "url": "https://api.github.com/licenses/mit",
+            "node_id": "MDc6TGljZW5zZTEz"
+          }
+        },
+        {
+          "full_name": "SketchUp/sketchup-ruby-api-tutorials",
+          "html_url": "https://github.com/SketchUp/sketchup-ruby-api-tutorials",
+          "default_branch": "main",
+          "size": 55,
+          "stargazers_count": 263,
+          "license": {
+            "key": "mit",
+            "name": "MIT License",
+            "spdx_id": "MIT",
+            "url": "https://api.github.com/licenses/mit",
+            "node_id": "MDc6TGljZW5zZTEz"
+          }
+        },
+        {
+          "full_name": "ua-parser/uap-ruby",
+          "html_url": "https://github.com/ua-parser/uap-ruby",
+          "default_branch": "main",
+          "size": 236,
+          "stargazers_count": 260,
+          "license": {
+            "key": "mit",
+            "name": "MIT License",
+            "spdx_id": "MIT",
+            "url": "https://api.github.com/licenses/mit",
+            "node_id": "MDc6TGljZW5zZTEz"
+          }
+        },
+        {
+          "full_name": "davydovanton/kan",
+          "html_url": "https://github.com/davydovanton/kan",
+          "default_branch": "master",
+          "size": 104,
+          "stargazers_count": 235,
+          "license": {
+            "key": "mit",
+            "name": "MIT License",
+            "spdx_id": "MIT",
+            "url": "https://api.github.com/licenses/mit",
+            "node_id": "MDc6TGljZW5zZTEz"
+          }
+        },
+        {
+          "full_name": "knuton/stubb",
+          "html_url": "https://github.com/knuton/stubb",
+          "default_branch": "master",
+          "size": 222,
+          "stargazers_count": 285,
+          "license": {
+            "key": "mit",
+            "name": "MIT License",
+            "spdx_id": "MIT",
+            "url": "https://api.github.com/licenses/mit",
+            "node_id": "MDc6TGljZW5zZTEz"
+          }
+        },
+        {
+          "full_name": "tonytonyjan/jaro_winkler",
+          "html_url": "https://github.com/tonytonyjan/jaro_winkler",
+          "default_branch": "master",
+          "size": 218,
+          "stargazers_count": 222,
+          "license": {
+            "key": "mit",
+            "name": "MIT License",
+            "spdx_id": "MIT",
+            "url": "https://api.github.com/licenses/mit",
+            "node_id": "MDc6TGljZW5zZTEz"
+          }
+        },
+        {
+          "full_name": "dry-rb/dry-rails",
+          "html_url": "https://github.com/dry-rb/dry-rails",
+          "default_branch": "main",
+          "size": 451,
+          "stargazers_count": 273,
+          "license": {
+            "key": "mit",
+            "name": "MIT License",
+            "spdx_id": "MIT",
+            "url": "https://api.github.com/licenses/mit",
+            "node_id": "MDc6TGljZW5zZTEz"
+          }
+        },
+        {
+          "full_name": "DmitryTsepelev/rubocop-graphql",
+          "html_url": "https://github.com/DmitryTsepelev/rubocop-graphql",
+          "default_branch": "master",
+          "size": 398,
+          "stargazers_count": 245,
+          "license": {
+            "key": "mit",
+            "name": "MIT License",
+            "spdx_id": "MIT",
+            "url": "https://api.github.com/licenses/mit",
+            "node_id": "MDc6TGljZW5zZTEz"
+          }
+        },
+        {
+          "full_name": "howtographql/graphql-ruby",
+          "html_url": "https://github.com/howtographql/graphql-ruby",
+          "default_branch": "master",
+          "size": 132,
+          "stargazers_count": 266,
+          "license": {
+            "key": "mit",
+            "name": "MIT License",
+            "spdx_id": "MIT",
+            "url": "https://api.github.com/licenses/mit",
+            "node_id": "MDc6TGljZW5zZTEz"
+          }
+        },
+        {
+          "full_name": "palkan/rubanok",
+          "html_url": "https://github.com/palkan/rubanok",
+          "default_branch": "master",
+          "size": 474,
+          "stargazers_count": 224,
+          "license": {
+            "key": "mit",
+            "name": "MIT License",
+            "spdx_id": "MIT",
+            "url": "https://api.github.com/licenses/mit",
+            "node_id": "MDc6TGljZW5zZTEz"
+          }
+        },
+        {
+          "full_name": "jimmycuadra/to_lang",
+          "html_url": "https://github.com/jimmycuadra/to_lang",
+          "default_branch": "master",
+          "size": 83,
+          "stargazers_count": 294,
+          "license": {
+            "key": "mit",
+            "name": "MIT License",
+            "spdx_id": "MIT",
+            "url": "https://api.github.com/licenses/mit",
+            "node_id": "MDc6TGljZW5zZTEz"
+          }
+        },
+        {
+          "full_name": "jekyll/jekyll-gist",
+          "html_url": "https://github.com/jekyll/jekyll-gist",
+          "default_branch": "master",
+          "size": 130,
+          "stargazers_count": 270,
+          "license": {
+            "key": "mit",
+            "name": "MIT License",
+            "spdx_id": "MIT",
+            "url": "https://api.github.com/licenses/mit",
+            "node_id": "MDc6TGljZW5zZTEz"
+          }
+        },
+        {
+          "full_name": "linkyndy/pallets",
+          "html_url": "https://github.com/linkyndy/pallets",
+          "default_branch": "master",
+          "size": 279,
+          "stargazers_count": 233,
+          "license": {
+            "key": "mit",
+            "name": "MIT License",
+            "spdx_id": "MIT",
+            "url": "https://api.github.com/licenses/mit",
+            "node_id": "MDc6TGljZW5zZTEz"
+          }
+        },
+        {
+          "full_name": "amatsuda/still_life",
+          "html_url": "https://github.com/amatsuda/still_life",
+          "default_branch": "master",
+          "size": 114,
+          "stargazers_count": 227,
+          "license": {
+            "key": "mit",
+            "name": "MIT License",
+            "spdx_id": "MIT",
+            "url": "https://api.github.com/licenses/mit",
+            "node_id": "MDc6TGljZW5zZTEz"
+          }
+        },
+        {
+          "full_name": "grosser/single_cov",
+          "html_url": "https://github.com/grosser/single_cov",
+          "default_branch": "master",
+          "size": 249,
+          "stargazers_count": 247,
+          "license": {
+            "key": "mit",
+            "name": "MIT License",
+            "spdx_id": "MIT",
+            "url": "https://api.github.com/licenses/mit",
+            "node_id": "MDc6TGljZW5zZTEz"
+          }
+        },
+        {
+          "full_name": "ejfinneran/ratelimit",
+          "html_url": "https://github.com/ejfinneran/ratelimit",
+          "default_branch": "master",
+          "size": 71,
+          "stargazers_count": 268,
+          "license": {
+            "key": "mit",
+            "name": "MIT License",
+            "spdx_id": "MIT",
+            "url": "https://api.github.com/licenses/mit",
+            "node_id": "MDc6TGljZW5zZTEz"
+          }
+        },
+        {
+          "full_name": "TrevorS/bootstrap3-datetimepicker-rails",
+          "html_url": "https://github.com/TrevorS/bootstrap3-datetimepicker-rails",
+          "default_branch": "master",
+          "size": 297,
+          "stargazers_count": 289,
+          "license": {
+            "key": "mit",
+            "name": "MIT License",
+            "spdx_id": "MIT",
+            "url": "https://api.github.com/licenses/mit",
+            "node_id": "MDc6TGljZW5zZTEz"
+          }
+        },
+        {
+          "full_name": "bankscrap/bankscrap",
+          "html_url": "https://github.com/bankscrap/bankscrap",
+          "default_branch": "master",
+          "size": 187,
+          "stargazers_count": 228,
+          "license": {
+            "key": "mit",
+            "name": "MIT License",
+            "spdx_id": "MIT",
+            "url": "https://api.github.com/licenses/mit",
+            "node_id": "MDc6TGljZW5zZTEz"
+          }
+        },
+        {
+          "full_name": "Gokul595/api_guard",
+          "html_url": "https://github.com/Gokul595/api_guard",
+          "default_branch": "master",
+          "size": 306,
+          "stargazers_count": 278,
+          "license": {
+            "key": "mit",
+            "name": "MIT License",
+            "spdx_id": "MIT",
+            "url": "https://api.github.com/licenses/mit",
+            "node_id": "MDc6TGljZW5zZTEz"
+          }
+        },
+        {
+          "full_name": "infinum/dox",
+          "html_url": "https://github.com/infinum/dox",
+          "default_branch": "master",
+          "size": 279,
+          "stargazers_count": 237,
+          "license": {
+            "key": "mit",
+            "name": "MIT License",
+            "spdx_id": "MIT",
+            "url": "https://api.github.com/licenses/mit",
+            "node_id": "MDc6TGljZW5zZTEz"
+          }
+        },
+        {
+          "full_name": "Shopify/rotoscope",
+          "html_url": "https://github.com/Shopify/rotoscope",
+          "default_branch": "main",
+          "size": 480,
+          "stargazers_count": 223,
+          "license": {
+            "key": "mit",
+            "name": "MIT License",
+            "spdx_id": "MIT",
+            "url": "https://api.github.com/licenses/mit",
+            "node_id": "MDc6TGljZW5zZTEz"
+          }
+        },
+        {
+          "full_name": "ohbarye/pbt",
+          "html_url": "https://github.com/ohbarye/pbt",
+          "default_branch": "main",
+          "size": 258,
+          "stargazers_count": 240,
+          "license": {
+            "key": "mit",
+            "name": "MIT License",
+            "spdx_id": "MIT",
+            "url": "https://api.github.com/licenses/mit",
+            "node_id": "MDc6TGljZW5zZTEz"
+          }
+        },
+        {
+          "full_name": "saml-idp/saml_idp",
+          "html_url": "https://github.com/saml-idp/saml_idp",
+          "default_branch": "master",
+          "size": 486,
+          "stargazers_count": 285,
+          "license": {
+            "key": "mit",
+            "name": "MIT License",
+            "spdx_id": "MIT",
+            "url": "https://api.github.com/licenses/mit",
+            "node_id": "MDc6TGljZW5zZTEz"
+          }
+        },
+        {
+          "full_name": "tomohiro/airplayer",
+          "html_url": "https://github.com/tomohiro/airplayer",
+          "default_branch": "master",
+          "size": 147,
+          "stargazers_count": 275,
+          "license": {
+            "key": "mit",
+            "name": "MIT License",
+            "spdx_id": "MIT",
+            "url": "https://api.github.com/licenses/mit",
+            "node_id": "MDc6TGljZW5zZTEz"
+          }
+        },
+        {
+          "full_name": "Shopify/ruby_memcheck",
+          "html_url": "https://github.com/Shopify/ruby_memcheck",
+          "default_branch": "main",
+          "size": 248,
+          "stargazers_count": 278,
+          "license": {
+            "key": "mit",
+            "name": "MIT License",
+            "spdx_id": "MIT",
+            "url": "https://api.github.com/licenses/mit",
+            "node_id": "MDc6TGljZW5zZTEz"
+          }
+        },
+        {
+          "full_name": "citizen428/methodfinder",
+          "html_url": "https://github.com/citizen428/methodfinder",
+          "default_branch": "main",
+          "size": 123,
+          "stargazers_count": 268,
+          "license": {
+            "key": "mit",
+            "name": "MIT License",
+            "spdx_id": "MIT",
+            "url": "https://api.github.com/licenses/mit",
+            "node_id": "MDc6TGljZW5zZTEz"
+          }
+        },
+        {
+          "full_name": "SketchUp/sketchup-stl",
+          "html_url": "https://github.com/SketchUp/sketchup-stl",
+          "default_branch": "main",
+          "size": 496,
+          "stargazers_count": 278,
+          "license": {
+            "key": "mit",
+            "name": "MIT License",
+            "spdx_id": "MIT",
+            "url": "https://api.github.com/licenses/mit",
+            "node_id": "MDc6TGljZW5zZTEz"
+          }
+        },
+        {
+          "full_name": "tilfin/ougai",
+          "html_url": "https://github.com/tilfin/ougai",
+          "default_branch": "main",
+          "size": 302,
+          "stargazers_count": 279,
+          "license": {
+            "key": "mit",
+            "name": "MIT License",
+            "spdx_id": "MIT",
+            "url": "https://api.github.com/licenses/mit",
+            "node_id": "MDc6TGljZW5zZTEz"
+          }
+        },
+        {
+          "full_name": "adamcooke/authie",
+          "html_url": "https://github.com/adamcooke/authie",
+          "default_branch": "main",
+          "size": 275,
+          "stargazers_count": 244,
+          "license": {
+            "key": "mit",
+            "name": "MIT License",
+            "spdx_id": "MIT",
+            "url": "https://api.github.com/licenses/mit",
+            "node_id": "MDc6TGljZW5zZTEz"
+          }
+        },
+        {
+          "full_name": "bdurand/seamless_database_pool",
+          "html_url": "https://github.com/bdurand/seamless_database_pool",
+          "default_branch": "master",
+          "size": 100,
+          "stargazers_count": 222,
+          "license": {
+            "key": "mit",
+            "name": "MIT License",
+            "spdx_id": "MIT",
+            "url": "https://api.github.com/licenses/mit",
+            "node_id": "MDc6TGljZW5zZTEz"
+          }
+        },
+        {
+          "full_name": "rubygarage/api_struct",
+          "html_url": "https://github.com/rubygarage/api_struct",
+          "default_branch": "master",
+          "size": 101,
+          "stargazers_count": 235,
+          "license": {
+            "key": "mit",
+            "name": "MIT License",
+            "spdx_id": "MIT",
+            "url": "https://api.github.com/licenses/mit",
+            "node_id": "MDc6TGljZW5zZTEz"
+          }
+        },
+        {
+          "full_name": "fatkodima/fast_count",
+          "html_url": "https://github.com/fatkodima/fast_count",
+          "default_branch": "master",
+          "size": 45,
+          "stargazers_count": 278,
+          "license": {
+            "key": "mit",
+            "name": "MIT License",
+            "spdx_id": "MIT",
+            "url": "https://api.github.com/licenses/mit",
+            "node_id": "MDc6TGljZW5zZTEz"
+          }
+        },
+        {
+          "full_name": "DmitryTsepelev/graphql-ruby-fragment_cache",
+          "html_url": "https://github.com/DmitryTsepelev/graphql-ruby-fragment_cache",
+          "default_branch": "master",
+          "size": 318,
+          "stargazers_count": 234,
+          "license": {
+            "key": "mit",
+            "name": "MIT License",
+            "spdx_id": "MIT",
+            "url": "https://api.github.com/licenses/mit",
+            "node_id": "MDc6TGljZW5zZTEz"
+          }
+        },
+        {
+          "full_name": "y9v/carrierwave-base64",
+          "html_url": "https://github.com/y9v/carrierwave-base64",
+          "default_branch": "master",
+          "size": 263,
+          "stargazers_count": 266,
+          "license": {
+            "key": "mit",
+            "name": "MIT License",
+            "spdx_id": "MIT",
+            "url": "https://api.github.com/licenses/mit",
+            "node_id": "MDc6TGljZW5zZTEz"
+          }
+        },
+        {
+          "full_name": "sqids/sqids-ruby",
+          "html_url": "https://github.com/sqids/sqids-ruby",
+          "default_branch": "main",
+          "size": 40,
+          "stargazers_count": 225,
+          "license": {
+            "key": "mit",
+            "name": "MIT License",
+            "spdx_id": "MIT",
+            "url": "https://api.github.com/licenses/mit",
+            "node_id": "MDc6TGljZW5zZTEz"
+          }
+        },
+        {
+          "full_name": "michaelherold/benchmark-memory",
+          "html_url": "https://github.com/michaelherold/benchmark-memory",
+          "default_branch": "main",
+          "size": 148,
+          "stargazers_count": 250,
+          "license": {
+            "key": "mit",
+            "name": "MIT License",
+            "spdx_id": "MIT",
+            "url": "https://api.github.com/licenses/mit",
+            "node_id": "MDc6TGljZW5zZTEz"
+          }
+        },
+        {
+          "full_name": "nesaulov/surrealist",
+          "html_url": "https://github.com/nesaulov/surrealist",
+          "default_branch": "master",
+          "size": 385,
+          "stargazers_count": 262,
+          "license": {
+            "key": "mit",
+            "name": "MIT License",
+            "spdx_id": "MIT",
+            "url": "https://api.github.com/licenses/mit",
+            "node_id": "MDc6TGljZW5zZTEz"
+          }
+        },
+        {
+          "full_name": "amatsuda/himl",
+          "html_url": "https://github.com/amatsuda/himl",
+          "default_branch": "master",
+          "size": 49,
+          "stargazers_count": 232,
+          "license": {
+            "key": "mit",
+            "name": "MIT License",
+            "spdx_id": "MIT",
+            "url": "https://api.github.com/licenses/mit",
+            "node_id": "MDc6TGljZW5zZTEz"
+          }
+        },
+        {
+          "full_name": "djezzzl/n1_loader",
+          "html_url": "https://github.com/djezzzl/n1_loader",
+          "default_branch": "master",
+          "size": 165,
+          "stargazers_count": 237,
+          "license": {
+            "key": "mit",
+            "name": "MIT License",
+            "spdx_id": "MIT",
+            "url": "https://api.github.com/licenses/mit",
+            "node_id": "MDc6TGljZW5zZTEz"
+          }
+        },
+        {
+          "full_name": "nepalez/rspec-sqlimit",
+          "html_url": "https://github.com/nepalez/rspec-sqlimit",
+          "default_branch": "master",
+          "size": 48,
+          "stargazers_count": 240,
+          "license": {
+            "key": "mit",
+            "name": "MIT License",
+            "spdx_id": "MIT",
+            "url": "https://api.github.com/licenses/mit",
+            "node_id": "MDc6TGljZW5zZTEz"
+          }
+        },
+        {
+          "full_name": "maximeg/email_inquire",
+          "html_url": "https://github.com/maximeg/email_inquire",
+          "default_branch": "master",
+          "size": 151,
+          "stargazers_count": 257,
+          "license": {
+            "key": "mit",
+            "name": "MIT License",
+            "spdx_id": "MIT",
+            "url": "https://api.github.com/licenses/mit",
+            "node_id": "MDc6TGljZW5zZTEz"
+          }
+        },
+        {
+          "full_name": "fatkodima/sidekiq-iteration",
+          "html_url": "https://github.com/fatkodima/sidekiq-iteration",
+          "default_branch": "master",
+          "size": 109,
+          "stargazers_count": 281,
+          "license": {
+            "key": "mit",
+            "name": "MIT License",
+            "spdx_id": "MIT",
+            "url": "https://api.github.com/licenses/mit",
+            "node_id": "MDc6TGljZW5zZTEz"
+          }
+        },
+        {
+          "full_name": "starburstgem/starburst",
+          "html_url": "https://github.com/starburstgem/starburst",
+          "default_branch": "master",
+          "size": 366,
+          "stargazers_count": 258,
+          "license": {
+            "key": "mit",
+            "name": "MIT License",
+            "spdx_id": "MIT",
+            "url": "https://api.github.com/licenses/mit",
+            "node_id": "MDc6TGljZW5zZTEz"
+          }
+        },
+        {
+          "full_name": "rossmeissl/verbs",
+          "html_url": "https://github.com/rossmeissl/verbs",
+          "default_branch": "master",
+          "size": 217,
+          "stargazers_count": 271,
+          "license": {
+            "key": "mit",
+            "name": "MIT License",
+            "spdx_id": "MIT",
+            "url": "https://api.github.com/licenses/mit",
+            "node_id": "MDc6TGljZW5zZTEz"
+          }
+        }
+      ],
+      "selection_audit": [
+        {
+          "repository": "peek/peek-rblineprof",
+          "disposition": "no checked-in test or spec suite"
+        },
+        {
+          "repository": "NullVoxPopuli/action_cable_client",
+          "disposition": "selected; baseline results cannot change selection"
+        },
+        {
+          "repository": "janko/tus-ruby-server",
+          "disposition": "selected; baseline results cannot change selection"
+        },
+        {
+          "repository": "kiskolabs/humanizer",
+          "disposition": "selected; baseline results cannot change selection"
+        },
+        {
+          "repository": "tenderlove/hana",
+          "disposition": "selected; baseline results cannot change selection"
+        },
+        {
+          "repository": "piotrmurach/tty-logger",
+          "disposition": "selected; baseline results cannot change selection"
+        },
+        {
+          "repository": "ashkan18/graphlient",
+          "disposition": "selected; baseline results cannot change selection"
+        }
+      ],
+      "eligibility": "MIT metadata, bounded GitHub repository size; checked-in Ruby test/spec suite"
+    },
+    {
+      "kind": "rails",
+      "query": "language:Ruby license:mit stars:0..50 size:50..2000 archived:false fork:false topic:rails created:>=2023-01-01 sqlite in:readme",
+      "api_sort": "stars descending",
+      "page": 1,
+      "per_page": 100,
+      "total_count": 73,
+      "incomplete_results": false,
+      "ranked": [
+        {
+          "full_name": "kholdrex/simple_query",
+          "html_url": "https://github.com/kholdrex/simple_query",
+          "default_branch": "master",
+          "size": 198,
+          "stargazers_count": 8,
+          "license": {
+            "key": "mit",
+            "name": "MIT License",
+            "spdx_id": "MIT",
+            "url": "https://api.github.com/licenses/mit",
+            "node_id": "MDc6TGljZW5zZTEz"
+          }
+        },
+        {
+          "full_name": "seouri/rails-uuid-pk",
+          "html_url": "https://github.com/seouri/rails-uuid-pk",
+          "default_branch": "main",
+          "size": 231,
+          "stargazers_count": 4,
+          "license": {
+            "key": "mit",
+            "name": "MIT License",
+            "spdx_id": "MIT",
+            "url": "https://api.github.com/licenses/mit",
+            "node_id": "MDc6TGljZW5zZTEz"
+          }
+        },
+        {
+          "full_name": "appleweiping/cs169-agile",
+          "html_url": "https://github.com/appleweiping/cs169-agile",
+          "default_branch": "main",
+          "size": 58,
+          "stargazers_count": 0,
+          "license": {
+            "key": "mit",
+            "name": "MIT License",
+            "spdx_id": "MIT",
+            "url": "https://api.github.com/licenses/mit",
+            "node_id": "MDc6TGljZW5zZTEz"
+          }
+        },
+        {
+          "full_name": "nyaggah/opaque_id",
+          "html_url": "https://github.com/nyaggah/opaque_id",
+          "default_branch": "main",
+          "size": 300,
+          "stargazers_count": 1,
+          "license": {
+            "key": "mit",
+            "name": "MIT License",
+            "spdx_id": "MIT",
+            "url": "https://api.github.com/licenses/mit",
+            "node_id": "MDc6TGljZW5zZTEz"
+          }
+        },
+        {
+          "full_name": "simonleva/knitsearch",
+          "html_url": "https://github.com/simonleva/knitsearch",
+          "default_branch": "main",
+          "size": 61,
+          "stargazers_count": 0,
+          "license": {
+            "key": "mit",
+            "name": "MIT License",
+            "spdx_id": "MIT",
+            "url": "https://api.github.com/licenses/mit",
+            "node_id": "MDc6TGljZW5zZTEz"
+          }
+        },
+        {
+          "full_name": "supostat/statecraft",
+          "html_url": "https://github.com/supostat/statecraft",
+          "default_branch": "main",
+          "size": 727,
+          "stargazers_count": 1,
+          "license": {
+            "key": "mit",
+            "name": "MIT License",
+            "spdx_id": "MIT",
+            "url": "https://api.github.com/licenses/mit",
+            "node_id": "MDc6TGljZW5zZTEz"
+          }
+        },
+        {
+          "full_name": "vicmaster/reeve",
+          "html_url": "https://github.com/vicmaster/reeve",
+          "default_branch": "main",
+          "size": 877,
+          "stargazers_count": 0,
+          "license": {
+            "key": "mit",
+            "name": "MIT License",
+            "spdx_id": "MIT",
+            "url": "https://api.github.com/licenses/mit",
+            "node_id": "MDc6TGljZW5zZTEz"
+          }
+        },
+        {
+          "full_name": "ydah/kaisoku",
+          "html_url": "https://github.com/ydah/kaisoku",
+          "default_branch": "main",
+          "size": 115,
+          "stargazers_count": 0,
+          "license": {
+            "key": "mit",
+            "name": "MIT License",
+            "spdx_id": "MIT",
+            "url": "https://api.github.com/licenses/mit",
+            "node_id": "MDc6TGljZW5zZTEz"
+          }
+        },
+        {
+          "full_name": "postnhost/postnhost-app",
+          "html_url": "https://github.com/postnhost/postnhost-app",
+          "default_branch": "main",
+          "size": 350,
+          "stargazers_count": 2,
+          "license": {
+            "key": "mit",
+            "name": "MIT License",
+            "spdx_id": "MIT",
+            "url": "https://api.github.com/licenses/mit",
+            "node_id": "MDc6TGljZW5zZTEz"
+          }
+        },
+        {
+          "full_name": "ferronis/save-me",
+          "html_url": "https://github.com/ferronis/save-me",
+          "default_branch": "main",
+          "size": 324,
+          "stargazers_count": 1,
+          "license": {
+            "key": "mit",
+            "name": "MIT License",
+            "spdx_id": "MIT",
+            "url": "https://api.github.com/licenses/mit",
+            "node_id": "MDc6TGljZW5zZTEz"
+          }
+        },
+        {
+          "full_name": "Davidslv/seams",
+          "html_url": "https://github.com/Davidslv/seams",
+          "default_branch": "main",
+          "size": 1627,
+          "stargazers_count": 6,
+          "license": {
+            "key": "mit",
+            "name": "MIT License",
+            "spdx_id": "MIT",
+            "url": "https://api.github.com/licenses/mit",
+            "node_id": "MDc6TGljZW5zZTEz"
+          }
+        },
+        {
+          "full_name": "dannysimfukwe/stable-rails",
+          "html_url": "https://github.com/dannysimfukwe/stable-rails",
+          "default_branch": "master",
+          "size": 1008,
+          "stargazers_count": 1,
+          "license": {
+            "key": "mit",
+            "name": "MIT License",
+            "spdx_id": "MIT",
+            "url": "https://api.github.com/licenses/mit",
+            "node_id": "MDc6TGljZW5zZTEz"
+          }
+        },
+        {
+          "full_name": "luizkowalski/snowflaked",
+          "html_url": "https://github.com/luizkowalski/snowflaked",
+          "default_branch": "main",
+          "size": 511,
+          "stargazers_count": 28,
+          "license": {
+            "key": "mit",
+            "name": "MIT License",
+            "spdx_id": "MIT",
+            "url": "https://api.github.com/licenses/mit",
+            "node_id": "MDc6TGljZW5zZTEz"
+          }
+        },
+        {
+          "full_name": "yorzi/rubyllm-workbench",
+          "html_url": "https://github.com/yorzi/rubyllm-workbench",
+          "default_branch": "main",
+          "size": 1453,
+          "stargazers_count": 0,
+          "license": {
+            "key": "mit",
+            "name": "MIT License",
+            "spdx_id": "MIT",
+            "url": "https://api.github.com/licenses/mit",
+            "node_id": "MDc6TGljZW5zZTEz"
+          }
+        },
+        {
+          "full_name": "luislins/rubyllm-pokedex",
+          "html_url": "https://github.com/luislins/rubyllm-pokedex",
+          "default_branch": "master",
+          "size": 140,
+          "stargazers_count": 0,
+          "license": {
+            "key": "mit",
+            "name": "MIT License",
+            "spdx_id": "MIT",
+            "url": "https://api.github.com/licenses/mit",
+            "node_id": "MDc6TGljZW5zZTEz"
+          }
+        },
+        {
+          "full_name": "clement-avenel/maintenance_tasks_ui",
+          "html_url": "https://github.com/clement-avenel/maintenance_tasks_ui",
+          "default_branch": "main",
+          "size": 198,
+          "stargazers_count": 1,
+          "license": {
+            "key": "mit",
+            "name": "MIT License",
+            "spdx_id": "MIT",
+            "url": "https://api.github.com/licenses/mit",
+            "node_id": "MDc6TGljZW5zZTEz"
+          }
+        },
+        {
+          "full_name": "artkirienko/weathercast",
+          "html_url": "https://github.com/artkirienko/weathercast",
+          "default_branch": "main",
+          "size": 223,
+          "stargazers_count": 2,
+          "license": {
+            "key": "mit",
+            "name": "MIT License",
+            "spdx_id": "MIT",
+            "url": "https://api.github.com/licenses/mit",
+            "node_id": "MDc6TGljZW5zZTEz"
+          }
+        },
+        {
+          "full_name": "DeliveristsIO/open-loam",
+          "html_url": "https://github.com/DeliveristsIO/open-loam",
+          "default_branch": "main",
+          "size": 1073,
+          "stargazers_count": 0,
+          "license": {
+            "key": "mit",
+            "name": "MIT License",
+            "spdx_id": "MIT",
+            "url": "https://api.github.com/licenses/mit",
+            "node_id": "MDc6TGljZW5zZTEz"
+          }
+        },
+        {
+          "full_name": "benmelz/limitable",
+          "html_url": "https://github.com/benmelz/limitable",
+          "default_branch": "main",
+          "size": 268,
+          "stargazers_count": 2,
+          "license": {
+            "key": "mit",
+            "name": "MIT License",
+            "spdx_id": "MIT",
+            "url": "https://api.github.com/licenses/mit",
+            "node_id": "MDc6TGljZW5zZTEz"
+          }
+        },
+        {
+          "full_name": "esshka/omakase",
+          "html_url": "https://github.com/esshka/omakase",
+          "default_branch": "main",
+          "size": 627,
+          "stargazers_count": 9,
+          "license": {
+            "key": "mit",
+            "name": "MIT License",
+            "spdx_id": "MIT",
+            "url": "https://api.github.com/licenses/mit",
+            "node_id": "MDc6TGljZW5zZTEz"
+          }
+        },
+        {
+          "full_name": "contriboss/no_fly_list",
+          "html_url": "https://github.com/contriboss/no_fly_list",
+          "default_branch": "master",
+          "size": 160,
+          "stargazers_count": 25,
+          "license": {
+            "key": "mit",
+            "name": "MIT License",
+            "spdx_id": "MIT",
+            "url": "https://api.github.com/licenses/mit",
+            "node_id": "MDc6TGljZW5zZTEz"
+          }
+        },
+        {
+          "full_name": "solrengine/solana-bytes",
+          "html_url": "https://github.com/solrengine/solana-bytes",
+          "default_branch": "main",
+          "size": 1060,
+          "stargazers_count": 2,
+          "license": {
+            "key": "mit",
+            "name": "MIT License",
+            "spdx_id": "MIT",
+            "url": "https://api.github.com/licenses/mit",
+            "node_id": "MDc6TGljZW5zZTEz"
+          }
+        },
+        {
+          "full_name": "zavan/ghrian-server",
+          "html_url": "https://github.com/zavan/ghrian-server",
+          "default_branch": "main",
+          "size": 359,
+          "stargazers_count": 1,
+          "license": {
+            "key": "mit",
+            "name": "MIT License",
+            "spdx_id": "MIT",
+            "url": "https://api.github.com/licenses/mit",
+            "node_id": "MDc6TGljZW5zZTEz"
+          }
+        },
+        {
+          "full_name": "rameerez/bouncy",
+          "html_url": "https://github.com/rameerez/bouncy",
+          "default_branch": "main",
+          "size": 206,
+          "stargazers_count": 1,
+          "license": {
+            "key": "mit",
+            "name": "MIT License",
+            "spdx_id": "MIT",
+            "url": "https://api.github.com/licenses/mit",
+            "node_id": "MDc6TGljZW5zZTEz"
+          }
+        },
+        {
+          "full_name": "tbhb/stored_session",
+          "html_url": "https://github.com/tbhb/stored_session",
+          "default_branch": "main",
+          "size": 163,
+          "stargazers_count": 15,
+          "license": {
+            "key": "mit",
+            "name": "MIT License",
+            "spdx_id": "MIT",
+            "url": "https://api.github.com/licenses/mit",
+            "node_id": "MDc6TGljZW5zZTEz"
+          }
+        },
+        {
+          "full_name": "ydah/lagoon",
+          "html_url": "https://github.com/ydah/lagoon",
+          "default_branch": "main",
+          "size": 121,
+          "stargazers_count": 3,
+          "license": {
+            "key": "mit",
+            "name": "MIT License",
+            "spdx_id": "MIT",
+            "url": "https://api.github.com/licenses/mit",
+            "node_id": "MDc6TGljZW5zZTEz"
+          }
+        },
+        {
+          "full_name": "jsonb-uy/filter_param",
+          "html_url": "https://github.com/jsonb-uy/filter_param",
+          "default_branch": "main",
+          "size": 216,
+          "stargazers_count": 0,
+          "license": {
+            "key": "mit",
+            "name": "MIT License",
+            "spdx_id": "MIT",
+            "url": "https://api.github.com/licenses/mit",
+            "node_id": "MDc6TGljZW5zZTEz"
+          }
+        },
+        {
+          "full_name": "tanmaybisen31/autodialer-ai-calling",
+          "html_url": "https://github.com/tanmaybisen31/autodialer-ai-calling",
+          "default_branch": "main",
+          "size": 90,
+          "stargazers_count": 0,
+          "license": {
+            "key": "mit",
+            "name": "MIT License",
+            "spdx_id": "MIT",
+            "url": "https://api.github.com/licenses/mit",
+            "node_id": "MDc6TGljZW5zZTEz"
+          }
+        },
+        {
+          "full_name": "rameerez/moderate",
+          "html_url": "https://github.com/rameerez/moderate",
+          "default_branch": "main",
+          "size": 688,
+          "stargazers_count": 13,
+          "license": {
+            "key": "mit",
+            "name": "MIT License",
+            "spdx_id": "MIT",
+            "url": "https://api.github.com/licenses/mit",
+            "node_id": "MDc6TGljZW5zZTEz"
+          }
+        },
+        {
+          "full_name": "PositiveControl/rails-rocket-sheep",
+          "html_url": "https://github.com/PositiveControl/rails-rocket-sheep",
+          "default_branch": "main",
+          "size": 974,
+          "stargazers_count": 3,
+          "license": {
+            "key": "mit",
+            "name": "MIT License",
+            "spdx_id": "MIT",
+            "url": "https://api.github.com/licenses/mit",
+            "node_id": "MDc6TGljZW5zZTEz"
+          }
+        },
+        {
+          "full_name": "geeknees/survey_shark",
+          "html_url": "https://github.com/geeknees/survey_shark",
+          "default_branch": "main",
+          "size": 645,
+          "stargazers_count": 2,
+          "license": {
+            "key": "mit",
+            "name": "MIT License",
+            "spdx_id": "MIT",
+            "url": "https://api.github.com/licenses/mit",
+            "node_id": "MDc6TGljZW5zZTEz"
+          }
+        },
+        {
+          "full_name": "bharat3645/idempotent-rack",
+          "html_url": "https://github.com/bharat3645/idempotent-rack",
+          "default_branch": "main",
+          "size": 106,
+          "stargazers_count": 0,
+          "license": {
+            "key": "mit",
+            "name": "MIT License",
+            "spdx_id": "MIT",
+            "url": "https://api.github.com/licenses/mit",
+            "node_id": "MDc6TGljZW5zZTEz"
+          }
+        },
+        {
+          "full_name": "is2b007/daybreak",
+          "html_url": "https://github.com/is2b007/daybreak",
+          "default_branch": "main",
+          "size": 1099,
+          "stargazers_count": 4,
+          "license": {
+            "key": "mit",
+            "name": "MIT License",
+            "spdx_id": "MIT",
+            "url": "https://api.github.com/licenses/mit",
+            "node_id": "MDc6TGljZW5zZTEz"
+          }
+        },
+        {
+          "full_name": "Sam-Robin/paper_trail-bulk_writes",
+          "html_url": "https://github.com/Sam-Robin/paper_trail-bulk_writes",
+          "default_branch": "main",
+          "size": 58,
+          "stargazers_count": 0,
+          "license": {
+            "key": "mit",
+            "name": "MIT License",
+            "spdx_id": "MIT",
+            "url": "https://api.github.com/licenses/mit",
+            "node_id": "MDc6TGljZW5zZTEz"
+          }
+        },
+        {
+          "full_name": "leoplct/solid-queue-panel",
+          "html_url": "https://github.com/leoplct/solid-queue-panel",
+          "default_branch": "main",
+          "size": 1920,
+          "stargazers_count": 0,
+          "license": {
+            "key": "mit",
+            "name": "MIT License",
+            "spdx_id": "MIT",
+            "url": "https://api.github.com/licenses/mit",
+            "node_id": "MDc6TGljZW5zZTEz"
+          }
+        },
+        {
+          "full_name": "rameerez/clickwrap",
+          "html_url": "https://github.com/rameerez/clickwrap",
+          "default_branch": "main",
+          "size": 1411,
+          "stargazers_count": 2,
+          "license": {
+            "key": "mit",
+            "name": "MIT License",
+            "spdx_id": "MIT",
+            "url": "https://api.github.com/licenses/mit",
+            "node_id": "MDc6TGljZW5zZTEz"
+          }
+        },
+        {
+          "full_name": "tommy2118/rails-migration-guard",
+          "html_url": "https://github.com/tommy2118/rails-migration-guard",
+          "default_branch": "master",
+          "size": 696,
+          "stargazers_count": 0,
+          "license": {
+            "key": "mit",
+            "name": "MIT License",
+            "spdx_id": "MIT",
+            "url": "https://api.github.com/licenses/mit",
+            "node_id": "MDc6TGljZW5zZTEz"
+          }
+        },
+        {
+          "full_name": "verygoodsoftwarellc/flare-gem",
+          "html_url": "https://github.com/verygoodsoftwarellc/flare-gem",
+          "default_branch": "main",
+          "size": 489,
+          "stargazers_count": 3,
+          "license": {
+            "key": "mit",
+            "name": "MIT License",
+            "spdx_id": "MIT",
+            "url": "https://api.github.com/licenses/mit",
+            "node_id": "MDc6TGljZW5zZTEz"
+          }
+        },
+        {
+          "full_name": "jeromedalbert/ace-template",
+          "html_url": "https://github.com/jeromedalbert/ace-template",
+          "default_branch": "main",
+          "size": 290,
+          "stargazers_count": 13,
+          "license": {
+            "key": "mit",
+            "name": "MIT License",
+            "spdx_id": "MIT",
+            "url": "https://api.github.com/licenses/mit",
+            "node_id": "MDc6TGljZW5zZTEz"
+          }
+        },
+        {
+          "full_name": "kazu-2020/narabikae",
+          "html_url": "https://github.com/kazu-2020/narabikae",
+          "default_branch": "main",
+          "size": 284,
+          "stargazers_count": 18,
+          "license": {
+            "key": "mit",
+            "name": "MIT License",
+            "spdx_id": "MIT",
+            "url": "https://api.github.com/licenses/mit",
+            "node_id": "MDc6TGljZW5zZTEz"
+          }
+        },
+        {
+          "full_name": "ghassan-ai-projects/skill-ledger",
+          "html_url": "https://github.com/ghassan-ai-projects/skill-ledger",
+          "default_branch": "main",
+          "size": 577,
+          "stargazers_count": 0,
+          "license": {
+            "key": "mit",
+            "name": "MIT License",
+            "spdx_id": "MIT",
+            "url": "https://api.github.com/licenses/mit",
+            "node_id": "MDc6TGljZW5zZTEz"
+          }
+        },
+        {
+          "full_name": "ydah/txnap",
+          "html_url": "https://github.com/ydah/txnap",
+          "default_branch": "main",
+          "size": 92,
+          "stargazers_count": 0,
+          "license": {
+            "key": "mit",
+            "name": "MIT License",
+            "spdx_id": "MIT",
+            "url": "https://api.github.com/licenses/mit",
+            "node_id": "MDc6TGljZW5zZTEz"
+          }
+        },
+        {
+          "full_name": "Nuhasami/sqdash",
+          "html_url": "https://github.com/Nuhasami/sqdash",
+          "default_branch": "main",
+          "size": 1112,
+          "stargazers_count": 0,
+          "license": {
+            "key": "mit",
+            "name": "MIT License",
+            "spdx_id": "MIT",
+            "url": "https://api.github.com/licenses/mit",
+            "node_id": "MDc6TGljZW5zZTEz"
+          }
+        },
+        {
+          "full_name": "cole-robertson/cloudflare-email-rails-starter",
+          "html_url": "https://github.com/cole-robertson/cloudflare-email-rails-starter",
+          "default_branch": "main",
+          "size": 172,
+          "stargazers_count": 0,
+          "license": {
+            "key": "mit",
+            "name": "MIT License",
+            "spdx_id": "MIT",
+            "url": "https://api.github.com/licenses/mit",
+            "node_id": "MDc6TGljZW5zZTEz"
+          }
+        },
+        {
+          "full_name": "ByAhmd/simple-drive-api",
+          "html_url": "https://github.com/ByAhmd/simple-drive-api",
+          "default_branch": "main",
+          "size": 152,
+          "stargazers_count": 0,
+          "license": {
+            "key": "mit",
+            "name": "MIT License",
+            "spdx_id": "MIT",
+            "url": "https://api.github.com/licenses/mit",
+            "node_id": "MDc6TGljZW5zZTEz"
+          }
+        },
+        {
+          "full_name": "vdw/pingraph",
+          "html_url": "https://github.com/vdw/pingraph",
+          "default_branch": "main",
+          "size": 469,
+          "stargazers_count": 0,
+          "license": {
+            "key": "mit",
+            "name": "MIT License",
+            "spdx_id": "MIT",
+            "url": "https://api.github.com/licenses/mit",
+            "node_id": "MDc6TGljZW5zZTEz"
+          }
+        },
+        {
+          "full_name": "mensfeld/hookshot",
+          "html_url": "https://github.com/mensfeld/hookshot",
+          "default_branch": "master",
+          "size": 666,
+          "stargazers_count": 8,
+          "license": {
+            "key": "mit",
+            "name": "MIT License",
+            "spdx_id": "MIT",
+            "url": "https://api.github.com/licenses/mit",
+            "node_id": "MDc6TGljZW5zZTEz"
+          }
+        },
+        {
+          "full_name": "amkisko/polyrun.rb",
+          "html_url": "https://github.com/amkisko/polyrun.rb",
+          "default_branch": "main",
+          "size": 961,
+          "stargazers_count": 2,
+          "license": {
+            "key": "mit",
+            "name": "MIT License",
+            "spdx_id": "MIT",
+            "url": "https://api.github.com/licenses/mit",
+            "node_id": "MDc6TGljZW5zZTEz"
+          }
+        },
+        {
+          "full_name": "igorkasyanchuk/talk_to_your_app",
+          "html_url": "https://github.com/igorkasyanchuk/talk_to_your_app",
+          "default_branch": "main",
+          "size": 1690,
+          "stargazers_count": 6,
+          "license": {
+            "key": "mit",
+            "name": "MIT License",
+            "spdx_id": "MIT",
+            "url": "https://api.github.com/licenses/mit",
+            "node_id": "MDc6TGljZW5zZTEz"
+          }
+        },
+        {
+          "full_name": "radioactive-labs/sqlite_search",
+          "html_url": "https://github.com/radioactive-labs/sqlite_search",
+          "default_branch": "main",
+          "size": 370,
+          "stargazers_count": 0,
+          "license": {
+            "key": "mit",
+            "name": "MIT License",
+            "spdx_id": "MIT",
+            "url": "https://api.github.com/licenses/mit",
+            "node_id": "MDc6TGljZW5zZTEz"
+          }
+        },
+        {
+          "full_name": "palkan/ajdc",
+          "html_url": "https://github.com/palkan/ajdc",
+          "default_branch": "master",
+          "size": 592,
+          "stargazers_count": 28,
+          "license": {
+            "key": "mit",
+            "name": "MIT License",
+            "spdx_id": "MIT",
+            "url": "https://api.github.com/licenses/mit",
+            "node_id": "MDc6TGljZW5zZTEz"
+          }
+        },
+        {
+          "full_name": "moviendome/solana-rails-neobank",
+          "html_url": "https://github.com/moviendome/solana-rails-neobank",
+          "default_branch": "main",
+          "size": 650,
+          "stargazers_count": 0,
+          "license": {
+            "key": "mit",
+            "name": "MIT License",
+            "spdx_id": "MIT",
+            "url": "https://api.github.com/licenses/mit",
+            "node_id": "MDc6TGljZW5zZTEz"
+          }
+        },
+        {
+          "full_name": "6temes/invoices",
+          "html_url": "https://github.com/6temes/invoices",
+          "default_branch": "main",
+          "size": 372,
+          "stargazers_count": 3,
+          "license": {
+            "key": "mit",
+            "name": "MIT License",
+            "spdx_id": "MIT",
+            "url": "https://api.github.com/licenses/mit",
+            "node_id": "MDc6TGljZW5zZTEz"
+          }
+        },
+        {
+          "full_name": "NicolasMauro/reminder-randall",
+          "html_url": "https://github.com/NicolasMauro/reminder-randall",
+          "default_branch": "main",
+          "size": 63,
+          "stargazers_count": 0,
+          "license": {
+            "key": "mit",
+            "name": "MIT License",
+            "spdx_id": "MIT",
+            "url": "https://api.github.com/licenses/mit",
+            "node_id": "MDc6TGljZW5zZTEz"
+          }
+        },
+        {
+          "full_name": "bendangelo/full_search",
+          "html_url": "https://github.com/bendangelo/full_search",
+          "default_branch": "master",
+          "size": 366,
+          "stargazers_count": 0,
+          "license": {
+            "key": "mit",
+            "name": "MIT License",
+            "spdx_id": "MIT",
+            "url": "https://api.github.com/licenses/mit",
+            "node_id": "MDc6TGljZW5zZTEz"
+          }
+        },
+        {
+          "full_name": "drylikov/treebook",
+          "html_url": "https://github.com/drylikov/treebook",
+          "default_branch": "drylikov",
+          "size": 107,
+          "stargazers_count": 0,
+          "license": {
+            "key": "mit",
+            "name": "MIT License",
+            "spdx_id": "MIT",
+            "url": "https://api.github.com/licenses/mit",
+            "node_id": "MDc6TGljZW5zZTEz"
+          }
+        },
+        {
+          "full_name": "rameerez/rails-sqlite-partial-index-dumper-bug",
+          "html_url": "https://github.com/rameerez/rails-sqlite-partial-index-dumper-bug",
+          "default_branch": "main",
+          "size": 83,
+          "stargazers_count": 0,
+          "license": {
+            "key": "mit",
+            "name": "MIT License",
+            "spdx_id": "MIT",
+            "url": "https://api.github.com/licenses/mit",
+            "node_id": "MDc6TGljZW5zZTEz"
+          }
+        },
+        {
+          "full_name": "aliumairdev/mempalace-rb",
+          "html_url": "https://github.com/aliumairdev/mempalace-rb",
+          "default_branch": "main",
+          "size": 85,
+          "stargazers_count": 2,
+          "license": {
+            "key": "mit",
+            "name": "MIT License",
+            "spdx_id": "MIT",
+            "url": "https://api.github.com/licenses/mit",
+            "node_id": "MDc6TGljZW5zZTEz"
+          }
+        },
+        {
+          "full_name": "rijuld/sidefx",
+          "html_url": "https://github.com/rijuld/sidefx",
+          "default_branch": "main",
+          "size": 63,
+          "stargazers_count": 0,
+          "license": {
+            "key": "mit",
+            "name": "MIT License",
+            "spdx_id": "MIT",
+            "url": "https://api.github.com/licenses/mit",
+            "node_id": "MDc6TGljZW5zZTEz"
+          }
+        },
+        {
+          "full_name": "egio12/rails-astryx-starter-kit",
+          "html_url": "https://github.com/egio12/rails-astryx-starter-kit",
+          "default_branch": "main",
+          "size": 1165,
+          "stargazers_count": 0,
+          "license": {
+            "key": "mit",
+            "name": "MIT License",
+            "spdx_id": "MIT",
+            "url": "https://api.github.com/licenses/mit",
+            "node_id": "MDc6TGljZW5zZTEz"
+          }
+        },
+        {
+          "full_name": "pardel/veglia",
+          "html_url": "https://github.com/pardel/veglia",
+          "default_branch": "main",
+          "size": 449,
+          "stargazers_count": 0,
+          "license": {
+            "key": "mit",
+            "name": "MIT License",
+            "spdx_id": "MIT",
+            "url": "https://api.github.com/licenses/mit",
+            "node_id": "MDc6TGljZW5zZTEz"
+          }
+        },
+        {
+          "full_name": "eval/appquery",
+          "html_url": "https://github.com/eval/appquery",
+          "default_branch": "main",
+          "size": 578,
+          "stargazers_count": 9,
+          "license": {
+            "key": "mit",
+            "name": "MIT License",
+            "spdx_id": "MIT",
+            "url": "https://api.github.com/licenses/mit",
+            "node_id": "MDc6TGljZW5zZTEz"
+          }
+        },
+        {
+          "full_name": "silvalnk/riff-room-system-ui",
+          "html_url": "https://github.com/silvalnk/riff-room-system-ui",
+          "default_branch": "main",
+          "size": 409,
+          "stargazers_count": 0,
+          "license": {
+            "key": "mit",
+            "name": "MIT License",
+            "spdx_id": "MIT",
+            "url": "https://api.github.com/licenses/mit",
+            "node_id": "MDc6TGljZW5zZTEz"
+          }
+        },
+        {
+          "full_name": "shakacode/react-on-rails-demo-flagship",
+          "html_url": "https://github.com/shakacode/react-on-rails-demo-flagship",
+          "default_branch": "main",
+          "size": 590,
+          "stargazers_count": 0,
+          "license": {
+            "key": "mit",
+            "name": "MIT License",
+            "spdx_id": "MIT",
+            "url": "https://api.github.com/licenses/mit",
+            "node_id": "MDc6TGljZW5zZTEz"
+          }
+        },
+        {
+          "full_name": "mubasher-khan/active_storage_quota",
+          "html_url": "https://github.com/mubasher-khan/active_storage_quota",
+          "default_branch": "main",
+          "size": 156,
+          "stargazers_count": 3,
+          "license": {
+            "key": "mit",
+            "name": "MIT License",
+            "spdx_id": "MIT",
+            "url": "https://api.github.com/licenses/mit",
+            "node_id": "MDc6TGljZW5zZTEz"
+          }
+        },
+        {
+          "full_name": "kholdrex/code_to_query",
+          "html_url": "https://github.com/kholdrex/code_to_query",
+          "default_branch": "master",
+          "size": 157,
+          "stargazers_count": 6,
+          "license": {
+            "key": "mit",
+            "name": "MIT License",
+            "spdx_id": "MIT",
+            "url": "https://api.github.com/licenses/mit",
+            "node_id": "MDc6TGljZW5zZTEz"
+          }
+        },
+        {
+          "full_name": "david-uhlig/sqinky",
+          "html_url": "https://github.com/david-uhlig/sqinky",
+          "default_branch": "main",
+          "size": 122,
+          "stargazers_count": 2,
+          "license": {
+            "key": "mit",
+            "name": "MIT License",
+            "spdx_id": "MIT",
+            "url": "https://api.github.com/licenses/mit",
+            "node_id": "MDc6TGljZW5zZTEz"
+          }
+        },
+        {
+          "full_name": "jsonb-uy/rotulus",
+          "html_url": "https://github.com/jsonb-uy/rotulus",
+          "default_branch": "main",
+          "size": 258,
+          "stargazers_count": 1,
+          "license": {
+            "key": "mit",
+            "name": "MIT License",
+            "spdx_id": "MIT",
+            "url": "https://api.github.com/licenses/mit",
+            "node_id": "MDc6TGljZW5zZTEz"
+          }
+        },
+        {
+          "full_name": "TyyHunt/piton",
+          "html_url": "https://github.com/TyyHunt/piton",
+          "default_branch": "main",
+          "size": 280,
+          "stargazers_count": 1,
+          "license": {
+            "key": "mit",
+            "name": "MIT License",
+            "spdx_id": "MIT",
+            "url": "https://api.github.com/licenses/mit",
+            "node_id": "MDc6TGljZW5zZTEz"
+          }
+        },
+        {
+          "full_name": "rameerez/footprinted",
+          "html_url": "https://github.com/rameerez/footprinted",
+          "default_branch": "main",
+          "size": 79,
+          "stargazers_count": 25,
+          "license": {
+            "key": "mit",
+            "name": "MIT License",
+            "spdx_id": "MIT",
+            "url": "https://api.github.com/licenses/mit",
+            "node_id": "MDc6TGljZW5zZTEz"
+          }
+        },
+        {
+          "full_name": "rameerez/chats",
+          "html_url": "https://github.com/rameerez/chats",
+          "default_branch": "main",
+          "size": 486,
+          "stargazers_count": 5,
+          "license": {
+            "key": "mit",
+            "name": "MIT License",
+            "spdx_id": "MIT",
+            "url": "https://api.github.com/licenses/mit",
+            "node_id": "MDc6TGljZW5zZTEz"
+          }
+        },
+        {
+          "full_name": "mahito1594/chalice-rium",
+          "html_url": "https://github.com/mahito1594/chalice-rium",
+          "default_branch": "main",
+          "size": 897,
+          "stargazers_count": 0,
+          "license": {
+            "key": "mit",
+            "name": "MIT License",
+            "spdx_id": "MIT",
+            "url": "https://api.github.com/licenses/mit",
+            "node_id": "MDc6TGljZW5zZTEz"
+          }
+        },
+        {
+          "full_name": "jeremynizard/scicheck",
+          "html_url": "https://github.com/jeremynizard/scicheck",
+          "default_branch": "master",
+          "size": 282,
+          "stargazers_count": 0,
+          "license": {
+            "key": "mit",
+            "name": "MIT License",
+            "spdx_id": "MIT",
+            "url": "https://api.github.com/licenses/mit",
+            "node_id": "MDc6TGljZW5zZTEz"
+          }
+        }
+      ],
+      "selection_audit": [
+        {
+          "repository": "kholdrex/simple_query",
+          "disposition": "not a standalone root Rails application with database configuration"
+        },
+        {
+          "repository": "seouri/rails-uuid-pk",
+          "disposition": "not a standalone root Rails application with database configuration"
+        },
+        {
+          "repository": "appleweiping/cs169-agile",
+          "disposition": "not a standalone root Rails application with database configuration"
+        },
+        {
+          "repository": "nyaggah/opaque_id",
+          "disposition": "not a standalone root Rails application with database configuration"
+        },
+        {
+          "repository": "simonleva/knitsearch",
+          "disposition": "not a standalone root Rails application with database configuration"
+        },
+        {
+          "repository": "supostat/statecraft",
+          "disposition": "not a standalone root Rails application with database configuration"
+        },
+        {
+          "repository": "vicmaster/reeve",
+          "disposition": "not a standalone root Rails application with database configuration"
+        },
+        {
+          "repository": "ydah/kaisoku",
+          "disposition": "not a standalone root Rails application with database configuration"
+        },
+        {
+          "repository": "postnhost/postnhost-app",
+          "disposition": "no checked-in Minitest application tests (initial Rails stratum uses the existing Minitest harness)"
+        },
+        {
+          "repository": "ferronis/save-me",
+          "disposition": "selected; baseline results cannot change selection"
+        },
+        {
+          "repository": "Davidslv/seams",
+          "disposition": "not a standalone root Rails application with database configuration"
+        },
+        {
+          "repository": "dannysimfukwe/stable-rails",
+          "disposition": "not a standalone root Rails application with database configuration"
+        },
+        {
+          "repository": "luizkowalski/snowflaked",
+          "disposition": "not a standalone root Rails application with database configuration"
+        },
+        {
+          "repository": "yorzi/rubyllm-workbench",
+          "disposition": "selected; baseline results cannot change selection"
+        }
+      ],
+      "eligibility": "MIT metadata, bounded GitHub repository size; root config/application.rb and SQLite database.yml; nonempty test/**/*_test.rb suite; engine/generator repositories excluded"
+    }
+  ],
+  "discarded_discovery_query": "Initial broad Rails topic query included mostly engines/gems; replaced before final application selection with sqlite in:readme."
+}

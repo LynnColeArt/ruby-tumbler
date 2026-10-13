@@ -206,7 +206,7 @@ The Rails baseline should include application startup, idle and steady-state mem
 
 Select these using the experiments. Do not build a new runtime, server, and ORM simultaneously before showing that native Ruby-aware transformations remove meaningful work.
 
-## Later: public Rails compatibility corpus
+## External Ruby and Rails compatibility corpus
 
 The first [external Rails baseline](rails-baseline.md) is pinned and functional
 on ordinary CRuby 3.4.7 and 4.0.7, with authentication/CRUD probes, request CPU/RSS
@@ -217,11 +217,35 @@ installs useful bodies, with production assets/server measurements and fallback
 in the [new report](rails-class-path.md). This remains a selected native slice,
 not a compiler for the complete application or framework.
 
-Search GitHub for Rails applications after the compiler can cover a meaningful Rails slice. Select small applications first, then expand toward representative metaprogramming, native gems, assets, background jobs, and database adapters. Record repository URL, license, pinned commit, Ruby/Rails versions, lockfile, external dependencies, and reproducible behavior tests.
+The [expanded external source corpus](source-corpus.md) now pins six Ruby libraries
+and two standalone SQLite Rails apps selected by a reproducible seeded ranking,
+before examining compiler coverage. Both Rails suites pass on CRuby after
+environment preparation; library repairs are separate patches, and TTY Logger's
+passing repaired run covers only its functional subset. No failed selection is
+replaced. The 245-file/1,420-method audit still yields no complete owned-native
+file builds. Shared `unless` lowering passes 8,252 targeted checks, and one
+unchanged Hana method executes natively through its original suite with YJIT
+off/on. These establish compatibility evidence, without a performance claim.
+
+Expand toward representative metaprogramming, native gems, assets, background
+jobs, and database adapters. Keep repository URL, license, pinned commit,
+Ruby/Rails versions, lockfiles, external dependencies, and reproducible behavior
+tests. The initial sample is bounded by its search pages and eligibility rules,
+not representative of all Ruby software.
 
 Run the same application behavior tests under CRuby and Tumbler. Report unsupported constructs separately from build failures, runtime mismatches, and performance results. Dependency preparation and execution belong in disposable environments without host credentials. A successful compilation alone does not establish application compatibility.
 
 ## Next implementation focus
+
+The [external corpus](source-corpus.md) moves the immediate gate to executing
+larger unchanged library regions with their original lexical/loading context.
+The `unless` change improves isolated frontend acceptance only from 349 to 353:
+String literal semantics, parameters, and explicit returns reveal further
+barriers. Use the traced call census to select an exercised region, extend its
+compatibility with original-test verification, then measure lookup, borrowing,
+and composed proofs with independent controls. Call counts cannot establish CPU
+dominance. Keep object-header compression as a separate memory experiment;
+closing this source-to-execution gap takes priority over another synthetic win.
 
 The [unchanged product template](template-sinks.md) now has one automatically
 lowered link region. Reviewed Ruby helper prefixes carry the existing destination
