@@ -1,5 +1,15 @@
 # CRuby baseline
 
+The [Graphlient experiment](../docs/graphlient-literals.md) compares complete
+unchanged query construction with original Ruby, generic native `indent`, and
+guarded literal repetition. After external-corpus dependency preparation, run
+`python3 tools/graphlient.py build`, `verify`, and `benchmark`. The longer YJIT
+control uses `benchmark --jit yjit --scale 5 --warmup 10000 --report-suffix steady`.
+Each matrix rotates five fresh-process samples on CPU 4, compares every timed
+output, and records CPU, allocations, GC and RSS. This is query generation,
+without network execution; fewer allocations have not established a CPU win
+over Ruby/YJIT or a consistent process-memory saving.
+
 The [steady HTTP experiment](../docs/rails-steady.md) reuses the tested boundary
 binaries with longer warmup/load windows and verified server/client CPU affinity.
 Run `python3 tools/rails_steady.py verify`, three `benchmark` configurations

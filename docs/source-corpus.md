@@ -185,16 +185,19 @@ savings or dispatch CPU cost.
 | Save Me | 704 | 4,205 |
 | Workbench models subset | 2,295 | 12,578 |
 
-Graphlient's serializer is the next proposed region: the census observes 394
+Graphlient's serializer supplied the next region: the census observes 394
 entries to `indent`, 183 to `append_node`, and 183 each to `field_args` and
 `directive_args` in its original tests. It combines String construction with
 included modules, private helpers, keywords, and blocks. Its `indent` method's
 first blocker is a chilled String literal; `append_node` first encounters keyword
-parameters. Preserve the original literal mutability/warning behavior and lookup
-semantics rather than editing its source to fit the compiler. Establish native
-execution with the original query tests, then benchmark complete query generation
-with tracing disabled. These frequencies select an exercised candidate, not a
-demonstrated CPU bottleneck or a promised speedup.
+parameters. The [follow-up experiment](graphlient-literals.md) now preserves the
+literal mutability/warning behavior, installs unchanged `indent` through the
+CRuby class backend, and passes the original suite in three execution controls
+with YJIT off/on. Guarded repetition cuts complete query allocations 8.6–9.9%,
+but longer YJIT measurements establish no CPU win over Ruby or consistent RSS
+saving. Larger module/keyword/block regions remain ahead. The owned-runtime
+coverage audit remains unchanged; these frequencies selected an exercised
+candidate, not a demonstrated CPU bottleneck or a promised speedup.
 
 The immediate architectural gate is executing useful regions from real module,
 class-loading, and dependency contexts. Expand the compatibility boundary and

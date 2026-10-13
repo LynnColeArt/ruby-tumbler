@@ -67,7 +67,9 @@ module Tumbler
 
     def lower
       transform(@methods) do |node|
-        if @backend == :class && %w[ruby_send lexical_constant].include?(node[:op])
+        if @backend == :class && node[:op] == 'chilled_string'
+          {op: 'bridge', values: [], site: node[:site], kind: 'chilled_literal', line: node[:line]}
+        elsif @backend == :class && %w[ruby_send lexical_constant].include?(node[:op])
           values = if node[:op] == 'lexical_constant'
             []
           else

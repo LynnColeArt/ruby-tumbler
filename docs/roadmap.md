@@ -227,6 +227,15 @@ file builds. Shared `unless` lowering passes 8,252 targeted checks, and one
 unchanged Hana method executes natively through its original suite with YJIT
 off/on. These establish compatibility evidence, without a performance claim.
 
+The subsequent [Graphlient experiment](graphlient-literals.md) preserves chilled
+String literals in the CRuby class backend and compiles the unchanged private
+`indent` method. Its original suite passes in three controls with YJIT off/on.
+Optional guarded literal repetition removes one allocation per call relative
+to Ruby, reducing complete query allocations 8.6–9.9%. Longer YJIT measurements
+improve on generic native CPU by about 18%, but do not establish a CPU win over
+Ruby or consistent RSS saving. The owned-runtime audit remains 353/1,420 isolated
+methods and 0/245 complete files; this is a separate backend capability.
+
 Expand toward representative metaprogramming, native gems, assets, background
 jobs, and database adapters. Keep repository URL, license, pinned commit,
 Ruby/Rails versions, lockfiles, external dependencies, and reproducible behavior
@@ -237,15 +246,19 @@ Run the same application behavior tests under CRuby and Tumbler. Report unsuppor
 
 ## Next implementation focus
 
-The [external corpus](source-corpus.md) moves the immediate gate to executing
+The [external corpus](source-corpus.md) and
+[Graphlient measurements](graphlient-literals.md) move the immediate gate to
 larger unchanged library regions with their original lexical/loading context.
-The `unless` change improves isolated frontend acceptance only from 349 to 353:
-String literal semantics, parameters, and explicit returns reveal further
-barriers. Use the traced call census to select an exercised region, extend its
-compatibility with original-test verification, then measure lookup, borrowing,
-and composed proofs with independent controls. Call counts cannot establish CPU
-dominance. Keep object-header compression as a separate memory experiment;
-closing this source-to-execution gap takes priority over another synthetic win.
+Chilled literals now execute correctly through the class backend, but a single
+small native helper still cannot consistently improve complete query CPU over
+Ruby/YJIT. Expand the serializer through included-module helpers, keyword
+parameters and bounded blocks, verifying original behavior before combining
+several transitions into one native region. Compare generic and specialized
+controls on complete queries, including live mutation and retained values.
+Lookup, borrowing and composed proofs remain candidates rather than assumed
+wins. Call counts and allocation reductions cannot establish CPU dominance.
+Keep object-header compression as a separate memory experiment; closing this
+source-to-execution gap takes priority over another synthetic win.
 
 The [unchanged product template](template-sinks.md) now has one automatically
 lowered link region. Reviewed Ruby helper prefixes carry the existing destination

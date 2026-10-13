@@ -4,6 +4,7 @@ static VALUE class_safe_entries[2];
 static ID class_safe_id, class_initialize_id;
 static unsigned long class_fused_count, class_fallback_count;
 static unsigned long class_direct_count, class_context_count;
+static unsigned long class_literal_count;
 static unsigned long class_lexical_count;
 static unsigned long class_ordinary_count, class_keyword_api_count;
 static unsigned long class_ancestor_count, class_shadow_count;
@@ -187,6 +188,10 @@ static VALUE class_string_append(VALUE self, VALUE value, int ivar) {
 }
 
 VALUE class_bridge(VALUE self, int site, VALUE *slots, int count, const int *indices) {
+    if (class_literal_sites[site]) {
+        class_literal_count++;
+        return rb_proc_call_with_block(class_sites[site], 0, NULL, Qnil);
+    }
 #if TUMBLER_LEXICAL_CONSTANTS
     if (class_lexical_sites[site]) {
         /* Proven syntax contains only constant names/paths. Keep the captured
@@ -198,7 +203,15 @@ VALUE class_bridge(VALUE self, int site, VALUE *slots, int count, const int *ind
 #endif
 #if TUMBLER_DIRECT_CALLS
     const struct class_send_site *send = &class_sends[site];
-    if (send->method >= 0) {
+    /* The pinned public rb_check_frozen inline uses these same String flags.
+       A chilled mutation can warn: retain the source-mapped Ruby call frame,
+       including when a conversion callback enables warnings during the send. */
+    int chilled = RB_TYPE_P(self, T_STRING) && RB_FL_TEST_RAW(self, RUBY_FL_USER2 | RUBY_FL_USER3);
+    for (int i = 0; i < count && !chilled; i++) {
+        VALUE value = slots[indices[i]];
+        chilled = RB_TYPE_P(value, T_STRING) && RB_FL_TEST_RAW(value, RUBY_FL_USER2 | RUBY_FL_USER3);
+    }
+    if (send->method >= 0 && !chilled) {
         int offset = send->explicit_receiver;
         VALUE receiver = offset ? slots[indices[0]] : self;
         ID method = class_ids[send->method];

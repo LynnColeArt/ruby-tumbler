@@ -2,6 +2,7 @@
 require_relative 'tumbler'
 require_relative 'string_append'
 require_relative 'tag_sink'
+require_relative 'literal_repeat'
 
 module Tumbler
   # Compile selected instance-method bodies; CRuby still loads the original class.
@@ -34,10 +35,21 @@ module Tumbler
     end
 
     def block_parameter_supported?(_parameter) = false
+    def chilled_literals_supported? = true
 
     def expression(node)
       return super unless node
       case node
+      when Prism::StringNode
+        return super if node.frozen? || node.mutable? || !chilled_literals_supported?
+        encoding = string_encoding(node)
+        value = literal(node.unescaped.bytes, encoding, true, node.location.start_line)
+        # Let the pinned VM construct the actual chilled object, including
+        # debug creation metadata. Octal bytes keep JSON/source encodings apart.
+        source = '"' + node.unescaped.bytes.map { |byte| "\\%03o" % byte }.join + '"'
+        descriptor = site(source, [], node, 'chilled_literal')
+        @sites.last[:chilled_literal] = {encoding: encoding}
+        value.merge(descriptor).merge(op: 'chilled_string')
       when Prism::AndNode, Prism::OrNode
         {op: 'logical', kind: node.is_a?(Prism::AndNode) ? 'and' : 'or', left: expression(node.left), right: expression(node.right), line: node.location.start_line}
       when Prism::InstanceVariableReadNode
@@ -107,6 +119,11 @@ module Tumbler
       parsed = Prism.parse_file(@path)
       raise Unsupported, 'source parse failed' unless parsed.success?
       @encoding = parsed.source.encoding
+      reject_refinements = ->(node) do
+        reject(node, 'lexical refinements remain in CRuby') if node.is_a?(Prism::CallNode) && node.name == :using
+        node.compact_child_nodes.each { |child| reject_refinements.call(child) }
+      end
+      reject_refinements.call(parsed.value)
       classes = []
       visit = ->(node, scopes) do
         if node.is_a?(Prism::ClassNode) || node.is_a?(Prism::ModuleNode)
@@ -241,7 +258,7 @@ module Tumbler
   end
 
   class ClassBuild < Build
-    def compile(source, output, optimize: false, owner: nil, selected: nil, direct_calls: true, lexical_constants: false, frame_roots: false, direct_shadow: false, ordinary_calls: false, string_append: false, string_append_control: false, aliases: {}, tag_sink: false, tag_sink_fusion: false)
+    def compile(source, output, optimize: false, owner: nil, selected: nil, direct_calls: true, lexical_constants: false, frame_roots: false, direct_shadow: false, ordinary_calls: false, string_append: false, string_append_control: false, aliases: {}, tag_sink: false, tag_sink_fusion: false, literal_repeat: false)
       raise Unsupported, 'requires 64-bit CRuby 4.0.7' unless RUBY_ENGINE == 'ruby' && RUBY_VERSION == '4.0.7' && [0].pack('J').bytesize == 8
       front = ClassFrontend.new(source, owner: owner, selected: selected)
       pipeline = SemanticPipeline.new(front.compile, backend: :class)
@@ -254,12 +271,13 @@ module Tumbler
         tag_sink && (!optimize || string_append || string_append_control || !aliases.empty?)
       sink_plan = TagSink.new(methods, front.owner, source) if tag_sink
       append_paths = pipeline.methods.map { |method| StringAppend.new(method) }
+      repeat_paths = pipeline.methods.map { |method| LiteralRepeat.new(method) }
       append_entry = string_append || string_append_control
       fast_paths, typed_paths = pipeline.integer_paths, pipeline.typed_paths
       continuations = pipeline.continuations.compact
       generators = methods.each_with_index.map { |m, i| ClassLLVM.new(m, i, optimize, pipeline.continuations[i]) }
       sink_generator = ClassLLVM.new(sink_plan.method, sink_plan.index, true) if sink_plan
-      bridge = native_lookup_bridge(optimize || (pipeline.enabled? && typed_paths.any?(&:eligible?)) || continuations.any? { |plan| plan.typed.eligible? })
+      bridge = native_lookup_bridge(literal_repeat || optimize || (pipeline.enabled? && typed_paths.any?(&:eligible?)) || continuations.any? { |plan| plan.typed.eligible? })
       if bridge[:available]
         library = File.realpath(File.join(RbConfig::CONFIG.fetch('libdir'), RbConfig::CONFIG.fetch('LIBRUBY_SO')))
         symbol = /^([0-9a-f]+) [Tt] rb_public_const_defined_from$/.match(command('nm', library))
@@ -268,6 +286,8 @@ module Tumbler
         else
           bridge = {available: false, reason: 'runtime has no public-constant visibility probe'}
         end
+        trace = /^([0-9a-f]+) [Bb] ruby_vm_event_enabled_global_flags$/.match(command('nm', library))
+        bridge[:offsets]['trace_history'] = trace[1].to_i(16) if trace && bridge[:available]
       end
       out = File.expand_path(output)
       FileUtils.mkdir_p(out)
@@ -297,6 +317,7 @@ module Tumbler
         #define TUMBLER_LOOKUP_OFFSET #{bridge.dig(:offsets, 'rb_method_entry') || 0}UL
         #define TUMBLER_LOOKUP_ANCHOR #{bridge.dig(:offsets, 'rb_method_boundp') || 0}UL
         #define TUMBLER_PUBLIC_CONST_OFFSET #{bridge.dig(:offsets, 'rb_public_const_defined_from') || 0}UL
+        #define TUMBLER_TRACE_HISTORY_OFFSET #{bridge.dig(:offsets, 'trace_history') || 0}UL
         static const unsigned char tumbler_expected_build_id[] = {#{bytes}};
         static VALUE literal_values[TUMBLER_LITERAL_COUNT];
         static ID class_ids[#{[front.ids.length, 1].max}];
@@ -306,6 +327,7 @@ module Tumbler
         #define TUMBLER_DIRECT_SHADOW #{direct_shadow ? 1 : 0}
         #define TUMBLER_ORDINARY_CALLS #{ordinary_calls ? 1 : 0}
         static const int class_lexical_sites[] = {#{front.sites.empty? ? '0' : front.sites.map { |s| s[:lexical_constant] ? '1' : '0' }.join(', ')}};
+        static const int class_literal_sites[] = {#{front.sites.empty? ? '0' : front.sites.map { |s| s[:chilled_literal] ? '1' : '0' }.join(', ')}};
         #define TUMBLER_TAG_SINK_FUSION #{tag_sink_fusion ? 1 : 0}
         #define TUMBLER_DIRECT_CALLS #{direct_calls ? 1 : 0}
         struct class_send_site { int method, explicit_receiver, positional, keywords; int keys[16]; };
@@ -341,6 +363,7 @@ module Tumbler
             VALUE values[#{[m[:parameters].length, 1].max}];
             for (int j = 0; j < argc; j++) values[j] = argv[j];
             #{defaults}
+            #{literal_repeat && pipeline.enabled? ? repeat_paths[i].entry : ''}
             #{append_entry ? append_paths[i].entry(index: i, enabled: string_append) : ''}
             #{typed_entry}
             #{fast_entry}
@@ -417,7 +440,8 @@ module Tumbler
       end.join("\n")
       runtime = prefix + File.read(File.expand_path('../runtime/native.c', __dir__)) +
                 File.read(File.expand_path('../runtime/method_lookup.c', __dir__)) +
-                File.read(File.expand_path('../runtime/class_methods.c', __dir__)) + continuations.map(&:definition).join("\n") + wrappers + <<~C
+                File.read(File.expand_path('../runtime/class_methods.c', __dir__)) +
+                File.read(File.expand_path('../runtime/literal_repeat.c', __dir__)) + continuations.map(&:definition).join("\n") + wrappers + <<~C
         static VALUE class_install(VALUE mod, VALUE owner, VALUE sites, VALUE safe_class#{tag_sink ? ', VALUE sink_class' : append_entry ? ', VALUE originals' : ''}) {
           (void)mod;
           Check_Type(sites, T_ARRAY);
@@ -426,6 +450,7 @@ module Tumbler
           class_prepare_safe(safe_class);
           #{append_entry ? 'class_prepare_originals(originals);' : ''}
           class_prepare_capture(owner);
+          dl_iterate_phdr(class_find_trace_history, NULL);
           #{tag_sink ? 'class_prepare_tag_sink(owner, sink_class);' : ''}
           #{install}
           return owner;
@@ -438,6 +463,8 @@ module Tumbler
           rb_hash_aset(result, ID2SYM(rb_intern("direct_calls")), ULONG2NUM(class_direct_count));
           rb_hash_aset(result, ID2SYM(rb_intern("context_calls")), ULONG2NUM(class_context_count));
           rb_hash_aset(result, ID2SYM(rb_intern("lexical_calls")), ULONG2NUM(class_lexical_count));
+          rb_hash_aset(result, ID2SYM(rb_intern("chilled_literals")), ULONG2NUM(class_literal_count));
+          rb_hash_aset(result, ID2SYM(rb_intern("literal_repeats")), ULONG2NUM(class_literal_repeat_count));
           rb_hash_aset(result, ID2SYM(rb_intern("root_entries")), ULONG2NUM(class_root_entries));
           rb_hash_aset(result, ID2SYM(rb_intern("active_frames")), ULONG2NUM(class_active_frames));
           rb_hash_aset(result, ID2SYM(rb_intern("peak_frames")), ULONG2NUM(class_peak_frames));
@@ -508,6 +535,8 @@ module Tumbler
         tag_sink: sink_plan&.report&.merge(fusion_enabled: tag_sink_fusion),
         safe_interpolation: optimize, direct_calls: direct_calls, lexical_constants: lexical_constants, frame_roots: frame_roots,
         direct_shadow: direct_shadow, ordinary_calls: ordinary_calls,
+        literal_repeat: {enabled: literal_repeat && pipeline.enabled?, paths: literal_repeat && pipeline.enabled? ? methods.each_with_index.filter_map { |m, i| m[:name] if repeat_paths[i].eligible? } : [],
+          tracing: 'generic after tracing has ever been enabled; unknown ELF adapter selects generic'},
         semantic_pipeline: {specialization_enabled: pipeline.enabled?,
           continuations: continuations.map(&:report),
           integer_paths: methods.each_with_index.filter_map { |m, i| m[:name] if pipeline.enabled? && fast_paths[i].eligible? },
@@ -527,5 +556,5 @@ if $PROGRAM_NAME == __FILE__
     string_append_control: ENV['TUMBLER_STRING_APPEND_CONTROL'] == '1',
     aliases: ENV.fetch('TUMBLER_CLASS_ALIASES', '').split(',').to_h { |pair| pair.split(':', 2) },
     tag_sink: ENV['TUMBLER_TAG_SINK'] == '1' || ENV['TUMBLER_TAG_SINK_CONTROL'] == '1',
-    tag_sink_fusion: ENV['TUMBLER_TAG_SINK'] == '1')
+    tag_sink_fusion: ENV['TUMBLER_TAG_SINK'] == '1', literal_repeat: ENV['TUMBLER_LITERAL_REPEAT'] == '1')
 end

@@ -12,6 +12,10 @@ status = 0
   testing = argv == config['test_argv']
   options = config['profile'] && testing ? '-W0 -r/tumbler/experiments/source-corpus/profile.rb' : '-W0'
   options += ' -r/tumbler/experiments/source-corpus/native_hana_boot.rb' if config['native_hana'] && testing
+  if config['native_boot'] && testing
+    raise 'invalid native boot path' unless config['native_boot'].match?(%r{\A/tumbler/[a-zA-Z0-9_./-]+\.rb\z})
+    options += ' -r' + config['native_boot']
+  end
   stdout, stderr, result = Open3.capture3({'RUBYOPT' => options}, *argv)
   stages << {argv: argv, stdout: stdout, stderr: stderr, exit_code: result.exitstatus}
   status = result.exitstatus || 1

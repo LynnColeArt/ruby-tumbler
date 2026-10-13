@@ -62,6 +62,13 @@ module Tumbler
       @loaded_units ||= {}
       raise 'native unit already loaded; use a fresh process' if @loaded_units.key?(directory)
       sites = manifest.fetch('sites').map do |entry|
+        if entry['chilled_literal']
+          # No names or self occur in a literal factory. Compile with the
+          # original literal encoding and the VM's unspecified freeze policy.
+          code = "# encoding: #{entry.fetch('chilled_literal').fetch('encoding')}\n-> { #{entry.fetch('source')} }"
+          next RubyVM::InstructionSequence.compile(code, source, source, entry.fetch('line') - 1,
+            frozen_string_literal: nil).eval
+        end
         params = entry.fetch('arity').times.map { |i| "__v#{i}" }.join(', ')
         openings = manifest.fetch('scopes').map { |kind, name| "#{kind} #{name}" }
         code = (openings + ["->(#{params}) { #{entry.fetch('source')} }"] + Array.new(openings.length, 'end')).join("\n")

@@ -40,6 +40,12 @@ module Tumbler
       raise Unsupported, "#{@path}:#{node.location.start_line}: #{message} (#{node.type})"
     end
 
+    def string_encoding(node)
+      if node.forced_utf8_encoding? then "UTF-8"
+      elsif node.forced_binary_encoding? then "ASCII-8BIT"
+      else @encoding.name end
+    end
+
     def expression(node)
       return { op: "nil" } unless node
 
@@ -53,10 +59,7 @@ module Tumbler
         unless node.frozen? || node.mutable?
           reject(node, "chilled literals are not supported; specify frozen_string_literal: true or false")
         end
-        encoding = if node.forced_utf8_encoding? then "UTF-8"
-                   elsif node.forced_binary_encoding? then "ASCII-8BIT"
-                   else @encoding.name end
-        literal(node.unescaped.bytes, encoding, node.mutable?, node.location.start_line)
+        literal(node.unescaped.bytes, string_encoding(node), node.mutable?, node.location.start_line)
       when Prism::InterpolatedStringNode
         reject(node, "frozen interpolated strings are not supported") if node.frozen?
         parts = node.parts.map do |part|
