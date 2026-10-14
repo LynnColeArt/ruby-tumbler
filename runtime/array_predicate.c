@@ -19,12 +19,14 @@ static VALUE class_original_predicate(VALUE self, int argc, VALUE *argv, int ind
 
 static VALUE class_array_predicate(VALUE self, VALUE array, int kind, int constant_site, int predicate_site) {
     static const char *names[] = {"reject", "detect"};
-    ID method = rb_intern(names[kind]), predicate = rb_intern("is_a?");
+    ID method = TUMBLER_PREDICATE_IDS ? class_predicate_ids[kind] : rb_intern(names[kind]);
+    ID predicate = TUMBLER_PREDICATE_IDS ? class_predicate_ids[2] : rb_intern("is_a?");
     if (!class_trace_history || *class_trace_history ||
         !RB_TYPE_P(array, T_ARRAY) || CLASS_OF(array) != rb_cArray ||
-        !rb_method_basic_definition_p(rb_cArray, method) || !rb_method_boundp(rb_cArray, method, 3) ||
-        (kind == 1 && (!rb_method_basic_definition_p(rb_cArray, rb_intern("each")) ||
-                      !rb_method_boundp(rb_cArray, rb_intern("each"), 0)))) return Qundef;
+        !class_predicate_public_builtin(rb_cArray, method, kind) ||
+        (TUMBLER_PREDICATE_EACH_GUARD && kind == 1 &&
+         !(TUMBLER_PREDICATE_GUARDS ? class_predicate_builtin(rb_cArray, TUMBLER_PREDICATE_IDS ? class_predicate_ids[3] : rb_intern("each"), 3, 0) :
+           (rb_method_basic_definition_p(rb_cArray, TUMBLER_PREDICATE_IDS ? class_predicate_ids[3] : rb_intern("each")) && rb_method_boundp(rb_cArray, TUMBLER_PREDICATE_IDS ? class_predicate_ids[3] : rb_intern("each"), 0))))) return Qundef;
 
     class_array_predicate_count++;
     volatile VALUE source = array;
@@ -35,8 +37,7 @@ static VALUE class_array_predicate(VALUE self, VALUE array, int kind, int consta
         volatile VALUE item = rb_ary_entry(source, i);
         volatile VALUE target = class_bridge(self, constant_site, NULL, 0, NULL);
         VALUE matches;
-        if (!*class_trace_history && rb_method_basic_definition_p(CLASS_OF(item), predicate) &&
-            rb_method_boundp(CLASS_OF(item), predicate, 3)) {
+        if (!*class_trace_history && class_predicate_public_builtin(CLASS_OF(item), predicate, 2)) {
             class_predicate_builtin_items++;
             matches = rb_obj_is_kind_of(item, target);
         } else {

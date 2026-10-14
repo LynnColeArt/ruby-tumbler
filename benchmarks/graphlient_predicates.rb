@@ -53,7 +53,7 @@ if stats[:predicates]
   helpers = (warmup + iterations) * (workload == 'small' ? 3 : 49) * (mode.start_with?('selective') ? 2 : 3)
   actual = stats[:predicates][:array_predicates] + stats[:predicates][:original_predicate_bodies]
   raise "wrong module helper count: #{actual}/#{helpers}" unless actual == helpers
-  raise 'control entered specialized loop' if !%w[native selective].include?(mode.delete_suffix('-cache')) && stats[:predicates][:array_predicates] != 0
+  raise 'control entered specialized loop' if !%w[native selective selective-prior selective-ids selective-guards selective-minimal selective-composed].include?(mode.delete_suffix('-cache')) && stats[:predicates][:array_predicates] != 0
 end
 puts JSON.generate(mode: mode, workload: workload, iterations: iterations, warmup: warmup, affinity: affinity,
   ruby: RUBY_DESCRIPTION, yjit: RubyVM::YJIT.enabled?, expected_bytes: expected.bytesize,

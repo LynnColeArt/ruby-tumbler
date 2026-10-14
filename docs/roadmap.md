@@ -253,6 +253,15 @@ fall on delegate paths but small-query CPU regresses and RSS does not improve
 consistently. The option stays disabled. The experiment also fixes unsafe
 copying of native GC payloads and roots captured Methods during installation.
 
+The [shared predicate-guard experiment](predicate-guards.md) now proves exact
+builtin body identity, fixing inherited Enumerable dispatch, and independently
+tests cached method IDs, one live callable lookup and removal of an unrelated
+`each` dependency. Across 5.6 million timed queries, combined YJIT CPU medians
+are about 8% below the prior native path and close to Ruby, with overlapping
+ranges. There is no additional allocation or consistent RSS saving. The option
+stays disabled; 4,590 focused and 698 instrumented checks plus upstream and
+Rails regressions pass.
+
 Expand toward representative metaprogramming, native gems, assets, background
 jobs, and database adapters. Keep repository URL, license, pinned commit,
 Ruby/Rails versions, lockfiles, external dependencies, and reproducible behavior
@@ -274,15 +283,17 @@ transitions; preserving original module bodies through `bind_call` also adds
 two measured allocations per delegated call after replacement. Receiver-specific
 binding reuse now removes most repeated binding allocations on larger inputs,
 but its lookup and cold-binding costs do not establish a CPU/RAM win. Stop
-tuning that cache. Next examine shared method-dependency proofs, overbroad
-dependencies and larger executable regions that amortize guards and VM calls.
+tuning that cache. Shared live guards, cached IDs and narrower dependencies now
+close most of the selective native CPU gap without establishing a win over Ruby.
+Next expand to larger executable regions that amortize guards and VM calls,
+with checkpoints that cannot replay prior effects.
 A prepared original-body runtime interface is a separate design candidate;
 its context must be rooted independently of the receiver. Keyword parameters
 and block delivery remain prerequisites for the larger `append_node` caller. Compare
 composed regions against original Ruby and an independent delegate control,
 including live mutation, retained bindings and complete tracing requirements.
-Lookup, borrowing and composed proofs remain candidates rather than assumed
-wins. Call counts and allocation reductions cannot establish CPU dominance.
+Broader lookup, borrowing and composed proofs remain candidates rather than
+assumed wins. Call counts and allocation reductions cannot establish CPU dominance.
 Keep object-header compression as a separate memory experiment; closing this
 source-to-execution gap takes priority over another synthetic win.
 

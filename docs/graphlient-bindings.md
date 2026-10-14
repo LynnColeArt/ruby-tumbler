@@ -164,6 +164,12 @@ and transitions. A runtime-supported prepared original-body handle, with context
 rooted independently of any receiver, is another candidate to compare rather
 than assume profitable. Neither design is implemented by this milestone.
 
+These commands and raw reports describe binding milestone `6c120f9`; run them
+at that revision to reproduce its source/artifact fingerprints. The subsequent
+[shared guard experiment](predicate-guards.md) fixes an inherited-builtin body
+identity gap, uses separate controls and records current verification. The
+historical measurements remain unchanged.
+
 ```sh
 python3 tools/graphlient_predicates.py build --bindings
 python3 tools/graphlient_predicates.py verify --bindings

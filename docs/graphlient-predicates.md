@@ -224,6 +224,9 @@ These commands and raw reports describe predicate milestone `828387e`.
 The subsequent [binding-reuse experiment](graphlient-bindings.md) changes the
 runtime, uses isolated build paths, and supplies its own current regression and
 provenance checks. Historical timing fingerprints are retained unchanged.
+The later [shared guard experiment](predicate-guards.md) fixes an inherited
+Enumerable body identity gap in the original builtin-only guard and measures
+corrected public and shared-lookup controls separately.
 
 After the existing external-corpus dependency preparation:
 

@@ -294,7 +294,9 @@ module Tumbler
   end
 
   class ClassBuild < Build
-    def compile(source, output, optimize: false, owner: nil, selected: nil, direct_calls: true, lexical_constants: false, frame_roots: false, direct_shadow: false, ordinary_calls: false, string_append: false, string_append_control: false, aliases: {}, tag_sink: false, tag_sink_fusion: false, literal_repeat: false, array_predicate: false, binding_cache: false)
+    PREDICATE_LAYOUT_LIBRARY_SHA256 = '99a0f56297c9b5f39b0fc75119e74842e49685a370aaa9acaa5399cb51d675f0'
+
+    def compile(source, output, optimize: false, owner: nil, selected: nil, direct_calls: true, lexical_constants: false, frame_roots: false, direct_shadow: false, ordinary_calls: false, string_append: false, string_append_control: false, aliases: {}, tag_sink: false, tag_sink_fusion: false, literal_repeat: false, array_predicate: false, binding_cache: false, predicate_guards: false, predicate_ids: false, predicate_each_guard: true)
       raise Unsupported, 'requires 64-bit CRuby 4.0.7' unless RUBY_ENGINE == 'ruby' && RUBY_VERSION == '4.0.7' && [0].pack('J').bytesize == 8
       front = ClassFrontend.new(source, owner: owner, selected: selected)
       pipeline = SemanticPipeline.new(front.compile, backend: :class)
@@ -317,7 +319,8 @@ module Tumbler
       continuations = pipeline.continuations.compact
       generators = methods.each_with_index.map { |m, i| ClassLLVM.new(m, i, optimize, pipeline.continuations[i]) }
       sink_generator = ClassLLVM.new(sink_plan.method, sink_plan.index, true) if sink_plan
-      bridge = native_lookup_bridge(binding_cache || array_predicate || literal_repeat || optimize || (pipeline.enabled? && typed_paths.any?(&:eligible?)) || continuations.any? { |plan| plan.typed.eligible? })
+      bridge = native_lookup_bridge(predicate_guards || binding_cache || array_predicate || literal_repeat || optimize || (pipeline.enabled? && typed_paths.any?(&:eligible?)) || continuations.any? { |plan| plan.typed.eligible? })
+      predicate_layout = bridge[:library_sha256] == PREDICATE_LAYOUT_LIBRARY_SHA256 && ENV['TUMBLER_PREDICATE_LAYOUT_DISABLED_FOR_TEST'] != '1'
       if bridge[:available]
         library = File.realpath(File.join(RbConfig::CONFIG.fetch('libdir'), RbConfig::CONFIG.fetch('LIBRUBY_SO')))
         symbol = /^([0-9a-f]+) [Tt] rb_public_const_defined_from$/.match(command('nm', library))
@@ -326,6 +329,10 @@ module Tumbler
         else
           bridge = {available: false, reason: 'runtime has no public-constant visibility probe'}
         end
+        clone = /^([0-9a-f]+) [Tt] rb_method_entry_clone$/.match(command('nm', library))
+        bridge[:offsets]['rb_method_entry_clone'] = clone[1].to_i(16) if array_predicate && clone && bridge[:available] && predicate_layout
+        callable = /^([0-9a-f]+) [Tt] rb_callable_method_entry$/.match(command('nm', library))
+        bridge[:offsets]['rb_callable_method_entry'] = callable[1].to_i(16) if predicate_guards && callable && bridge[:available] && predicate_layout
         ancestor = /^([0-9a-f]+) [Tt] rb_class_search_ancestor$/.match(command('nm', library))
         bridge[:offsets]['rb_class_search_ancestor'] = ancestor[1].to_i(16) if binding_cache && ancestor && bridge[:available]
         weakmap = /^([0-9a-f]+) [DdRr] weakmap_type$/.match(command('nm', library))
@@ -361,6 +368,11 @@ module Tumbler
         #define TUMBLER_LOOKUP_OFFSET #{bridge.dig(:offsets, 'rb_method_entry') || 0}UL
         #define TUMBLER_LOOKUP_ANCHOR #{bridge.dig(:offsets, 'rb_method_boundp') || 0}UL
         #define TUMBLER_PUBLIC_CONST_OFFSET #{bridge.dig(:offsets, 'rb_public_const_defined_from') || 0}UL
+        #define TUMBLER_PREDICATE_IDS #{predicate_ids ? 1 : 0}
+        #define TUMBLER_PREDICATE_GUARDS #{predicate_guards ? 1 : 0}
+        #define TUMBLER_PREDICATE_EACH_GUARD #{predicate_each_guard ? 1 : 0}
+        #define TUMBLER_ENTRY_CLONE_OFFSET #{bridge.dig(:offsets, 'rb_method_entry_clone') || 0}UL
+        #define TUMBLER_CALLABLE_OFFSET #{bridge.dig(:offsets, 'rb_callable_method_entry') || 0}UL
         #define TUMBLER_BINDING_CACHE #{binding_cache ? 1 : 0}
         #define TUMBLER_WEAKMAP_TYPE_OFFSET #{bridge.dig(:offsets, 'weakmap_type') || 0}UL
         #define TUMBLER_ANCESTOR_OFFSET #{bridge.dig(:offsets, 'rb_class_search_ancestor') || 0}UL
@@ -492,6 +504,7 @@ module Tumbler
                 File.read(File.expand_path('../runtime/class_methods.c', __dir__)) +
                 File.read(File.expand_path('../runtime/literal_repeat.c', __dir__)) +
                 File.read(File.expand_path('../runtime/binding_cache.c', __dir__)) +
+                File.read(File.expand_path('../runtime/predicate_guards.c', __dir__)) +
                 File.read(File.expand_path('../runtime/array_predicate.c', __dir__)) + continuations.map(&:definition).join("\n") + wrappers + <<~C
         static VALUE class_install(VALUE mod, VALUE owner, VALUE sites, VALUE safe_class#{tag_sink ? ', VALUE sink_class' : original_entries ? ', VALUE originals' : ''}) {
           (void)mod;
@@ -502,6 +515,7 @@ module Tumbler
           #{original_entries ? 'class_prepare_originals(originals);' : ''}
           class_prepare_capture(owner);
           dl_iterate_phdr(class_find_trace_history, NULL);
+          #{array_predicate && pipeline.enabled? ? 'class_prepare_predicate_guards();' : ''}
           #{original_entries && binding_cache ? 'class_prepare_binding_cache(owner, originals);' : ''}
           #{tag_sink ? 'class_prepare_tag_sink(owner, sink_class);' : ''}
           #{install}
@@ -519,6 +533,8 @@ module Tumbler
           rb_hash_aset(result, ID2SYM(rb_intern("literal_repeats")), ULONG2NUM(class_literal_repeat_count));
           rb_hash_aset(result, ID2SYM(rb_intern("array_predicates")), ULONG2NUM(class_array_predicate_count));
           rb_hash_aset(result, ID2SYM(rb_intern("original_predicate_bodies")), ULONG2NUM(class_original_predicate_count));
+          rb_hash_aset(result, ID2SYM(rb_intern("predicate_guard_lookups")), ULONG2NUM(class_predicate_guard_lookups));
+          rb_hash_aset(result, ID2SYM(rb_intern("predicate_guard_available")), class_predicate_lookup ? Qtrue : Qfalse);
           rb_hash_aset(result, ID2SYM(rb_intern("binding_cache_hits")), ULONG2NUM(class_binding_hits));
           rb_hash_aset(result, ID2SYM(rb_intern("binding_cache_misses")), ULONG2NUM(class_binding_misses));
           rb_hash_aset(result, ID2SYM(rb_intern("binding_cache_enabled")), class_binding_enabled ? Qtrue : Qfalse);
@@ -597,6 +613,7 @@ module Tumbler
         direct_shadow: direct_shadow, ordinary_calls: ordinary_calls,
         literal_repeat: {enabled: literal_repeat && pipeline.enabled?, paths: literal_repeat && pipeline.enabled? ? methods.each_with_index.filter_map { |m, i| m[:name] if repeat_paths[i].eligible? } : [],
           tracing: 'generic after tracing has ever been enabled; unknown ELF adapter selects generic'},
+        predicate_guards: {enabled: predicate_guards, cached_ids: predicate_ids, each_guard: predicate_each_guard, layout_available: predicate_layout && bridge[:available], strategy: 'rooted immutable body clones; live callable lookup and visibility; exact pinned layout'},
         array_predicate: {enabled: array_predicate && pipeline.enabled?, paths: array_predicate && pipeline.enabled? ? methods.each_with_index.filter_map { |m, i| m[:name] if predicate_paths[i].eligible? } : [],
           continuation: 'live lexical constant per item; dynamic predicate does not restart reject/detect; select stays in VM'},
         semantic_pipeline: {specialization_enabled: pipeline.enabled?,
@@ -619,5 +636,6 @@ if $PROGRAM_NAME == __FILE__
     aliases: ENV.fetch('TUMBLER_CLASS_ALIASES', '').split(',').to_h { |pair| pair.split(':', 2) },
     tag_sink: ENV['TUMBLER_TAG_SINK'] == '1' || ENV['TUMBLER_TAG_SINK_CONTROL'] == '1',
     tag_sink_fusion: ENV['TUMBLER_TAG_SINK'] == '1', literal_repeat: ENV['TUMBLER_LITERAL_REPEAT'] == '1',
-    array_predicate: ENV['TUMBLER_ARRAY_PREDICATE'] == '1', binding_cache: ENV['TUMBLER_BINDING_CACHE'] == '1')
+    array_predicate: ENV['TUMBLER_ARRAY_PREDICATE'] == '1', binding_cache: ENV['TUMBLER_BINDING_CACHE'] == '1',
+    predicate_guards: ENV['TUMBLER_PREDICATE_GUARDS'] == '1', predicate_ids: ENV['TUMBLER_PREDICATE_IDS'] == '1', predicate_each_guard: ENV['TUMBLER_PREDICATE_EACH_GUARD'] != '0')
 end
