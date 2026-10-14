@@ -3,18 +3,24 @@
 static unsigned long class_array_predicate_count;
 static unsigned long class_original_predicate_count;
 static unsigned long class_predicate_builtin_items, class_predicate_dynamic_items;
+static unsigned long class_signature_arity_fallbacks;
 
-static VALUE class_original_predicate(VALUE self, int argc, VALUE *argv, int index) {
-    class_original_predicate_count++;
-    VALUE cached = class_cached_original(self, argc, argv, index);
+static VALUE class_original_body(VALUE self, int argc, VALUE *argv, int index) {
+    int keywords = rb_keyword_given_p() ? RB_PASS_KEYWORDS : RB_NO_KEYWORDS;
+    VALUE cached = class_cached_original(self, argc, argv, index, keywords);
     if (cached != Qundef) return cached;
     VALUE arguments[argc + 1];
     arguments[0] = self;
     for (int i = 0; i < argc; i++) arguments[i + 1] = argv[i];
     volatile VALUE block = rb_block_given_p() ? rb_block_proc() : Qnil;
-    VALUE result = rb_method_call_with_block(argc + 1, arguments, class_original_entries[index], block);
+    VALUE result = rb_method_call_with_block_kw(argc + 1, arguments, class_original_entries[index], block, keywords);
     RB_GC_GUARD(block);
     return result;
+}
+
+static VALUE class_original_predicate(VALUE self, int argc, VALUE *argv, int index) {
+    class_original_predicate_count++;
+    return class_original_body(self, argc, argv, index);
 }
 
 static VALUE class_array_predicate(VALUE self, VALUE array, int kind, int constant_site, int predicate_site) {

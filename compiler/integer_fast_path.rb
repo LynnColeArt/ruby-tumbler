@@ -15,6 +15,7 @@ module Tumbler
       @types = @method[:parameters].zip(parameter_types || Array.new(@method[:parameters].length, :integer)).to_h
       @serial, @lines = 0, []
       begin
+        raise Ineligible if @method[:native_signature]
         analyze(@method[:body], @types.dup)
         @eligible = true
       rescue Ineligible

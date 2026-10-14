@@ -94,7 +94,7 @@ static void class_prepare_binding_cache(VALUE owner, VALUE originals) {
     RB_GC_GUARD(map);
 }
 
-static VALUE class_cached_original(VALUE self, int argc, VALUE *argv, int index) {
+static VALUE class_cached_original(VALUE self, int argc, VALUE *argv, int index, int keywords) {
     if (!class_binding_enabled || !class_trace_history || *class_trace_history) return Qundef;
     VALUE klass = CLASS_OF(self);
     VALUE ancestor = class_search_ancestor(klass, class_binding_owner);
@@ -126,7 +126,7 @@ static VALUE class_cached_original(VALUE self, int argc, VALUE *argv, int index)
     }
     volatile VALUE method = payload->methods[index];
     volatile VALUE block = rb_block_given_p() ? rb_block_proc() : Qnil;
-    VALUE result = rb_method_call_with_block(argc, argv, method, block);
+    VALUE result = rb_method_call_with_block_kw(argc, argv, method, block, keywords);
     RB_GC_GUARD(block);
     RB_GC_GUARD(method);
     RB_GC_GUARD(object);

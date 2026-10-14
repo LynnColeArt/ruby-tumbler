@@ -15,6 +15,7 @@ module Tumbler
       @typed_paths = candidates.each_with_index.map { |method, index| TypedCalls.new(method, index, candidates) }
       @continuations = candidates.each_with_index.map do |method, index|
         next unless backend == :class && enabled? && ENV['TUMBLER_DISABLE_CONTINUATIONS'] != '1'
+        next if method[:native_signature]
         next if @integer_paths[index].eligible? || @typed_paths[index].eligible?
         plan = Continuation.new(method, index, candidates)
         plan if plan.eligible?
@@ -73,7 +74,7 @@ module Tumbler
           values = if node[:op] == 'lexical_constant'
             []
           else
-            (node[:dispatch] == 'explicit' ? [node[:receiver]] : []) + node[:arguments] + node[:keywords].map { |keyword| keyword[:value] }
+            (node[:dispatch] == 'explicit' ? [node[:receiver]] : []) + node[:arguments] + node[:keywords].map { |keyword| keyword[:value] } + [node[:forwarded_block]].compact
           end
           {op: 'bridge', values: values, site: node[:site], kind: node[:kind], line: node[:line]}
         elsif node[:op] == 'ruby_send' && @backend == :kernel

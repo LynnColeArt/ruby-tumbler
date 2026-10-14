@@ -262,6 +262,15 @@ ranges. There is no additional allocation or consistent RSS saving. The option
 stays disabled; 4,590 focused and 698 instrumented checks plus upstream and
 Rails regressions pass.
 
+The [native-signature follow-up](native-signatures.md) accepts bounded keyword
+parameters, captures real caller blocks and forwards them through Ruby call
+sites. Graphlient's unchanged constructor and original suites pass, but adding
+it to selective compilation regresses YJIT CPU 3.4–9.8% across 2.1 million timed
+queries and adds one allocation per query. A separate census attributes that
+allocation to an additional VM execution context at the block-forwarding bridge.
+The placement remains disabled. 1,359 focused and 228 instrumented checks pass;
+the standalone corpus acceptance counts remain unchanged.
+
 Expand toward representative metaprogramming, native gems, assets, background
 jobs, and database adapters. Keep repository URL, license, pinned commit,
 Ruby/Rails versions, lockfiles, external dependencies, and reproducible behavior
@@ -288,8 +297,10 @@ close most of the selective native CPU gap without establishing a win over Ruby.
 Next expand to larger executable regions that amortize guards and VM calls,
 with checkpoints that cannot replay prior effects.
 A prepared original-body runtime interface is a separate design candidate;
-its context must be rooted independently of the receiver. Keyword parameters
-and block delivery remain prerequisites for the larger `append_node` caller. Compare
+its context must be rooted independently of the receiver. Bounded keyword parameters
+and caller-block delivery are now implemented. The larger `append_node` caller
+still needs method-frame `block_given?` context and escaping iterator closures
+with original shared bindings. Compare
 composed regions against original Ruby and an independent delegate control,
 including live mutation, retained bindings and complete tracing requirements.
 Broader lookup, borrowing and composed proofs remain candidates rather than

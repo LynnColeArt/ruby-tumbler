@@ -15,10 +15,11 @@ module Tumbler
     CONTEXT_SENDS = %i[nesting constants class_eval module_eval instance_eval instance_exec].freeze
     attr_reader :sites, :ids, :rejected, :aliases
 
-    def initialize(path, owner: nil, selected: nil)
+    def initialize(path, owner: nil, selected: nil, signatures: false)
       super(path)
       @sites, @ids, @rejected = [], [], []
       @wanted_owner, @selected = owner, selected
+      @native_signatures = signatures
     end
 
     def identifier(name)
@@ -36,7 +37,7 @@ module Tumbler
         (node.is_a?(Prism::ConstantPathNode) && (node.parent.nil? || lexical_constant?(node.parent)))
     end
 
-    def block_parameter_supported?(_parameter) = false
+    def block_parameter_supported?(parameter) = @native_signatures && !parameter.name.nil?
     def chilled_literals_supported? = true
     def module_owners_supported? = true
     def predicate_blocks_supported? = true
@@ -90,7 +91,9 @@ module Tumbler
         site(node.location.slice, [], node, 'lexical_constant').merge(op: 'lexical_constant', path: node.location.slice)
       when Prism::CallNode
         predicate = predicate_block(node) if node.block
-        reject(node, 'blocks and safe navigation remain in CRuby') if (node.block && !predicate) || node.safe_navigation?
+        forwarding = @native_signatures && node.block.is_a?(Prism::BlockArgumentNode)
+        reject(node, 'anonymous block forwarding remains in CRuby') if forwarding && !node.block.expression
+        reject(node, 'blocks and safe navigation remain in CRuby') if (node.block && !predicate && !forwarding) || node.safe_navigation?
         reject(node, 'assignment sends remain in CRuby') if node.attribute_write? || node.name.to_s.match?(/\A(?:\w+|\[\])=\z/)
         reject(node, 'frame-dependent/dynamic call remains in CRuby') if %i[binding eval __method__ __callee__ caller caller_locations local_variables require_relative super block_given? proc lambda last_match send public_send __send__].include?(node.name)
         values, arguments, keywords = [], [], []
@@ -127,8 +130,14 @@ module Tumbler
         reject(node, 'call sites limited to 16 values') if values.length > 16
         source = node.variable_call? ? node.name.to_s : "#{receiver}#{node.name}(#{arguments.join(', ')})"
         source += ' ' + node.block.location.slice if predicate
+        forwarded = expression(node.block.expression) if forwarding
+        if forwarding
+          source = "#{receiver}#{node.name}(#{(arguments + ["&__v#{values.length}"]).join(', ')})"
+          values << forwarded
+        end
+        reject(node, 'call sites limited to 16 values') if values.length > 16
         descriptor = site(source, values, node, node.name == :html_safe && node.receiver ? 'html_safe' : nil,
-             send: predicate || CONTEXT_SENDS.include?(node.name) ? nil :
+             send: predicate || forwarding || CONTEXT_SENDS.include?(node.name) ? nil :
                {method: identifier(node.name), explicit_receiver: !node.receiver.nil? && !node.receiver.is_a?(Prism::SelfNode),
                 positional: positional, keywords: keywords})
         explicit = node.receiver && !node.receiver.is_a?(Prism::SelfNode)
@@ -143,7 +152,7 @@ module Tumbler
           dispatch: explicit ? 'explicit' : node.receiver ? 'self' : 'implicit',
           receiver: explicit ? values[0] : {op: 'self'}, arguments: operands.take(positional),
           keywords: keywords.zip(operands.drop(positional)).map { |key, value| {key: key, value: value} },
-          context: !predicate.nil? || CONTEXT_SENDS.include?(node.name))
+          forwarded_block: forwarded, context: !predicate.nil? || forwarding || CONTEXT_SENDS.include?(node.name))
       else
         super
       end
@@ -187,7 +196,7 @@ module Tumbler
           @terminal_predicate = node.body.is_a?(Prism::StatementsNode) && node.body.body.length == 1 ? node.body.body.first : nil
           reject(node, 'singleton method remains in CRuby') if node.receiver
           parameters = node.parameters
-          if parameters && (parameters.rest || !parameters.posts.empty? || !parameters.keywords.empty? || parameters.keyword_rest || (parameters.block && !block_parameter_supported?(parameters.block)))
+          if parameters && (parameters.rest || !parameters.posts.empty? || (!parameters.keywords.empty? && !@native_signatures) || parameters.keyword_rest || (parameters.block && !block_parameter_supported?(parameters.block)))
             reject(node, 'only required/optional positional parameters supported')
           end
           required = parameters&.requireds || []
@@ -198,9 +207,27 @@ module Tumbler
             reject(p, 'only immediate positional defaults supported') unless %w[nil boolean integer].include?(value[:op])
             value
           end
-          methods << {name: node.name.to_s, parameters: (required + optional).map { |p| p.name.to_s },
+          keywords = (parameters&.keywords || []).partition { |p| p.is_a?(Prism::RequiredKeywordParameterNode) }.flatten(1)
+          keywords.each { |p| reject(p, 'only ASCII keyword parameter names supported') unless p.name.to_s.ascii_only? }
+          keyword_defaults = keywords.filter_map do |p|
+            next if p.is_a?(Prism::RequiredKeywordParameterNode)
+            value = expression(p.value)
+            reject(p, 'only immediate keyword defaults supported') unless %w[nil boolean integer].include?(value[:op])
+            value
+          end
+          signature = @native_signatures && (!keywords.empty? || parameters&.block)
+          reject(node, 'signature adapter supports at most nine required and nine optional positional parameters') if signature && (required.length > 9 || optional.length > 9)
+          names = (required + optional).map { |p| p.name.to_s }
+          if signature
+            names += keywords.map { |p| p.name.to_s }
+            names << parameters.block.name.to_s if parameters.block
+          end
+          methods << {name: node.name.to_s, parameters: names,
                       required: required.length, defaults: defaults, locals: node.locals.map(&:to_s), block_parameter: parameters&.block&.name&.to_s,
-                      body: expression(node.body), line: node.location.start_line}
+                      body: expression(node.body), line: node.location.start_line}.merge(signature ? {
+                        native_signature: true, positional: required.length + optional.length,
+                        keywords: keywords.map { |p| p.name.to_s }, keyword_required: keywords.length - keyword_defaults.length,
+                        keyword_defaults: keyword_defaults} : {})
         rescue Unsupported => e
           @rejected << {name: node.name.to_s, reason: e.message}
         end
@@ -298,7 +325,7 @@ module Tumbler
 
     def compile(source, output, optimize: false, owner: nil, selected: nil, direct_calls: true, lexical_constants: false, frame_roots: false, direct_shadow: false, ordinary_calls: false, string_append: false, string_append_control: false, aliases: {}, tag_sink: false, tag_sink_fusion: false, literal_repeat: false, array_predicate: false, binding_cache: false, predicate_guards: false, predicate_ids: false, predicate_each_guard: true)
       raise Unsupported, 'requires 64-bit CRuby 4.0.7' unless RUBY_ENGINE == 'ruby' && RUBY_VERSION == '4.0.7' && [0].pack('J').bytesize == 8
-      front = ClassFrontend.new(source, owner: owner, selected: selected)
+      front = ClassFrontend.new(source, owner: owner, selected: selected, signatures: ENV['TUMBLER_CLASS_SIGNATURES'] == '1')
       pipeline = SemanticPipeline.new(front.compile, backend: :class)
       methods = pipeline.lower
       aliases.each do |name, target|
@@ -314,7 +341,7 @@ module Tumbler
       predicate_originals = predicate_paths.any?(&:closed?)
       raise Unsupported, 'predicate and tag-sink entries require separate units' if tag_sink && predicate_originals
       append_entry = string_append || string_append_control
-      original_entries = append_entry || predicate_originals
+      original_entries = append_entry || predicate_originals || methods.any? { |m| m[:native_signature] }
       fast_paths, typed_paths = pipeline.integer_paths, pipeline.typed_paths
       continuations = pipeline.continuations.compact
       generators = methods.each_with_index.map { |m, i| ClassLLVM.new(m, i, optimize, pipeline.continuations[i]) }
@@ -396,10 +423,38 @@ module Tumbler
       C
       wrappers = methods.each_with_index.map do |m, i|
         param_slots = m[:parameters].map { |name| m[:locals].index(name) }
+        positional = m.fetch(:positional, m[:parameters].length)
+        argument_count = 'argc'
+        prepare = "rb_check_arity(argc, #{m[:required]}, #{positional});\nfor (int j = 0; j < argc; j++) values[j] = argv[j];"
+        if m[:native_signature] && !m[:keywords].empty?
+          scans = positional.times.map { |j| "&values[#{j}]" } + ['&keywords']
+          keys = m[:keywords].map { |name| "rb_intern(#{name.to_json})" }.join(', ')
+          prepare = <<~C
+            int positional_arity = argc - (rb_keyword_given_p() ? 1 : 0);
+            if (positional_arity < #{m[:required]} || positional_arity > #{positional}) {
+              class_signature_arity_fallbacks++;
+              return class_original_body(self, argc, argv, #{i});
+            }
+            VALUE keywords = Qnil;
+            int positional_count = rb_scan_args_kw(RB_SCAN_ARGS_PASS_CALLED_KEYWORDS, argc, argv,
+              "#{m[:required]}#{m[:defaults].length}:", #{scans.join(', ')});
+            ID keyword_ids[] = {#{keys}};
+            rb_get_kwargs(keywords, keyword_ids, #{m[:keyword_required]}, #{m[:keyword_defaults].length}, values + #{positional});
+          C
+          argument_count = 'positional_count'
+        end
         defaults = m[:defaults].each_with_index.map do |d, j|
           value = d[:op] == 'nil' ? 'Qnil' : d[:op] == 'boolean' ? (d[:value] ? 'Qtrue' : 'Qfalse') : "LL2NUM(#{d[:value]})"
-          "if (argc <= #{m[:required] + j}) values[#{m[:required] + j}] = #{value};"
+          "if (#{argument_count} <= #{m[:required] + j}) values[#{m[:required] + j}] = #{value};"
         end.join("\n")
+        if m[:native_signature]
+          defaults += m[:keyword_defaults].each_with_index.map do |d, j|
+            position = positional + m[:keyword_required] + j
+            value = d[:op] == 'nil' ? 'Qnil' : d[:op] == 'boolean' ? (d[:value] ? 'Qtrue' : 'Qfalse') : "LL2NUM(#{d[:value]})"
+            "\nif (values[#{position}] == Qundef) values[#{position}] = #{value};"
+          end.join
+          defaults += "\nvalues[#{m[:parameters].length - 1}] = rb_block_given_p() ? rb_block_proc() : Qnil;" if m[:block_parameter]
+        end
         typed_entry = pipeline.enabled? ? typed_paths[i].entry(argc: m[:parameters].length.to_s, argv: 'values',
           receiver_guard: 'class_capture_enabled', method_guard: 'class_same_method', success: 'class_typed_count++;') : ''
         fast_entry = if pipeline.enabled? && fast_paths[i].eligible?
@@ -418,9 +473,8 @@ module Tumbler
           #{pipeline.enabled? && fast_paths[i].eligible? ? "extern int tumbler_fast_body_#{i}(long *, VALUE *);" : ''}
           extern VALUE tumbler_body_#{i}(VALUE *, VALUE);
           static VALUE entry_#{i}(int argc, VALUE *argv, VALUE self) {
-            rb_check_arity(argc, #{m[:required]}, #{m[:parameters].length});
             VALUE values[#{[m[:parameters].length, 1].max}];
-            for (int j = 0; j < argc; j++) values[j] = argv[j];
+            #{prepare}
             #{defaults}
             #{literal_repeat && pipeline.enabled? ? repeat_paths[i].entry : ''}
             #{array_predicate && pipeline.enabled? ? predicate_paths[i].entry : ''}
@@ -535,6 +589,7 @@ module Tumbler
           rb_hash_aset(result, ID2SYM(rb_intern("original_predicate_bodies")), ULONG2NUM(class_original_predicate_count));
           rb_hash_aset(result, ID2SYM(rb_intern("predicate_guard_lookups")), ULONG2NUM(class_predicate_guard_lookups));
           rb_hash_aset(result, ID2SYM(rb_intern("predicate_guard_available")), class_predicate_lookup ? Qtrue : Qfalse);
+          rb_hash_aset(result, ID2SYM(rb_intern("signature_arity_fallbacks")), ULONG2NUM(class_signature_arity_fallbacks));
           rb_hash_aset(result, ID2SYM(rb_intern("binding_cache_hits")), ULONG2NUM(class_binding_hits));
           rb_hash_aset(result, ID2SYM(rb_intern("binding_cache_misses")), ULONG2NUM(class_binding_misses));
           rb_hash_aset(result, ID2SYM(rb_intern("binding_cache_enabled")), class_binding_enabled ? Qtrue : Qfalse);
@@ -604,7 +659,7 @@ module Tumbler
       File.binwrite("#{out}/expected.marshal", Marshal.dump(expected))
       File.write("#{out}/manifest.json", JSON.pretty_generate({schema_version: 1, ruby: RUBY_DESCRIPTION, prism: Prism::VERSION,
         ruby_abi: [RUBY_ENGINE, RUBY_VERSION, RUBY_PATCHLEVEL, RUBY_REVISION, RUBY_PLATFORM, [0].pack('J').bytesize],
-        owner: front.owner, scopes: front.scopes, methods: methods.map { |m| m.slice(:name, :line, :required, :parameters) },
+        owner: front.owner, scopes: front.scopes, methods: methods.map { |m| m.slice(:name, :line, :required, :parameters, :native_signature, :positional, :keywords, :keyword_required, :block_parameter) },
         sites: front.sites, rejected: front.rejected, aliases: aliases, source_sha256: Digest::SHA256.file(source).hexdigest,
         original_bodies: original_entries, binding_cache: {enabled: binding_cache, storage: 'weak keys and weak private payloads; live class/ancestor guard; disabled after tracing'},
         string_append: {enabled: string_append, original_entry: append_entry, paths: append_entry ? append_paths.filter_map(&:report) : []},

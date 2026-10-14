@@ -183,6 +183,11 @@ fallback checkpoints that cannot replay effects. Compare its CPU and memory
 against original Ruby and the combined selective control. VM transition costs,
 complete tracing and general frame compatibility remain open.
 
+These commands and reports describe guard milestone `82274e4`; use that revision
+to reproduce its source/artifact fingerprints. The subsequent
+[native-signature experiment](native-signatures.md) changes the calling adapter,
+retains these historical measurements and records its own current controls.
+
 After the existing external corpus/dependency preparation:
 
 ```sh
