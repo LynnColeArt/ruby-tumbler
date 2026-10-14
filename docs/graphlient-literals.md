@@ -200,3 +200,8 @@ query generation again. A smaller allocation count alone cannot select the
 runtime design. The useful target is removing several method/context transitions
 together while preserving live lookup, callback order and retained values.
 Those larger regions and proof composition are planned, not implemented here.
+
+The subsequent [module-predicate experiment](graphlient-predicates.md) implements
+narrow terminal blocks and module owners, preserves original retained bindings,
+and measures native `reject`/`detect`. Its CPU losses keep that option disabled;
+larger caller regions remain ahead.

@@ -1,5 +1,13 @@
 # CRuby baseline
 
+The [module-predicate experiment](../docs/graphlient-predicates.md) extends
+Graphlient through original-body delegates and guarded native `reject`/`detect`.
+Run `python3 tools/graphlient_predicates.py build`, `verify`, `benchmark`, and
+`benchmark --placement selective`. Both matrices compare Ruby, indent-only,
+delegated module methods and native loops, with five fresh samples, 10,000
+warmups, verified CPU affinity and complete output checks. CPU loses to
+indent-only execution; no additional allocation/RSS gain is established.
+
 The [Graphlient experiment](../docs/graphlient-literals.md) compares complete
 unchanged query construction with original Ruby, generic native `indent`, and
 guarded literal repetition. After external-corpus dependency preparation, run

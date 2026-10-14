@@ -3,6 +3,8 @@ require_relative 'tumbler'
 require_relative 'string_append'
 require_relative 'tag_sink'
 require_relative 'literal_repeat'
+require_relative 'array_predicate'
+require_relative 'vm_body'
 
 module Tumbler
   # Compile selected instance-method bodies; CRuby still loads the original class.
@@ -36,6 +38,30 @@ module Tumbler
 
     def block_parameter_supported?(_parameter) = false
     def chilled_literals_supported? = true
+    def module_owners_supported? = true
+    def predicate_blocks_supported? = true
+
+    # Closed syntax only: no outer locals, writes, nonlocal control flow or
+    # implicit method-frame dependencies can enter this copied Ruby block.
+    def predicate_block(node)
+      block = node.block
+      return unless node.equal?(@terminal_predicate) && predicate_blocks_supported? && block.is_a?(Prism::BlockNode) &&
+        %i[reject select detect].include?(node.name) && node.receiver &&
+        !node.arguments && block.parameters.is_a?(Prism::BlockParametersNode)
+      parameters = block.parameters.parameters
+      return unless parameters && parameters.requireds.length == 1 &&
+        parameters.requireds.first.is_a?(Prism::RequiredParameterNode) &&
+        parameters.optionals.empty? && !parameters.rest && parameters.posts.empty? &&
+        parameters.keywords.empty? && !parameters.keyword_rest && !parameters.block &&
+        block.parameters.locals.empty? && block.body.is_a?(Prism::StatementsNode) && block.body.body.length == 1
+      predicate = block.body.body.first
+      return unless predicate.is_a?(Prism::CallNode) && predicate.name == :is_a? &&
+        !predicate.block && !predicate.safe_navigation? &&
+        predicate.receiver.is_a?(Prism::LocalVariableReadNode) && predicate.receiver.depth == 0 &&
+        predicate.receiver.name == parameters.requireds.first.name &&
+        predicate.arguments&.arguments&.length == 1 && lexical_constant?(predicate.arguments.arguments.first)
+      predicate
+    end
 
     def expression(node)
       return super unless node
@@ -63,7 +89,8 @@ module Tumbler
         reject(node, 'dynamic constant paths remain in CRuby') unless lexical_constant?(node)
         site(node.location.slice, [], node, 'lexical_constant').merge(op: 'lexical_constant', path: node.location.slice)
       when Prism::CallNode
-        reject(node, 'blocks and safe navigation remain in CRuby') if node.block || node.safe_navigation?
+        predicate = predicate_block(node) if node.block
+        reject(node, 'blocks and safe navigation remain in CRuby') if (node.block && !predicate) || node.safe_navigation?
         reject(node, 'assignment sends remain in CRuby') if node.attribute_write? || node.name.to_s.match?(/\A(?:\w+|\[\])=\z/)
         reject(node, 'frame-dependent/dynamic call remains in CRuby') if %i[binding eval __method__ __callee__ caller caller_locations local_variables require_relative super block_given? proc lambda last_match send public_send __send__].include?(node.name)
         values, arguments, keywords = [], [], []
@@ -99,17 +126,24 @@ module Tumbler
         end
         reject(node, 'call sites limited to 16 values') if values.length > 16
         source = node.variable_call? ? node.name.to_s : "#{receiver}#{node.name}(#{arguments.join(', ')})"
+        source += ' ' + node.block.location.slice if predicate
         descriptor = site(source, values, node, node.name == :html_safe && node.receiver ? 'html_safe' : nil,
-             send: CONTEXT_SENDS.include?(node.name) ? nil :
+             send: predicate || CONTEXT_SENDS.include?(node.name) ? nil :
                {method: identifier(node.name), explicit_receiver: !node.receiver.nil? && !node.receiver.is_a?(Prism::SelfNode),
                 positional: positional, keywords: keywords})
         explicit = node.receiver && !node.receiver.is_a?(Prism::SelfNode)
         operands = explicit ? values.drop(1) : values
+        if predicate
+          constant = expression(predicate.arguments.arguments.first)
+          send = site('__v0.is_a?(__v1)', [nil, nil], predicate, send:
+            {method: identifier(:is_a?), explicit_receiver: true, positional: 1, keywords: []})
+          descriptor[:array_predicate] = {constant: constant[:site], predicate: send[:site]}
+        end
         descriptor.merge(op: 'ruby_send', name: node.name.to_s,
           dispatch: explicit ? 'explicit' : node.receiver ? 'self' : 'implicit',
           receiver: explicit ? values[0] : {op: 'self'}, arguments: operands.take(positional),
           keywords: keywords.zip(operands.drop(positional)).map { |key, value| {key: key, value: value} },
-          context: CONTEXT_SENDS.include?(node.name))
+          context: !predicate.nil? || CONTEXT_SENDS.include?(node.name))
       else
         super
       end
@@ -129,14 +163,15 @@ module Tumbler
         if node.is_a?(Prism::ClassNode) || node.is_a?(Prism::ModuleNode)
           path = node.constant_path
           reject(node, 'only simple lexical class/module nesting supported') unless path.is_a?(Prism::ConstantReadNode)
+          reject(node, 'class/module rescue bodies remain in CRuby') if node.body && !node.body.is_a?(Prism::StatementsNode)
           scopes += [[node.is_a?(Prism::ClassNode) ? 'class' : 'module', path.name.to_s]]
-          classes << [node, scopes] if node.is_a?(Prism::ClassNode)
+          classes << [node, scopes] if node.is_a?(Prism::ClassNode) || (@wanted_owner && module_owners_supported?)
           (node.body&.body || []).each { |child| visit.call(child, scopes) }
         end
       end
       parsed.value.statements.body.each { |node| visit.call(node, []) }
       classes.select! { |_, scopes| scopes.map(&:last).join('::') == @wanted_owner } if @wanted_owner
-      raise Unsupported, 'select exactly one named lexical class' unless classes.length == 1
+      raise Unsupported, 'select exactly one named lexical class or module' unless classes.length == 1
       klass, @scopes = classes[0]
       @owner = @scopes.map(&:last).join('::')
       methods = []
@@ -149,6 +184,7 @@ module Tumbler
       definitions.each do |node|
         next if @selected && !@selected.include?(node.name.to_s)
         begin
+          @terminal_predicate = node.body.is_a?(Prism::StatementsNode) && node.body.body.length == 1 ? node.body.body.first : nil
           reject(node, 'singleton method remains in CRuby') if node.receiver
           parameters = node.parameters
           if parameters && (parameters.rest || !parameters.posts.empty? || !parameters.keywords.empty? || parameters.keyword_rest || (parameters.block && !block_parameter_supported?(parameters.block)))
@@ -258,7 +294,7 @@ module Tumbler
   end
 
   class ClassBuild < Build
-    def compile(source, output, optimize: false, owner: nil, selected: nil, direct_calls: true, lexical_constants: false, frame_roots: false, direct_shadow: false, ordinary_calls: false, string_append: false, string_append_control: false, aliases: {}, tag_sink: false, tag_sink_fusion: false, literal_repeat: false)
+    def compile(source, output, optimize: false, owner: nil, selected: nil, direct_calls: true, lexical_constants: false, frame_roots: false, direct_shadow: false, ordinary_calls: false, string_append: false, string_append_control: false, aliases: {}, tag_sink: false, tag_sink_fusion: false, literal_repeat: false, array_predicate: false)
       raise Unsupported, 'requires 64-bit CRuby 4.0.7' unless RUBY_ENGINE == 'ruby' && RUBY_VERSION == '4.0.7' && [0].pack('J').bytesize == 8
       front = ClassFrontend.new(source, owner: owner, selected: selected)
       pipeline = SemanticPipeline.new(front.compile, backend: :class)
@@ -272,12 +308,16 @@ module Tumbler
       sink_plan = TagSink.new(methods, front.owner, source) if tag_sink
       append_paths = pipeline.methods.map { |method| StringAppend.new(method) }
       repeat_paths = pipeline.methods.map { |method| LiteralRepeat.new(method) }
+      predicate_paths = pipeline.methods.map { |method| ArrayPredicate.new(method) }
+      predicate_originals = predicate_paths.any?(&:closed?)
+      raise Unsupported, 'predicate and tag-sink entries require separate units' if tag_sink && predicate_originals
       append_entry = string_append || string_append_control
+      original_entries = append_entry || predicate_originals
       fast_paths, typed_paths = pipeline.integer_paths, pipeline.typed_paths
       continuations = pipeline.continuations.compact
       generators = methods.each_with_index.map { |m, i| ClassLLVM.new(m, i, optimize, pipeline.continuations[i]) }
       sink_generator = ClassLLVM.new(sink_plan.method, sink_plan.index, true) if sink_plan
-      bridge = native_lookup_bridge(literal_repeat || optimize || (pipeline.enabled? && typed_paths.any?(&:eligible?)) || continuations.any? { |plan| plan.typed.eligible? })
+      bridge = native_lookup_bridge(array_predicate || literal_repeat || optimize || (pipeline.enabled? && typed_paths.any?(&:eligible?)) || continuations.any? { |plan| plan.typed.eligible? })
       if bridge[:available]
         library = File.realpath(File.join(RbConfig::CONFIG.fetch('libdir'), RbConfig::CONFIG.fetch('LIBRUBY_SO')))
         symbol = /^([0-9a-f]+) [Tt] rb_public_const_defined_from$/.match(command('nm', library))
@@ -364,9 +404,11 @@ module Tumbler
             for (int j = 0; j < argc; j++) values[j] = argv[j];
             #{defaults}
             #{literal_repeat && pipeline.enabled? ? repeat_paths[i].entry : ''}
+            #{array_predicate && pipeline.enabled? ? predicate_paths[i].entry : ''}
             #{append_entry ? append_paths[i].entry(index: i, enabled: string_append) : ''}
             #{typed_entry}
             #{fast_entry}
+            #{predicate_paths[i].closed? ? "return class_original_predicate(self, argc, argv, #{i});" : ''}
             VALUE slots[#{[generators[i].slot_count, 1].max}];
             static const size_t positions[] = {#{param_slots.empty? ? '0' : param_slots.join(', ')}};
             struct tumbler_frame frame = {slots, #{generators[i].slot_count}, 0,
@@ -441,14 +483,15 @@ module Tumbler
       runtime = prefix + File.read(File.expand_path('../runtime/native.c', __dir__)) +
                 File.read(File.expand_path('../runtime/method_lookup.c', __dir__)) +
                 File.read(File.expand_path('../runtime/class_methods.c', __dir__)) +
-                File.read(File.expand_path('../runtime/literal_repeat.c', __dir__)) + continuations.map(&:definition).join("\n") + wrappers + <<~C
-        static VALUE class_install(VALUE mod, VALUE owner, VALUE sites, VALUE safe_class#{tag_sink ? ', VALUE sink_class' : append_entry ? ', VALUE originals' : ''}) {
+                File.read(File.expand_path('../runtime/literal_repeat.c', __dir__)) +
+                File.read(File.expand_path('../runtime/array_predicate.c', __dir__)) + continuations.map(&:definition).join("\n") + wrappers + <<~C
+        static VALUE class_install(VALUE mod, VALUE owner, VALUE sites, VALUE safe_class#{tag_sink ? ', VALUE sink_class' : original_entries ? ', VALUE originals' : ''}) {
           (void)mod;
           Check_Type(sites, T_ARRAY);
           if (RARRAY_LEN(sites) != #{front.sites.length}) rb_raise(rb_eArgError, "site count mismatch");
           for (int i = 0; i < #{front.sites.length}; i++) { class_sites[i] = rb_ary_entry(sites, i); rb_gc_register_address(&class_sites[i]); }
           class_prepare_safe(safe_class);
-          #{append_entry ? 'class_prepare_originals(originals);' : ''}
+          #{original_entries ? 'class_prepare_originals(originals);' : ''}
           class_prepare_capture(owner);
           dl_iterate_phdr(class_find_trace_history, NULL);
           #{tag_sink ? 'class_prepare_tag_sink(owner, sink_class);' : ''}
@@ -465,6 +508,10 @@ module Tumbler
           rb_hash_aset(result, ID2SYM(rb_intern("lexical_calls")), ULONG2NUM(class_lexical_count));
           rb_hash_aset(result, ID2SYM(rb_intern("chilled_literals")), ULONG2NUM(class_literal_count));
           rb_hash_aset(result, ID2SYM(rb_intern("literal_repeats")), ULONG2NUM(class_literal_repeat_count));
+          rb_hash_aset(result, ID2SYM(rb_intern("array_predicates")), ULONG2NUM(class_array_predicate_count));
+          rb_hash_aset(result, ID2SYM(rb_intern("original_predicate_bodies")), ULONG2NUM(class_original_predicate_count));
+          rb_hash_aset(result, ID2SYM(rb_intern("predicate_builtin_items")), ULONG2NUM(class_predicate_builtin_items));
+          rb_hash_aset(result, ID2SYM(rb_intern("predicate_dynamic_items")), ULONG2NUM(class_predicate_dynamic_items));
           rb_hash_aset(result, ID2SYM(rb_intern("root_entries")), ULONG2NUM(class_root_entries));
           rb_hash_aset(result, ID2SYM(rb_intern("active_frames")), ULONG2NUM(class_active_frames));
           rb_hash_aset(result, ID2SYM(rb_intern("peak_frames")), ULONG2NUM(class_peak_frames));
@@ -499,7 +546,7 @@ module Tumbler
           class_prepare_executor();
           class_prepare_roots();
           VALUE mod = rb_define_module("TumblerClassNative");
-          rb_define_singleton_method(mod, "install", class_install, #{tag_sink || append_entry ? 4 : 3});
+          rb_define_singleton_method(mod, "install", class_install, #{tag_sink || original_entries ? 4 : 3});
           #{tag_sink ? 'rb_define_singleton_method(mod, "append_tag", class_append_tag, -1); rb_define_singleton_method(mod, "append_tag_erb", class_append_tag_erb, -1); rb_define_singleton_method(mod, "tag_piece", class_tag_piece, 1); rb_define_singleton_method(mod, "append_tag_parts", class_append_tag_parts, -1); class_define_template_api(mod);' : ''}
           rb_define_singleton_method(mod, "stats", class_stats, 0);
         }
@@ -524,19 +571,22 @@ module Tumbler
       expected = methods.to_h do |m|
         candidates = iseqs.select { |a| a[5] == m[:name] && a[8] == m[:line] }
         raise Unsupported, "ambiguous VM body #{m[:name]}" unless candidates.length == 1
-        [m[:name], candidates[0][10..13]]
+        [m[:name], VMBody.canonical(candidates[0][10..13])]
       end
       File.binwrite("#{out}/expected.marshal", Marshal.dump(expected))
       File.write("#{out}/manifest.json", JSON.pretty_generate({schema_version: 1, ruby: RUBY_DESCRIPTION, prism: Prism::VERSION,
         ruby_abi: [RUBY_ENGINE, RUBY_VERSION, RUBY_PATCHLEVEL, RUBY_REVISION, RUBY_PLATFORM, [0].pack('J').bytesize],
         owner: front.owner, scopes: front.scopes, methods: methods.map { |m| m.slice(:name, :line, :required, :parameters) },
         sites: front.sites, rejected: front.rejected, aliases: aliases, source_sha256: Digest::SHA256.file(source).hexdigest,
+        original_bodies: original_entries,
         string_append: {enabled: string_append, original_entry: append_entry, paths: append_entry ? append_paths.filter_map(&:report) : []},
         tag_sink: sink_plan&.report&.merge(fusion_enabled: tag_sink_fusion),
         safe_interpolation: optimize, direct_calls: direct_calls, lexical_constants: lexical_constants, frame_roots: frame_roots,
         direct_shadow: direct_shadow, ordinary_calls: ordinary_calls,
         literal_repeat: {enabled: literal_repeat && pipeline.enabled?, paths: literal_repeat && pipeline.enabled? ? methods.each_with_index.filter_map { |m, i| m[:name] if repeat_paths[i].eligible? } : [],
           tracing: 'generic after tracing has ever been enabled; unknown ELF adapter selects generic'},
+        array_predicate: {enabled: array_predicate && pipeline.enabled?, paths: array_predicate && pipeline.enabled? ? methods.each_with_index.filter_map { |m, i| m[:name] if predicate_paths[i].eligible? } : [],
+          continuation: 'live lexical constant per item; dynamic predicate does not restart reject/detect; select stays in VM'},
         semantic_pipeline: {specialization_enabled: pipeline.enabled?,
           continuations: continuations.map(&:report),
           integer_paths: methods.each_with_index.filter_map { |m, i| m[:name] if pipeline.enabled? && fast_paths[i].eligible? },
@@ -556,5 +606,6 @@ if $PROGRAM_NAME == __FILE__
     string_append_control: ENV['TUMBLER_STRING_APPEND_CONTROL'] == '1',
     aliases: ENV.fetch('TUMBLER_CLASS_ALIASES', '').split(',').to_h { |pair| pair.split(':', 2) },
     tag_sink: ENV['TUMBLER_TAG_SINK'] == '1' || ENV['TUMBLER_TAG_SINK_CONTROL'] == '1',
-    tag_sink_fusion: ENV['TUMBLER_TAG_SINK'] == '1', literal_repeat: ENV['TUMBLER_LITERAL_REPEAT'] == '1')
+    tag_sink_fusion: ENV['TUMBLER_TAG_SINK'] == '1', literal_repeat: ENV['TUMBLER_LITERAL_REPEAT'] == '1',
+    array_predicate: ENV['TUMBLER_ARRAY_PREDICATE'] == '1')
 end

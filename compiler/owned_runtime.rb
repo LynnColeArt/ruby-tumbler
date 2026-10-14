@@ -30,6 +30,8 @@ module Tumbler
     def block_parameter_supported?(parameter) = !parameter.name.nil?
     # The standalone runtime has no VM factory or chilled warning state yet.
     def chilled_literals_supported? = false
+    def module_owners_supported? = false
+    def predicate_blocks_supported? = false
     def positional_block(node)
       reject(node, 'blocks require zero or one plain positional parameter') if node.parameters && !node.parameters.is_a?(Prism::BlockParametersNode)
       params = node.parameters&.parameters

@@ -1,0 +1,58 @@
+/* All entry guards precede effects. After entry, callbacks continue this loop
+   rather than restart the method. Never hold an Array buffer across a callback. */
+static unsigned long class_array_predicate_count;
+static unsigned long class_original_predicate_count;
+static unsigned long class_predicate_builtin_items, class_predicate_dynamic_items;
+
+static VALUE class_original_predicate(VALUE self, int argc, VALUE *argv, int index) {
+    VALUE arguments[argc + 1];
+    arguments[0] = self;
+    for (int i = 0; i < argc; i++) arguments[i + 1] = argv[i];
+    class_original_predicate_count++;
+    volatile VALUE block = rb_block_given_p() ? rb_block_proc() : Qnil;
+    VALUE result = rb_method_call_with_block(argc + 1, arguments, class_original_entries[index], block);
+    RB_GC_GUARD(block);
+    return result;
+}
+
+static VALUE class_array_predicate(VALUE self, VALUE array, int kind, int constant_site, int predicate_site) {
+    static const char *names[] = {"reject", "detect"};
+    ID method = rb_intern(names[kind]), predicate = rb_intern("is_a?");
+    if (!class_trace_history || *class_trace_history ||
+        !RB_TYPE_P(array, T_ARRAY) || CLASS_OF(array) != rb_cArray ||
+        !rb_method_basic_definition_p(rb_cArray, method) || !rb_method_boundp(rb_cArray, method, 3) ||
+        (kind == 1 && (!rb_method_basic_definition_p(rb_cArray, rb_intern("each")) ||
+                      !rb_method_boundp(rb_cArray, rb_intern("each"), 0)))) return Qundef;
+
+    class_array_predicate_count++;
+    volatile VALUE source = array;
+    volatile VALUE result = kind == 1 ? Qnil : rb_ary_new();
+    for (long i = 0; i < RARRAY_LEN(source); i++) {
+        /* Match the builtin's fetch before yielding, including an autoload or
+           const_missing that mutates the source before is_a? dispatch. */
+        volatile VALUE item = rb_ary_entry(source, i);
+        volatile VALUE target = class_bridge(self, constant_site, NULL, 0, NULL);
+        VALUE matches;
+        if (!*class_trace_history && rb_method_basic_definition_p(CLASS_OF(item), predicate) &&
+            rb_method_boundp(CLASS_OF(item), predicate, 3)) {
+            class_predicate_builtin_items++;
+            matches = rb_obj_is_kind_of(item, target);
+        } else {
+            VALUE values[] = {item, target};
+            static const int indices[] = {0, 1};
+            class_predicate_dynamic_items++;
+            matches = class_bridge(self, predicate_site, values, 2, indices);
+        }
+        if (kind == 1 && RTEST(matches)) {
+            result = item;
+            break;
+        }
+        if (kind == 0 && !RTEST(matches)) {
+            rb_ary_push(result, item);
+        }
+        RB_GC_GUARD(item);
+        RB_GC_GUARD(target);
+    }
+    RB_GC_GUARD(source);
+    return result;
+}

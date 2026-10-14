@@ -195,7 +195,9 @@ literal mutability/warning behavior, installs unchanged `indent` through the
 CRuby class backend, and passes the original suite in three execution controls
 with YJIT off/on. Guarded repetition cuts complete query allocations 8.6–9.9%,
 but longer YJIT measurements establish no CPU win over Ruby or consistent RSS
-saving. Larger module/keyword/block regions remain ahead. The owned-runtime
+saving. The [module-predicate follow-up](graphlient-predicates.md) accepts three
+unchanged module helpers and tests native `reject`/`detect`, but still loses CPU
+against indent-only execution; larger keyword/block callers remain ahead. The owned-runtime
 coverage audit remains unchanged; these frequencies selected an exercised
 candidate, not a demonstrated CPU bottleneck or a promised speedup.
 

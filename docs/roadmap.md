@@ -236,6 +236,15 @@ improve on generic native CPU by about 18%, but do not establish a CPU win over
 Ruby or consistent RSS saving. The owned-runtime audit remains 353/1,420 isolated
 methods and 0/245 complete files; this is a separate backend capability.
 
+The [module-predicate follow-up](graphlient-predicates.md) accepts three unchanged
+Arguments helpers, with native `reject`/`detect` loops and original-body fallback
+that preserves escaped block bindings and caller blocks. All twelve upstream
+runs pass. Selective placement retains the earlier allocation saving but uses
+9–11% more CPU than indent-only execution with YJIT; process RSS does not improve.
+The loop option remains disabled. Mid-call iterator tracing is a documented
+experimental limit, and an ordinary-Ruby probe records a `select` discrepancy
+between the interpreter and YJIT.
+
 Expand toward representative metaprogramming, native gems, assets, background
 jobs, and database adapters. Keep repository URL, license, pinned commit,
 Ruby/Rails versions, lockfiles, external dependencies, and reproducible behavior
@@ -249,12 +258,16 @@ Run the same application behavior tests under CRuby and Tumbler. Report unsuppor
 The [external corpus](source-corpus.md) and
 [Graphlient measurements](graphlient-literals.md) move the immediate gate to
 larger unchanged library regions with their original lexical/loading context.
-Chilled literals now execute correctly through the class backend, but a single
-small native helper still cannot consistently improve complete query CPU over
-Ruby/YJIT. Expand the serializer through included-module helpers, keyword
-parameters and bounded blocks, verifying original behavior before combining
-several transitions into one native region. Compare generic and specialized
-controls on complete queries, including live mutation and retained values.
+Chilled literals and narrow terminal predicate blocks now execute through the
+class backend, including included-module owners. The new loops do not improve
+complete query CPU over Ruby/YJIT, even when the `select` helper stays entirely
+in Ruby. Tiny inputs expose repeated lookup/visibility guards and VM context
+transitions; preserving original module bodies through `bind_call` also adds
+two measured allocations per delegated call after replacement. First examine
+these execution boundaries and overbroad dependencies, then expand keyword
+parameters and block delivery in the larger `append_node` caller. Compare
+composed regions against original Ruby and an independent delegate control,
+including live mutation, retained bindings and complete tracing requirements.
 Lookup, borrowing and composed proofs remain candidates rather than assumed
 wins. Call counts and allocation reductions cannot establish CPU dominance.
 Keep object-header compression as a separate memory experiment; closing this

@@ -43,14 +43,14 @@ def run():
     assert inspect['stdout'].strip() == prepared['image']
     image, runtime = manifest['base_image'], prepared['image']
     paths = ['compiler/tumbler.rb', 'compiler/class_methods.rb', 'compiler/class_loader.rb',
-             'compiler/semantic_pipeline.rb', 'compiler/literal_repeat.rb', 'compiler/owned_runtime.rb', 'runtime/native.c',
-             'runtime/class_methods.c', 'runtime/method_lookup.c', 'runtime/literal_repeat.c',
+             'compiler/semantic_pipeline.rb', 'compiler/literal_repeat.rb', 'compiler/array_predicate.rb', 'compiler/vm_body.rb', 'compiler/owned_runtime.rb', 'runtime/native.c',
+             'runtime/class_methods.c', 'runtime/method_lookup.c', 'runtime/literal_repeat.c', 'runtime/array_predicate.c',
              FIXTURE, 'tests/chilled_verify.rb', 'tests/chilled_refinement_fixture.rb', 'tools/graphlient.py', 'benchmarks/graphlient.rb',
              'experiments/graphlient/boot.rb', 'experiments/source-corpus/run.rb']
     paths += ['tests/class_fixture.rb', 'tests/class_verify.rb']
     paths += [f'tests/class_{name}_{kind}.rb' for name in ('dispatch', 'constants', 'roots')
               for kind in ('fixture', 'verify')]
-    report = {'schema_version': 1, 'date': '2026-10-12', 'cpu': 4, 'base_image': image,
+    report = {'schema_version': 1, 'date': '2026-10-14', 'cpu': 4, 'base_image': image,
               'runtime_image': runtime, 'upstream_commit': project['commit'],
               'upstream_source_sha256': sha(source / 'lib/graphlient/query/serializer.rb'),
               'lock_sha256': prepared['resolved_lockfile_sha256'],

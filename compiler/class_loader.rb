@@ -1,6 +1,7 @@
 # frozen_string_literal: true
 require 'json'
 require 'digest'
+require_relative 'vm_body'
 
 module Tumbler
   module ClassLoader
@@ -12,7 +13,7 @@ module Tumbler
     module_function
 
     def vm_body(method)
-      RubyVM::InstructionSequence.of(method)&.to_a&.[](10..13)
+      VMBody.canonical(RubyVM::InstructionSequence.of(method)&.to_a&.[](10..13))
     end
 
     def source_bodies(path)
@@ -34,7 +35,7 @@ module Tumbler
       return false unless path && File.file?(path)
       return false unless Digest::SHA256.file(path).hexdigest == sha256
       candidates = source_bodies(path).select { |body| body[5] == method.name.to_s && body[8] == line }
-      candidates.length == 1 && candidates[0][10..13] == vm_body(method)
+      candidates.length == 1 && VMBody.canonical(candidates[0][10..13]) == vm_body(method)
     end
 
     def install(directory, source:)
@@ -49,13 +50,13 @@ module Tumbler
       manifest.fetch('methods').each do |entry|
         name = entry.fetch('name')
         method = owner.instance_method(name)
-        raise "changed body/owner: #{name}" unless method.owner == owner && vm_body(method) == expected.fetch(name)
+        raise "changed body/owner: #{name}" unless method.owner == owner && vm_body(method) == VMBody.canonical(expected.fetch(name))
         originals[name] = method
         visibility[name] = owner.private_method_defined?(name) ? :private : owner.protected_method_defined?(name) ? :protected : :public
       end
       manifest.fetch('aliases', {}).each do |name, target|
         method = owner.instance_method(name)
-        raise "changed alias body/owner: #{name}" unless method.owner == owner && vm_body(method) == expected.fetch(target)
+        raise "changed alias body/owner: #{name}" unless method.owner == owner && vm_body(method) == VMBody.canonical(expected.fetch(target))
         originals[name] = method
         visibility[name] = owner.private_method_defined?(name) ? :private : owner.protected_method_defined?(name) ? :protected : :public
       end
@@ -82,13 +83,13 @@ module Tumbler
       @loaded_units[directory] = installer
       if manifest['tag_sink']
         installer.call(owner, sites, safe_class, tag_sink_candidate)
-      elsif manifest.dig('string_append', 'original_entry')
+      elsif manifest['original_bodies'] || manifest.dig('string_append', 'original_entry')
         installer.call(owner, sites, safe_class, manifest.fetch('methods').map { |entry| originals.fetch(entry.fetch('name')) })
       else
         installer.call(owner, sites, safe_class)
       end
       visibility.each { |name, mode| owner.send(mode, name) }
-      {owner: owner, originals: originals, manifest: manifest}
+      {owner: owner, originals: originals, manifest: manifest, stats: TumblerClassNative.method(:stats)}
     end
 
     def tag_sink_candidate
