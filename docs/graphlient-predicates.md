@@ -220,6 +220,11 @@ still requires complete invalidation or rechecking; a profile is not a proof.
 
 ## Reproduction and evidence
 
+These commands and raw reports describe predicate milestone `828387e`.
+The subsequent [binding-reuse experiment](graphlient-bindings.md) changes the
+runtime, uses isolated build paths, and supplies its own current regression and
+provenance checks. Historical timing fingerprints are retained unchanged.
+
 After the existing external-corpus dependency preparation:
 
 ```sh

@@ -5,10 +5,12 @@ static unsigned long class_original_predicate_count;
 static unsigned long class_predicate_builtin_items, class_predicate_dynamic_items;
 
 static VALUE class_original_predicate(VALUE self, int argc, VALUE *argv, int index) {
+    class_original_predicate_count++;
+    VALUE cached = class_cached_original(self, argc, argv, index);
+    if (cached != Qundef) return cached;
     VALUE arguments[argc + 1];
     arguments[0] = self;
     for (int i = 0; i < argc; i++) arguments[i + 1] = argv[i];
-    class_original_predicate_count++;
     volatile VALUE block = rb_block_given_p() ? rb_block_proc() : Qnil;
     VALUE result = rb_method_call_with_block(argc + 1, arguments, class_original_entries[index], block);
     RB_GC_GUARD(block);

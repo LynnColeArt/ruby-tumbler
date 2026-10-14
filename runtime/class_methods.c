@@ -87,7 +87,9 @@ static const rb_data_type_t class_root_type = {
 
 static void class_prepare_roots(void) {
 #if TUMBLER_FRAME_ROOTS
-    class_root_keeper = rb_data_typed_object_wrap(rb_cObject, &class_roots, &class_root_type);
+    VALUE keeper_class = rb_class_new(rb_cObject);
+    rb_undef_alloc_func(keeper_class);
+    class_root_keeper = rb_data_typed_object_wrap(keeper_class, &class_roots, &class_root_type);
     rb_gc_register_address(&class_root_keeper);
 #endif
 }

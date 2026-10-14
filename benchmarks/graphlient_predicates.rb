@@ -30,9 +30,9 @@ end
 expected = make.call
 units = {}
 if mode != 'ruby'
-  units[:indent] = Tumbler::ClassLoader.install('/tumbler/build/graphlient/repeat', source: '/opt/corpus-source/lib/graphlient/query/serializer.rb')
+  units[:indent] = Tumbler::ClassLoader.install(ENV.fetch('TUMBLER_GRAPHLIENT_INDENT', '/tumbler/build/graphlient/repeat'), source: '/opt/corpus-source/lib/graphlient/query/serializer.rb')
   if mode != 'repeat'
-    units[:predicates] = Tumbler::ClassLoader.install('/tumbler/build/graphlient-predicates/' + mode, source: '/opt/corpus-source/lib/graphlient/query/serializer/arguments.rb')
+    units[:predicates] = Tumbler::ClassLoader.install(ENV.fetch('TUMBLER_GRAPHLIENT_BASE', '/tumbler/build/graphlient-predicates') + '/' + mode, source: '/opt/corpus-source/lib/graphlient/query/serializer/arguments.rb')
   end
 end
 warmup.times { raise 'warmup mismatch' unless make.call == expected }
@@ -53,7 +53,7 @@ if stats[:predicates]
   helpers = (warmup + iterations) * (workload == 'small' ? 3 : 49) * (mode.start_with?('selective') ? 2 : 3)
   actual = stats[:predicates][:array_predicates] + stats[:predicates][:original_predicate_bodies]
   raise "wrong module helper count: #{actual}/#{helpers}" unless actual == helpers
-  raise 'control entered specialized loop' if !%w[native selective].include?(mode) && stats[:predicates][:array_predicates] != 0
+  raise 'control entered specialized loop' if !%w[native selective].include?(mode.delete_suffix('-cache')) && stats[:predicates][:array_predicates] != 0
 end
 puts JSON.generate(mode: mode, workload: workload, iterations: iterations, warmup: warmup, affinity: affinity,
   ruby: RUBY_DESCRIPTION, yjit: RubyVM::YJIT.enabled?, expected_bytes: expected.bytesize,

@@ -2,7 +2,7 @@
 require 'bundler/setup'
 require '/tmp/app/spec/spec_helper'
 require '/tumbler/compiler/class_loader'
-indent = Tumbler::ClassLoader.install('/tumbler/build/graphlient/repeat', source: '/tmp/app/lib/graphlient/query/serializer.rb')
+indent = Tumbler::ClassLoader.install(ENV.fetch('TUMBLER_GRAPHLIENT_INDENT', '/tumbler/build/graphlient/repeat'), source: '/tmp/app/lib/graphlient/query/serializer.rb')
 predicates = Tumbler::ClassLoader.install(ENV.fetch('TUMBLER_GRAPHLIENT_PREDICATES'), source: '/tmp/app/lib/graphlient/query/serializer/arguments.rb')
 at_exit do
   stats = predicates[:stats].call

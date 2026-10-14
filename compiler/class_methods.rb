@@ -294,7 +294,7 @@ module Tumbler
   end
 
   class ClassBuild < Build
-    def compile(source, output, optimize: false, owner: nil, selected: nil, direct_calls: true, lexical_constants: false, frame_roots: false, direct_shadow: false, ordinary_calls: false, string_append: false, string_append_control: false, aliases: {}, tag_sink: false, tag_sink_fusion: false, literal_repeat: false, array_predicate: false)
+    def compile(source, output, optimize: false, owner: nil, selected: nil, direct_calls: true, lexical_constants: false, frame_roots: false, direct_shadow: false, ordinary_calls: false, string_append: false, string_append_control: false, aliases: {}, tag_sink: false, tag_sink_fusion: false, literal_repeat: false, array_predicate: false, binding_cache: false)
       raise Unsupported, 'requires 64-bit CRuby 4.0.7' unless RUBY_ENGINE == 'ruby' && RUBY_VERSION == '4.0.7' && [0].pack('J').bytesize == 8
       front = ClassFrontend.new(source, owner: owner, selected: selected)
       pipeline = SemanticPipeline.new(front.compile, backend: :class)
@@ -317,7 +317,7 @@ module Tumbler
       continuations = pipeline.continuations.compact
       generators = methods.each_with_index.map { |m, i| ClassLLVM.new(m, i, optimize, pipeline.continuations[i]) }
       sink_generator = ClassLLVM.new(sink_plan.method, sink_plan.index, true) if sink_plan
-      bridge = native_lookup_bridge(array_predicate || literal_repeat || optimize || (pipeline.enabled? && typed_paths.any?(&:eligible?)) || continuations.any? { |plan| plan.typed.eligible? })
+      bridge = native_lookup_bridge(binding_cache || array_predicate || literal_repeat || optimize || (pipeline.enabled? && typed_paths.any?(&:eligible?)) || continuations.any? { |plan| plan.typed.eligible? })
       if bridge[:available]
         library = File.realpath(File.join(RbConfig::CONFIG.fetch('libdir'), RbConfig::CONFIG.fetch('LIBRUBY_SO')))
         symbol = /^([0-9a-f]+) [Tt] rb_public_const_defined_from$/.match(command('nm', library))
@@ -326,6 +326,10 @@ module Tumbler
         else
           bridge = {available: false, reason: 'runtime has no public-constant visibility probe'}
         end
+        ancestor = /^([0-9a-f]+) [Tt] rb_class_search_ancestor$/.match(command('nm', library))
+        bridge[:offsets]['rb_class_search_ancestor'] = ancestor[1].to_i(16) if binding_cache && ancestor && bridge[:available]
+        weakmap = /^([0-9a-f]+) [DdRr] weakmap_type$/.match(command('nm', library))
+        bridge[:offsets]['weakmap_type'] = weakmap[1].to_i(16) if binding_cache && weakmap && bridge[:available]
         trace = /^([0-9a-f]+) [Bb] ruby_vm_event_enabled_global_flags$/.match(command('nm', library))
         bridge[:offsets]['trace_history'] = trace[1].to_i(16) if trace && bridge[:available]
       end
@@ -357,6 +361,9 @@ module Tumbler
         #define TUMBLER_LOOKUP_OFFSET #{bridge.dig(:offsets, 'rb_method_entry') || 0}UL
         #define TUMBLER_LOOKUP_ANCHOR #{bridge.dig(:offsets, 'rb_method_boundp') || 0}UL
         #define TUMBLER_PUBLIC_CONST_OFFSET #{bridge.dig(:offsets, 'rb_public_const_defined_from') || 0}UL
+        #define TUMBLER_BINDING_CACHE #{binding_cache ? 1 : 0}
+        #define TUMBLER_WEAKMAP_TYPE_OFFSET #{bridge.dig(:offsets, 'weakmap_type') || 0}UL
+        #define TUMBLER_ANCESTOR_OFFSET #{bridge.dig(:offsets, 'rb_class_search_ancestor') || 0}UL
         #define TUMBLER_TRACE_HISTORY_OFFSET #{bridge.dig(:offsets, 'trace_history') || 0}UL
         static const unsigned char tumbler_expected_build_id[] = {#{bytes}};
         static VALUE literal_values[TUMBLER_LITERAL_COUNT];
@@ -484,6 +491,7 @@ module Tumbler
                 File.read(File.expand_path('../runtime/method_lookup.c', __dir__)) +
                 File.read(File.expand_path('../runtime/class_methods.c', __dir__)) +
                 File.read(File.expand_path('../runtime/literal_repeat.c', __dir__)) +
+                File.read(File.expand_path('../runtime/binding_cache.c', __dir__)) +
                 File.read(File.expand_path('../runtime/array_predicate.c', __dir__)) + continuations.map(&:definition).join("\n") + wrappers + <<~C
         static VALUE class_install(VALUE mod, VALUE owner, VALUE sites, VALUE safe_class#{tag_sink ? ', VALUE sink_class' : original_entries ? ', VALUE originals' : ''}) {
           (void)mod;
@@ -494,6 +502,7 @@ module Tumbler
           #{original_entries ? 'class_prepare_originals(originals);' : ''}
           class_prepare_capture(owner);
           dl_iterate_phdr(class_find_trace_history, NULL);
+          #{original_entries && binding_cache ? 'class_prepare_binding_cache(owner, originals);' : ''}
           #{tag_sink ? 'class_prepare_tag_sink(owner, sink_class);' : ''}
           #{install}
           return owner;
@@ -510,6 +519,9 @@ module Tumbler
           rb_hash_aset(result, ID2SYM(rb_intern("literal_repeats")), ULONG2NUM(class_literal_repeat_count));
           rb_hash_aset(result, ID2SYM(rb_intern("array_predicates")), ULONG2NUM(class_array_predicate_count));
           rb_hash_aset(result, ID2SYM(rb_intern("original_predicate_bodies")), ULONG2NUM(class_original_predicate_count));
+          rb_hash_aset(result, ID2SYM(rb_intern("binding_cache_hits")), ULONG2NUM(class_binding_hits));
+          rb_hash_aset(result, ID2SYM(rb_intern("binding_cache_misses")), ULONG2NUM(class_binding_misses));
+          rb_hash_aset(result, ID2SYM(rb_intern("binding_cache_enabled")), class_binding_enabled ? Qtrue : Qfalse);
           rb_hash_aset(result, ID2SYM(rb_intern("predicate_builtin_items")), ULONG2NUM(class_predicate_builtin_items));
           rb_hash_aset(result, ID2SYM(rb_intern("predicate_dynamic_items")), ULONG2NUM(class_predicate_dynamic_items));
           rb_hash_aset(result, ID2SYM(rb_intern("root_entries")), ULONG2NUM(class_root_entries));
@@ -578,7 +590,7 @@ module Tumbler
         ruby_abi: [RUBY_ENGINE, RUBY_VERSION, RUBY_PATCHLEVEL, RUBY_REVISION, RUBY_PLATFORM, [0].pack('J').bytesize],
         owner: front.owner, scopes: front.scopes, methods: methods.map { |m| m.slice(:name, :line, :required, :parameters) },
         sites: front.sites, rejected: front.rejected, aliases: aliases, source_sha256: Digest::SHA256.file(source).hexdigest,
-        original_bodies: original_entries,
+        original_bodies: original_entries, binding_cache: {enabled: binding_cache, storage: 'weak keys and weak private payloads; live class/ancestor guard; disabled after tracing'},
         string_append: {enabled: string_append, original_entry: append_entry, paths: append_entry ? append_paths.filter_map(&:report) : []},
         tag_sink: sink_plan&.report&.merge(fusion_enabled: tag_sink_fusion),
         safe_interpolation: optimize, direct_calls: direct_calls, lexical_constants: lexical_constants, frame_roots: frame_roots,
@@ -607,5 +619,5 @@ if $PROGRAM_NAME == __FILE__
     aliases: ENV.fetch('TUMBLER_CLASS_ALIASES', '').split(',').to_h { |pair| pair.split(':', 2) },
     tag_sink: ENV['TUMBLER_TAG_SINK'] == '1' || ENV['TUMBLER_TAG_SINK_CONTROL'] == '1',
     tag_sink_fusion: ENV['TUMBLER_TAG_SINK'] == '1', literal_repeat: ENV['TUMBLER_LITERAL_REPEAT'] == '1',
-    array_predicate: ENV['TUMBLER_ARRAY_PREDICATE'] == '1')
+    array_predicate: ENV['TUMBLER_ARRAY_PREDICATE'] == '1', binding_cache: ENV['TUMBLER_BINDING_CACHE'] == '1')
 end

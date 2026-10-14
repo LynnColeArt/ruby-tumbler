@@ -245,6 +245,14 @@ The loop option remains disabled. Mid-call iterator tracing is a documented
 experimental limit, and an ordinary-Ruby probe records a `select` discrepancy
 between the interpreter and YJIT.
 
+The [binding-reuse experiment](graphlient-bindings.md) now amortizes original
+module bindings through a weak receiver cache, with live class/ancestry guards
+and retained-binding checks. It passes 5,680 focused checks, 492 instrumented
+checks and the original suites. Across 8.4 million timed queries, allocations
+fall on delegate paths but small-query CPU regresses and RSS does not improve
+consistently. The option stays disabled. The experiment also fixes unsafe
+copying of native GC payloads and roots captured Methods during installation.
+
 Expand toward representative metaprogramming, native gems, assets, background
 jobs, and database adapters. Keep repository URL, license, pinned commit,
 Ruby/Rails versions, lockfiles, external dependencies, and reproducible behavior
@@ -263,9 +271,14 @@ class backend, including included-module owners. The new loops do not improve
 complete query CPU over Ruby/YJIT, even when the `select` helper stays entirely
 in Ruby. Tiny inputs expose repeated lookup/visibility guards and VM context
 transitions; preserving original module bodies through `bind_call` also adds
-two measured allocations per delegated call after replacement. First examine
-these execution boundaries and overbroad dependencies, then expand keyword
-parameters and block delivery in the larger `append_node` caller. Compare
+two measured allocations per delegated call after replacement. Receiver-specific
+binding reuse now removes most repeated binding allocations on larger inputs,
+but its lookup and cold-binding costs do not establish a CPU/RAM win. Stop
+tuning that cache. Next examine shared method-dependency proofs, overbroad
+dependencies and larger executable regions that amortize guards and VM calls.
+A prepared original-body runtime interface is a separate design candidate;
+its context must be rooted independently of the receiver. Keyword parameters
+and block delivery remain prerequisites for the larger `append_node` caller. Compare
 composed regions against original Ruby and an independent delegate control,
 including live mutation, retained bindings and complete tracing requirements.
 Lookup, borrowing and composed proofs remain candidates rather than assumed
