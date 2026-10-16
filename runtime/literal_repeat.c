@@ -1,6 +1,5 @@
 /* This optional region uses public rb_str_times. Its tracing guard is a pinned
    ELF data-symbol adapter; an unknown build/layout always uses the VM factory. */
-static const rb_event_flag_t *class_trace_history;
 static unsigned long class_literal_repeat_count;
 
 static int class_find_trace_history(struct dl_phdr_info *info, size_t size, void *data) {

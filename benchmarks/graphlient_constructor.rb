@@ -28,13 +28,13 @@ else raise 'unknown workload'
 end
 expected = make.call
 units = {}
-base = '/tumbler/build/graphlient-constructor'
+base = ENV.fetch('TUMBLER_GRAPHLIENT_CONSTRUCTOR_BASE', '/tumbler/build/graphlient-constructor')
 source = '/opt/corpus-source/lib/graphlient/query/serializer'
 if mode != 'ruby'
   units[:indent] = Tumbler::ClassLoader.install(base + '/indent', source: source + '.rb')
   units[:predicates] = Tumbler::ClassLoader.install(base + '/predicates', source: source + '/arguments.rb')
 end
-units[:constructor] = Tumbler::ClassLoader.install(base + '/constructor', source: source + '.rb') if mode == 'constructor'
+units[:constructor] = Tumbler::ClassLoader.install(base + '/' + mode, source: source + '.rb') if %w[constructor public direct].include?(mode)
 warmup.times { raise 'warmup mismatch' unless make.call == expected }
 GC.start
 memory = -> { File.read('/proc/self/status').lines.grep(/\AVm(?:RSS|HWM):/).to_h { |line| [line.split(':').first, line.split[1].to_i * 1024] } }
@@ -50,7 +50,9 @@ stats = units.to_h { |name, unit| [name, unit[:stats].call] }
 calls = (warmup + iterations) * (workload == 'small' ? 6 : 98)
 raise 'wrong indent count' if mode != 'ruby' && stats[:indent][:literal_repeats] != calls
 raise 'wrong native predicate count' if mode != 'ruby' && stats[:predicates][:array_predicates] != calls
-raise 'wrong constructor count' if mode == 'constructor' && stats[:constructor][:root_entries] != warmup + iterations
+raise 'wrong constructor count' if stats[:constructor] && stats[:constructor][:root_entries] != warmup + iterations
+raise 'wrong private block count' if mode == 'direct' && stats[:constructor][:block_private_calls] != warmup + iterations
+raise 'public control entered private block path' if mode == 'public' && stats[:constructor][:block_private_calls] != 0
 raise 'leaked frame' unless stats.values.all? { |row| row[:active_frames] == 0 }
 puts JSON.generate(mode: mode, workload: workload, iterations: iterations, warmup: warmup, affinity: affinity,
   ruby: RUBY_DESCRIPTION, yjit: RubyVM::YJIT.enabled?, expected_bytes: expected.bytesize,

@@ -16,10 +16,20 @@ MODES = {'native': {}, 'cache': {'TUMBLER_BINDING_CACHE': '1'},
 
 
 def main():
+    global BASE, FIXTURE, MODES
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('action', choices=('build', 'verify', 'benchmark'))
     parser.add_argument('--samples', type=int, default=5)
+    parser.add_argument('--blocks', action='store_true', help='isolated public/private block dispatch experiment')
     args = parser.parse_args()
+    report_prefix = 'graphlient-constructor'
+    if args.blocks:
+        BASE, FIXTURE, report_prefix = 'build/graphlient-blocks', 'build/block-signature-fixture', 'graphlient-blocks'
+        MODES = {'public': {'TUMBLER_BLOCK_DISPATCH': '1'},
+                 'direct': {'TUMBLER_BLOCK_DISPATCH': '1', 'TUMBLER_PRIVATE_BLOCK_DISPATCH': '1'},
+                 'mismatch': {'TUMBLER_BLOCK_DISPATCH': '1', 'TUMBLER_PRIVATE_BLOCK_DISPATCH': '1', 'TUMBLER_LOOKUP_BUILD_ID_FOR_TEST': '00' * 20},
+                 'context': {'TUMBLER_BLOCK_DISPATCH': '1', 'TUMBLER_PRIVATE_BLOCK_DISPATCH': '1', 'TUMBLER_DIRECT_CALLS': '0'},
+                 'slot-roots': {'TUMBLER_BLOCK_DISPATCH': '1', 'TUMBLER_PRIVATE_BLOCK_DISPATCH': '1', 'TUMBLER_FRAME_ROOTS': '0'}}
     if args.samples < 1:
         parser.error('positive sample count required')
     manifest = json.loads((CONFIG / 'manifest.json').read_text())
@@ -34,7 +44,7 @@ def main():
     paths += [ROOT / p for p in ('tests/signature_fixture.rb', 'tests/signature_verify.rb', 'tests/constructor_verify.rb',
                                 'tools/graphlient_constructor.py', 'tools/source_corpus.py', 'tools/graphlient.py',
                                 'benchmarks/graphlient_constructor.rb', 'experiments/graphlient/constructor_boot.rb')]
-    report = {'schema_version': 1, 'date': '2026-10-14', 'cpu': 4, 'base_image': image, 'runtime_image': runtime,
+    report = {'schema_version': 1, 'date': '2026-10-15' if args.blocks else '2026-10-14', 'cpu': 4, 'base_image': image, 'runtime_image': runtime,
               'host': platform.uname()._asdict(), 'upstream_commit': project['commit'],
               'upstream_source_sha256': sha(source / 'lib/graphlient/query/serializer.rb'),
               'lock_sha256': prepared['resolved_lockfile_sha256'],
@@ -58,6 +68,8 @@ def main():
                   ('predicates', source_path[:-3] + '/arguments.rb', 'Graphlient::Query::Serializer::Arguments', 'field_args,hash_arg',
                    {'TUMBLER_ARRAY_PREDICATE': '1', 'TUMBLER_PREDICATE_GUARDS': '1', 'TUMBLER_PREDICATE_IDS': '1', 'TUMBLER_PREDICATE_EACH_GUARD': '0'}),
                   ('constructor', source_path, 'Graphlient::Query::Serializer', 'initialize', {'TUMBLER_CLASS_SIGNATURES': '1'})]
+        if args.blocks:
+            builds += [(name, source_path, 'Graphlient::Query::Serializer', 'initialize', {'TUMBLER_CLASS_SIGNATURES': '1', **extra}) for name, extra in MODES.items() if name != 'slot-roots']
         for name, path, owner, selected, extra in builds:
             options = {**env, 'TUMBLER_CLASS_OWNER': owner, 'TUMBLER_CLASS_METHODS': selected, **extra}
             report['results'][name] = checked(command(image, ['ruby', 'compiler/class_methods.rb', path, BASE + '/' + name], options, writable=True, cpu=4))
@@ -69,25 +81,27 @@ def main():
                 row = checked(command(image, ['ruby', flag, 'tests/signature_verify.rb', FIXTURE + '/' + name], cpu=4))
                 row['verification'] = json.loads(row['stdout'])
                 report['results'][jit + '/' + name] = row
-            row = checked(prefix() + ['ruby', flag, '/tumbler/tests/constructor_verify.rb'])
-            row['verification'] = json.loads(row['stdout'])
-            report['results'][jit + '/constructor'] = row
-            config = {'prepare_argv': None, 'test_argv': project['test_argv'], 'native_boot': '/tumbler/experiments/graphlient/constructor_boot.rb'}
-            row = checked(prefix({'RUBY_YJIT_ENABLE': '1' if jit == 'yjit' else '0'}) + ['ruby', '/tumbler/experiments/source-corpus/run.rb', json.dumps(config)])
-            row['execution'] = json.loads(row.pop('stdout'))
-            output = row['execution']['stages'][-1]['stdout']
-            assert '96 examples, 0 failures' in output, output
-            report['results'][jit + '/upstream'] = row
+            for name in (('constructor', 'public', 'direct', 'mismatch', 'context') if args.blocks else ('constructor',)):
+                options = {'TUMBLER_GRAPHLIENT_CONSTRUCTOR_BASE': '/tumbler/' + BASE, 'TUMBLER_GRAPHLIENT_CONSTRUCTOR_MODE': name}
+                row = checked(prefix(options) + ['ruby', flag, '/tumbler/tests/constructor_verify.rb'])
+                row['verification'] = json.loads(row['stdout'])
+                report['results'][jit + '/constructor/' + name] = row
+                config = {'prepare_argv': None, 'test_argv': project['test_argv'], 'native_boot': '/tumbler/experiments/graphlient/constructor_boot.rb'}
+                row = checked(prefix({**options, 'RUBY_YJIT_ENABLE': '1' if jit == 'yjit' else '0'}) + ['ruby', '/tumbler/experiments/source-corpus/run.rb', json.dumps(config)])
+                row['execution'] = json.loads(row.pop('stdout'))
+                output = row['execution']['stages'][-1]['stdout']
+                assert '96 examples, 0 failures' in output, output
+                report['results'][jit + '/upstream/' + name] = row
             print('verified signatures, constructor and upstream', jit, flush=True)
     else:
         for jit in ('off', 'yjit'):
             flag = '--disable-yjit' if jit == 'off' else '--yjit'
             for workload, iterations in [('small', 60_000), ('nested', 10_000)]:
-                modes = ('ruby', 'selective', 'constructor')
+                modes = ('ruby', 'selective', 'constructor', 'public', 'direct') if args.blocks else ('ruby', 'selective', 'constructor')
                 for sample in range(args.samples):
                     for offset in range(len(modes)):
                         mode = modes[(sample + offset) % len(modes)]
-                        row = checked(prefix() + ['ruby', flag, '/tumbler/benchmarks/graphlient_constructor.rb', mode, workload, str(iterations), '10000'])
+                        row = checked(prefix({'TUMBLER_GRAPHLIENT_CONSTRUCTOR_BASE': '/tumbler/' + BASE}) + ['ruby', flag, '/tumbler/benchmarks/graphlient_constructor.rb', mode, workload, str(iterations), '10000'])
                         row['measurement'] = json.loads(row['stdout'])
                         assert row['measurement']['yjit'] == (jit == 'yjit')
                         report['results'][f'{jit}/{workload}/{sample}/{mode}'] = row
@@ -96,7 +110,7 @@ def main():
         for jit in ('off', 'yjit'):
             for workload in ('small', 'nested'):
                 rows = {}
-                for mode in ('ruby', 'selective', 'constructor'):
+                for mode in (('ruby', 'selective', 'constructor', 'public', 'direct') if args.blocks else ('ruby', 'selective', 'constructor')):
                     values = [v['measurement'] for v in report['results'].values() if v['measurement']['mode'] == mode
                               and v['measurement']['workload'] == workload and v['measurement']['yjit'] == (jit == 'yjit')]
                     rows[mode] = {key: statistics.median(v[key] / v['iterations'] for v in values) for key in ('cpu_seconds', 'allocations', 'collections')}
@@ -108,7 +122,7 @@ def main():
         assert before == artifacts(), 'artifacts changed during execution'
     report['artifacts_sha256'] = artifacts()
     assert all(sha(ROOT / p) == digest for p, digest in report['source_sha256'].items()), 'sources changed during execution'
-    path = RESULTS / ('graphlient-constructor-' + args.action + '.json')
+    path = RESULTS / (report_prefix + '-' + args.action + '.json')
     path.write_text(json.dumps(report, indent=2) + '\n')
     print(path)
 

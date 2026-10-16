@@ -173,6 +173,12 @@ method-frame interface and resumable shared bindings are candidates to compare
 against original Ruby and the existing selective control, not presumed wins.
 Increasing the number of compiled statements is insufficient by itself.
 
+These commands and reports describe signature milestone `9a6fcf0`; use that
+revision to reproduce their fingerprints. The subsequent
+[block-dispatch experiment](block-dispatch.md) fixes Proc subclass/singleton
+identity at C capture, updates the reference tests and measures corrected entry
+controls. Historical measurements are retained unchanged.
+
 After external-corpus/dependency preparation:
 
 ```sh

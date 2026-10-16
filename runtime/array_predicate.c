@@ -23,6 +23,27 @@ static VALUE class_original_predicate(VALUE self, int argc, VALUE *argv, int ind
     return class_original_body(self, argc, argv, index);
 }
 
+static VALUE class_original_normalized(VALUE self, VALUE *values, int positional, int keywords,
+                                      int block_index, int index, const char **names) {
+    class_original_predicate_count++;
+    VALUE arguments[positional + 1];
+    for (int i = 0; i < positional; i++) arguments[i] = values[i];
+    volatile VALUE hash = Qnil;
+    if (keywords) {
+        hash = rb_hash_new();
+        for (int i = 0; i < keywords; i++) rb_hash_aset(hash, ID2SYM(rb_intern(names[i])), values[positional + i]);
+        arguments[positional] = hash;
+    }
+    /* bind_call reifies an incoming Proc subclass as a base Proc. Bind without
+       a block, then use the C Method API to pass the original object directly. */
+    volatile VALUE bound = rb_method_call_with_block(1, &self, class_original_binding[index], Qnil);
+    VALUE result = rb_method_call_with_block_kw(positional + (keywords != 0), arguments, bound,
+      values[block_index], keywords ? RB_PASS_KEYWORDS : RB_NO_KEYWORDS);
+    RB_GC_GUARD(hash);
+    RB_GC_GUARD(bound);
+    return result;
+}
+
 static VALUE class_array_predicate(VALUE self, VALUE array, int kind, int constant_site, int predicate_site) {
     static const char *names[] = {"reject", "detect"};
     ID method = TUMBLER_PREDICATE_IDS ? class_predicate_ids[kind] : rb_intern(names[kind]);

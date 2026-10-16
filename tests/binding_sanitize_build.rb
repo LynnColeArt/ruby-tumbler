@@ -5,7 +5,9 @@ require_relative '../compiler/tumbler'
 source, output = ARGV
 valid = (source == 'build/binding-fixture/native-cache' && %w[build/binding-sanitizer build/binding-sanitizer-negative].include?(output)) ||
   (source == 'build/guard-fixture/selective-composed' && output == 'build/guard-sanitizer') ||
-  (source == 'build/signature-fixture/cache' && output == 'build/signature-sanitizer')
+  (source == 'build/signature-fixture/cache' && output == 'build/signature-sanitizer') ||
+  (source == 'build/block-signature-fixture/direct' && output == 'build/block-signature-sanitizer') ||
+  (source == 'build/block-dispatch-fixture/direct' && output == 'build/block-dispatch-sanitizer')
 raise 'unexpected paths' unless valid
 FileUtils.mkdir_p(output)
 %w[runtime.c methods.ll manifest.json expected.marshal].each { |name| FileUtils.cp("#{source}/#{name}", "#{output}/#{name}") }

@@ -1,5 +1,8 @@
 /* Class-body bridge: public CRuby APIs except the optional, pinned lookup guard. */
 static VALUE class_executor, class_safe = Qnil, class_support = Qnil;
+static VALUE class_block_sender = Qnil;
+static unsigned long class_block_public_calls, class_block_private_calls;
+static const rb_event_flag_t *class_trace_history;
 static VALUE class_safe_entries[2];
 static ID class_safe_id, class_initialize_id;
 static unsigned long class_fused_count, class_fallback_count;
@@ -16,6 +19,7 @@ static unsigned long class_continuation_materialized, class_continuation_appende
 static unsigned long class_string_appends, class_string_append_fallbacks;
 static unsigned long class_original_append_bodies;
 static VALUE class_original_entries[TUMBLER_METHOD_COUNT];
+static VALUE class_original_binding[TUMBLER_METHOD_COUNT];
 static int class_capture_enabled;
 static VALUE class_expected_methods[TUMBLER_METHOD_COUNT];
 static int (*class_public_constant)(VALUE, ID);
@@ -146,6 +150,18 @@ static void class_prepare_executor(void) {
     class_executor = rb_obj_method(unbound, ID2SYM(bind_call));
     rb_gc_register_address(&class_executor);
     RB_GC_GUARD(unbound);
+#if TUMBLER_PRIVATE_BLOCK_DISPATCH
+    /* Capture a fixed internal dispatch primitive, never a target application
+       method. BasicObject owns __send__; it cannot expose an inherited body
+       when removed. Ruby alias/redefinition clears its basic-definition flag. */
+    if (rb_method_basic_definition_p(rb_cBasicObject, rb_intern("__send__")) &&
+        rb_method_basic_definition_p(CLASS_OF(rb_cBasicObject), rb_intern("instance_method"))) {
+        rb_gc_register_address(&class_block_sender);
+        volatile VALUE sender = rb_funcall(rb_cBasicObject, rb_intern("instance_method"), 1, ID2SYM(rb_intern("__send__")));
+        class_block_sender = rb_obj_method(sender, ID2SYM(bind_call));
+        RB_GC_GUARD(sender);
+    }
+#endif
 }
 
 VALUE class_ivar_get(VALUE self, int index) { return rb_ivar_get(self, class_ids[index]); }
@@ -155,10 +171,18 @@ VALUE class_symbol(int index) { return ID2SYM(class_ids[index]); }
 static void class_prepare_originals(VALUE originals) {
     Check_Type(originals, T_ARRAY);
     if (RARRAY_LEN(originals) != TUMBLER_METHOD_COUNT) rb_raise(rb_eArgError, "original count mismatch");
+#if TUMBLER_RUBY_ENTRIES
+    if (!rb_method_basic_definition_p(rb_cUnboundMethod, rb_intern("bind")))
+        rb_raise(rb_eRuntimeError, "Ruby signature entries require unchanged UnboundMethod#bind at load");
+#endif
     for (int i = 0; i < TUMBLER_METHOD_COUNT; ++i) {
         /* class_prepare_executor already verifies unchanged core bind_call. */
         class_original_entries[i] = rb_obj_method(rb_ary_entry(originals, i), ID2SYM(rb_intern("bind_call")));
         rb_gc_register_address(&class_original_entries[i]);
+#if TUMBLER_RUBY_ENTRIES
+        rb_gc_register_address(&class_original_binding[i]);
+        class_original_binding[i] = rb_obj_method(rb_ary_entry(originals, i), ID2SYM(rb_intern("bind")));
+#endif
     }
 }
 
@@ -213,13 +237,26 @@ VALUE class_bridge(VALUE self, int site, VALUE *slots, int count, const int *ind
         VALUE value = slots[indices[i]];
         chilled = RB_TYPE_P(value, T_STRING) && RB_FL_TEST_RAW(value, RUBY_FL_USER2 | RUBY_FL_USER3);
     }
-    if (send->method >= 0 && !chilled) {
+    volatile VALUE passed_block = Qnil;
+    int block_eligible = !send->forwarded_block;
+#if TUMBLER_BLOCK_DISPATCH
+    if (send->forwarded_block && class_trace_history && !*class_trace_history) {
+        passed_block = slots[indices[count - 1]];
+        /* Do not execute a to_proc callback here, or redo it in a bailout.
+           Proc subclasses are accepted by the VM's public Proc predicate. */
+        block_eligible = NIL_P(passed_block) || RTEST(rb_obj_is_proc(passed_block));
+    }
+#endif
+    if (send->method >= 0 && !chilled && block_eligible) {
         int offset = send->explicit_receiver;
         VALUE receiver = offset ? slots[indices[0]] : self;
         ID method = class_ids[send->method];
         /* Missing calls retain the Ruby call-site flags. Protected explicit sends
            need its real caller context. No Ruby respond_to? hook is executed. */
         int visibility = offset ? 3 : 0;
+        int private_sender = send->forwarded_block && !offset && TUMBLER_PRIVATE_BLOCK_DISPATCH &&
+          !NIL_P(class_block_sender) && (NIL_P(passed_block) || CLASS_OF(passed_block) == rb_cProc);
+        if (send->forwarded_block && !offset && !private_sender) visibility = 3;
         if (rb_method_boundp(CLASS_OF(receiver), method, visibility) == 1) {
             VALUE argv[17];
             int argc = send->positional;
@@ -231,11 +268,34 @@ VALUE class_bridge(VALUE self, int site, VALUE *slots, int count, const int *ind
                     rb_hash_aset(keywords, ID2SYM(class_ids[send->keys[i]]), slots[indices[offset + argc + i]]);
                 argv[argc++] = keywords;
             }
+            /* GC during keyword allocation may attach a singleton class to
+               the Proc. bind_call would then normalize it; recheck at the
+               last allocation checkpoint and retain public/context dispatch. */
+            if (send->forwarded_block && !offset) {
+                private_sender = private_sender && (NIL_P(passed_block) || CLASS_OF(passed_block) == rb_cProc);
+                if (!private_sender) visibility = 3;
+            }
             /* A keyword Hash allocation can run GC: check visibility again
                after the last allocation before dispatch. Never cache a target. */
-            if (!send->keywords || rb_method_boundp(CLASS_OF(receiver), method, visibility) == 1) {
+            if ((!send->keywords || rb_method_boundp(CLASS_OF(receiver), method, visibility) == 1) &&
+                (!send->forwarded_block || (class_trace_history && !*class_trace_history))) {
                 class_direct_count++;
                 VALUE result;
+                if (send->forwarded_block) {
+                    if (private_sender) {
+                        VALUE arguments[19];
+                        arguments[0] = receiver;
+                        arguments[1] = ID2SYM(method);
+                        for (int i = 0; i < argc; i++) arguments[i + 2] = argv[i];
+                        class_block_private_calls++;
+                        result = rb_method_call_with_block_kw(argc + 2, arguments, class_block_sender, passed_block,
+                          send->keywords ? RB_PASS_KEYWORDS : RB_NO_KEYWORDS);
+                    } else {
+                        class_block_public_calls++;
+                        result = rb_funcall_with_block_kw(receiver, method, argc, argv, passed_block,
+                          send->keywords ? RB_PASS_KEYWORDS : RB_NO_KEYWORDS);
+                    }
+                } else
 #if TUMBLER_ORDINARY_CALLS
                 if (!send->keywords) {
                     class_ordinary_count++;
@@ -249,6 +309,7 @@ VALUE class_bridge(VALUE self, int site, VALUE *slots, int count, const int *ind
                                     : rb_funcallv_kw(receiver, method, argc, argv, send->keywords ? RB_PASS_KEYWORDS : RB_NO_KEYWORDS);
                 }
                 RB_GC_GUARD(keywords);
+                RB_GC_GUARD(passed_block);
                 return result;
             }
             RB_GC_GUARD(keywords);

@@ -10,10 +10,11 @@ original = klass.instance_method(:initialize)
 checks = 0
 check = ->(ok, label) { raise label unless ok; checks += 1 }
 source = '/opt/corpus-source/lib/graphlient/query/serializer.rb'
-base = '/tumbler/build/graphlient-constructor'
+base = ENV.fetch('TUMBLER_GRAPHLIENT_CONSTRUCTOR_BASE', '/tumbler/build/graphlient-constructor')
+mode = ENV.fetch('TUMBLER_GRAPHLIENT_CONSTRUCTOR_MODE', 'constructor')
 indent = Tumbler::ClassLoader.install(base + '/indent', source: source)
 predicates = Tumbler::ClassLoader.install(base + '/predicates', source: source.sub(/\.rb\z/, '/arguments.rb'))
-info = Tumbler::ClassLoader.install(base + '/constructor', source: source)
+info = Tumbler::ClassLoader.install(base + '/' + mode, source: source)
 check.call(klass.private_method_defined?(:initialize), 'constructor remains private')
 10.times do
   left, right = klass.allocate, klass.allocate

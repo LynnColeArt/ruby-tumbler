@@ -137,9 +137,9 @@ module Tumbler
         end
         reject(node, 'call sites limited to 16 values') if values.length > 16
         descriptor = site(source, values, node, node.name == :html_safe && node.receiver ? 'html_safe' : nil,
-             send: predicate || forwarding || CONTEXT_SENDS.include?(node.name) ? nil :
+             send: predicate || CONTEXT_SENDS.include?(node.name) ? nil :
                {method: identifier(node.name), explicit_receiver: !node.receiver.nil? && !node.receiver.is_a?(Prism::SelfNode),
-                positional: positional, keywords: keywords})
+                positional: positional, keywords: keywords, forwarded_block: forwarding})
         explicit = node.receiver && !node.receiver.is_a?(Prism::SelfNode)
         operands = explicit ? values.drop(1) : values
         if predicate
@@ -227,7 +227,7 @@ module Tumbler
                       body: expression(node.body), line: node.location.start_line}.merge(signature ? {
                         native_signature: true, positional: required.length + optional.length,
                         keywords: keywords.map { |p| p.name.to_s }, keyword_required: keywords.length - keyword_defaults.length,
-                        keyword_defaults: keyword_defaults} : {})
+                        keyword_defaults: keyword_defaults, ruby_parameters: parameters.location.slice} : {})
         rescue Unsupported => e
           @rejected << {name: node.name.to_s, reason: e.message}
         end
@@ -326,8 +326,13 @@ module Tumbler
     def compile(source, output, optimize: false, owner: nil, selected: nil, direct_calls: true, lexical_constants: false, frame_roots: false, direct_shadow: false, ordinary_calls: false, string_append: false, string_append_control: false, aliases: {}, tag_sink: false, tag_sink_fusion: false, literal_repeat: false, array_predicate: false, binding_cache: false, predicate_guards: false, predicate_ids: false, predicate_each_guard: true)
       raise Unsupported, 'requires 64-bit CRuby 4.0.7' unless RUBY_ENGINE == 'ruby' && RUBY_VERSION == '4.0.7' && [0].pack('J').bytesize == 8
       front = ClassFrontend.new(source, owner: owner, selected: selected, signatures: ENV['TUMBLER_CLASS_SIGNATURES'] == '1')
+      block_dispatch = ENV['TUMBLER_BLOCK_DISPATCH'] == '1'
+      private_block_dispatch = block_dispatch && ENV['TUMBLER_PRIVATE_BLOCK_DISPATCH'] == '1'
       pipeline = SemanticPipeline.new(front.compile, backend: :class)
       methods = pipeline.lower
+      methods.each_with_index do |m, i|
+        m[:ruby_entry] = "__tumbler_entry_#{Digest::SHA256.hexdigest(File.expand_path(output))[0, 16]}_#{i}" if m[:native_signature] && m[:block_parameter]
+      end
       aliases.each do |name, target|
         raise Unsupported, "alias must occur in source and target a compiled body: #{name}" unless
           front.aliases[name] == target && methods.any? { |method| method[:name] == target }
@@ -346,7 +351,7 @@ module Tumbler
       continuations = pipeline.continuations.compact
       generators = methods.each_with_index.map { |m, i| ClassLLVM.new(m, i, optimize, pipeline.continuations[i]) }
       sink_generator = ClassLLVM.new(sink_plan.method, sink_plan.index, true) if sink_plan
-      bridge = native_lookup_bridge(predicate_guards || binding_cache || array_predicate || literal_repeat || optimize || (pipeline.enabled? && typed_paths.any?(&:eligible?)) || continuations.any? { |plan| plan.typed.eligible? })
+      bridge = native_lookup_bridge(block_dispatch || predicate_guards || binding_cache || array_predicate || literal_repeat || optimize || (pipeline.enabled? && typed_paths.any?(&:eligible?)) || continuations.any? { |plan| plan.typed.eligible? })
       predicate_layout = bridge[:library_sha256] == PREDICATE_LAYOUT_LIBRARY_SHA256 && ENV['TUMBLER_PREDICATE_LAYOUT_DISABLED_FOR_TEST'] != '1'
       if bridge[:available]
         library = File.realpath(File.join(RbConfig::CONFIG.fetch('libdir'), RbConfig::CONFIG.fetch('LIBRUBY_SO')))
@@ -416,9 +421,12 @@ module Tumbler
         static const int class_literal_sites[] = {#{front.sites.empty? ? '0' : front.sites.map { |s| s[:chilled_literal] ? '1' : '0' }.join(', ')}};
         #define TUMBLER_TAG_SINK_FUSION #{tag_sink_fusion ? 1 : 0}
         #define TUMBLER_DIRECT_CALLS #{direct_calls ? 1 : 0}
-        struct class_send_site { int method, explicit_receiver, positional, keywords; int keys[16]; };
+        #define TUMBLER_BLOCK_DISPATCH #{block_dispatch ? 1 : 0}
+        #define TUMBLER_PRIVATE_BLOCK_DISPATCH #{private_block_dispatch ? 1 : 0}
+        #define TUMBLER_RUBY_ENTRIES #{methods.any? { |m| m[:ruby_entry] } ? 1 : 0}
+        struct class_send_site { int method, explicit_receiver, positional, keywords, forwarded_block; int keys[16]; };
         static const struct class_send_site class_sends[] = {
-          #{front.sites.map { |s| d = s[:send]; d ? "{#{d[:method]}, #{d[:explicit_receiver] ? 1 : 0}, #{d[:positional]}, #{d[:keywords].length}, {#{d[:keywords].empty? ? '0' : d[:keywords].join(', ')}}}" : '{-1, 0, 0, 0, {0}}' }.join(",\n")}
+          #{front.sites.map { |s| d = s[:send]; d ? "{#{d[:method]}, #{d[:explicit_receiver] ? 1 : 0}, #{d[:positional]}, #{d[:keywords].length}, #{d[:forwarded_block] ? 1 : 0}, {#{d[:keywords].empty? ? '0' : d[:keywords].join(', ')}}}" : '{-1, 0, 0, 0, 0, {0}}' }.join(",\n")}
         };
       C
       wrappers = methods.each_with_index.map do |m, i|
@@ -455,6 +463,12 @@ module Tumbler
           end.join
           defaults += "\nvalues[#{m[:parameters].length - 1}] = rb_block_given_p() ? rb_block_proc() : Qnil;" if m[:block_parameter]
         end
+        if m[:ruby_entry]
+          # Ruby's &parameter preserves Proc subclasses. rb_block_proc instead
+          # duplicates them as base Proc, so receive normalized values as data.
+          prepare = "rb_check_arity(argc, #{m[:parameters].length + 1}, #{m[:parameters].length + 1});\nself = argv[0];\nfor (int j = 0; j < #{m[:parameters].length}; j++) values[j] = argv[j + 1];"
+          defaults = ''
+        end
         typed_entry = pipeline.enabled? ? typed_paths[i].entry(argc: m[:parameters].length.to_s, argv: 'values',
           receiver_guard: 'class_capture_enabled', method_guard: 'class_same_method', success: 'class_typed_count++;') : ''
         fast_entry = if pipeline.enabled? && fast_paths[i].eligible?
@@ -481,7 +495,7 @@ module Tumbler
             #{append_entry ? append_paths[i].entry(index: i, enabled: string_append) : ''}
             #{typed_entry}
             #{fast_entry}
-            #{predicate_paths[i].closed? ? "return class_original_predicate(self, argc, argv, #{i});" : ''}
+            #{predicate_paths[i].closed? ? m[:ruby_entry] ? "return class_original_normalized(self, values, #{positional}, #{m[:keywords].length}, #{m[:parameters].length - 1}, #{i}, (const char *[]){#{m[:keywords].empty? ? 'NULL' : m[:keywords].map(&:to_json).join(', ')}});" : "return class_original_predicate(self, argc, argv, #{i});" : ''}
             VALUE slots[#{[generators[i].slot_count, 1].max}];
             static const size_t positions[] = {#{param_slots.empty? ? '0' : param_slots.join(', ')}};
             struct tumbler_frame frame = {slots, #{generators[i].slot_count}, 0,
@@ -540,7 +554,10 @@ module Tumbler
           }
         C
       end
-      install = methods.each_with_index.map { |m, i| "rb_define_method(owner, #{m[:name].to_json}, entry_#{i}, -1);\nclass_capture_method(owner, #{i});" }.join("\n")
+      install = methods.each_with_index.map do |m, i|
+        m[:ruby_entry] ? "rb_define_singleton_method(mod, #{m[:ruby_entry].to_json}, entry_#{i}, -1);" :
+          "rb_define_method(owner, #{m[:name].to_json}, entry_#{i}, -1);\nclass_capture_method(owner, #{i});"
+      end.join("\n")
       install += "\n" + aliases.map { |name, target| "rb_define_alias(owner, #{name.to_json}, #{target.to_json});" }.join("\n")
       pool = front.literals.each_with_index.map do |literal, i|
         escaped = literal[:bytes].map { |b| "\\%03o" % b }.join
@@ -590,6 +607,9 @@ module Tumbler
           rb_hash_aset(result, ID2SYM(rb_intern("predicate_guard_lookups")), ULONG2NUM(class_predicate_guard_lookups));
           rb_hash_aset(result, ID2SYM(rb_intern("predicate_guard_available")), class_predicate_lookup ? Qtrue : Qfalse);
           rb_hash_aset(result, ID2SYM(rb_intern("signature_arity_fallbacks")), ULONG2NUM(class_signature_arity_fallbacks));
+          rb_hash_aset(result, ID2SYM(rb_intern("block_public_calls")), ULONG2NUM(class_block_public_calls));
+          rb_hash_aset(result, ID2SYM(rb_intern("block_private_calls")), ULONG2NUM(class_block_private_calls));
+          rb_hash_aset(result, ID2SYM(rb_intern("block_sender_available")), NIL_P(class_block_sender) ? Qfalse : Qtrue);
           rb_hash_aset(result, ID2SYM(rb_intern("binding_cache_hits")), ULONG2NUM(class_binding_hits));
           rb_hash_aset(result, ID2SYM(rb_intern("binding_cache_misses")), ULONG2NUM(class_binding_misses));
           rb_hash_aset(result, ID2SYM(rb_intern("binding_cache_enabled")), class_binding_enabled ? Qtrue : Qfalse);
@@ -659,9 +679,10 @@ module Tumbler
       File.binwrite("#{out}/expected.marshal", Marshal.dump(expected))
       File.write("#{out}/manifest.json", JSON.pretty_generate({schema_version: 1, ruby: RUBY_DESCRIPTION, prism: Prism::VERSION,
         ruby_abi: [RUBY_ENGINE, RUBY_VERSION, RUBY_PATCHLEVEL, RUBY_REVISION, RUBY_PLATFORM, [0].pack('J').bytesize],
-        owner: front.owner, scopes: front.scopes, methods: methods.map { |m| m.slice(:name, :line, :required, :parameters, :native_signature, :positional, :keywords, :keyword_required, :block_parameter) },
+        owner: front.owner, scopes: front.scopes, methods: methods.map { |m| m.slice(:name, :line, :required, :parameters, :native_signature, :positional, :keywords, :keyword_required, :block_parameter, :ruby_entry, :ruby_parameters) },
         sites: front.sites, rejected: front.rejected, aliases: aliases, source_sha256: Digest::SHA256.file(source).hexdigest,
         original_bodies: original_entries, binding_cache: {enabled: binding_cache, storage: 'weak keys and weak private payloads; live class/ancestor guard; disabled after tracing'},
+        block_dispatch: {enabled: block_dispatch, private_calls: private_block_dispatch, strategy: 'live visibility; actual Proc/nil; captured builtin sender for implicit calls; context fallback after tracing'},
         string_append: {enabled: string_append, original_entry: append_entry, paths: append_entry ? append_paths.filter_map(&:report) : []},
         tag_sink: sink_plan&.report&.merge(fusion_enabled: tag_sink_fusion),
         safe_interpolation: optimize, direct_calls: direct_calls, lexical_constants: lexical_constants, frame_roots: frame_roots,

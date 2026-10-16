@@ -271,6 +271,15 @@ allocation to an additional VM execution context at the block-forwarding bridge.
 The placement remains disabled. 1,359 focused and 228 instrumented checks pass;
 the standalone corpus acceptance counts remain unchanged.
 
+The [block-dispatch experiment](block-dispatch.md) now removes that context
+allocation with opt-in public/private forwarding, while a generated Ruby entry
+repairs Proc subclass/singleton identity lost at C capture. The old binding-based
+reference could normalize the same object; ordinary Ruby alias tests reproduce
+the earlier mismatch. Across 3.5 million timed queries, the corrected direct path
+restores the selective allocation count but does not establish a YJIT CPU or RAM
+win. 3,794 focused and 610 instrumented checks pass, including retained bindings,
+mutation checkpoints and interruption. Both dispatch options remain disabled.
+
 Expand toward representative metaprogramming, native gems, assets, background
 jobs, and database adapters. Keep repository URL, license, pinned commit,
 Ruby/Rails versions, lockfiles, external dependencies, and reproducible behavior
@@ -294,8 +303,10 @@ binding reuse now removes most repeated binding allocations on larger inputs,
 but its lookup and cold-binding costs do not establish a CPU/RAM win. Stop
 tuning that cache. Shared live guards, cached IDs and narrower dependencies now
 close most of the selective native CPU gap without establishing a win over Ruby.
-Next expand to larger executable regions that amortize guards and VM calls,
-with checkpoints that cannot replay prior effects.
+The following block-dispatch experiment removes one context allocation, but its
+matched YJIT CPU medians still regress. Stop per-call API tuning. Next expand to
+a guarded native caller/callee region whose composed implementation proofs remove
+VM transitions, with checkpoints that cannot replay prior effects.
 A prepared original-body runtime interface is a separate design candidate;
 its context must be rooted independently of the receiver. Bounded keyword parameters
 and caller-block delivery are now implemented. The larger `append_node` caller

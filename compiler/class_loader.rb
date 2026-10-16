@@ -88,6 +88,17 @@ module Tumbler
       else
         installer.call(owner, sites, safe_class)
       end
+      manifest.fetch('methods').each do |entry|
+        next unless entry['ruby_entry']
+        # Capture &block in a Ruby method frame: rb_block_proc and bind_call
+        # normalize Proc subclasses/singleton classes and can lose identity.
+        # The native endpoint receives the actual Proc as an ordinary value.
+        openings = manifest.fetch('scopes').map { |kind, name| "#{kind} #{name}" }
+        values = ['self'] + entry.fetch('parameters')
+        body = "def #{entry.fetch('name')}(#{entry.fetch('ruby_parameters')}); ::TumblerClassNative.#{entry.fetch('ruby_entry')}(#{values.join(', ')}); end"
+        code = (openings + [body] + Array.new(openings.length, 'end')).join("\n")
+        eval(code, TOPLEVEL_BINDING, source, entry.fetch('line') - openings.length)
+      end
       visibility.each { |name, mode| owner.send(mode, name) }
       {owner: owner, originals: originals, manifest: manifest, stats: TumblerClassNative.method(:stats)}
     end
