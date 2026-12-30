@@ -1,36 +1,84 @@
-# Tumbler
+# Ruby Tumbler
 
-An experimental ahead-of-time Ruby application compiler, aimed at running existing Rails applications with less memory and less CPU work.
+Tumbler is an experimental ahead-of-time compiler for Ruby. Its goal is to run existing Rails applications with less CPU time and memory while preserving Ruby behavior. The examples use ordinary Ruby source without type annotations.
 
-The proposed output is a native executable containing application code, its required runtime and resources, and an embedded HTTP server. Ruby remains Ruby: no new type annotations, ownership syntax, or silent changes to language behavior.
+## What runs today
 
-**Current status:** Tumbler installs nine native instance-method bodies into an unchanged Rails controller and compiles a real Rails tag-construction method. Production Puma requests pass authentication, CRUD, escaping, and CSRF checks. Optional ancestry/dispatch controls put the selected path about **3.9% below ordinary Ruby's allocation count**. Longer measurements with verified CPU affinity cover **135,000 timed HTTP requests** and retain that reduction, without a stable CPU win or process-RAM saving. Complete-route profiles identify repeated static-file misses and broader rendering/ORM work as next candidates. See the [steady measurements](docs/rails-steady.md), [boundary experiment](docs/rails-boundary.md), and [class-path milestone](docs/rails-class-path.md) for controls and compatibility limits. The Rails output remains CRuby extensions; a packaged Rails application is future work. A separate bounded runtime branch now includes a native HTTP server, described below.
-
-Inferred primitive signatures propagate across guarded calls, keeping Integer/boolean/nil values unboxed between methods. The loop fixture is 3.47x faster than its original Ruby with YJIT; a longer native comparison shows 1.43–1.44x from callee inlining and performance close to manually flattened native code. Tiny callers remain slower than Ruby/YJIT, allocation counts do not improve, and the extension grows about 23% in this unit. That milestone passes 22,697 checks. See the [typed-call report](docs/typed-calls.md).
-
-[Derived byte views](docs/derived-byte-views.md) eliminate intermediate slice Strings and prove a narrow checksum accumulator safe enough for SIMD. The longer checksum kernel is 3.90–3.96x faster than the scalar compiled control, with no Ruby allocations in its selected region. Escaping String cases did not improve.
-
-Earlier [guarded call fusion](docs/call-fusion.md) shares virtual String facts across methods and materializes nested response graphs at the boundary. It improves the generic compiled caller by 1.35–1.47x with YJIT; complete requests remain close to the earlier native fixture, and the manual Ruby control remains faster. That method adapter is pinned to a tested Linux CRuby library. Derived byte views use public C APIs. There is no packaged Rails application yet.
-
-The [shared semantic pipeline](docs/semantic-pipeline.md) now preserves Ruby calls and lexical constants until analysis and connects class instance methods to guarded unboxed specialization. Its bounded class-loop fixture uses 3.07x less CPU than Ruby with YJIT, with unchanged allocations and a larger extension. The milestone passes 32,205 checks plus the Rails app's 12 tests.
-
-[Terminal continuations](docs/continuations.md) now checkpoint rooted locals after callbacks and fall back without repeating effects. The longer fixture uses 4.17x less CPU than Ruby/YJIT, while the short fixture uses 11% more. Allocation counts are unchanged and RAM does not improve. This milestone passes 17,069 targeted checks plus the Rails app's 12 tests; general heap representations and continuations through later code remain future work.
-
-[String continuations](docs/string-continuations.md) now remove temporary Strings from guarded length/scalar tails after callbacks. Pre-callback snapshots remain real rooted Strings. The large length-only fixture uses 69.94x less CPU than Ruby/YJIT by avoiding byte construction; the snapshot fixture improves by 2.18x and removes one of two String allocations. Large fixtures reduce peak memory pressure, while baseline RSS does not consistently improve. These are component results; 18,568 targeted checks and the Rails app's 12 tests pass.
-
-[String-returning continuations](docs/materialized-continuations.md) now allocate one fresh output String after effects, keeping pre-effect snapshots real and rooted. The large String-returning fixture is 1.46x faster than Ruby/YJIT with three allocations reduced to one. An experimental product renderer matches pristine Rails response bytes across 16,000 timed HTTP requests. It saves about 200 objects/request against its staged compiled control but still uses about 400 more than original ERB, with no demonstrated request-level CPU or RAM win. The milestone passes 27,689 checks plus the Rails app's 12 tests.
-
-[Existing Rails output buffers](docs/output-buffer.md) now support opt-in guarded native literal appends and checked alias installation without rewriting templates. The experiment passes 24,990 differential/boundary checks plus the Rails app's 12 tests, with matching responses across 9,000 timed HTTP requests. Allocations are unchanged; the component loses to ordinary Ruby in both JIT modes, and application CPU/RAM do not consistently improve. The subsequent terminal String sink experiments with a larger plain-String region; interprocedural Rails output regions remain the next target.
-
-[Terminal String sinks](docs/string-sinks.md) now copy virtual fragments directly into an existing plain String after callbacks, removing three temporary Strings and preserving buffer identity and earlier writes. The opt-in prototype passes 22,222 checks plus the Rails regression suite. The growing-page component uses 2.61x less CPU with YJIT and cuts peak RSS about 78%, while fresh destinations use 3.44x less CPU but increase peak RSS about 16%. A manually fused Ruby reference remains faster on tiny/growing rows. This is not yet a Rails template optimization.
-
-[Rails tag consumers](docs/tag-sinks.md) now have an opt-in compiler composition entry that can write a reviewed tag producer directly into the existing OutputBuffer after its Ruby escaping and callbacks. It preserves capture/replacement, guards safety and constructor behavior, and fixes an included-module `initialize`/`super` proof gap. With YJIT, the large component uses 1.81x less CPU and growing output uses 1.39x less, with peak RSS reduced about 53–54%. Small/attribute tags lose to Ruby, and fresh/escaping-heavy cases increase peak RSS. The milestone passes 26,013 checks plus the Rails regression suite. Those were component measurements; the subsequent template experiment below integrates one link call site.
-
-[An unchanged Rails template](docs/template-sinks.md) now has one automatically recognized `link_to` region lowered through guarded helper prefixes into the existing `append=` consumer, with the expression result proven discarded in the complete generated program. The template and controller stay unchanged, escaping and callbacks remain in order, and helper/alias changes fall back without replay. Guarded ordinary dispatch removes CRuby method-binding allocations introduced by the compiler. Across 9,000 timed HTTP requests, the route allocates **7.4% fewer objects** but uses **8.7% more CPU with YJIT** and **5.1% more without**, with no consistent RAM or latency improvement. The experiment passes 7,970 checks plus the upstream suite; deployment remains opt-in.
-
-[Producer execution boundaries](docs/template-prefix-costs.md) now have a Ruby-prefix control that removes six producer bridges while preserving live lexical lookup, interpolation conversion, and the existing sink proofs. It passes **8,018 checks** and the upstream suites. Across **16,000 matched timed HTTP requests**, the allocation saving remains **7.4%**, but the alternate prefix uses **10.2% more CPU with YJIT** and **9.1% more without** than original Ruby, and its median CPU also exceeds the previous compiled path. Diagnostic improvements did not predict application profitability; the alternate stays opt-in and native-prefix plans remain the default within the template experiment.
+- **On CRuby**, Tumbler compiles selected methods into native extensions. In the [Rails experiment](docs/rails-class-path.md), Puma serves an unchanged application with nine compiled controller methods and a compiled Rails tag helper. Guards check assumptions about Ruby method lookup at runtime so execution can fall back to Ruby when those assumptions change.
+- **Without a Ruby VM**, Tumbler builds a static Linux executable that includes a [small Rack application and HTTP server](docs/owned-http.md). This runtime supports a subset of Ruby and serves requests on localhost. Compiling a complete Rails application into a standalone executable remains a [longer-term goal](docs/roadmap.md).
 
 ## Start here
+
+With Python 3.10+ and Docker, run these commands from the repository root. Docker supplies Ruby and LLVM.
+
+```sh
+python3 tools/native.py image
+python3 tools/native.py compile
+python3 tools/native.py verify
+```
+
+This builds the development image, compiles [arithmetic.rb](examples/arithmetic.rb) into a native extension under `build/native`, and checks its behavior against Ruby. To compare CPU time and allocations, run the benchmark with and without YJIT.
+
+```sh
+python3 tools/native.py benchmark
+python3 tools/native.py benchmark --jit yjit
+```
+
+See the [native experiment](docs/native-experiment.md) for the supported Ruby subset and [more examples](#more-examples) for rendering, Rack, and cross-method optimization.
+
+## What the measurements show
+
+The Rails experiments reduce allocations on selected routes. They have yet to show consistent savings in CPU time or process memory.
+
+| Experiment | Result |
+| --- | --- |
+| [Rails controller and tag helper](docs/rails-steady.md) | Across 135,000 timed HTTP requests, the combined optimizations reduced Ruby allocations by 3.9% compared with ordinary Ruby. CPU results varied and resident memory did not improve. |
+| [Rails template with a compiled `link_to` call](docs/template-sinks.md) | The route allocated 7.4% fewer objects but used 8.7% more CPU with YJIT and 5.1% more without it. |
+| [Graphlient block forwarding](docs/block-dispatch.md) | Direct forwarding removed one allocation per query compared with the compiled constructor across 3.5 million queries. The change showed no clear CPU or memory benefit and remains opt-in. |
+
+## Experiment reports
+
+<details>
+<summary>Architecture, roadmap, and benchmarking</summary>
+
+- [Architecture](docs/architecture.md): compilation boundaries, dynamic Ruby, memory, and deployment.
+- [Crystal study](docs/crystal-study.md): useful implementation ideas and compatibility differences.
+- [Roadmap](docs/roadmap.md): the experiments that decide whether to build further.
+- [Semantic diagnostics proposal](docs/semantic-diagnostics.md): planned after performance optimization; structured evidence for compiler decisions, guard outcomes, and safe fallback, with deterministic human and machine output.
+- [Benchmarks](benchmarks/README.md): reproducible CPU, allocation, and process-memory measurements.
+
+</details>
+
+<details>
+<summary>Rails requests and dispatch</summary>
+
+- [Steady HTTP measurements](docs/rails-steady.md): longer warmup/load windows, per-thread CPU affinity, complete-route profiles, and a verified nine-probe static-file miss candidate.
+- [Ancestry and dispatch controls](docs/rails-boundary.md): remove guard Arrays, preserve dynamic lookup and keyword handling, and compare 37,500 production requests across independent controls.
+- [CRuby internals study](docs/cruby-internals.md): inspect the pinned VM, identify a per-tag guard Array, and compare public ancestry predicates and dispatch APIs.
+- [Lexical lookup and native entry](docs/rails-entry.md): preserve live constant lookup, share GC ownership across native frames, verify actual marking callbacks, and compare complete production requests.
+- [Guarded Rails dispatch](docs/rails-dispatch.md): identify internal lexical-context allocations, replace eligible bridges, preserve visibility/missing-call behavior, and measure 24,000 production HTTP requests.
+- [Compiled Rails class path](docs/rails-class-path.md): native controller bodies, guarded tag allocation removal, production assets/Puma/CSRF, and matched CPU/allocation/memory/latency controls.
+- [External Rails baseline](docs/rails-baseline.md): the original ordinary-CRuby functionality/coverage audit and request profiles on Ruby 3.4.7 and 4.0.7, before the separate class frontend.
+
+</details>
+
+<details>
+<summary>Rendering, strings, and callbacks</summary>
+
+- [Unchanged template region](docs/template-sinks.md): lower a consumed link automatically, preserve each helper/consumer boundary, and measure complete HTTP requests.
+- [Producer execution boundaries](docs/template-prefix-costs.md): separate diagnostic bridge/guard observations from application timing and compare native versus Ruby producer prefixes.
+- [Rails tag consumer](docs/tag-sinks.md): compose the reviewed producer/consumer, preserve constructor and safety dependencies, and measure escaping and destination lifetimes.
+- [Terminal String sink](docs/string-sinks.md): fuse a larger output suffix, preserve commit/alias rules, and measure destination lifetimes.
+- [Existing output-buffer consumer](docs/output-buffer.md): preserve raw-buffer identity and original append order, verify aliases/fallback, and measure untouched Rails templates. The native append option remains disabled by default.
+- [Returning real String bytes](docs/materialized-continuations.md): materialize one returned String after effects, preserve snapshots, and compare an experimental product renderer against the original Rails ERB.
+- [String consumers after effects](docs/string-continuations.md): recheck live inputs after callbacks, preserve original snapshots, and eliminate length-only temporary Strings.
+- [Continuations after effects](docs/continuations.md): checkpoint rooted locals after a callback, specialize a pure tail, and fall back without repeating effects. The longer fixture beats YJIT; the short fixture loses.
+- [Shared semantic pipeline](docs/semantic-pipeline.md): preserve Ruby calls before lowering, share effect summaries and primitive analysis across frontends, and specialize guarded instance-method graphs.
+
+</details>
+
+<details>
+<summary>Ruby libraries, keyword arguments, and blocks</summary>
 
 - [Block delivery and Proc identity](docs/block-dispatch.md): a Ruby entry preserves Proc subclasses and singleton methods that the earlier C capture could normalize. Opt-in public/private forwarding removes one context allocation per query across 3.5 million queries, but YJIT CPU does not improve and RAM savings remain unproven. 3,794 focused and 610 instrumented checks pass, plus original suites and Rails regressions.
 - [Native signatures and an unchanged constructor](docs/native-signatures.md): opt-in keyword parameters and real caller-block forwarding pass 1,359 focused and 228 instrumented checks plus original suites. Across 2.1 million complete queries, adding the native constructor regresses YJIT CPU 3.4–9.8% versus selective execution and adds one VM context allocation per query. The placement stays disabled; a separate census identifies the forwarding boundary as the next target.
@@ -39,6 +87,12 @@ The [shared semantic pipeline](docs/semantic-pipeline.md) now preserves Ruby cal
 - [Graphlient module predicates](docs/graphlient-predicates.md): accept unchanged included-module helpers and preserve retained block bindings through original-body fallback. Guarded loops pass the original suites, but selective execution still costs 9–11% more CPU than indent-only execution with YJIT and adds no allocation saving over it. The option stays disabled; the measurements expose guard, context and original-method binding costs.
 - [Unchanged Graphlient query generation](docs/graphlient-literals.md): preserve Ruby's chilled literal behavior and optionally remove a guarded repetition temporary. Complete queries allocate 8.6–9.9% fewer objects; longer YJIT runs use about 18% less CPU than generic native but show no CPU win over Ruby or consistent RSS saving. The original suite passes with one unchanged private method compiled; repetition stays opt-in.
 - [External source corpus](docs/source-corpus.md): six reproducibly selected Ruby libraries and two Rails apps, explicit CRuby baseline repairs, and a 245-file compiler audit. Shared `unless` support passes 8,252 focused checks; an unchanged Hana method passes its original suite through the native extension. Complete application compilation remains open.
+
+</details>
+
+<details>
+<summary>Standalone runtime and HTTP server</summary>
+
 - [Packed short String storage](docs/owned-string-layout.md): optional bounded packing removes eleven separate String-buffer allocator calls per cache-enabled HTTP request and lowers peak RSS by 10–14 KiB, with unchanged managed object counts and no established request CPU gain. A 32,768-String retained graph uses 14.1% less RSS; growing Strings retain extra embedded bytes and show no median RSS saving. The round passes 215,484 differential comparisons and 1,860 protocol checks. Separate storage remains the default.
 - [Native Rack network transport](docs/owned-http.md): a static executable serves a compiled Ruby application directly over localhost HTTP/1.1. A follow-up covering 864,000 timed fixture requests saves 15.5% small-response CPU and 33.2% streamed CPU versus the native borrowing baseline, with about 30 managed allocations reduced to 19/request. Cached keys increase peak RSS by 32–68 KiB; vector writes alone save 21.8% streamed CPU with unchanged median RSS. All batches meet the 1 ms p99 budget. A bounded single worker with connection-close; native Rails execution remains ahead.
 - [Borrowing across method boundaries](docs/owned-object-forward.md): keep one environment borrowed through guarded forwarding and recursion, then promote before retaining inner calls. Heap and borrowed execution now preserve lazy Proc identity as well as shared captures. Three bounded components use 39–72% less CPU than paired heap controls, remove two allocations per call, and lower peak RSS 16–30 KiB. This round passes 352,064 comparisons, 1,743 Rack cases, and the Rails baseline; the subsequent network milestone measures these lifetimes over HTTP.
@@ -58,29 +112,12 @@ The [shared semantic pipeline](docs/semantic-pipeline.md) now preserves Ruby cal
 - [Response consumption and derived body views](docs/owned-consumption.md): compile a bounded byte-counting consumer, preserve retained chunks and partial errors, and eliminate the response graph when only a scalar escapes; compare native materialization with fusion.
 - [Shared containers and response graphs](docs/owned-graphs.md): add Arrays/Hashes, iterative cyclic tracing, retained output graphs, and guarded native response construction; verify response data with a Rack host adapter and independently test inline container storage.
 - [Compiler-owned runtime](docs/owned-runtime.md): compile an unchanged bounded Ruby fixture into a static Linux binary; share values and GC between native candidates and an interpreter, cache dependency proofs by mutation revision, and test against CRuby. This branch passes 7,824 differential comparisons and sanitizer checks; it cannot run Rails or general Ruby.
-- [Unchanged template region](docs/template-sinks.md): lower a consumed link automatically, preserve each helper/consumer boundary, and measure complete HTTP requests.
-- [Producer execution boundaries](docs/template-prefix-costs.md): separate diagnostic bridge/guard observations from application timing and compare native versus Ruby producer prefixes.
-- [Rails tag consumer](docs/tag-sinks.md): compose the reviewed producer/consumer, preserve constructor and safety dependencies, and measure escaping and destination lifetimes.
-- [Terminal String sink](docs/string-sinks.md): fuse a larger output suffix, preserve commit/alias rules, and measure destination lifetimes.
-- [Existing output-buffer consumer](docs/output-buffer.md): preserve raw-buffer identity and original append order, verify aliases/fallback, and measure untouched Rails templates. The native append option remains disabled by default.
-- [Returning real String bytes](docs/materialized-continuations.md): materialize one returned String after effects, preserve snapshots, and compare an experimental product renderer against the original Rails ERB.
-- [String consumers after effects](docs/string-continuations.md): recheck live inputs after callbacks, preserve original snapshots, and eliminate length-only temporary Strings.
-- [Continuations after effects](docs/continuations.md): checkpoint rooted locals after a callback, specialize a pure tail, and fall back without repeating effects. The longer fixture beats YJIT; the short fixture loses.
-- [Shared semantic pipeline](docs/semantic-pipeline.md): preserve Ruby calls before lowering, share effect summaries and primitive analysis across frontends, and specialize guarded instance-method graphs.
-- [Steady HTTP measurements](docs/rails-steady.md): longer warmup/load windows, per-thread CPU affinity, complete-route profiles, and a verified nine-probe static-file miss candidate.
-- [Ancestry and dispatch controls](docs/rails-boundary.md): remove guard Arrays, preserve dynamic lookup and keyword handling, and compare 37,500 production requests across independent controls.
-- [CRuby internals study](docs/cruby-internals.md): inspect the pinned VM, identify a per-tag guard Array, and compare public ancestry predicates and dispatch APIs.
-- [Lexical lookup and native entry](docs/rails-entry.md): preserve live constant lookup, share GC ownership across native frames, verify actual marking callbacks, and compare complete production requests.
-- [Guarded Rails dispatch](docs/rails-dispatch.md): identify internal lexical-context allocations, replace eligible bridges, preserve visibility/missing-call behavior, and measure 24,000 production HTTP requests.
-- [Compiled Rails class path](docs/rails-class-path.md): native controller bodies, guarded tag allocation removal, production assets/Puma/CSRF, and matched CPU/allocation/memory/latency controls.
-- [External Rails baseline](docs/rails-baseline.md): the original ordinary-CRuby functionality/coverage audit and request profiles on Ruby 3.4.7 and 4.0.7, before the separate class frontend.
-- [Inferred signatures and unboxed calls](docs/typed-calls.md): specialize primitive callees, propagate return types, preserve guards/fallback, and measure CPU/code-size tradeoffs.
-- [Derived byte views](docs/derived-byte-views.md): allocation-free byte windows, whole-loop range proofs, SIMD, shared reductions, and backend layout/retention controls.
-- [Architecture](docs/architecture.md): compilation boundaries, dynamic Ruby, memory, and deployment.
-- [Crystal study](docs/crystal-study.md): useful implementation ideas and compatibility differences.
-- [Roadmap](docs/roadmap.md): the experiments that decide whether to build further.
-- [Semantic diagnostics proposal](docs/semantic-diagnostics.md): planned after performance optimization; structured evidence for compiler decisions, guard outcomes, and safe fallback, with deterministic human and machine output.
-- [Benchmarks](benchmarks/README.md): reproducible CPU, allocation, and process-memory measurements.
+
+</details>
+
+<details>
+<summary>Native compilation and optimization</summary>
+
 - [Native experiment](docs/native-experiment.md): implementation, supported subset, verification, and measured limits.
 - [String allocation experiment](docs/string-allocation.md): guarded concatenation, root liveness, and memory/CPU results.
 - [Rendering experiment](docs/rendering.md): literal templates, interpolation semantics, and comparisons with CRuby/YJIT.
@@ -89,15 +126,12 @@ The [shared semantic pipeline](docs/semantic-pipeline.md) now preserves Ruby cal
 - [Byte-length consumer](docs/bytesize-consumer.md): eliminate all String construction when a guarded final `bytesize` query needs only the length.
 - [Call fusion and response graphs](docs/call-fusion.md): guarded inlining, shared facts, nested response materialization, and dynamic lookup fallback.
 - [Scalar and Rack experiment](docs/scalar-and-rack.md): propagate virtual lengths through scalar control flow, cache literal facts, and measure a verified Rack fixture.
+- [Inferred signatures and unboxed calls](docs/typed-calls.md): specialize primitive callees, propagate return types, preserve guards/fallback, and measure CPU/code-size tradeoffs.
+- [Derived byte views](docs/derived-byte-views.md): allocation-free byte windows, whole-loop range proofs, SIMD, shared reductions, and backend layout/retention controls.
 
-Build and verify the native experiment with Docker:
+</details>
 
-```sh
-python3 tools/native.py image
-python3 tools/native.py compile
-python3 tools/native.py verify
-python3 tools/native.py benchmark
-```
+## More examples
 
 Run the allocation experiment:
 
